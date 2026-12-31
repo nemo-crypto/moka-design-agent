@@ -258,24 +258,67 @@ footer a,
   translate: 110% 4%;
   animation-delay: 0.2s;
 }
-.elapsed {
+.chapters {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+  inset: auto 0 0;
+  height: 24px;
+}
+.chapters button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+}
+.chapters button:focus-visible {
+  outline-offset: -3px;
+  outline-color: currentColor;
+}
+.chapters button::before,
+.chapters span {
+  content: "";
   position: absolute;
   inset: auto 0 0;
   height: 4px;
   background: currentColor;
+  transition: height 0.2s;
+}
+.chapters button::before {
+  opacity: 0.22;
+}
+.chapters button:hover::before {
+  opacity: 0.55;
+}
+.chapters button:hover::before,
+.chapters button:hover span {
+  height: 7px;
+}
+.chapters span {
   transform-origin: left;
-  animation: progress 6s linear forwards;
+  transform: scaleX(0);
 }
-[data-play="false"] .elapsed {
-  animation-play-state: paused;
+.chapters button[aria-current]::before {
+  opacity: 0.4;
 }
-@keyframes progress {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1;
-  }
+.screen .set {
+  translate: var(--offset, 0) 0;
+  transition:
+    translate 0.45s cubic-bezier(0.18, 0.8, 0.22, 1),
+    opacity 0.35s,
+    transform 0.38s;
+}
+.screen[data-dragging] .set {
+  transition: none;
+}
+.reel-error {
+  position: absolute;
+  top: 54px;
+  justify-self: center;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 6px 12px;
+  border-radius: 24px;
 }
 .gallery {
   grid-template-columns: 1.16fr 1fr;
@@ -387,6 +430,9 @@ article h3 {
   z-index: -1;
 }
 .compare input {
+  /* 与分割线 5% 到 95% 的移动范围对齐 */
+  inset-inline: 5%;
+  width: 90%;
   opacity: 0;
   cursor: ew-resize;
   touch-action: pan-y;
@@ -549,12 +595,15 @@ article h3 {
   .reel-head {
     font-size: 10px;
   }
+  .reel-foot {
+    margin-bottom: 10px;
+  }
   .reel-foot div {
     gap: 4px;
   }
   .reel-foot button {
-    width: 38px;
-    height: 38px;
+    width: clamp(39px, 11.5vw, 44px);
+    height: clamp(39px, 11.5vw, 44px);
   }
   .reel-foot a {
     font-size: clamp(16px, 4.6vw, 24px);
@@ -632,8 +681,11 @@ article h3 {
   ::view-transition-group(*) {
     animation: none;
   }
-  .elapsed {
-    display: none;
+  .chapters button[aria-current] span {
+    transform: scaleX(1) !important;
+  }
+  .screen .set {
+    translate: none;
   }
 }
 
@@ -777,11 +829,6 @@ article h3 {
   }
 }
 
-.set {
-  transition:
-    opacity 0.38s,
-    transform 0.4s cubic-bezier(0.5, 0, 0.9, 0.65);
-}
 .set.outgoing {
   opacity: 0;
   transform: translate3d(-3%, -2%, 0) scale(0.96);
