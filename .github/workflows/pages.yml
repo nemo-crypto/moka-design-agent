@@ -1,0 +1,40 @@
+name: Publish Moka previews
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'design-system/**'
+      - 'examples/**'
+      - 'motion-studio/**'
+      - 'brand/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Assemble static previews
+        run: |
+          mkdir _site
+          cp -R design-system examples motion-studio brand _site/
+          printf '%s\n' '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Moka Design Agent</title><meta http-equiv="refresh" content="0;url=design-system/"><a href="design-system/">Moka Design</a></html>' > _site/index.html
+          test -f _site/design-system/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
