@@ -1,0 +1,33 @@
+"""从仓库 Python 环境运行。可传本地或已部署的站点根地址。"""
+import sys
+from playwright.sync_api import expect, sync_playwright
+
+origin = (sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:3186').rstrip('/')
+with sync_playwright() as w:
+    browser = w.chromium.launch(channel='chrome')
+    page = browser.new_page(reduced_motion='reduce')
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    for lang in ('zh', 'en'):
+        for route in ('', '/work/motion', '/work/system', '/work/wallet'):
+            assert page.goto(f'{origin}/{lang}{route}').status == 200
+            expect(page.locator('h1')).to_have_count(1)
+            for width in (320,390,768,1024,1440):
+                page.set_viewport_size(dict(width=width,height=900))
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,route,width)
+    page.goto(origin)
+    expect(page).to_have_url(origin+'/zh')
+    page.locator('.theme').click()
+    expect(page.locator('html')).to_have_attribute('data-theme','light')
+    slider = page.get_by_role('slider')
+    slider.press('ArrowRight')
+    expect(slider).to_have_attribute('aria-valuenow','10')
+    page.locator('.reset').click()
+    expect(slider).to_have_attribute('aria-valuenow','0')
+    page.locator('.wallet').click()
+    expect(page).to_have_url(origin+'/zh/work/wallet')
+    expect(page.locator('html')).to_have_attribute('data-theme','light')
+    page.get_by_text('EN',exact=True).click()
+    expect(page).to_have_url(origin+'/en/work/wallet')
+    assert not errors, errors
+    print('PASS 8 routes × 5 widths, language, theme, rotation and navigation')
