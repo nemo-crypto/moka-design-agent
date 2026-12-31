@@ -16,7 +16,7 @@ npm run dev -- --port 3186
 
 ## 内容与素材
 
-在 `app/data.ts` 维护双语文案、公开 GitHub 联系地址与项目原型链接。案例配图使用 `public/<slug>.png`，新增作品时同步补充封面样式和冒烟测试。星球使用 `node render.mjs` 离线生成，运行时支持横向拖动、方向键和 Home 复位。
+在 `app/data.ts` 维护双语文案、公开微信号、邮箱和 GitHub 地址与项目原型链接。案例配图使用 `public/<slug>.png`，新增作品时同步补充封面样式和冒烟测试。星球使用 `node render.mjs` 离线生成，运行时支持横向拖动、方向键和 Home 复位。
 
 ## Vercel
 

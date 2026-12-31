@@ -14,7 +14,13 @@ with sync_playwright() as w:
             assert page.goto(f'{origin}/{lang}{route}').status == 200
             expect(page.locator('h1')).to_have_count(1)
             expect(page.locator('footer a[href*="github.com"], .talk, #contact')).to_have_count(0)
-            expect(page.locator('header .contact')).to_have_attribute('href', 'https://github.com/nemo-crypto')
+            trigger = page.locator('header .contact')
+            trigger.click()
+            card = page.get_by_role('dialog')
+            expect(card).to_contain_text('Virtuos_z')
+            expect(card.locator('a')).to_have_attribute('href', 'mailto:zhoug285@gmail.com')
+            page.keyboard.press('Escape')
+            expect(trigger).to_be_focused()
             if not route:
                 assert page.locator('a.lab').evaluate_all('els => els.map(e => e.getAttribute("href"))') == [
                     f'/{lang}/motion-studio/', f'/{lang}/design-system/icon-library.html',

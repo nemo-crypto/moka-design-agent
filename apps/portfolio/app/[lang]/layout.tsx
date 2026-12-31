@@ -1,10 +1,10 @@
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Link from "next/link";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Theme } from "../../components/controls";
-import { github } from "../data";
+import { Contact } from "../../components/contact";
 import "../style.css";
 export function generateStaticParams() {
   return [{ lang: "zh" }, { lang: "en" }];
@@ -49,9 +49,7 @@ export default async function Layout({
           </nav>
           <div className="tools">
             <Theme en={en} />
-            <a className="contact" href={github}>
-              {en ? "Get in touch" : "联系我"} <ArrowUpRight size={17} />
-            </a>
+            <Contact en={en} />
           </div>
         </header>
         {children}

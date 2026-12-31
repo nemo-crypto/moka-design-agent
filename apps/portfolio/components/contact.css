@@ -1,0 +1,114 @@
+html:has(.contact-card[open]) {
+  overflow: hidden;
+}
+.contact-card {
+  width: min(464px, 92vw);
+  max-width: none;
+  max-height: 92dvh;
+  padding: 0;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--bg));
+  border-radius: 28px;
+  box-shadow: 0 24px 100px #08041966;
+}
+.contact-card::backdrop {
+  background: #09061399;
+  backdrop-filter: blur(12px);
+}
+.contact-card[open] {
+  animation: contact-enter 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.contact-content {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: 50px clamp(18px, 6vw, 34px) 16px;
+  background: radial-gradient(
+    ellipse at 86% 8%,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 56%
+  );
+}
+.contact-art {
+  position: absolute;
+  z-index: -1;
+  right: -11%;
+  top: -6%;
+  width: 64%;
+  mask-image: linear-gradient(to right, transparent 5%, black 30%);
+  height: 51%;
+  background: url(/planet.webp) center / contain no-repeat;
+  animation: contact-drift 8s ease-in-out infinite alternate;
+}
+.contact-content .eyebrow {
+  color: var(--accent);
+  letter-spacing: 0.13em;
+}
+.contact-content h2 {
+  font-size: clamp(30px, 8vw, 44px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin: 8px 0 40px;
+}
+.contact-content button {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  flex: none;
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  border-radius: 50%;
+}
+.contact-content button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.contact-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+}
+.contact-channel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+  font-size: clamp(16px, 4.7vw, 22px);
+  letter-spacing: -0.025em;
+  user-select: text;
+}
+.contact-channel small {
+  display: block;
+  margin-bottom: 3px;
+}
+.contact-channel a {
+  overflow-wrap: anywhere;
+  display: inline;
+}
+.contact-content [role="status"] {
+  min-height: 21px;
+  font-size: 13px;
+  color: var(--accent);
+}
+@keyframes contact-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+}
+@keyframes contact-drift {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(12deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-card[open],
+  .contact-art {
+    animation: none;
+  }
+}

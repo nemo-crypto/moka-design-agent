@@ -1,3 +1,4 @@
+export const contact = { wechat: "Virtuos_z", email: "zhoug285@gmail.com" };
 export const github = "https://github.com/nemo-crypto";
 export const projects = [
   {
