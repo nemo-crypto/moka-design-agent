@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+const pages = [
+  "motion-studio",
+  "design-system",
+  "design-system/catalog",
+  "examples/wallet",
+];
 const config: NextConfig = {
   // 保留目录末尾的斜线，让静态页面的相对资源指向同一目录。
   skipTrailingSlashRedirect: true,
@@ -14,22 +20,27 @@ const config: NextConfig = {
       source: `/${dir}/:path*`,
       destination: `${origin}/${dir}/:path*`,
     }));
-    const pages = [
-      "motion-studio",
-      "design-system",
-      "design-system/catalog",
-      "examples/wallet",
-    ];
-    return [
+    const routes = [
       ...pages.map((dir) => ({
         source: `/${dir}/`,
         destination: `${origin}/${dir}/index.html`,
       })),
       ...assets,
     ];
+    // 只在站内保留语言前缀，静态资源沿用原始目录。
+    return ["", "/zh", "/en"].flatMap((prefix) =>
+      routes.map((route) => ({ ...route, source: prefix + route.source })),
+    );
   },
   async redirects() {
-    return [{ source: "/", destination: "/zh", permanent: false }];
+    return [
+      { source: "/", destination: "/zh", permanent: false },
+      ...pages.map((dir) => ({
+        source: `/:lang(zh|en)/:folder(${dir}$)`,
+        destination: "/:lang/:folder/",
+        permanent: false,
+      })),
+    ];
   },
   turbopack: { root: process.cwd() },
   devIndicators: false,

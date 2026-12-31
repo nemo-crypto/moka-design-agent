@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { Planet } from "../../components/controls";
-import { projects, labs, base } from "../data";
+import { projects, labs } from "../data";
 type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props) {
   return meta((await params).lang);
@@ -109,7 +109,7 @@ export default async function Home({ params }: Props) {
           <span className="eyebrow">03 / LAB</span>
         </div>
         {labs.map(([name, path], i) => (
-          <a className="line lab" href={base + path} key={name}>
+          <a className="line lab" href={`/${lang}/${path}`} key={name}>
             <span>
               {name}{" "}
               {!en && (

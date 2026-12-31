@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { projects, base } from "../../../data";
+import { projects } from "../../../data";
 type Props = { params: Promise<{ lang: string; slug: string }> };
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -51,7 +51,7 @@ export default async function Case({ params }: Props) {
         <h2>{copy[0]}</h2>
         <p>{copy[1]}</p>
         <p>{copy[2]}</p>
-        <a className="contact" href={base + p.url}>
+        <a className="contact" href={`/${lang}/${p.url}`}>
           {en ? "Try the prototype" : "体验原型"} <ArrowUpRight size={18} />
         </a>
       </article>

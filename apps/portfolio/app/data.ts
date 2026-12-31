@@ -1,4 +1,3 @@
-export const base = "/";
 export const github = "https://github.com/nemo-crypto";
 export const projects = [
   {
