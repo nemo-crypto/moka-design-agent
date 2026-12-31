@@ -1,4 +1,5 @@
 """从仓库 Python 环境运行。可传本地或已部署的站点根地址。"""
+import re
 import sys
 from playwright.sync_api import expect, sync_playwright
 
@@ -45,7 +46,7 @@ with sync_playwright() as w:
                 preview = popup.value
                 preview.wait_for_load_state('domcontentloaded', timeout=60000)
                 expect(preview).to_have_url(destination)
-                assert title in preview.title(), (destination, preview.title())
+                expect(preview).to_have_title(re.compile(re.escape(title)), timeout=15000)
                 assert preview.evaluate('window.opener === null')
                 preview.close()
                 expect(page).to_have_url(home)
