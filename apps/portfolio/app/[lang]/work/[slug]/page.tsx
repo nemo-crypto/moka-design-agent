@@ -34,9 +34,11 @@ export default async function Case({ params }: Props) {
         </Link>
       </div>
       <h1>{p.title}</h1>
-      <span>{p.type}</span>
+      <span>
+        {p.type} · {p.label[en ? 1 : 0]}
+      </span>
       <div className={slug}>
-        <div className="cover">
+        <div className="cover" style={{ viewTransitionName: "case-" + slug }}>
           <Image
             width={1280}
             height={830}
@@ -50,6 +52,19 @@ export default async function Case({ params }: Props) {
       <article>
         <h2>{copy[0]}</h2>
         <p>{copy[1]}</p>
+        <video
+          className="case-film"
+          aria-label={en ? "Prototype demonstration" : "原型操作演示"}
+          controls
+          playsInline
+          muted
+          preload="none"
+          poster={slug === "wallet" ? "/transfer.png" : "/" + slug + ".png"}
+          src={"/" + slug + ".mp4"}
+        />
+        <h3>{en ? "Design decision" : "设计取舍"}</h3>
+        <p>{p.decision[en ? 1 : 0]}</p>
+        <h3>{en ? "Try it yourself" : "试一试"}</h3>
         <p>{copy[2]}</p>
         <a className="contact" href={`/${lang}/${p.url}`}>
           {en ? "Try the prototype" : "体验原型"} <ArrowUpRight size={18} />

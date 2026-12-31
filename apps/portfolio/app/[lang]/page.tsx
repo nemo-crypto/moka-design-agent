@@ -1,3 +1,5 @@
+import { Reel, Preview } from "../../components/reel";
+import { Identity, Tools, LabSample, Effects } from "../../components/studio";
 import { meta, Schema } from "../seo";
 import Link from "next/link";
 import Image from "next/image";
@@ -14,6 +16,7 @@ export default async function Home({ params }: Props) {
   return (
     <main>
       <Schema lang={lang} />
+      <Effects en={en} />
       <section className="intro">
         <div className="line eyebrow">
           <span>
@@ -40,6 +43,34 @@ export default async function Home({ params }: Props) {
             </svg>
           </h1>
           <Planet en={en} />
+          <svg
+            className="guides"
+            aria-hidden="true"
+            viewBox="0 0 402 104"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth=".65"
+          >
+            <path
+              d="M0 0H122V100H0Z M0 100Q35 -45 76 13L114 68"
+              strokeDasharray="2 2"
+            />
+            {[0, 122].map((x) =>
+              [0, 100].map((y) => (
+                <rect
+                  key={x + y}
+                  x={x - 1.6}
+                  y={y - 1.6}
+                  width="3.2"
+                  height="3.2"
+                  fill="var(--bg)"
+                />
+              )),
+            )}
+          </svg>
+          <span className="source-tag" aria-hidden="true">
+            &lt;Moka /&gt;
+          </span>
           <span className="shine">✦</span>
         </div>
         <div className="bio">
@@ -52,11 +83,12 @@ export default async function Home({ params }: Props) {
             <MoveHorizontal size={17} />
             {en ? "Drag the planet" : "拖动星球"}
           </small>
-          <a href="#work">
+          <a href="#reel">
             {en ? "Explore work" : "浏览作品"} <ArrowDown size={20} />
           </a>
         </div>
       </section>
+      <Reel en={en} />
       <section id="work">
         <div className="line">
           <h2>
@@ -66,29 +98,53 @@ export default async function Home({ params }: Props) {
           <span className="eyebrow">01 / WORK</span>
         </div>
         <div className="gallery">
-          {projects.map((p, i) => (
-            <Link
+          {projects.map((p) => (
+            <a
               key={p.slug}
               href={"/" + lang + "/work/" + p.slug}
               className={"project " + p.slug}
             >
-              <div className="cover">
+              <div
+                className="cover"
+                data-cursor={en ? "View" : "查看"}
+                style={{ viewTransitionName: "case-" + p.slug }}
+              >
                 <Image
-                  src={"/" + p.slug + ".png"}
+                  src={
+                    p.slug === "wallet"
+                      ? "/transfer.png"
+                      : "/" + p.slug + ".png"
+                  }
                   alt={p.alt[en ? 1 : 0]}
-                  width={1280}
-                  height={830}
+                  width={p.slug === "wallet" ? 390 : 1280}
+                  height={p.slug === "wallet" ? 804 : 830}
                   unoptimized
                 />
+                {p.slug === "wallet" && (
+                  <div className="wallet-type" aria-hidden="true">
+                    <small>01 / 03</small>0.05
+                    <br />
+                    ETH
+                    <svg viewBox="0 0 136 80" fill="none" stroke="currentColor">
+                      {Array.from({ length: 11 }, (_, i) => (
+                        <path
+                          key={i}
+                          d={`M-4 ${14 + i * 4} C 42 ${-20 + i * 3},80 ${110 - i * 3},140 ${32 + i * 4}`}
+                        />
+                      ))}
+                    </svg>
+                  </div>
+                )}
+                <Preview slug={p.slug} />
               </div>
               <div className="line">
                 <div>
                   <h3>{p.title}</h3>
-                  {p.type}
+                  {p.type} · {en ? p.label[1] : p.label[0]}
                 </div>
                 <ArrowUpRight />
               </div>
-            </Link>
+            </a>
           ))}
         </div>
       </section>
@@ -102,11 +158,19 @@ export default async function Home({ params }: Props) {
               : "我是 Moka，从前端工程走向产品设计。我关注 Web3 界面、设计系统和交互动效，习惯把方案做成可操作的原型，亲自试一遍网络延迟、转账失败和长文案换行时的体验。"}
           </p>
         </div>
+        <Identity en={en} />
+      </section>
+      <section id="tools">
+        <div className="line">
+          <h2>{en ? "My toolkit" : "常用工具"}</h2>
+          <span className="eyebrow">03 / TOOLS</span>
+        </div>
+        <Tools en={en} />
       </section>
       <section id="lab">
         <div className="line">
           <h2>{en ? "Design lab" : "设计实验室"}</h2>
-          <span className="eyebrow">03 / LAB</span>
+          <span className="eyebrow">04 / LAB</span>
         </div>
         {labs.map(([name, path], i) => (
           <a
@@ -122,6 +186,7 @@ export default async function Home({ params }: Props) {
                 <small>{["动效库", "图标库", "字体库", "组件库"][i]}</small>
               )}
             </span>
+            <LabSample index={i} />
             <ArrowUpRight />
           </a>
         ))}

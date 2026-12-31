@@ -6,12 +6,29 @@ export function Theme({ en }: { en: boolean }) {
     <button
       className="theme"
       aria-label={en ? "Toggle theme" : "切换明暗主题"}
-      onClick={() => {
+      onClick={(event) => {
         const root = document.documentElement;
-        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-        try {
-          localStorage.setItem("moka-theme", root.dataset.theme);
-        } catch {}
+        const toggle = () => {
+          root.dataset.theme =
+            root.dataset.theme === "light" ? "dark" : "light";
+          try {
+            localStorage.setItem("moka-theme", root.dataset.theme);
+          } catch {}
+        };
+        if (
+          !document.startViewTransition ||
+          matchMedia("(prefers-reduced-motion:reduce)").matches
+        )
+          return toggle();
+        const rect = event.currentTarget.getBoundingClientRect();
+        root.style.setProperty(
+          "--origin",
+          rect.x + rect.width / 2 + "px " + (rect.y + rect.height / 2) + "px",
+        );
+        root.classList.add("theme-wipe");
+        document
+          .startViewTransition(toggle)
+          .finished.finally(() => root.classList.remove("theme-wipe"));
       }}
     >
       <Sun size={18} />

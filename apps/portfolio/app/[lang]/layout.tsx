@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Theme } from "../../components/controls";
 import { Contact } from "../../components/contact";
 import "../style.css";
+import "../motion.css";
 export function generateStaticParams() {
   return [{ lang: "zh" }, { lang: "en" }];
 }
