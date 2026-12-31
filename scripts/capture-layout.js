@@ -17,8 +17,8 @@ function captureLayout(root){
       radius:style.borderRadius,lineHeight:style.lineHeight})){
       node[key]=/^-?\d+(\.\d+)?(px)?$/.test(value)?parseFloat(value):value
     }
-    if(role==='text'&&el.clientWidth&&el.scrollWidth>el.clientWidth)
-      node.contentWidth=rect.width+el.scrollWidth-el.clientWidth
+    if(role==='text'&&el.clientWidth)
+      node.contentWidth=rect.width+Math.max(0,el.scrollWidth-el.clientWidth)
     nodes.push(node)
   }
   if(!nodes.length)throw Error('没有可采集的可见标记节点')

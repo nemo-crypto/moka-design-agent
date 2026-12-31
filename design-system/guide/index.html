@@ -12,6 +12,7 @@
 <script defer src="lab.js"></script>
 <script defer src="platform.js"></script>
 <script defer src="quality.js"></script>
+<script defer src="recheck.js"></script>
 <script defer src="compare.js"></script>
 <script defer src="desk.js"></script>
 <script defer src="handoff.js"></script>
@@ -172,6 +173,8 @@
 <p>导入同一场景、视口、主题与语言下的材料。每类可单独使用，只上传 B 也能生成单版报告。数据仅在浏览器本地处理。</p>
 <p>还原度检查请在 A 放设计稿，B 放实现数据。单画板需同尺寸、同节点 ID。<a href="baseline.json" download>下载基准</a> · <a href="implementation.json" download>下载偏差样例</a></p>
 <div class="pair" id="inputs"></div>
+<label>上版实现画板 JSON（可选）<input id="previousBoard" type="file" accept=".json"></label>
+<p class="hint">复验时，A 放固定设计基准，B 放本次实现。上版实现应与 B 使用相同的设备、状态、主题与语言。</p>
 <label>触控参考边长（画板逻辑单位）<select id="targetSize"><option value="44">44 · iOS pt</option><option value="48">48 · Android dp</option></select></label>
 <label>验收范围与环境<input id="context" placeholder="例如 兑换确认 · H5 390 × 844 · 深色 · 中文"></label>
 <h2>B 版专项复核</h2><p>未填证据按未测记录。更换 B 版材料、验收范围或触控参考将清空专项结论，请最后填写。</p>

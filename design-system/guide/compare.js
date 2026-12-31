@@ -29,7 +29,9 @@
   $('targetSize').onchange=()=>{quality.reset();invalidate()}
   $('context').oninput=()=>{quality.reset();invalidate()}
   $('special').oninput=invalidate
+  $('previousBoard').onchange=invalidate
   $('clearInputs').onclick=()=>{
+    $('previousBoard').value=''
     for(const input of $('inputs').querySelectorAll('input'))input.value=''
     quality.reset()
     $('context').value=''
@@ -63,8 +65,9 @@
   }
   async function read(side){
     const out={}
-    for(const key of Object.keys(types)){
-      const file=$(side+key).files[0]
+    const prior=side==='上版'
+    for(const key of prior?['board']:Object.keys(types)){
+      const file=$(prior?'previousBoard':side+key).files[0]
       if(!file)continue
       try{
         if(key==='shot')out.shot=await decode(file)
@@ -116,10 +119,21 @@
     result.append(box)
     return box
   }
-  function render(a,b,context,demo){
+  function render(a,b,context,demo,previous){
     if(!Object.keys(b).length)throw Error('请至少提供一项修改后 B 的材料。')
     result.append(element('h2',demo?'合成演示 · 非真实验收':'设计验收记录'),element('p',context+' · '+new Date().toLocaleString('zh-CN')))
     const scores=section('评审结果')
+    if(!demo){
+      const checks=quality.read()
+      const failed=checks.filter(row=>row.state==='失败')
+      const untested=checks.filter(row=>row.state==='未测').length
+      const blockers=b.review?.rows.filter(row=>row.state==='block')||[]
+      scores.append(element('strong','B 版优先处理 · '+(b.review?'阻断 '+blockers.length:'缺少评审')+
+        ' · 专项失败 '+failed.length+' · 专项未测 '+untested))
+      for(const row of blockers)scores.append(element('p','阻断 · '+row.name+' · '+(row.note.trim()||'请补充依据')))
+      for(const row of failed)scores.append(element('p','专项失败 · '+row.suite+' / '+row.item))
+      if(blockers.length||failed.length)scores.append(element('p','先复核阻断与失败场景，评分不能抵消这些问题。'))
+    }
     for(const [side,record] of [['A',a.review],['B',b.review]]){
       scores.append(element('p',record?side+' · '+record.subject+' · '+(record.score===null?'未计分':record.score+' 分')+' · 阻断 '+record.blockers+' · 待补 '+record.pending:side+' · 未提供评审'))
     }
@@ -136,6 +150,7 @@
       const details=section(side+' · 维度与依据')
       for(const row of record.rows)details.append(element('p',row.name+' / '+states[row.state]+' · '+(row.note.trim()||'缺少证据')))
     }
+    if(a.raw&&b.raw)showRecheck(section,a.raw,b.raw,previous)
     const comparison=section('画板与优化建议 · 触控参考 '+threshold())
     for(const [side,items] of [['A',a.board],['B',b.board]]){
       comparison.append(element('strong',side+' · '+(items?'待核实 '+items.length+' 项':'未提供画板')))
@@ -181,9 +196,10 @@
     try{
       const context=demo?'双屏模拟 · 740 × 240':$('context').value.trim()
       if(!context)throw Error('请填写验收范围与环境。')
-      const [a,b]=demo?[synthetic(true),synthetic(false)]:await Promise.all([read('A'),read('B')])
+      const [a,b,prior]=demo?[synthetic(true),synthetic(false)]:await Promise.all([read('A'),read('B'),read('上版')])
       if(token!==generation)return
-      render(a,b,context,demo)
+      if(prior?.raw&&(!a.raw||!b.raw))throw Error('提供上版实现时，请同时导入 A 基准和 B 实现画板。')
+      render(a,b,context,demo,prior?.raw)
       status.textContent=demo?'当前展示合成数据，未使用导入文件。':'报告已生成，请复核差异和未测项。'
       save.disabled=false
       if(!demo)prepareSnapshot(context,b)
