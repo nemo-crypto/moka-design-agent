@@ -13,6 +13,8 @@ description: 将指定 Figma 节点还原为现有项目组件，完成状态接
 
 [设计约束、实现偏差与质量趋势](../../workflows/quality-guide.md)
 
+[从画布导出静态代码示例](../../workflows/prototype-builder.md)
+
 ## 交付
 
 可运行代码、组件映射、测试记录及剩余差异。

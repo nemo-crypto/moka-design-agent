@@ -6,7 +6,7 @@ function element(tag,text){
   return el
 }
 function switchView(){
-  const current=['library','review','style','fold','lint','platform','compare','desk','handoff','sequence','simulate'].includes(location.hash.slice(1))?location.hash.slice(1):'route'
+  const current=['library','review','style','fold','lint','platform','compare','desk','handoff','sequence','simulate','builder'].includes(location.hash.slice(1))?location.hash.slice(1):'route'
   for(const page of document.querySelectorAll('main>section'))page.hidden=page.id!==current
   for(const a of document.querySelectorAll('nav a')){
     if(a.hash==='#'+current)a.setAttribute('aria-current','page')
@@ -48,7 +48,7 @@ function recommend(){
   grid.append(...result.examples.map(card))
   if(!result.examples.length)grid.append(element('p','没有直接匹配的案例，可从案例库按分类浏览。'))
   $('answer').replaceChildren(intro,designAdvice(text),grid)
-  for(const [pattern,id,label] of [[/验收报告|修改前后评分|a\/b对比/i,'compare','打开 A/B 验收'],[/平板|多窗口|超宽屏|手势|触觉|ios|android|安卓|鼠标|键盘导航/i,'platform','查看多端适配'],[/折叠|双屏|半折|铰链|iphone *(duo|dou)|foldable/i,'fold','试排折叠屏'],[/风格|审美|模板感/,'style','比较行业样例'],[/自动检查|静态检查|跨缝|越界/,'lint','检查画板']]){
+  for(const [pattern,id,label] of [[/画布|原型|灵感库|组件变体|代码导出/,'builder','打开原型画布'],[/贝塞尔|弹簧|关键帧/,'sequence','编辑缓动曲线'],[/验收报告|修改前后评分|a\/b对比/i,'compare','打开 A/B 验收'],[/平板|多窗口|超宽屏|手势|触觉|ios|android|安卓|鼠标|键盘导航/i,'platform','查看多端适配'],[/折叠|双屏|半折|铰链|iphone *(duo|dou)|foldable/i,'fold','试排折叠屏'],[/风格|审美|模板感/,'style','比较行业样例'],[/自动检查|静态检查|跨缝|越界/,'lint','检查画板']]){
     if(pattern.test(text)){
       const a=element('a',label+' ↗')
       a.href='#'+id

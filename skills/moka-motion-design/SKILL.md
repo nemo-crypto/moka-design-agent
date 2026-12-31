@@ -15,6 +15,8 @@ description: 定义转场与微交互的触发条件、时序、打断和减少�
 
 [编排通知关键帧与减弱动效](../../workflows/rehearsal.md)
 
+[调节贝塞尔和弹簧曲线](../../workflows/prototype-builder.md)
+
 ## 交付
 
 可预览的动效或时间轴参数表，附减少动效模式和性能验证结果。

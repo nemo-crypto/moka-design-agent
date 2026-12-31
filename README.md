@@ -1,5 +1,7 @@
 # Moka Design
 
+[原型画布与灵感库](design-system/guide/index.html#builder) · [画布、曲线与代码导出说明](workflows/prototype-builder.md)
+
 获取项目请运行 `git clone https://github.com/nemo-crypto/moka-design-agent.git Moka-Design`。
 
 [动效编排](design-system/guide/index.html#sequence) · [流程与无障碍](design-system/guide/index.html#simulate) · [资源与演练说明](workflows/rehearsal.md)

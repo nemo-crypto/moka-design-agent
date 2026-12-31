@@ -147,3 +147,32 @@ nav{gap:8px 20px}
 #accessChecks input{width:20px;flex:none;margin:0}
 #cards input{width:100%}
 @media(max-width:720px){nav{grid-template-columns:repeat(3,1fr)}}
+#builder .bar,#builder details,#editor,#layerList{margin-block:14px}
+#builder summary{cursor:pointer;font-weight:600}
+#editor{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,390px) minmax(240px,1fr);gap:16px;align-items:start}
+#editor article{padding:16px;min-width:0}
+#props{margin:0;padding:0;border:none;min-width:0}
+#editor label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+#editor input,#editor select{padding:6px;max-width:100%}
+#measures{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#layerList{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+#layerList button{text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#boardShell,#demoShell{width:100%;max-width:390px;aspect-ratio:390/640;margin:auto;overflow:hidden;border-radius:12px;box-shadow:0 6px 32px #0002}
+#boardCanvas,#demoCanvas{width:390px;height:640px;position:relative;transform-origin:0 0}
+#boardCanvas>*{cursor:move;touch-action:none;user-select:none}
+#boardCanvas [aria-pressed=true]{outline:3px solid #5382ff;outline-offset:-2px}
+#previewDialog{color:var(--ink);background:var(--canvas);border:none;width:min(95vw,430px);border-radius:18px;padding:16px}
+#previewDialog::backdrop{background:#101020aa}
+#demoCanvas .overlay{position:absolute;inset:0;background:#101020aa;display:grid;place-items:center}
+#demoCanvas .sheetPopup{width:340px;border-radius:16px;overflow:hidden;max-height:580px}
+#demoName{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#sourcePreview{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:var(--surface);padding:16px}
+#ideaList article{gap:10px}
+#ideaList .mini{overflow:hidden;position:relative;width:195px;height:230px;max-width:100%;margin:auto;border-radius:12px}
+#ideaList .mini>div{transform-origin:0 0;transform:scale(.5);position:relative;width:390px;height:640px;pointer-events:none}
+@media(max-width:900px){#editor{grid-template-columns:minmax(0,390px) minmax(0,1fr)}#editor article:first-child{grid-column:1/-1}#layerList{display:flex;flex-wrap:wrap}}
+@media(max-width:640px){#editor{grid-template-columns:minmax(0,1fr)}}
+#curveGraph{width:100%;max-width:420px}
+#curveInputs input{margin:0;min-height:34px}
+#curveInputs label[hidden]{display:none}
+#boardShell{margin-block:0}

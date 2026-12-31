@@ -31,6 +31,8 @@ description: 设计或审查页面与公共组件的交互状态、接口异常�
 
 [演练六类业务中断与恢复](../../workflows/rehearsal.md)
 
+[串联页面、弹窗与中断恢复](../../workflows/prototype-builder.md)
+
 ## 语言与动态内容
 
 core 的「长译文与大字」只是入口。用[国际化检查表](../moka-localization-design/SKILL.md)关联当前动作或场景 ID。切换前后验证原输入、错误、倒计时、焦点、滚动锚点与弹层状态。旧语言的异步反馈不能覆盖当前屏幕。

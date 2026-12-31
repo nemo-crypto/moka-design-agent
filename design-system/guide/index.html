@@ -17,9 +17,39 @@
 <script defer src="handoff.js"></script>
 <script defer src="rehearsal.js"></script>
 <script defer src="market.js"></script>
+<script defer src="builder.js"></script>
 <header><div class="wrap bar"><a href="../index.html"><b>✳ Moka</b>　设计指南</a><button id="theme">深色模式</button></div></header>
 <main class="wrap">
-<nav aria-label="工具"><a href="#route">需求推荐</a><a href="#library">案例库</a><a href="#style">行业对照</a><a href="#fold">折叠屏</a><a href="#lint">画板检查</a><a href="#review">设计评审</a><a href="#platform">多端适配</a><a href="#compare">A/B 验收</a><a href="#desk">风格与终端</a><a href="#handoff">交付与变更</a><a href="#sequence">动效编排</a><a href="#simulate">流程与无障碍</a></nav>
+<nav aria-label="工具"><a href="#route">需求推荐</a><a href="#library">案例库</a><a href="#style">行业对照</a><a href="#fold">折叠屏</a><a href="#lint">画板检查</a><a href="#review">设计评审</a><a href="#platform">多端适配</a><a href="#compare">A/B 验收</a><a href="#desk">风格与终端</a><a href="#handoff">交付与变更</a><a href="#sequence">动效编排</a><a href="#simulate">流程与无障碍</a><a href="#builder">原型画布</a></nav>
+<section id="builder" hidden>
+<h1>原型画布</h1>
+<p>390 × 640 逻辑单位 · 拖动定位，方向键微调，Shift 加速。刷新前请先保存项目。</p>
+<details id="ideas"><summary>灵感库 · 选择模板新增页面</summary>
+<div class="bar"><label>搜索灵感<input id="ideaQuery" type="search"></label><label>行业 <select id="industry"></select></label><label>风格 <select id="art"></select></label><label>页面 <select id="kind"></select></label></div>
+<div id="ideaList" class="grid"></div></details>
+<div class="bar"><label>页面 <select id="sheet"></select></label><button id="blankSheet">新增空白页</button><button id="undoEdit">撤销</button>
+<label class="opt"><input type="checkbox" id="magnet" checked>8 点吸附</label><button class="primary" id="present">演示原型</button></div>
+<div id="editor">
+<article><h2>图层</h2><div class="bar"><button id="newText">＋文字</button><button id="newButton">＋按钮</button></div>
+<div id="layerList"></div><div class="bar"><button id="raiseLayer">置顶</button><button id="lowerLayer">置底</button><button id="removeLayer">删除</button></div></article>
+<div id="boardShell"><div id="boardCanvas"></div></div>
+<article><h2>属性</h2><label>页面名称<input id="sheetName" maxlength="32"></label>
+<label>主题 <select id="surface"><option>浅色</option><option>深色</option></select></label>
+<fieldset id="props"><label>图层文字<input id="caption" maxlength="80"></label>
+<div id="measures"></div>
+<label>尺寸 <select id="scaleType"><option>小</option><option>中</option><option>大</option></select></label>
+<label>密度 <select id="densityType"><option>紧凑</option><option>宽松</option></select></label>
+<label>状态 <select id="controlState"><option>默认</option><option>强调</option><option>禁用</option></select></label>
+<label>点击动作 <select id="transition"></select></label></fieldset>
+</article></div>
+<p id="editorMsg" role="status"></p>
+<div class="bar"><button id="saveProject">保存项目</button><label>恢复项目（替换当前，可撤销）<input id="loadProject" type="file" accept=".json"></label></div>
+<h2>当前页面导出</h2><p>代码为固定尺寸的静态布局示例，不含原型跳转或业务逻辑。Tailwind JSX 需在已有 Tailwind 项目中使用。</p>
+<div class="bar"><select id="outputType" aria-label="导出类型"><option>验收画板 JSON</option><option>HTML / CSS</option><option>React JSX</option><option>Tailwind JSX</option></select><button id="emit">下载当前页面</button></div>
+<details><summary>查看输出</summary><pre id="sourcePreview"></pre></details>
+<dialog id="previewDialog" aria-label="原型演示"><div class="bar"><button id="previousPage">返回</button><button id="pauseDemo">中断</button><button id="endDemo">退出</button></div>
+<p id="demoName" role="status"></p><div id="demoShell"><div id="demoCanvas"></div></div></dialog>
+</section>
 <section id="sequence" hidden>
 <h1>编排一条状态通知</h1>
 <p>拖动时间轴逐帧查看。调整两条轨道的关键帧，观察通知入场、图标出现和状态文字之间的关系。</p>
@@ -27,8 +57,10 @@
 <label>时间轴　<output id="clock"></output><input id="seek" type="range" min="0" max="1000" value="1000"></label>
 <div class="bar"><button id="playMotion" class="primary">重播</button>
 <label>总时长 <select id="lengthMs"><option>600</option><option selected>1000</option><option>1600</option></select> ms</label>
-<label>缓动 <select id="curve"><option>快速减速</option><option>线性</option><option>平滑起停</option></select></label>
+<label>缓动 <select id="curve"><option>快速减速</option><option>线性</option><option>平滑起停</option><option>贝塞尔</option><option>弹簧</option></select></label>
 <label class="opt"><input type="checkbox" id="quiet">减弱动效</label></div>
+<div class="pair"><svg id="curveGraph" viewBox="-4 0 328 155" role="img" aria-label="单段缓动曲线，虚线为终值"><path d="M0 145H320M0 65H320" stroke="currentColor" stroke-dasharray="4 5" opacity=".45"/><polyline id="curvePath" fill="none" stroke="var(--accent)" stroke-width="3"/></svg><div id="curveInputs"></div></div>
+<div class="bar" id="keyMarks"></div>
 <label>入场完成点 <output id="entryLabel"></output><input id="entryEnd" type="range" min="20" max="80" value="45"></label>
 <label>图标起点 <output id="badgeLabel"></output><input id="badgeStart" type="range" min="0" max="80" value="25"></label>
 <button id="saveMotion">下载编排 JSON</button>　<a href="../../motion-studio/index.html">完整动效库 ↗</a>

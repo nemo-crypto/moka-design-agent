@@ -11,6 +11,8 @@ description: 定义可复用组件的结构、变体、交互状态与设计代�
 
 [检查废弃组件、替代方案与直接引用](../../workflows/desk-handoff.md)
 
+[在画布中复核组件变体](../../workflows/prototype-builder.md)
+
 ## 公共组件优先
 
 局部修复仅核对受影响的组件、状态和平台，完整组件设计再填写全套标注。按英文名在[公共组件目录](../../design-system/catalog/index.html)查找，读取[逐项规则](../../design-system/catalog/specs.js)中对应行。按宽高、桌面、平板、H5、异常验收五列解读。将规则写入[三尺寸标注](../moka-responsive-design/SKILL.md)，明确当前实例的固定值、上下限、换行、焦点和滚动归属。区分原站变体、本地演示和待补状态。具体复用见[复制与验收](../../design-system/catalog/README.md)。

@@ -21,6 +21,8 @@ description: 设计新界面、重做视觉风格或去除模板化装饰。
 
 [对照五种风格，固定行情与窗口后评审](../../workflows/desk-handoff.md)
 
+[筛选行业与风格灵感](../../workflows/prototype-builder.md)
+
 ## 专项验收
 
 探索时按适用主题和屏幕展示候选方案，附品牌约束、最终选型和弃用理由。

@@ -4,17 +4,72 @@
   const seek=$('seek'),quiet=$('quiet'),play=$('playMotion')
   const preference=matchMedia('(prefers-reduced-motion: reduce)')
   quiet.checked=preference.matches
+  const params=[
+    ['x1',0,1,.25],['y1',0,1.5,.1],['x2',0,1,.25],['y2',0,1.5,1],
+    ['衰减',4,12,6],['角频率',6,24,12]
+  ].map(([label,min,max,value],i)=>{
+    const line=element('label',label+' '),input=element('input',''),num=element('output','')
+    input.type='range'
+    Object.assign(input,{min,max,value,step:i<4?.01:.5,id:'control'+i})
+    line.append(num,input)
+    $('curveInputs').append(line)
+    input.oninput=()=>{stop();draw()}
+    return {input,line,num}
+  })
+  const values=()=>params.map(p=>+p.input.value)
+  function ease(x,curve,args){
+    if(x===0||x===1)return x
+    if(curve==='cubicBezier'){
+      const [x1,y1,x2,y2]=args
+      const cubic=(t,a,b)=>3*t*(1-t)**2*a+3*t*t*(1-t)*b+t**3
+      let lo=0,hi=1
+      for(let i=0;i<18;i++){
+        const mid=(lo+hi)/2
+        if(cubic(mid,x1,x2)<x)lo=mid
+        else hi=mid
+      }
+      return cubic((lo+hi)/2,y1,y2)
+    }
+    if(curve==='spring'){
+      const [d,w]=args
+      const step=t=>1-Math.exp(-d*t)*(Math.cos(w*t)+d/w*Math.sin(w*t))
+      return step(x)/step(1)
+    }
+    return curve==='linear'?x:curve==='smoothstep'?x*x*(3-2*x):1-(1-x)**3
+  }
+  let lastGraph=''
+  function graph(c){
+    const key=JSON.stringify(c)
+    if(key===lastGraph)return
+    lastGraph=key
+    params.forEach(({line,num,input},i)=>{
+      line.hidden=c.curve!==(i<4?'cubicBezier':'spring')
+      num.textContent=input.value
+    })
+    const points=Array.from({length:161},(_,i)=>i*2+','+(145-80*ease(i/160,c.curve,c.parameters)))
+    $('curvePath').setAttribute('points',points.join(' '))
+    $('keyMarks').replaceChildren()
+    for(const [label,v] of [['入场完成',c.entryEnd],['图标开始',c.badgeStart],['图标完成',c.badgeStart+.2]]){
+      const button=element('button',label+' '+Math.round(v*c.durationMs)+' ms')
+      button.disabled=c.reduced
+      button.onclick=()=>{seek.value=Math.round(v*1000);stop();draw()}
+      $('keyMarks').append(button)
+    }
+  }
   const config=()=>({
     durationMs:Number($('lengthMs').value),entryEnd:Number($('entryEnd').value)/100,
-    badgeStart:Number($('badgeStart').value)/100,curve:['easeOutCubic','linear','smoothstep'][$('curve').selectedIndex],
+    badgeStart:Number($('badgeStart').value)/100,curve:['easeOutCubic','linear','smoothstep','cubicBezier','spring'][$('curve').selectedIndex],
+    parameters:$('curve').selectedIndex===3?values().slice(0,4):$('curve').selectedIndex===4?values().slice(4):[],
     reduced:quiet.checked
   })
   function draw(){
-    const {durationMs,entryEnd,badgeStart,curve,reduced}=config()
+    const settings=config()
+    graph(settings)
+    const {durationMs,entryEnd,badgeStart,curve,reduced}=settings
     const t=reduced?1:seek.value/1000
     function progress(start,end){
       const x=Math.min(1,Math.max(0,(t-start)/(end-start)))
-      return curve==='linear'?x:curve==='smoothstep'?x*x*(3-2*x):1-(1-x)**3
+      return ease(x,curve,settings.parameters)
     }
     const entry=progress(0,entryEnd),badge=progress(badgeStart,badgeStart+.2)
     $('toastLayer').style.opacity=entry
