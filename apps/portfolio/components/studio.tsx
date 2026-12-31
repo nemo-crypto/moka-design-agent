@@ -20,35 +20,80 @@ import {
 
 export function Identity({ en }: { en: boolean }) {
   const wire = useRef<HTMLDivElement>(null);
+  const slider = useRef<HTMLInputElement>(null);
+  const [side, setSide] = useState(0);
+
+  function split(value: number, animate: boolean) {
+    const input = slider.current!;
+    const stage = input.parentElement!;
+    stage.toggleAttribute("data-snap", animate);
+    input.value = String(value);
+    stage.style.setProperty("--split", value + "%");
+    setSide(value >= 75 ? 1 : value <= 25 ? -1 : 0);
+  }
+
+  function heading(direction: number, label: string) {
+    const selected = side === direction;
+    return (
+      <h3>
+        <button
+          type="button"
+          aria-pressed={selected}
+          aria-controls="globe"
+          onClick={() => split(selected ? 50 : 50 + direction * 32, true)}
+        >
+          {label}
+        </button>
+      </h3>
+    );
+  }
+
   useEffect(() => {
     const host = wire.current!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let active = true,
-      dispose: (() => void) | undefined;
+      near = false,
+      loading = false;
+    let dispose: (() => void) | undefined;
+    function load() {
+      if (!near || reduce.matches || loading || document.hidden) return;
+      loading = true;
+      import("./globe")
+        .then(({ mountGlobe }) => {
+          if (!active || reduce.matches || !near || document.hidden) {
+            loading = false;
+            return;
+          }
+          dispose = mountGlobe(host);
+          stopWatching();
+        })
+        .catch(stopWatching);
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        import("./globe")
-          .then(({ mountGlobe }) => {
-            if (active) dispose = mountGlobe(host);
-          })
-          .catch(() => {
-            /* 保留静态 SVG */
-          });
+        near = entry.isIntersecting;
+        load();
       },
       { rootMargin: "250px" },
     );
+    function stopWatching() {
+      observer.disconnect();
+      reduce.removeEventListener("change", load);
+      document.removeEventListener("visibilitychange", load);
+    }
     observer.observe(host);
+    reduce.addEventListener("change", load);
+    document.addEventListener("visibilitychange", load);
     return () => {
       active = false;
-      observer.disconnect();
+      stopWatching();
       dispose?.();
     };
   }, []);
   return (
     <div className="identity">
       <div>
-        <h3>UI Design</h3>
+        {heading(1, "UI Design")}
         {en ? "Product design" : "产品设计"}
         <br />
         {en ? "Design systems" : "设计系统"}
@@ -56,29 +101,31 @@ export function Identity({ en }: { en: boolean }) {
         {en ? "Interactive prototypes" : "交互原型"}
       </div>
       <div className="compare" id="globe">
-        <div className="solid" />
-        <div className="wire" ref={wire} aria-hidden="true">
-          <svg
-            viewBox="0 0 300 300"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth=".9"
-          >
-            <g transform="rotate(-22 150 150)">
-              {Array.from({ length: 13 }, (_, i) => {
-                const r = 117 * Math.cos((i * Math.PI) / 26);
-                return (
-                  <g key={i}>
-                    <ellipse cx="150" cy="150" rx={r} ry="117" />
-                    <path
-                      d={`M${150 - r} ${150 + 117 * Math.sin((i * Math.PI) / 26)}h${2 * r} M${150 - r} ${150 - 117 * Math.sin((i * Math.PI) / 26)}h${2 * r}`}
-                    />
-                  </g>
-                );
-              })}
-              <ellipse cx="150" cy="150" rx="186" ry="29" />
-            </g>
-          </svg>
+        <div className="planet-art" aria-hidden="true">
+          <div className="solid" />
+          <div className="wire" ref={wire} aria-hidden="true">
+            <svg
+              viewBox="0 0 300 300"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth=".9"
+            >
+              <g transform="rotate(-22 150 150)">
+                {Array.from({ length: 13 }, (_, i) => {
+                  const r = 117 * Math.cos((i * Math.PI) / 26);
+                  return (
+                    <g key={i}>
+                      <ellipse cx="150" cy="150" rx={r} ry="117" />
+                      <path
+                        d={`M${150 - r} ${150 + 117 * Math.sin((i * Math.PI) / 26)}h${2 * r} M${150 - r} ${150 - 117 * Math.sin((i * Math.PI) / 26)}h${2 * r}`}
+                      />
+                    </g>
+                  );
+                })}
+                <ellipse cx="150" cy="150" rx="186" ry="29" />
+              </g>
+            </svg>
+          </div>
         </div>
         <span aria-hidden="true">↔</span>
         <input
@@ -86,12 +133,8 @@ export function Identity({ en }: { en: boolean }) {
           min="5"
           max="95"
           defaultValue={50}
-          onInput={(e) =>
-            e.currentTarget.parentElement?.style.setProperty(
-              "--split",
-              e.currentTarget.value + "%",
-            )
-          }
+          ref={slider}
+          onInput={(e) => split(e.currentTarget.valueAsNumber, false)}
           aria-label={
             en
               ? "Compare UI design and 3D motion"
@@ -100,7 +143,7 @@ export function Identity({ en }: { en: boolean }) {
         />
       </div>
       <div>
-        <h3>Motion &amp; 3D</h3>Three.js · WebGL
+        {heading(-1, "Motion & 3D")}Three.js · WebGL
         <br />
         GSAP · Motion
         <br />

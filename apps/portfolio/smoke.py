@@ -80,6 +80,13 @@ with sync_playwright() as w:
     expect(compare).to_have_value('51')
     expect(page.locator('.identity')).to_contain_text('Motion & 3D')
     assert page.locator('#globe').evaluate("e => e.style.getPropertyValue('--split')") == '51%'
+    for title, value in [('UI Design', '82'), ('Motion & 3D', '18'), ('Motion & 3D', '50')]:
+        button = page.locator('.identity').get_by_role('button', name=title)
+        button.click()
+        expect(compare).to_have_value(value)
+        expect(button).to_have_attribute('aria-pressed', 'false' if value == '50' else 'true')
+    expect(page.locator('#globe canvas')).to_have_count(0)
+    expect(page.locator('#globe svg')).to_be_visible()
     page.locator('.filters button').nth(2).click()
     expect(page.locator('.kit-grid a[href="#globe"]')).to_contain_text('Three.js')
     page.locator('.filters button').last.click()

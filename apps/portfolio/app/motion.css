@@ -689,7 +689,24 @@ article h3 {
   }
 }
 
-.compare {
+.identity h3 button {
+  letter-spacing: inherit;
+  min-height: 44px;
+}
+.identity h3 button[aria-pressed="true"] {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .compare[data-snap] .wire {
+    transition: clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .compare[data-snap] span {
+    transition: left 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.planet-art {
+  position: absolute;
+  inset: 0;
   mask-image: radial-gradient(ellipse, black 58%, transparent 72%);
 }
 .gallery .wallet .cover {
