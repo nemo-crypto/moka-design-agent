@@ -32,6 +32,16 @@ jobs:
         run: |
           mkdir _site
           cp -R design-system examples motion-studio brand _site/
+          # 入口脚本变化时更新缓存键，避免复用旧版导航。
+          site=_site/design-system
+          version=$(sha256sum "$site/studio.js" | cut -c1-12)
+          sed -i "s|src=\"studio.js\"|src=\"studio.js?v=$version\"|g" "$site/index.html"
+          grep -Fq "studio.js?v=$version" "$site/index.html"
+          test ! -e "$site/trading"
+          if grep -Eq '现货交易工作台|trading/' "$site/index.html" "$site/studio.js"; then
+            echo "已移除的交易工作台入口仍在发布文件中"
+            exit 1
+          fi
           install -D -m 644 skills/moka-interaction-design/references/quote.html _site/skills/moka-interaction-design/references/quote.html
           test -s _site/skills/moka-interaction-design/references/quote.html
           printf '%s\n' '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Moka Design Agent</title><meta http-equiv="refresh" content="0;url=design-system/"><a href="design-system/">Moka Design</a></html>' > _site/index.html
