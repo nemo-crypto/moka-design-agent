@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 逐帧复验"
+  short_description: "设计并复核逐帧复验的正常、异常与减少动态效果场景。"
+  default_prompt: "使用 $moka-motion-review 处理逐帧复验并给出可验证的交付结果。"

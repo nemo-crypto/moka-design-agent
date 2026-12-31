@@ -1,0 +1,5 @@
+{
+  "name": "moka-design-checks",
+  "private": true,
+  "dependencies": { "axe-core": "4.10.3" }
+}

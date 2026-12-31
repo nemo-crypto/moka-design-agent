@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moka Motion · Web 增长</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNb2thIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjM1IiBmaWxsPSIjNzA0MEI4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkgMjkpIj48cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMCAxMDAgMTEgMTdDMTQgLTMgMzkgLTUgNDYgMTNMNjEgNTcgNzYgMTNDODMgLTUgMTA4IC0zIDExMSAxN0wxMjIgMTAwSDk1TDg5IDQ2IDcxIDEwMEg1MUwzMyA0NiAyNyAxMDBaIi8+PC9nPjwvc3ZnPgo=">
+<script defer src="../design-system/select.js"></script>
+<link rel="stylesheet" href="interactions.css">
+<link rel="stylesheet" href="growth.css">
+</head>
+<body>
+<header><div class="frame">
+<a href="index.html" class="brand" aria-label="返回 Moka 动效工作台"><svg class="moka-signature" style="color:inherit;width:104px;height:auto;flex:none" xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="-5 -5 412 132" role="img" aria-label="Moka"><path fill="currentColor" d="M0 100 11 17C14 -3 39 -5 46 13L61 57 76 13C83 -5 108 -3 111 17L122 100H95L89 46 71 100H51L33 46 27 100Z"/><path transform="translate(39 0)" fill="currentColor" fill-rule="evenodd" d="M210 1H236V54L257 26H287L259 60 288 100H257L236 69V100H210ZM338 26H363V100H338V93C333 99 326 102 316 102C296 102 283 85 283 63S296 24 316 24Q330 24 338 33ZM323 45C304 45 304 81 323 81C343 81 343 45 323 45Z"/><g transform="translate(183 62) rotate(-22) scale(.96)"><style>
+@media (prefers-reduced-motion:no-preference){
+.moka-orbit{transform-origin:0 0;animation:moka-orbit-turn 6s linear infinite}
+}
+@keyframes moka-orbit-turn{to{transform:rotate(360deg)}}
+</style><g class="moka-orbit"><path fill="var(--key, var(--accent, #BE9DFF))" d="M-41 0A41 41 0 0 1 41 0L41 1Q0 11-41 1ZM-40 9Q0 18 40 9A41 41 0 0 1-40 9Z"/><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M-48 -6C-101 12 95 16 48 -6"/></g></g></svg> <span>Motion</span></a>
+<div class="tools"><label><input type="checkbox" id="reduce"> 减少动效</label><button id="theme">浅色</button></div>
+</div></header>
+<main class="frame">
+<div class="intro"><div><a href="interactions.html">← 交互实验室</a><h1>Web 增长动效</h1></div><span class="badge">本地模拟数据</span></div>
+<nav aria-label="浏览场景"><a href="#show">产品展示</a><a href="#convert">转化</a><a href="#activate">激活与邀请</a><a href="#board">协作与留存</a><a href="#refs">GitHub 组件库 ↘</a><button id="open">快速跳转 <kbd>⌘ / Ctrl K</kbd></button></nav>
+<dialog aria-label="快速跳转"><div class="line"><input id="query" type="search" aria-label="搜索场景" placeholder="搜索场景或组件库"><button id="close" aria-label="关闭">×</button></div><div id="results"></div></dialog>
+<div class="panels">
+<section class="wide" id="show">
+<h2><small>01</small> 官网首屏 · 光晕跟随与功能轮播</h2>
+<div id="hero">
+<div><b id="index"></b><div aria-live="polite"><h3 id="title"></h3><p id="copy"></p></div>
+<div class="actions"><button id="prev" aria-label="上一项">←</button><button id="next" aria-label="下一项">→</button><a href="#convert">计算方案 ↓</a></div></div>
+<div class="visual" aria-hidden="true"><div id="bars"></div><div class="line"><span>MON</span><span>FRI</span><span>SUN</span></div></div>
+</div>
+</section>
+<section id="compare">
+<h2><small>02</small> 拖动对比 · 改版前后</h2>
+<div id="split">
+<div class="art before"><b>原版</b><i></i><i></i><i></i></div>
+<div class="art after"><b>新版</b><i></i><i></i><i></i></div>
+<input type="range" min="0" max="100" value="52" id="divider" aria-label="新版显示比例">
+</div>
+<p>拖动分界线，或用左右方向键精细调整。</p>
+</section>
+<section id="convert">
+<h2><small>03</small> 订阅报价 · 周期切换</h2>
+<div id="plans"><button aria-pressed="true">按月</button><button aria-pressed="false">按年 · 省 20%</button></div>
+<div id="quote"><span class="sr"></span><div class="digits" aria-hidden="true"></div></div>
+<label for="seats" class="line">团队人数 <output id="people"></output></label>
+<input id="seats" type="range" min="1" max="50" value="5">
+<p id="bill" role="status"></p>
+</section>
+<section id="quiz">
+<h2><small>04</small> 分步注册 · 个性化推荐 <button class="quiet" id="again">重选</button></h2>
+<div class="track"><i id="step"></i></div>
+<div id="question" tabindex="-1"></div>
+<div class="actions" id="answers"></div>
+<button class="quiet" id="back">上一步</button>
+</section>
+<section id="cart">
+<h2><small>05</small> 加购飞入 · 满额免运费</h2>
+<div class="line"><div id="product" aria-hidden="true">M</div><strong>设计手册 · ¥39</strong><b id="bag">购物袋 0</b></div>
+<div class="track"><i id="shipping"></i></div><p id="total" role="status"></p>
+<div class="actions"><button id="minus">移除一件</button><button class="primary" id="plus">加入购物袋</button></div>
+</section>
+<section id="activate">
+<h2><small>06</small> 新手激活 · 任务引导 <button class="quiet" id="reset">重置</button></h2>
+<div id="steps"><button>创建空间</button><button>添加项目</button><button>发布预览</button></div>
+<div class="track"><i id="progress"></i></div>
+<p id="guide" role="status"></p>
+</section>
+<section id="invite">
+<h2><small>07</small> 邀请有礼 · 解锁与领取 <button class="quiet" id="restart">重置</button></h2>
+<div id="friends" aria-hidden="true"><i>01</i><i>02</i><i>03</i></div>
+<p role="status" id="reward"></p>
+<div class="actions"><button id="join">模拟好友加入</button><button id="claim" class="primary">领取 100 积分</button></div>
+<label><input type="checkbox" id="fail"> 模拟本次领取失败</label>
+</section>
+<section id="board">
+<h2><small>08</small> 看板 · 跨列拖放</h2>
+<div id="lanes">
+<div><b>待发布</b><button draggable="true">首页横幅</button><button draggable="true">活动海报</button></div>
+<div><b>已发布</b><button draggable="true">邀请卡片</button></div>
+</div>
+<p id="movement" role="status">拖到另一列，或点击卡片移到对面。</p>
+</section>
+<section id="tour">
+<h2><small>09</small> 产品导览 · 功能热点</h2>
+<div id="mock"><div></div><div></div><div></div>
+<button aria-label="项目导航">1</button><button aria-label="数据趋势">2</button><button aria-label="分享报告">3</button></div>
+<p id="tip" role="status"></p>
+</section>
+<section id="voucher">
+<h2><small>10</small> 优惠券 · 翻面查看规则</h2>
+<button id="coupon" aria-pressed="false" aria-label="查看优惠券规则">
+<span><strong>¥ 30</strong> 新客体验券 · 查看规则 ↗</span>
+<span>满 ¥150 减 ¥30<br>限首单使用一次，不可叠加。点击返回。</span>
+</button>
+</section>
+<section id="daily">
+<h2><small>11</small> 连续签到 · 里程碑 <button id="fresh" class="quiet">重置</button></h2>
+<div id="days" aria-hidden="true"></div><p id="score" role="status"></p>
+<div class="actions"><button class="primary" id="sign">今日签到</button><button id="tomorrow">模拟下一天</button></div>
+</section>
+<section id="refs" class="wide">
+<h2><small>12</small> GitHub 组件库</h2>
+<div class="line"><input type="search" id="filter" placeholder="搜索项目、框架、用途" aria-label="搜索 GitHub 项目"><select id="category" aria-label="按用途筛选"><option value="">全部用途</option></select>
+<button id="clearFilters">清空筛选</button></div>
+<p id="matches" role="status"></p><div id="catalog"></div><button id="more">加载更多</button>
+<p>点击卡片进入资源库体验本地交互示例。许可针对仓库公开代码，使用时另查所选版本、素材与付费模板条款。</p>
+</section>
+</div></main>
+<script src="feedback.js"></script><script src="growth-sources.js"></script><script src="growth.js"></script>
+<script src="section.js"></script></body></html>

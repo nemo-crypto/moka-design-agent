@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moka · Motion Studio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNb2thIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjM1IiBmaWxsPSIjNzA0MEI4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkgMjkpIj48cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMCAxMDAgMTEgMTdDMTQgLTMgMzkgLTUgNDYgMTNMNjEgNTcgNzYgMTNDODMgLTUgMTA4IC0zIDExMSAxN0wxMjIgMTAwSDk1TDg5IDQ2IDcxIDEwMEg1MUwzMyA0NiAyNyAxMDBaIi8+PC9nPjwvc3ZnPgo=">
+<script defer src="../design-system/select.js"></script><link rel="stylesheet" href="studio.css">
+<body>
+<header><strong><svg class="moka-signature" style="color:inherit;width:104px;height:auto;flex:none" xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="-5 -5 412 132" role="img" aria-label="Moka"><path fill="currentColor" d="M0 100 11 17C14 -3 39 -5 46 13L61 57 76 13C83 -5 108 -3 111 17L122 100H95L89 46 71 100H51L33 46 27 100Z"/><path transform="translate(39 0)" fill="currentColor" fill-rule="evenodd" d="M210 1H236V54L257 26H287L259 60 288 100H257L236 69V100H210ZM338 26H363V100H338V93C333 99 326 102 316 102C296 102 283 85 283 63S296 24 316 24Q330 24 338 33ZM323 45C304 45 304 81 323 81C343 81 343 45 323 45Z"/><g transform="translate(183 62) rotate(-22) scale(.96)"><style>
+@media (prefers-reduced-motion:no-preference){
+.moka-orbit{transform-origin:0 0;animation:moka-orbit-turn 6s linear infinite}
+}
+@keyframes moka-orbit-turn{to{transform:rotate(360deg)}}
+</style><g class="moka-orbit"><path fill="var(--key, var(--accent, #BE9DFF))" d="M-41 0A41 41 0 0 1 41 0L41 1Q0 11-41 1ZM-40 9Q0 18 40 9A41 41 0 0 1-40 9Z"/><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M-48 -6C-101 12 95 16 48 -6"/></g></g></svg> <span>Motion</span></strong>
+<nav aria-label="工作台主导航"><button data-view="library"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>资源库</button><button data-view="studio"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M4 7h7m4 0h5M4 17h4m4 0h8 M15 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M12 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg>设计</button><button data-view="compare"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M3 4h7v16H3z M14 4h7v16h-7z"/></svg>对比</button></nav>
+<div class="row"><button id="theme" aria-label="切换到日间模式"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g><path class="moon" d="M20.5 14.5a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg></button><button id="share">分享</button><button class="primary" id="export">导出 ↗</button></div></header>
+<main>
+<aside><h2>动效库 <small>1095</small></h2><input id="filter" type="search" placeholder="搜索动效" aria-label="搜索动效"><div id="menu"></div></aside>
+<section id="center">
+<div class="row toolbar"><select id="device" aria-label="画板尺寸"></select><button id="present" class="present">演示当前动效</button><button id="returnView">返回设计</button><button id="full" title="全屏" aria-label="全屏">⛶</button></div>
+<div id="choices" role="group" aria-label="切换对比方案"></div>
+<div id="libraryBar" role="group" aria-label="资源筛选和翻页">
+<input type="search" id="findScene" placeholder="搜索资源" aria-label="搜索资源库">
+<select id="scenario" multiple aria-label="使用场景" data-placeholder="全部场景"></select>
+<select id="collection" aria-label="具体用途"></select>
+<select id="modeFilter" aria-label="使用方式"><option value="">使用方式</option><option value="edit">可编辑</option><option value="interact">可交互</option><option value="flow">业务流程</option></select>
+<button id="clearLibrary">重置</button>
+<span id="matchCount" role="status"></span>
+<div class="pager"><button id="pageBack">上一页</button><output id="pageInfo"></output><button id="pageNext">下一页</button></div>
+</div>
+<div id="conditions" role="group" aria-label="已选条件"></div>
+<div id="stage"></div>
+<div id="transport" class="row">
+<button id="prev" title="上一帧" aria-label="上一帧">Ⅰ◂</button><button id="play" aria-label="播放或暂停">▶</button><button id="next" aria-label="下一帧">▸Ⅰ</button><button id="replay" title="重新播放">↻</button>
+<output id="clock"></output><select id="speed" aria-label="倍速"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option></select>×
+<label><input type="checkbox" id="loop">循环</label></div>
+<div id="timeline"><input id="seek" aria-label="时间轴" type="range" min="0" step="1"><div id="tracks"></div></div>
+</section>
+<aside id="props"><div class="row"><h2>动效属性</h2><button id="reset">重置本方案</button></div>
+<div id="notice" role="status"></div>
+<button id="project"></button><div id="tools"><button id="undo">撤销</button><button id="redo">重做</button><button id="history">版本</button><button id="pathEdit" aria-pressed="false">拖动路径</button><button id="layers">图层与关键帧</button><button id="context">页面试放</button><button id="judge">评审</button></div>
+<label>显示文案<input id="title" maxlength="36"></label>
+<label>设计方案<select id="variant"><option value="0">A　极简</option><option value="1">B　柔光</option><option value="2">C　强调</option></select></label>
+<div class="grid"><label>时长 ms<input id="duration" type="number" min="100" max="6000" step="50"></label><label>延迟 ms<input id="delay" type="number" min="0" max="2000" step="50"></label></div>
+<label>缓动曲线<select id="ease"></select></label>
+<svg viewBox="0 0 220 68" id="curve" aria-label="缓动曲线"><path d="M10 58L210 10" stroke="#767684" stroke-dasharray="3 4"/><path id="bezier" fill="none" stroke="currentColor" stroke-width="2"/></svg><button id="custom">自定义曲线</button>
+<label>起始缩放 <output id="sv"></output><input id="scale" type="range" min=".2" max="1.5" step=".01"></label>
+<label>起始透明度 <output id="ov"></output><input id="opacity" type="range" min="0" max="1" step=".01"></label>
+<label>强调色 <input type="color" id="color"></label>
+<label><input id="reduced" type="checkbox"> 减少动态效果（含导出）</label><small id="systemHint" hidden>系统已减少动态效果，预览仅显示终态。导出沿用项目设置。</small>
+<label>Figma 节点<input id="figma" type="url" placeholder="https://www.figma.com/…"></label>
+<label class="file">导入参数 / Lottie / Rive<input type="file" id="import" accept=".json,.riv"></label>
+</aside></main>
+<dialog><button id="close" aria-label="关闭">×</button><h2 id="heading"></h2><div id="body"></div></dialog>
+<script src="settings.js"></script><script src="render.js"></script><script src="tools.js"></script><script src="growth-sources.js"></script><script src="live-examples.js"></script><script src="playground.js"></script><script src="web3.js"></script><script src="studies.js"></script><script src="resources.js"></script><script src="studio.js"></script>
+</body></html>

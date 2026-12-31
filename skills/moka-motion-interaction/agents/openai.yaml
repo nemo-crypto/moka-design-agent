@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 基础交互"
+  short_description: "设计并复核基础交互的正常、异常与减少动态效果场景。"
+  default_prompt: "使用 $moka-motion-interaction 处理基础交互并给出可验证的交付结果。"

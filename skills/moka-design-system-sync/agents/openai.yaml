@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 设计系统同步"
+  short_description: "核对 Storybook、CSS、JSON 和 Figma 变量的一致性，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-design-system-sync 核对 Storybook、CSS、JSON 和 Figma 变量的一致性。"

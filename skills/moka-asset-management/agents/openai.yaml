@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 素材管理"
+  short_description: "整理插图、图片、动效和字体并准备发布，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-asset-management 整理插图、图片、动效和字体并准备发布。"

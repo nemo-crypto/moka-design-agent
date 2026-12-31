@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moka · 品牌手册与素材</title><link rel="icon" href="favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#151516;font:15px/1.55 "Helvetica Neue",Arial,"PingFang SC",sans-serif}main{max-width:1400px;margin:auto;padding:0 5vw 6vw}header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:26px 0;border-bottom:1px solid}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}nav a{text-decoration:none}a:hover{text-decoration:underline}header img{width:32px}small,footer,.num{font:12px/1.4 "SFMono-Regular",monospace;letter-spacing:.06em}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0;display:grid;place-items:center;aspect-ratio:2/1;position:relative;overflow:hidden}figure img{width:65%}figure.hero{grid-column:1/-1;aspect-ratio:3.35}figure.hero img{width:53%}figcaption{position:absolute;bottom:16px;left:20px;font-size:13px}.dark{background:#151516;color:white}.green{background:#BE9DFF}.forest{background:#7040B8;color:white}.white{background:white}.hero figcaption{left:0}.hero small{position:absolute;right:0;bottom:16px}.pair{display:flex;align-items:center;gap:24px;justify-content:center}.pair img{width:31%;border-radius:24%}.pair img+img{border-radius:50%}figure .flower{width:48%}h2{font-size:28px;letter-spacing:-.04em;margin:48px 0 22px}p{max-width:48em}article{padding:18px 0;border-top:1px solid #15151640;display:flex;gap:12px;align-items:center;flex-wrap:wrap}article span{margin-right:auto}.swatches{display:flex;flex-wrap:wrap;gap:8px}.swatches b{flex:1 0 120px;padding:34px 14px 14px;border:1px solid #15151612;font:13px monospace}footer{margin-top:44px;padding-top:22px;border-top:1px solid}
+@media(max-width:650px){header{font-size:13px}header small,.hero small{display:none}figure.hero{aspect-ratio:2}figure.hero img{width:88%}section{gap:6px}figure{aspect-ratio:1.15}figcaption{left:8px;bottom:5px;font-size:11px}.pair{gap:8px}article{font-size:13px}article span{width:100%}}
+</style><main>
+<header><div class="line"><img src="monogram-violet.svg" alt=""><b>Moka Design</b></div><small>VISUAL IDENTITY　 /　 05 + 07</small><nav><a href="home.html">主页样例 ↗</a><a href="#files">下载素材 ↓</a></nav></header>
+<section>
+<figure class="hero"><img src="motion-light.svg" alt="Moka"><figcaption>01　主标识</figcaption><small>MOKA   /   ORBIT</small></figure>
+<figure class="dark"><img src="motion-dark.svg" alt="Moka 深色背景版"><figcaption>02　深色背景</figcaption></figure>
+<figure class="green"><div class="pair"><img src="avatar-violet.svg" alt="方形头像"><img src="avatar-ink.svg" alt="圆形头像"></div><figcaption>03　个人头像</figcaption></figure>
+<figure class="forest"><img class="flower" src="monogram-white.svg" alt="圆肩 M"><figcaption>04　独立字母</figcaption></figure>
+<figure class="white"><img src="wordmark-ink.svg" alt="Moka 展示字标"><figcaption>05　作品署名</figcaption></figure>
+</section>
+<h2>标识使用</h2><p>05 号的圆肩 M、k、a 搭配 07 号的环形行星。星环每 6 秒顺时针旋转一圈，字母保持静止。开启减少动态效果时显示原始倾角。</p>
+<p>导航建议用 96–120 px 宽的主标，四周至少留出字高的四分之一。宽度低于 64 px 时改用 M。浅底用墨黑，深底用反白。紫罗兰适合头像和封面。不要拉伸、加描边或投影。</p>
+<div class="swatches"><b class="dark">Ink　#151516</b><b>Paper　#F6F5F1</b><b class="green">Lilac　#BE9DFF</b><b class="forest">Violet　#7040B8</b></div>
+<h2 id="files">下载素材</h2><p id="listLink"><a href="studies/compare.png">早期字形探索 ↗</a></p><div id="list"><article><span>循环预览 · 深色背景</span><a href="Moka.gif" download>GIF ↓</a></article><article><span>循环动效 · 浅色背景</span><a href="motion-light.svg" download>SVG ↓</a></article><article><span>循环动效 · 深色背景</span><a href="motion-dark.svg" download>SVG ↓</a></article></div>
+<footer>Moka Design <a href="guide.pdf">保存品牌手册 PDF ↓</a></footer></main>
+<script>
+const groups={'signature':'主标识','wordmark':'展示字标','monogram':'独立 M','avatar':'头像','cover':'分享封面','app-icon':'应用图标','favicon':'浏览器图标','watermark':'半透明水印'}
+const names={ink:'墨黑',reverse:'反白',violet:'紫罗兰',black:'纯黑',white:'纯白',dark:'深色',light:'浅色'}
+for(const [key,title] of Object.entries(groups)){
+ const variants=['signature','wordmark','monogram'].includes(key)?['ink','reverse','violet','black','white']:key==='avatar'?['ink','violet']:key==='cover'?['dark','light','violet']:['']
+ for(const v of variants){
+ const base=key+(v?'-'+v:'')
+ const row=document.createElement('article')
+ row.innerHTML='<span>'+title+'　'+(names[v]||'')+'</span>'
+ for(const ext of key==='favicon'?['svg','png','ico']:['svg','png']){
+ const link=document.createElement('a');link.href=base+'.'+ext;link.download=base+'.'+ext;link.textContent=ext.toUpperCase()+' ↓';row.append(link)
+ }
+ document.querySelector('#list').append(row)
+ }
+}
+</script></html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · UI 走查验收"
+  short_description: "按 URL 匹配设计稿，截图比对并交付带定位、双图和复验建议的报告。"
+  default_prompt: "使用 $moka-ui-audit 对指定 URL 做设计验收，输出双图走查报告和未测项。"

@@ -1,0 +1,299 @@
+@theme {
+  /* ========== Responsive Typography (HM/TM/MM/BM/CM) ========== */
+
+  /* Headline (HM) - Bold */
+  --font-size-hm-56: 56px;
+  --line-height-hm-56: 72px;
+
+  --font-size-hm-48: 48px;
+  --line-height-hm-48: 60px;
+
+  --font-size-hm-40: 40px;
+  --line-height-hm-40: 60px;
+
+  --font-size-hm-32: 32px;
+  --line-height-hm-32: 40px;
+
+  /* Title (TM) - SemiBold */
+  --font-size-tm-28: 28px;
+  --line-height-tm-28: 36px;
+
+  --font-size-tm-24: 24px;
+  --line-height-tm-24: 32px;
+
+  --font-size-tm-20: 20px;
+  --line-height-tm-20: 28px;
+
+  --font-size-tm-18: 18px;
+  --line-height-tm-18: 24px;
+
+  --font-size-tm-16: 16px;
+  --line-height-tm-16: 20px;
+
+  /* Medium (MM) - Medium */
+  --font-size-mm-24: 24px;
+  --line-height-mm-24: 32px;
+
+  --font-size-mm-20: 20px;
+  --line-height-mm-20: 28px;
+
+  --font-size-mm-18: 18px;
+  --line-height-mm-18: 24px;
+
+  --font-size-mm-16: 16px;
+  --line-height-mm-16: 20px;
+
+  --font-size-mm-14: 14px;
+  --line-height-mm-14: 20px;
+
+  --font-size-mm-12: 12px;
+  --line-height-mm-12: 16px;
+
+  --font-size-mm-10: 10px;
+  --line-height-mm-10: 14px;
+
+  /* Body (BM) - Regular */
+  --font-size-bm-18: 18px;
+  --line-height-bm-18: 24px;
+
+  --font-size-bm-16: 16px;
+  --line-height-bm-16: 20px;
+
+  --font-size-bm-14: 14px;
+  --line-height-bm-14: 20px;
+
+  /* Caption (CM) - Regular */
+  --font-size-cm-12: 12px;
+  --line-height-cm-12: 16px;
+
+  --font-size-cm-10: 10px;
+  --line-height-cm-10: 14px;
+
+  /* Legacy compatibility tokens still used by existing pages */
+  --font-size-tm-14: 14px;
+  --line-height-tm-14: 19.6px;
+
+  --font-size-cm-11: 11px;
+  --line-height-cm-11: 15.4px;
+}
+
+/* ========== H5 Responsive ========== */
+@media (max-width: 768px) {
+  :root {
+    --font-size-hm-56: 32px;
+    --line-height-hm-56: 40px;
+
+    --font-size-hm-48: 28px;
+    --line-height-hm-48: 36px;
+
+    --font-size-hm-40: 24px;
+    --line-height-hm-40: 32px;
+
+    --font-size-hm-32: 20px;
+    --line-height-hm-32: 28px;
+
+    --font-size-tm-28: 18px;
+    --line-height-tm-28: 24px;
+
+    --font-size-tm-24: 18px;
+    --line-height-tm-24: 24px;
+
+    --font-size-tm-20: 16px;
+    --line-height-tm-20: 20px;
+
+    --font-size-tm-18: 16px;
+    --line-height-tm-18: 20px;
+
+    --font-size-tm-16: 16px;
+    --line-height-tm-16: 20px;
+
+    --font-size-mm-24: 20px;
+    --line-height-mm-24: 28px;
+
+    --font-size-mm-20: 16px;
+    --line-height-mm-20: 20px;
+
+    --font-size-mm-18: 16px;
+    --line-height-mm-18: 20px;
+
+    --font-size-mm-16: 14px;
+    --line-height-mm-16: 20px;
+
+    --font-size-mm-14: 14px;
+    --line-height-mm-14: 20px;
+
+    --font-size-mm-12: 12px;
+    --line-height-mm-12: 16px;
+
+    --font-size-mm-10: 10px;
+    --line-height-mm-10: 14px;
+
+    --font-size-bm-18: 16px;
+    --line-height-bm-18: 24px;
+
+    --font-size-bm-16: 14px;
+    --line-height-bm-16: 20px;
+
+    --font-size-bm-14: 14px;
+    --line-height-bm-14: 20px;
+
+    --font-size-cm-12: 12px;
+    --line-height-cm-12: 16px;
+
+    --font-size-cm-10: 10px;
+    --line-height-cm-10: 14px;
+
+    --font-size-tm-14: 14px;
+    --line-height-tm-14: 19.6px;
+
+    --font-size-cm-11: 11px;
+    --line-height-cm-11: 15.4px;
+  }
+}
+
+/* ========== Responsive Typography Utility Classes ========== */
+/* Headline (HM) */
+@utility text-hm56 {
+  font-size: var(--font-size-hm-56);
+  line-height: var(--line-height-hm-56);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility text-hm48 {
+  font-size: var(--font-size-hm-48);
+  line-height: var(--line-height-hm-48);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility text-hm40 {
+  font-size: var(--font-size-hm-40);
+  font-style: normal;
+  line-height: var(--line-height-hm-40);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility text-hm32 {
+  font-size: var(--font-size-hm-32);
+  line-height: var(--line-height-hm-32);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Title (TM) */
+@utility text-tm28 {
+  font-size: var(--font-size-tm-28);
+  line-height: var(--line-height-tm-28);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-tm24 {
+  font-size: var(--font-size-tm-24);
+  line-height: var(--line-height-tm-24);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-tm20 {
+  font-size: var(--font-size-tm-20);
+  line-height: var(--line-height-tm-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-tm18 {
+  font-size: var(--font-size-tm-18);
+  line-height: var(--line-height-tm-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-tm16 {
+  font-size: var(--font-size-tm-16);
+  line-height: var(--line-height-tm-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Medium (MM) */
+@utility text-mm24 {
+  font-size: var(--font-size-mm-24);
+  line-height: var(--line-height-mm-24);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-mm20 {
+  font-size: var(--font-size-mm-20);
+  line-height: var(--line-height-mm-20);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-mm18 {
+  font-size: var(--font-size-mm-18);
+  line-height: var(--line-height-mm-18);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-mm16 {
+  font-size: var(--font-size-mm-16);
+  line-height: var(--line-height-mm-16);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-mm14 {
+  font-size: var(--font-size-mm-14);
+  line-height: var(--line-height-mm-14);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-mm12 {
+  font-size: var(--font-size-mm-12);
+  line-height: var(--line-height-mm-12);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-mm10 {
+  font-size: var(--font-size-mm-10);
+  line-height: var(--line-height-mm-10);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Body (BM) */
+@utility text-bm18 {
+  font-size: var(--font-size-bm-18);
+  font-style: normal;
+  line-height: var(--line-height-bm-18);
+  font-weight: var(--font-weight-normal);
+}
+
+@utility text-bm16 {
+  font-size: var(--font-size-bm-16);
+  line-height: var(--line-height-bm-16);
+  font-weight: var(--font-weight-normal);
+}
+
+@utility text-bm14 {
+  font-size: var(--font-size-bm-14);
+  line-height: var(--line-height-bm-14);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Caption (CM) */
+@utility text-cm12 {
+  font-size: var(--font-size-cm-12);
+  line-height: var(--line-height-cm-12);
+  font-weight: var(--font-weight-normal);
+}
+
+@utility text-cm10 {
+  font-size: var(--font-size-cm-10);
+  line-height: var(--line-height-cm-10);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Legacy compatibility utilities */
+@utility text-tm14 {
+  font-size: var(--font-size-tm-14);
+  line-height: var(--line-height-tm-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-cm11 {
+  font-size: var(--font-size-cm-11);
+  line-height: var(--line-height-cm-11);
+  font-weight: var(--font-weight-normal);
+}

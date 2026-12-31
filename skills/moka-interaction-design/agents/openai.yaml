@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 交互状态与异常恢复"
+  short_description: "逐项检查页面入口、接口结果、Toast 反馈、恢复路径以及跨主题一致性"
+  default_prompt: "使用 $moka-interaction-design 逐个检查页面动作、接口异常与 Toast，补齐双主题状态、提示原文、焦点、重试和验收路径。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 图标规范"
+  short_description: "绘制或验收 SVG、纯图标按钮和方向性图标，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-icon-design 绘制或验收 SVG、纯图标按钮和方向性图标。"

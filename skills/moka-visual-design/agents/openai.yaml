@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 视觉设计"
+  short_description: "为界面建立视觉方向，设计高保真布局、图形语言与内容层级。"
+  default_prompt: "使用 $moka-visual-design 为钱包资产首页设计一个简洁的高保真界面。"

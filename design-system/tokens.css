@@ -1,0 +1,54 @@
+/* Moka 0.2. Default: Grove. Apply data-style and data-mode to <html>. */
+:root {
+  color-scheme:light dark;
+  --surface:light-dark(#ffffff,#182823);
+  --canvas:light-dark(#f3f3ed,#101b17);
+  --ink:light-dark(#182d27,#effaf3);
+  --muted:light-dark(#536660,#b9ccc2);
+  --accent:light-dark(#165c45,#8de0ba);
+  --on-accent:light-dark(#ffffff,#122820);
+  --line:light-dark(#ccd6ce,#475e54);
+  --error:light-dark(#a32729,#ffa7a4);
+  --success:light-dark(#166640,#92e6bc);
+  --warning:light-dark(#854610,#ffcb8e);
+  --poster:light-dark(#d8f490,#b5df69);
+  --print:#152c1d;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Times New Roman","Songti SC",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --display:italic 400 clamp(42px,6vw,82px)/1 var(--serif);
+  --title:650 24px/1.35 var(--sans);
+  --body:400 16px/1.6 var(--sans);
+  --caption:500 13px/1.5 var(--sans);
+  --data:500 15px/1.5 var(--mono);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+  --space:var(--s2); --radius:22px; --control:12px; --pad:clamp(18px,5vw,32px);
+  --duration:160ms; --ease:cubic-bezier(.2,.8,.2,1);
+  --columns:4; --gutter:12px;
+}
+:root[data-style="violet"] {
+  --surface:light-dark(#ffffff,#1b1c21); --canvas:light-dark(#f4f5f8,#111216);
+  --ink:light-dark(#161923,#f4f5fa); --muted:light-dark(#596275,#b0b3bf);
+  --line:light-dark(#dfe2e8,#353740); --accent:light-dark(#7040B8,#BE9DFF);
+  --on-accent:light-dark(#ffffff,#211530); --active:light-dark(#F1EAFE,#322745);
+  --poster:light-dark(#e6d7ff,#BE9DFF); --print:#211530;
+}
+:root[data-style="ink"] {
+  --surface:light-dark(#fffdfa,#262222); --canvas:light-dark(#f6efe7,#191717);
+  --ink:light-dark(#311b16,#fff4e9); --muted:light-dark(#75574b,#d2bcb0);
+  --line:light-dark(#d8c6bc,#66534a); --accent:light-dark(#ad3718,#ffb38e);
+  --on-accent:light-dark(#ffffff,#38150a); --poster:#ff9766; --print:#3b190d;
+  --control:4px; --radius:8px; --display:400 clamp(42px,6vw,82px)/1 var(--serif);
+}
+:root[data-style="wave"] {
+  --surface:light-dark(#ffffff,#1b2034); --canvas:light-dark(#eff1fb,#101427);
+  --ink:light-dark(#161e46,#f4f5ff); --muted:light-dark(#4d597e,#bcc4ea);
+  --line:light-dark(#ccd0e7,#464f72); --accent:light-dark(#3542ca,#b1bbff);
+  --on-accent:light-dark(#ffffff,#161a40); --poster:#b3c2ff; --print:#15215e;
+  --control:22px; --radius:24px; --display:750 clamp(42px,6vw,82px)/1 var(--sans);
+}
+:root[data-mode="light"] {color-scheme:light}
+:root[data-mode="dark"] {color-scheme:dark}
+@media (min-width:700px){:root{--columns:8;--gutter:16px}}
+@media (min-width:1100px){:root{--columns:12;--gutter:24px}}
+@media (prefers-reduced-motion:reduce){:root{--duration:0ms}}

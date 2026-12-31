@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 信息架构"
+  short_description: "梳理站点或 App 的内容层级、导航分组、页面归属及权限入口。"
+  default_prompt: "使用 $moka-information-architecture 整理钱包资产、交易记录、收款和转账的信息架构。"

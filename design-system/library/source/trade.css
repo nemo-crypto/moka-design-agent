@@ -1,0 +1,5 @@
+[data-trade-color="green-red"] { --color-trade-up: var(--color-p2); --color-trade-chart-up-active: #75dc96; --color-trade-up-hov: var(--color-bt3-hov); --color-trade-up-dis: var(--color-bt3-dis); --color-trade-down: var(--color-p3); --color-trade-down-hov: var(--color-bt4-hov); --color-trade-down-dis: var(--color-bt4-dis); }
+[data-trade-color="green-red"], [data-trade-color="red-green"] { --color-trade-down-hov-overlay: transparent; --opacity-trade-down-dis: 1; }
+[data-trade-color="red-green"], [data-trade-color="red-blue"] { --color-trade-up: var(--color-p3); --color-trade-chart-up-active: #f99993; --color-trade-up-hov: var(--color-bt4-hov); --color-trade-up-dis: var(--color-bt4-dis); }
+[data-trade-color="red-green"] { --color-trade-down: var(--color-p2); --color-trade-down-hov: var(--color-bt3-hov); --color-trade-down-dis: var(--color-bt3-dis); }
+[data-trade-color="red-blue"] { --color-trade-down: var(--color-p6); --color-trade-down-hov: var(--color-p6); --color-trade-down-dis: var(--color-p6); --color-trade-down-hov-overlay: var(--color-bt-blue-hov-overlay); --opacity-trade-down-dis: .5; }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 滚动叙事"
+  short_description: "设计并复核滚动叙事的正常、异常与减少动态效果场景。"
+  default_prompt: "使用 $moka-motion-scroll 处理滚动叙事并给出可验证的交付结果。"

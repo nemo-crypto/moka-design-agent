@@ -1,0 +1,200 @@
+@theme {
+  /* ========== Typography ========== */
+
+  /* Heading - 大标题（页面主标题、区块大标题） */
+  --font-size-heading-56: 56px; /* 最大标题 */
+  --line-height-heading-56: 67.2px;
+
+  --font-size-heading-48: 48px;
+  --line-height-heading-48: 57.6px;
+
+  --font-size-heading-40: 40px;
+  --line-height-heading-40: 48px;
+
+  --font-size-heading-32: 32px;
+  --line-height-heading-32: 38.4px;
+
+  /* Title - 小标题（卡片标题、列表标题） */
+  --font-size-title-24: 24px; /* 最大小标题 */
+  --line-height-title-24: 33.6px;
+
+  --font-size-title-20: 20px;
+  --line-height-title-20: 28px;
+
+  --font-size-title-18: 18px;
+  --line-height-title-18: 22px;
+
+  --font-size-title-16: 16px;
+  --line-height-title-16: 22.4px;
+
+  --font-size-title-14: 14px;
+  --line-height-title-14: 19.6px;
+
+  /* Body - 正文（段落正文、表单输入） */
+  --font-size-body-16: 16px; /* 大正文 */
+  --line-height-body-16: 22.4px;
+
+  --font-size-body-14: 14px; /* 常规正文 */
+  --line-height-body-14: 20px;
+
+  /* Medium - 中等字重文本 */
+  --font-size-title-32: 32px;
+  --line-height-title-32: 44.8px;
+
+  --font-size-medium-24: 24px;
+  --line-height-medium-24: 33.6px;
+
+  --font-size-medium-20: 20px;
+  --line-height-medium-20: 28px;
+
+  --font-size-medium-18: 18px;
+  --line-height-medium-18: 25.2px;
+
+  --font-size-medium-16: 16px;
+  --line-height-medium-16: 22.4px;
+
+  --font-size-medium-14: 14px;
+  --line-height-medium-14: 19.6px;
+
+  --font-size-medium-12: 12px;
+  --line-height-medium-12: 16px;
+
+  /* Caption - 说明文字（辅助说明、标签文字） */
+  --font-size-caption-12: 12px; /* 大说明 */
+  --line-height-caption-12: 16px;
+
+  --font-size-caption-11: 11px; /* 小说明 */
+  --line-height-caption-11: 15.4px;
+}
+
+/* ========== Typography Utility Classes ========== */
+/* Heading Classes - 大标题 */
+@utility text-h56 {
+  font-size: var(--font-size-heading-56);
+  line-height: var(--line-height-heading-56);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility text-h48 {
+  font-size: var(--font-size-heading-48);
+  line-height: var(--line-height-heading-48);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility text-h40 {
+  font-size: var(--font-size-heading-40);
+  line-height: var(--line-height-heading-40);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility text-h32 {
+  font-size: var(--font-size-heading-32);
+  line-height: var(--line-height-heading-32);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Title Classes - 小标题 */
+@utility text-t32 {
+  font-size: var(--font-size-title-32);
+  line-height: var(--line-height-title-32);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-t24 {
+  font-size: var(--font-size-title-24);
+  line-height: var(--line-height-title-24);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-t20 {
+  font-size: var(--font-size-title-20);
+  line-height: var(--line-height-title-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-t18 {
+  font-size: var(--font-size-title-18);
+  line-height: var(--line-height-title-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-t16 {
+  font-size: var(--font-size-title-16);
+  line-height: var(--line-height-title-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-t14 {
+  font-size: var(--font-size-title-14);
+  line-height: var(--line-height-title-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility text-t12 {
+  font-size: var(--font-size-caption-12);
+  line-height: var(--line-height-caption-12);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Body Classes - 正文 */
+@utility text-b16 {
+  font-size: var(--font-size-body-16);
+  line-height: var(--line-height-body-16);
+  font-weight: var(--font-weight-normal);
+}
+
+@utility text-b14 {
+  font-size: var(--font-size-body-14);
+  line-height: var(--line-height-body-14);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Caption Classes - 说明文字 */
+@utility text-c12 {
+  font-size: var(--font-size-caption-12);
+  line-height: var(--line-height-caption-12);
+  font-weight: var(--font-weight-normal);
+}
+
+@utility text-c11 {
+  font-size: var(--font-size-caption-11);
+  line-height: var(--line-height-caption-11);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Medium Classes - 中等字重 */
+@utility text-m24 {
+  font-size: var(--font-size-medium-24);
+  line-height: var(--line-height-medium-24);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-m20 {
+  font-size: var(--font-size-medium-20);
+  line-height: var(--line-height-medium-20);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-m18 {
+  font-size: var(--font-size-medium-18);
+  line-height: var(--line-height-medium-18);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-m16 {
+  font-size: var(--font-size-medium-16);
+  line-height: var(--line-height-medium-16);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-m14 {
+  font-size: var(--font-size-medium-14);
+  line-height: var(--line-height-medium-14);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility text-m12 {
+  font-size: var(--font-size-medium-12);
+  line-height: var(--line-height-medium-12);
+  font-weight: var(--font-weight-medium);
+}

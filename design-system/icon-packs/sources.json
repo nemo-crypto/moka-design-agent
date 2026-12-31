@@ -1,0 +1,307 @@
+{
+  "lucide": {
+    "name": "Lucide",
+    "site": "https://lucide.dev/icons/",
+    "repo": "https://github.com/lucide-icons/lucide",
+    "license": "ISC + MIT",
+    "package": "@iconify-json/lucide",
+    "version": "1.2.171",
+    "url": "https://registry.npmjs.org/@iconify-json/lucide/-/lucide-1.2.171.tgz",
+    "sha256": "0b221908bdb6fca439fa29bc4584438a1c6ba639c8654ee9ca5ca169301c92f3"
+  },
+  "tabler": {
+    "name": "Tabler",
+    "site": "https://tabler.io/icons",
+    "repo": "https://github.com/tabler/tabler-icons",
+    "license": "MIT",
+    "package": "@iconify-json/tabler",
+    "version": "1.2.56",
+    "url": "https://registry.npmjs.org/@iconify-json/tabler/-/tabler-1.2.56.tgz",
+    "sha256": "dd7b38ef7891d4d2cba5d8716f45c1965e4b431d910fa2010faccc1ed159f65e"
+  },
+  "ph": {
+    "name": "Phosphor",
+    "site": "https://phosphoricons.com/",
+    "repo": "https://github.com/phosphor-icons/core",
+    "license": "MIT",
+    "package": "@iconify-json/ph",
+    "version": "1.2.2",
+    "url": "https://registry.npmjs.org/@iconify-json/ph/-/ph-1.2.2.tgz",
+    "sha256": "e3a582a047d9829fc7e8842c660d8065e598d1b68bb58cb68e75a1f1e5a614cc"
+  },
+  "heroicons": {
+    "name": "Heroicons",
+    "site": "https://heroicons.com/",
+    "repo": "https://github.com/tailwindlabs/heroicons",
+    "license": "MIT",
+    "package": "@iconify-json/heroicons",
+    "version": "1.2.3",
+    "url": "https://registry.npmjs.org/@iconify-json/heroicons/-/heroicons-1.2.3.tgz",
+    "sha256": "5d9e7a61b36fb8f2444727807aca55bf613924bbb7d47fea408b7a9ea90ce2fb"
+  },
+  "icon-park": {
+    "name": "IconPark",
+    "site": "https://iconpark.oceanengine.com/",
+    "repo": "https://github.com/bytedance/IconPark",
+    "license": "Apache-2.0",
+    "package": "@iconify-json/icon-park",
+    "version": "1.2.4",
+    "url": "https://registry.npmjs.org/@iconify-json/icon-park/-/icon-park-1.2.4.tgz",
+    "sha256": "c1a25212a31602aca93c3fa6f6b3288e89b9d7811afc132dfd78506e9d586b6f"
+  },
+  "fluent": {
+    "name": "Fluent",
+    "site": "https://github.com/microsoft/fluentui-system-icons",
+    "repo": "https://github.com/microsoft/fluentui-system-icons",
+    "license": "MIT",
+    "package": "@iconify-json/fluent",
+    "version": "1.2.63",
+    "url": "https://registry.npmjs.org/@iconify-json/fluent/-/fluent-1.2.63.tgz",
+    "sha256": "60e3310eb701cb2c0e02d32ad2341fca32a873b300e1c2f0cebf92c8017aaec5"
+  },
+  "simple-icons": {
+    "name": "Simple Icons",
+    "site": "https://simpleicons.org/",
+    "repo": "https://github.com/simple-icons/simple-icons",
+    "license": "CC0-1.0",
+    "package": "@iconify-json/simple-icons",
+    "version": "1.2.108",
+    "url": "https://registry.npmjs.org/@iconify-json/simple-icons/-/simple-icons-1.2.108.tgz",
+    "sha256": "1ef28541a10076e77a9020b8ecc0ff91137de509f9f3a5186a4b0d772143ac21"
+  },
+  "lobe": {
+    "name": "Lobe Icons",
+    "site": "https://lobehub.com/icons",
+    "repo": "https://github.com/lobehub/lobe-icons",
+    "license": "MIT",
+    "package": "@lobehub/icons-static-svg",
+    "version": "1.107.0",
+    "url": "https://registry.npmjs.org/@lobehub/icons-static-svg/-/icons-static-svg-1.107.0.tgz",
+    "sha256": "c3f6dd8001621c8e576f2b718cb0a2cea5ea988118b17b80d6a9fc95ee4ab225"
+  },
+  "web3": {
+    "name": "Web3 Icons",
+    "site": "https://github.com/0xa3k5/web3icons",
+    "repo": "https://github.com/0xa3k5/web3icons",
+    "license": "MIT",
+    "package": "@web3icons/core",
+    "version": "4.1.1",
+    "url": "https://registry.npmjs.org/@web3icons/core/-/core-4.1.1.tgz",
+    "sha256": "f711e7cd25da2f2a4f5b5888c5abf2b81ecdf1fbb7c5ca74f1a7a7bf24e9c9f3"
+  },
+  "flag": {
+    "name": "Flag Icons",
+    "site": "https://flagicons.lipis.dev/",
+    "repo": "https://github.com/lipis/flag-icons",
+    "license": "MIT",
+    "package": "@iconify-json/flag",
+    "version": "1.2.19",
+    "url": "https://registry.npmjs.org/@iconify-json/flag/-/flag-1.2.19.tgz",
+    "sha256": "6e286fdc9efc5c175fbc2586f8f27a9b155b6da9ab4ee9a7287cae63b51aa579"
+  },
+  "md": {
+    "name": "Material Design",
+    "site": "https://react-icons.github.io/react-icons/icons/md/",
+    "repo": "https://github.com/google/material-design-icons",
+    "license": "Apache-2.0",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "bs": {
+    "name": "Bootstrap Icons",
+    "site": "https://react-icons.github.io/react-icons/icons/bs/",
+    "repo": "https://github.com/twbs/icons",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "bi": {
+    "name": "BoxIcons",
+    "site": "https://react-icons.github.io/react-icons/icons/bi/",
+    "repo": "https://github.com/atisawd/boxicons",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "io5": {
+    "name": "Ionicons 5",
+    "site": "https://react-icons.github.io/react-icons/icons/io5/",
+    "repo": "https://github.com/ionic-team/ionicons",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "ai": {
+    "name": "Ant Design",
+    "site": "https://react-icons.github.io/react-icons/icons/ai/",
+    "repo": "https://github.com/ant-design/ant-design-icons",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "rx": {
+    "name": "Radix Icons",
+    "site": "https://react-icons.github.io/react-icons/icons/rx/",
+    "repo": "https://github.com/radix-ui/icons",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "fc": {
+    "name": "Flat Color Icons",
+    "site": "https://react-icons.github.io/react-icons/icons/fc/",
+    "repo": "https://github.com/icons8/flat-color-icons",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "vsc": {
+    "name": "VS Code Icons",
+    "site": "https://react-icons.github.io/react-icons/icons/vsc/",
+    "repo": "https://github.com/microsoft/vscode-codicons",
+    "license": "CC BY 4.0",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "fa6": {
+    "name": "Font Awesome 6",
+    "site": "https://react-icons.github.io/react-icons/icons/fa6/",
+    "repo": "https://github.com/FortAwesome/Font-Awesome",
+    "license": "CC BY 4.0",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "cg": {
+    "name": "CSS.gg",
+    "site": "https://react-icons.github.io/react-icons/icons/cg/",
+    "repo": "https://github.com/astrit/css.gg",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "fi": {
+    "name": "Feather",
+    "site": "https://react-icons.github.io/react-icons/icons/fi/",
+    "repo": "https://github.com/feathericons/feather",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "go": {
+    "name": "Octicons",
+    "site": "https://react-icons.github.io/react-icons/icons/go/",
+    "repo": "https://github.com/primer/octicons",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "di": {
+    "name": "Devicons",
+    "site": "https://react-icons.github.io/react-icons/icons/di/",
+    "repo": "https://github.com/vorillaz/devicons",
+    "license": "MIT",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "wi": {
+    "name": "Weather Icons",
+    "site": "https://react-icons.github.io/react-icons/icons/wi/",
+    "repo": "https://github.com/erikflowers/weather-icons",
+    "license": "OFL-1.1",
+    "bundle": "react-icons",
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "hugeicons": {
+    "name": "Hugeicons Free",
+    "site": "https://hugeicons.com/icons",
+    "repo": "https://github.com/hugeicons/hugeicons",
+    "license": "MIT",
+    "bundle": "hugeicons",
+    "package": "@hugeicons/core-free-icons",
+    "version": "4.5.2",
+    "url": "https://registry.npmjs.org/@hugeicons/core-free-icons/-/core-free-icons-4.5.2.tgz",
+    "sha256": "f1ad81fcd7f7e2a16e20a8fa9b78d54a18a963a0609d0de9a1ace203d1ef81ca"
+  },
+  "web3-mono": {
+    "name": "Web3 Icons Mono",
+    "site": "https://github.com/0xa3k5/web3icons",
+    "repo": "https://github.com/0xa3k5/web3icons",
+    "license": "MIT",
+    "package": "@web3icons/core",
+    "version": "4.1.1",
+    "url": "https://registry.npmjs.org/@web3icons/core/-/core-4.1.1.tgz",
+    "sha256": "f711e7cd25da2f2a4f5b5888c5abf2b81ecdf1fbb7c5ca74f1a7a7bf24e9c9f3"
+  },
+  "solar": {
+    "name": "Solar",
+    "site": "https://www.figma.com/community/file/1166831539721848736",
+    "repo": "https://www.figma.com/community/file/1166831539721848736",
+    "license": "CC-BY-4.0",
+    "package": "@iconify-json/solar",
+    "version": "1.2.18",
+    "url": "https://registry.npmjs.org/@iconify-json/solar/-/solar-1.2.18.tgz",
+    "sha256": "bd32e9954df348ff2c316d7390f11690852088fc74a03892a701441205c0207c"
+  },
+  "mdi": {
+    "name": "Material Design Icons",
+    "site": "https://github.com/Templarian/MaterialDesign",
+    "repo": "https://github.com/Templarian/MaterialDesign",
+    "license": "Apache-2.0",
+    "package": "@iconify-json/mdi",
+    "version": "1.2.3",
+    "url": "https://registry.npmjs.org/@iconify-json/mdi/-/mdi-1.2.3.tgz",
+    "sha256": "ddd817a7213f91de51147943915c0cda8c8b818a53c92b5c068cfa9883c6d7ac"
+  },
+  "cryptocurrency-color": {
+    "name": "Cryptocurrency Color Icons",
+    "site": "https://github.com/atomiclabs/cryptocurrency-icons",
+    "repo": "https://github.com/atomiclabs/cryptocurrency-icons",
+    "license": "CC0-1.0",
+    "package": "@iconify-json/cryptocurrency-color",
+    "version": "1.2.4",
+    "url": "https://registry.npmjs.org/@iconify-json/cryptocurrency-color/-/cryptocurrency-color-1.2.4.tgz",
+    "sha256": "9458176ac1d49bf6d96aa21f0fdaf2ece2219255f15e33136523c88d71fbfb91"
+  }
+}

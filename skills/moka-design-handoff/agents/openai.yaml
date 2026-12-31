@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 研发交付"
+  short_description: "将已确认的 Figma 页面整理为可实现的研发任务，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-design-handoff 将已确认的 Figma 页面整理为可实现的研发任务。"

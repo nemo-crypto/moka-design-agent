@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 需求分析"
+  short_description: "将产品想法或 PRD 拆为用户任务、业务约束和可测试的验收条件。"
+  default_prompt: "使用 $moka-product-analysis 把钱包转账需求拆成验收条件，重点考虑网络切换。"

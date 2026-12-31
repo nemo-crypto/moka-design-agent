@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Input",
+    "title": "输入框  /  Input",
+    "caption": "显示名称",
+    "states": [
+      "Empty",
+      "Filled"
+    ],
+    "labels": [
+      "输入名称",
+      "Moka Studio"
+    ],
+    "selected": 1,
+    "hint": "此名称会显示在个人主页。"
+  },
+  {
+    "name": "Segmented",
+    "title": "分段选择  /  Segmented",
+    "caption": "界面密度",
+    "states": [
+      "Compact",
+      "Standard",
+      "Loose"
+    ],
+    "labels": [
+      "紧凑",
+      "标准",
+      "宽松"
+    ],
+    "selected": 1,
+    "hint": "根据阅读习惯调整列表间距。"
+  },
+  {
+    "name": "Button",
+    "title": "按钮  /  Button",
+    "caption": "确认更改",
+    "states": [
+      "Default",
+      "Disabled"
+    ],
+    "labels": [
+      "保存设置",
+      "保存设置"
+    ],
+    "selected": 0,
+    "hint": "选择实例，在右侧 State 属性中切换状态。"
+  }
+]

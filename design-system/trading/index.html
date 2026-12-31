@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-trade-color="green-red">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moka Trade · 交易组件</title>
+<script defer src="../select.js"></script>
+<link rel="stylesheet" href="../library/tokens.css">
+<link rel="stylesheet" href="components.css">
+<header><a href="../index.html">✳ Moka <em>Trade</em></a><span>现货模拟</span>
+<div class="tools"><a href="../library/index.html">Token 库</a>
+<select aria-label="涨跌配色" id="palette"><option value="green-red">绿涨红跌</option><option value="red-green">红涨绿跌</option><option value="red-blue">红涨蓝跌</option></select>
+<button id="mode">浅色</button></div></header>
+<main>
+<section class="pair"><b>₿</b><h1>BTC/USDT</h1><strong>68,420.50</strong><span class="up">▲ +2.34%</span><small>模拟快照 · 12:00 UTC</small></section>
+<div class="desk">
+<section class="chart">
+<div class="row"><h2>价格走势</h2><div class="switch" id="period"><button aria-pressed="true">15m</button><button aria-pressed="false">1h</button></div></div>
+<p id="ohlc"></p><svg viewBox="0 0 660 336" role="img" aria-label="模拟 K 线及成交量"></svg>
+</section>
+<section class="book"><h2>订单簿</h2><small class="row">价格 (USDT)<span>数量 (BTC)</span></small>
+<div id="asks"></div><strong>68,420.50</strong><div id="bids"></div></section>
+<section><h2>限价委托</h2>
+<form id="order" novalidate>
+<div class="switch" id="side"><button type="button" aria-pressed="true">买入</button><button type="button" aria-pressed="false">卖出</button></div>
+<label>价格 · USDT<input id="price" inputmode="decimal" value="68420.00" aria-describedby="error"></label>
+<label>数量 · BTC<input id="qty" inputmode="decimal" placeholder="0.0000" aria-describedby="error"></label>
+<p id="error" role="alert"></p>
+<p class="row">可用 <output id="available"></output></p>
+<p class="row">委托额 <output id="total">—</output></p>
+<button class="primary" id="submit">模拟买入 BTC</button>
+</form></section>
+</div>
+<section><div class="switch" id="views"><button aria-pressed="true">当前委托</button><button aria-pressed="false">历史委托</button><button aria-pressed="false">现货资产</button></div>
+<div class="scroll"><table aria-label="委托与资产"></table></div><p id="empty">暂无挂单，点击盘口价格试试</p></section>
+<footer>离线练习 · 仅模拟挂单与撤单，不撮合、不计手续费。刷新恢复初始余额。</footer>
+</main>
+<dialog aria-labelledby="title"><h2 id="title">确认模拟委托</h2><p id="detail"></p><div class="row"><button id="back">返回修改</button><button id="confirm" class="primary">确定挂单</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="trade.js"></script>
+</html>

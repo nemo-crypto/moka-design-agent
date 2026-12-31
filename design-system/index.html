@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moka Design · 设计系统</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNb2thIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjM1IiBmaWxsPSIjNzA0MEI4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkgMjkpIj48cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMCAxMDAgMTEgMTdDMTQgLTMgMzkgLTUgNDYgMTNMNjEgNTcgNzYgMTNDODMgLTUgMTA4IC0zIDExMSAxN0wxMjIgMTAwSDk1TDg5IDQ2IDcxIDEwMEg1MUwzMyA0NiAyNyAxMDBaIi8+PC9nPjwvc3ZnPgo=">
+<script defer src="select.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="icon-center.css">
+</head>
+<body>
+<header><a class="brand" href="#overview"><svg class="moka-signature" style="color:inherit;width:104px;height:auto;flex:none" xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="-5 -5 412 132" role="img" aria-label="Moka"><path fill="currentColor" d="M0 100 11 17C14 -3 39 -5 46 13L61 57 76 13C83 -5 108 -3 111 17L122 100H95L89 46 71 100H51L33 46 27 100Z"/><path transform="translate(39 0)" fill="currentColor" fill-rule="evenodd" d="M210 1H236V54L257 26H287L259 60 288 100H257L236 69V100H210ZM338 26H363V100H338V93C333 99 326 102 316 102C296 102 283 85 283 63S296 24 316 24Q330 24 338 33ZM323 45C304 45 304 81 323 81C343 81 343 45 323 45Z"/><g transform="translate(183 62) rotate(-22) scale(.96)"><style>
+@media (prefers-reduced-motion:no-preference){
+.moka-orbit{transform-origin:0 0;animation:moka-orbit-turn 6s linear infinite}
+}
+@keyframes moka-orbit-turn{to{transform:rotate(360deg)}}
+</style><g class="moka-orbit"><path fill="var(--key, var(--accent, #BE9DFF))" d="M-41 0A41 41 0 0 1 41 0L41 1Q0 11-41 1ZM-40 9Q0 18 40 9A41 41 0 0 1-40 9Z"/><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M-48 -6C-101 12 95 16 48 -6"/></g></g></svg></a>
+<div class="actions">
+<select id="style" aria-label="设计风格"><option value="violet">Violet · 紫罗兰</option><option value="grove">Grove · 森林</option><option value="ink">Ink · 印刷</option><option value="wave">Wave · 数字</option></select>
+<button id="mode" aria-label="切换明暗主题"></button>
+<button class="mk-btn primary" id="export" aria-label="导出当前 CSS 变量"><span>导出 CSS</span></button>
+</div></header>
+<div class="shell">
+<aside><div class="label">LIBRARY / 02</div><nav></nav>
+<a class="demo" href="../examples/wallet/index.html">钱包原型 ↗</a>
+<a class="demo" href="guide/index.html">设计指南 ↗</a></aside>
+<main id="content" tabindex="-1"></main>
+</div>
+<output id="notice" role="status"></output>
+<dialog id="fallback"><label>请手动复制<textarea readonly></textarea></label><form method="dialog"><button class="mk-btn">关闭</button></form></dialog>
+<script src="icons.js"></script><script src="icon-library.js"></script><script src="icon-motion.js"></script><script src="icon-packs/exchange.js"></script><script src="icon-center.js"></script><script src="studio.js"></script>
+</body></html>

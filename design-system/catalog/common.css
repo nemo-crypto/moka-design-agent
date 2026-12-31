@@ -1,0 +1,48 @@
+/* 依赖 library/tokens.css。仅作用于 mk- 前缀组件。 */
+.mk-box,.mk-stack,.mk-line,.mk-stepper,.mk-split,.mk-avatar,.mk-skeleton,.mk-kbd,.mk-tree,.mk-segment,.mk-count,.mk-password{box-sizing:border-box;color:var(--color-t1);font:inherit}
+.mk-box,.mk-tree,.mk-count,.mk-password{display:block;width:min(100%,420px);padding:var(--spacing-s5-16);background:var(--color-bg1);border:1px solid var(--color-l1);border-radius:var(--radius-r4-12)}
+.mk-box>summary,.mk-tree summary{cursor:pointer;padding:10px 0;font-weight:600}
+.mk-tree details,.mk-tree label{display:block;margin-inline-start:16px;padding-block:5px}
+.mk-stack{display:flex;flex-direction:column;gap:var(--spacing-s4-12);width:min(100%,420px)}
+.mk-line,.mk-segment,.mk-stepper,.mk-split{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%}
+.mk-line{flex-wrap:nowrap;overflow-wrap:anywhere}
+.mk-line::before,.mk-line::after{content:"";height:1px;flex:1;background:var(--color-t3)}
+.mk-avatar{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--color-p1);color:var(--color-black);font-weight:700;position:relative}
+.mk-avatar[data-online]::after{content:"";position:absolute;inset:auto 0 0 auto;background:var(--color-p2);width:11px;height:11px;border-radius:50%;border:2px solid var(--color-bg1)}
+.mk-kbd{border:1px solid var(--color-t3);border-bottom-width:3px;border-radius:6px;padding:3px 8px;background:var(--color-bg1);font:14px monospace}
+.mk-skeleton{display:block;height:16px;background:var(--color-bg3);border-radius:8px;animation:mk-pulse 1.4s ease-in-out infinite alternate}
+@keyframes mk-pulse{to{opacity:.42}}
+@media(prefers-reduced-motion:reduce){.mk-skeleton{animation:none}}
+.mk-segment{padding:4px;background:var(--color-bg1);border-radius:12px;border:1px solid var(--color-l1)}
+.mk-segment label{display:flex;align-items:center;justify-content:center;position:relative;border-radius:8px;min-height:40px;flex:1;padding:0 14px;cursor:pointer;white-space:nowrap}
+.mk-segment label:has(:checked){background:var(--color-p1);color:var(--color-black)!important}
+.mk-segment label:focus-within{outline:2px solid var(--color-t1)}
+.mk-segment input{position:absolute;opacity:0;inset:0;cursor:pointer}
+:is(.mk-stepper,.mk-password,.mk-count) :is(input,button,textarea){box-sizing:border-box;min-height:44px;padding:8px;font:inherit;border-radius:8px;border:1px solid var(--color-t3);color:inherit;background:var(--color-bg1);max-width:100%}
+:is(.mk-stepper,.mk-password) button{cursor:pointer;min-width:44px}
+.mk-stepper button:disabled{opacity:var(--opacity-disabled);cursor:not-allowed}
+.mk-stepper input{width:84px;text-align:center;margin:0}
+.mk-password input{min-width:0;flex:1 1 110px;margin:0}
+.mk-count textarea{display:block;width:100%;resize:vertical}
+.mk-count output{display:block;text-align:end;font-size:13px}
+.mk-stack>dl{margin:0;display:grid;grid-template-columns:1fr 2fr;gap:12px}
+.mk-stack dd{margin:0;overflow-wrap:anywhere}
+.mk-stack dt{color:var(--color-t2)}
+.mk-extra,.mk-extra *{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.mk-extra :is(button,input,select,textarea,[role=textbox]){background:var(--color-bg1);color:var(--color-t1);font:inherit;min-height:44px;padding:8px;border:1px solid var(--color-t3);border-radius:6px}
+.mk-extra :is(input:not([type=checkbox]),textarea,select,output,svg,video){display:block;width:100%;margin-block:6px}
+.mk-extra [type=checkbox]{vertical-align:middle}.mk-extra button{cursor:pointer}
+.mk-extra button:disabled{opacity:.6;cursor:default}.mk-extra [aria-current]{box-shadow:inset 0 -3px var(--color-p1)}
+.mk-extra pre{overflow:auto;white-space:pre}.mk-extra fieldset{margin:0}
+.mk-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr))}
+.mk-grid b,.mk-resize{background:var(--color-bg2);padding:12px}
+.mk-nav{display:flex;flex-wrap:wrap;gap:4px}
+.mk-extra:is([data-kind=Sidebar],[data-kind=NavigationRail]) .mk-nav{flex-direction:column}
+.mk-extra[data-kind=NavigationRail] .mk-nav{width:80px}
+.mk-extra dialog{background:var(--color-bg1);color:inherit;width:min(92vw,520px);max-width:100vw;max-height:80vh;overflow:auto}
+.mk-extra:not([data-kind=ImagePreview]) dialog{margin:auto auto 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.mk-extra [hidden]{display:none!important}
+.mk-extra[data-kind=SwipeAction]{touch-action:pan-y}
+
+/* 无宿主背景的独立模板也能切换主题。 */
+:where(.mk-stack,.mk-split,.mk-kbd){background-color:var(--color-bg1);color:var(--color-t1)}

@@ -1,0 +1,9 @@
+@theme {
+  /* ========== Shadow ========== */
+  --shadow-xs: 0px 4px 8px 4px rgba(173, 174, 175, 0.1);
+  --shadow-1: 0px 4px 16px 0px rgba(0, 0, 0, 0.05); /* 一级阴影 - 低层级组件被操作时的反馈状态（悬浮），如：卡片 hover */
+  --shadow-2: 0px 8px 28px 0px rgba(0, 0, 0, 0.06); /* 二级阴影 - 中层级组件阴影，通常为交互展开型组件，如：Popover */
+  --shadow-3: 0px 12px 40px 0px rgba(0, 0, 0, 0.04); /* 三级阴影 - 高层级组件阴影，如：对话框 */
+  --shadow-fixed-left: 8px 0px 8px -8px rgba(0, 0, 0, 0.05); /* 表格最后一个左固定列，向右侧内容区投影 */
+  --shadow-fixed-right: -8px 0px 8px -8px rgba(0, 0, 0, 0.05); /* 表格第一个右固定列，向左侧内容区投影 */
+}

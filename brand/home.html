@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN" data-theme="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moka · 个人主页首屏预览</title><link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta property="og:image" content="cover-light.png">
+<style>
+*{box-sizing:border-box}html{--bg:#f6f5f1;--fg:#151516;--highlight:#7040B8}html[data-theme=dark]{--bg:#151516;--fg:#f6f5f1;--highlight:#BE9DFF}body{margin:0 5%;background:var(--bg);color:var(--fg);font:16px/1.4 "Helvetica Neue",Arial,sans-serif}header,footer,main,nav{display:flex;align-items:center;justify-content:space-between;gap:24px}header{padding:26px 0;border-bottom:1px solid}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button{border:1px solid;border-radius:40px;background:none;color:inherit;font:inherit;padding:7px 17px;cursor:pointer}main{min-height:74vh;padding:5vw 0}h1{font-size:clamp(48px,8vw,160px);line-height:1;letter-spacing:-.075em;margin:26px 0}p{font-size:clamp(16px,1.5vw,26px)}small,footer{font:13px monospace;letter-spacing:.04em}footer{border-top:1px solid;padding:22px 0}main .hero-type{width:49vw}main img{width:32vw;transition:transform .6s ease}main #bloom:hover{transform:translateY(-6px)}em{color:var(--highlight);font-style:normal}header img{display:block;width:108px}
+@media(max-width:700px){main{flex-direction:column-reverse;align-items:start;justify-content:center;gap:36px}main .hero-type{width:85vw}main img{width:42vw;align-self:end}header img{width:85px}nav{font-size:14px;gap:12px}h1{font-size:13vw}footer{font-size:11px}}@media(prefers-reduced-motion:reduce){main img{transition:none}main #bloom:hover{transform:none}}
+</style><header><a href="index.html"><img id="logo" src="motion-light.svg" alt="Moka"></a><nav><a href="index.html#files">品牌素材 ↗</a><button>夜间</button></nav></header>
+<main><div><small>UI　/　INTERACTION DESIGN</small><h1><img class="hero-type" src="motion-light.svg" alt="Moka"></h1><p>我设计界面，也琢磨指尖下的每一次反馈。</p></div><img src="monogram-white.svg" alt="" id="bloom" style="background:var(--highlight);padding:5vw;aspect-ratio:1;object-fit:contain"></main>
+<footer><span>MOKA DESIGN</span><span>PORTFOLIO　 /　 PREVIEW</span></footer>
+<script>document.querySelector('button').onclick=function(){
+ const night=document.documentElement.dataset.theme!=='dark'
+ document.documentElement.dataset.theme=night?'dark':'light'
+ document.querySelector('#logo').src=night?'motion-dark.svg':'motion-light.svg'
+ document.querySelector('.hero-type').src=night?'motion-dark.svg':'motion-light.svg'
+ document.querySelector('#bloom').src=night?'monogram-ink.svg':'monogram-white.svg'
+ this.textContent=night?'日间':'夜间'
+}</script></html>

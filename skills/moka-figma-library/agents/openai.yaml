@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · Figma 组件与变量库"
+  short_description: "准备 Figma 公共库、变量映射、组件集与实例升级，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-figma-library 准备 Figma 公共库、变量映射、组件集与实例升级。"

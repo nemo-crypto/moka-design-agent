@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moka Wallet · 转账确认交互练习</title>
+<script defer src="../../design-system/select.js"></script>
+<link rel="stylesheet" href="../../design-system/tokens.css">
+<script>
+{
+ const params=new URLSearchParams(location.search);
+ for(const [key,allowed] of Object.entries({style:['violet','grove','ink','wave'],mode:['light','dark']})){
+  if(allowed.includes(params.get(key)))document.documentElement.dataset[key]=params.get(key);
+ }
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center;padding:16px}
+main{width:min(100%,440px);min-width:0}header,dl div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space)}
+header{margin:0 6px 18px;color:var(--accent)}header strong{font:italic 700 28px Georgia,serif;letter-spacing:-1px}
+section{padding:var(--pad);background:var(--surface);border-radius:var(--radius);box-shadow:0 16px 48px #132e2110}
+h1,dt,small,label,footer{color:var(--muted);font-size:14px;font-weight:500}h1{margin:0}
+.amount{font-size:clamp(38px,9vw,54px);letter-spacing:-2px;font-weight:650;line-height:1.3}b{font-size:20px;letter-spacing:0}
+dl{margin:22px 0;font-variant-numeric:tabular-nums}dl div{padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+dd{margin:0}code{display:block;font:15px/1.55 monospace;overflow-wrap:anywhere}
+button,select{font:inherit;width:100%;min-height:48px;border-radius:12px;padding:10px}
+button{background:var(--accent);color:var(--on-accent);cursor:pointer;border:none;font-weight:600}
+.mk-picker{width:100%;margin-top:6px}
+select{margin-top:6px;background:var(--surface);border:1px solid var(--muted);color:var(--ink)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}p{font-size:15px}p[data-error=true]{color:var(--error)}footer{text-align:center;padding:16px 0}
+</style>
+<main>
+<header><strong>Moka.</strong><small>交互练习　01 / 交易确认</small></header>
+<section>
+<h1>确认转账</h1>
+<div class="amount">0.05 <b>ETH</b></div>
+<dl>
+<div><dt>网络</dt><dd>Ethereum</dd></div>
+<div><dt>收款地址</dt><dd><code>0x1234567890abcdef1234567890abcdef12345678</code></dd></div>
+<div><dt>预估网络费</dt><dd>0.0004 ETH</dd></div>
+<div><dt>预计总支出</dt><dd><strong>0.0504 ETH</strong></dd></div>
+</dl>
+<label>模拟场景<select id="scenario"><option value="delay">提交后确认延迟</option><option value="reject">用户拒签</option><option value="ok">正常确认</option></select></label>
+<p id="result" role="status" aria-live="polite">请核对收款地址和转账网络。</p>
+<button type="button" id="action">模拟确认转账</button>
+</section>
+<footer>仅供演示，不连接钱包或转移资金。</footer>
+</main>
+<script>
+const scenario=document.querySelector('#scenario'), result=document.querySelector('#result'), action=document.querySelector('#action');
+let state='ready';
+const views={
+ ready:['请核对收款地址和转账网络。','模拟确认转账'],
+ reject:['签名已取消，交易未发送。','重新模拟签名'],
+ delay:['订单 M-001 已提交，等待确认。','查询原订单'],
+ ok:['订单 M-001 已确认。','重新演示']
+};
+function render(next){
+ state=next;
+ scenario.disabled=['delay','ok'].includes(state);
+ result.dataset.error=String(state==='reject');
+ [result.textContent,action.textContent]=views[state];
+}
+scenario.onchange=()=>render('ready');
+action.onclick=()=>render(state==='delay'?'ok':state==='ok'?'ready':scenario.value);
+</script>
+</html>

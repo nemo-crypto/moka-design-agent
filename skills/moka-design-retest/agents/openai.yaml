@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 修复复验"
+  short_description: "收到修复版本或历史走查报告时比较前后问题，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-design-retest 收到修复版本或历史走查报告时比较前后问题。"

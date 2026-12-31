@@ -1,0 +1,13 @@
+{
+  "project":"合成案例 · 兑换确认",
+  "version":"v2",
+  "owner":"设计演示",
+  "route":"/demo/quote",
+  "rollback":"恢复 v1 组件清单与页面快照",
+  "previous":[{"name":"Quote","version":"1"},{"name":"Submit","version":"1"},{"name":"OldBadge","version":"1"}],
+  "current":[{"name":"Quote","version":"2"},{"name":"Submit","version":"1","deprecated":true,"replacement":"Confirm"},{"name":"Confirm","version":"1"}],
+  "board":{"width":390,"height":844,"tokens":{"text.primary":"#182d27"},"nodes":[
+    {"id":"price","component":"Quote","role":"text","x":24,"y":88,"width":342,"height":40,"color":"#182d27","bindings":{"color":"text.primary"},"copyKey":"quote.price","constraint":"左右 24，金额过长换行"},
+    {"id":"submit","component":"Submit","role":"button","x":24,"y":200,"width":342,"height":48,"constraint":"左右 24，最小高度 48","copyKey":"quote.confirm","event":"点击、回车或空格核对报价","expected":"打开确认层并将焦点移入","failure":"报价失效","recovery":"保留金额，聚焦重新报价按钮"}
+  ]}
+}

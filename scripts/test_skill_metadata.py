@@ -1,0 +1,48 @@
+"""使用与基础检查独立的 YAML 解析，验证技能发现信息。"""
+from pathlib import Path
+import re
+
+import yaml
+
+
+class UniqueLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        mapping = super().construct_mapping(node, deep)
+        if len(mapping) != len(node.value):
+            raise ValueError(f'重复的 YAML 键，行 {node.start_mark.line + 1}')
+        return mapping
+
+
+def read_mapping(text, path):
+    try:
+        data = yaml.load(text, Loader=UniqueLoader)
+    except (yaml.YAMLError, ValueError) as error:
+        raise ValueError(f'{path} 格式异常 {error}') from error
+    assert isinstance(data, dict), path
+    return data
+
+
+root = Path(__file__).resolve().parents[1]
+descriptions = {}
+for source in sorted((root / 'skills').glob('*/SKILL.md')):
+    name = source.parent.name
+    link = root / '.agents/skills' / name
+    assert link.is_symlink() and not link.readlink().is_absolute(), link
+    assert link.resolve(strict=True) == source.parent, link
+    header = re.match(r'^---\n(.*?)\n---\n', source.read_text(), re.S)
+    assert header, source
+    meta = read_mapping(header[1], source)
+    assert meta['name'] == name and re.fullmatch(r'moka-[a-z0-9]+(?:-[a-z0-9]+)*', name), source
+    description = meta['description']
+    assert isinstance(description, str) and description.strip(), source
+    key = ' '.join(description.split()).casefold()
+    assert key not in descriptions, (source, descriptions.get(key))
+    descriptions[key] = name
+    config = source.parent / 'agents/openai.yaml'
+    ui = read_mapping(config.read_text(), config)['interface']
+    for field in ('display_name', 'short_description', 'default_prompt'):
+        assert isinstance(ui[field], str) and ui[field].strip(), (config, field)
+    assert 25 <= len(ui['short_description']) <= 64, config
+    assert re.search(r'\$' + re.escape(name) + r'(?![\w-])', ui['default_prompt']), config
+assert descriptions
+print(f'PASS {len(descriptions)} skill headers, UI metadata, unique descriptions and relative links')

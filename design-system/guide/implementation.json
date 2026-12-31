@@ -1,0 +1,37 @@
+{
+  "width": 390,
+  "height": 844,
+  "tokens": {
+    "text.primary": "#182d27",
+    "type.title": 24
+  },
+  "nodes": [
+    {
+      "id": "title",
+      "role": "text",
+      "x": 24,
+      "y": 48,
+      "width": 342,
+      "height": 32,
+      "alignLeft": "main",
+      "fontSize": 20,
+      "color": "#aaaaaa",
+      "bindings": {
+        "fontSize": "type.title",
+        "color": "text.primary"
+      }
+    },
+    {
+      "id": "amount",
+      "role": "text",
+      "x": 32,
+      "y": 90,
+      "width": 330,
+      "height": 40,
+      "alignLeft": "main",
+      "after": "title",
+      "gap": 16,
+      "contentWidth": 370
+    }
+  ]
+}

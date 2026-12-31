@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 竞品分析"
+  short_description: "在同一任务下比较竞品的入口、操作成本、错误恢复与设计取舍。"
+  default_prompt: "使用 $moka-competitor-analysis 对比两款钱包确认转账前如何展示费用。"

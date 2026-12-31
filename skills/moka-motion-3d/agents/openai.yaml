@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 三维空间"
+  short_description: "设计并复核三维空间的正常、异常与减少动态效果场景。"
+  default_prompt: "使用 $moka-motion-3d 处理三维空间并给出可验证的交付结果。"

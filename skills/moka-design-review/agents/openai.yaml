@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 设计评审"
+  short_description: "对已有产品做综合 UI 与 UX 评审，按任务影响给出可执行的修正意见。"
+  default_prompt: "使用 $moka-design-review 评审钱包确认页并按影响列出前三个改动。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 设计版本管理"
+  short_description: "冻结基准、同步变更、恢复上一版本，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-design-version 冻结基准、同步变更、恢复上一版本。"

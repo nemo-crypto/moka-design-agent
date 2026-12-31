@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 状态反馈"
+  short_description: "设计并复核状态反馈的正常、异常与减少动态效果场景。"
+  default_prompt: "使用 $moka-motion-feedback 处理状态反馈并给出可验证的交付结果。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · Figma 自动出稿"
+  short_description: "从需求生成可编辑的 Figma 设计稿，回读检查图层和截图并交付链接"
+  default_prompt: "使用 $moka-figma-design 在 Figma 新草稿里生成 Moka 明暗双主题公共控件样板，包含输入框、分段选择和按钮。回读验证并返回画板链接。"

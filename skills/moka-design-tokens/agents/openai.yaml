@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 设计变量"
+  short_description: "将视觉规范映射为 Figma Variables、语义 Token 和前端 CSS 变量。"
+  default_prompt: "使用 $moka-design-tokens 把现有钱包主题整理成可复用的 CSS 变量。"

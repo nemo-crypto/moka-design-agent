@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 体验性能"
+  short_description: "验收资源、加载体验、动画流畅性和低性能设备，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-design-performance 验收资源、加载体验、动画流畅性和低性能设备。"

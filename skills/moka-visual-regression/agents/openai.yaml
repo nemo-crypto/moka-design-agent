@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 视觉回归"
+  short_description: "对照基准图和实现截图排查布局、字体、色彩与状态差异。"
+  default_prompt: "使用 $moka-visual-regression 对比两版交易页截图，定位错位并给出复测步骤。"

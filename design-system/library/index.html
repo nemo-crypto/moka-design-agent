@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-trade-color="green-red">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moka · 原始 Token 库</title>
+<script defer src="../select.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="library.css">
+<header><a href="../index.html">← Moka Design</a><div><a download="moka-library.css" href="tokens.css">完整 CSS ↓</a><button id="json">JSON ↓</button></div></header>
+<main>
+<section>
+<div><small>DESIGN LIBRARY　/　01</small><h1>原始 Token 库</h1><p>354 个变量　·　224 个颜色　·　8 个分类</p></div>
+<div class="quote"><small>BTC / USDT　·　模拟行情</small><strong>68,420.50</strong>
+<div class="ticker"><span><i></i>↑ +2.34%</span><span><i></i>↓ −1.08%</span></div></div>
+</section>
+<div class="toolbar">
+<input type="search" placeholder="搜索变量名、色值或引用" aria-label="搜索变量">
+<select id="group" aria-label="分类"><option value="">全部分类</option></select>
+<select id="trade" aria-label="涨跌配色"><option value="green-red">绿涨红跌</option><option value="red-green">红涨绿跌</option><option value="red-blue">红涨蓝跌</option></select>
+<button id="mode">切换深色</button>
+</div>
+<div class="info"><b id="count"></b><label><input type="checkbox"> 仅看有条件覆盖的变量</label><label><input type="checkbox" id="changed"> 仅看明暗值不同的颜色</label></div>
+<p>点击变量名复制 var()，点击浅色或深色色值复制结果。展开声明可查看原始引用和覆盖条件。</p>
+<div id="list"></div>
+<footer>动效单独收录在 <a href="source/animations.css">animations.css</a>。完整 CSS 包含所有模式，JSON 保留声明与选择器。</footer>
+</main>
+<output role="status"></output><dialog><textarea readonly aria-label="手动复制"></textarea><form method="dialog"><button>关闭</button></form></dialog>
+<script src="tokens.js"></script><script src="library.js"></script>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 设计稿转代码"
+  short_description: "将指定 Figma 节点还原为现有项目组件，完成状态接入和对照验收。"
+  default_prompt: "使用 $moka-figma-to-code 把指定 Figma 交易详情实现为项目中的 React 页面。"

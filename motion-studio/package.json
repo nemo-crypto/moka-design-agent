@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@rive-app/canvas": "^2.61.0",
+    "gsap": "^3.15.1",
+    "lottie-web": "^5.13.0",
+    "motion": "^15.1.0"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 动效设计"
+  short_description: "定义转场与微交互的触发条件、时序、打断和减少动态效果方案。"
+  default_prompt: "使用 $moka-motion-design 为交易详情展开设计可打断的过渡效果。"

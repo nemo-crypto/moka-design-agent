@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN" data-style="violet" data-mode="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moka · 设计指南</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="guide.css">
+<script defer src="rules.js"></script>
+<script defer src="collection.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="inspection.js"></script>
+<script defer src="lab.js"></script>
+<script defer src="platform.js"></script>
+<script defer src="quality.js"></script>
+<script defer src="compare.js"></script>
+<script defer src="desk.js"></script>
+<script defer src="handoff.js"></script>
+<script defer src="rehearsal.js"></script>
+<script defer src="market.js"></script>
+<header><div class="wrap bar"><a href="../index.html"><b>✳ Moka</b>　设计指南</a><button id="theme">深色模式</button></div></header>
+<main class="wrap">
+<nav aria-label="工具"><a href="#route">需求推荐</a><a href="#library">案例库</a><a href="#style">行业对照</a><a href="#fold">折叠屏</a><a href="#lint">画板检查</a><a href="#review">设计评审</a><a href="#platform">多端适配</a><a href="#compare">A/B 验收</a><a href="#desk">风格与终端</a><a href="#handoff">交付与变更</a><a href="#sequence">动效编排</a><a href="#simulate">流程与无障碍</a></nav>
+<section id="sequence" hidden>
+<h1>编排一条状态通知</h1>
+<p>拖动时间轴逐帧查看。调整两条轨道的关键帧，观察通知入场、图标出现和状态文字之间的关系。</p>
+<article id="motionScene"><div id="toastLayer"><strong id="markLayer">✓</strong><div><b>报价已刷新</b><div id="subLayer">请重新核对兑换数量</div></div></div></article>
+<label>时间轴　<output id="clock"></output><input id="seek" type="range" min="0" max="1000" value="1000"></label>
+<div class="bar"><button id="playMotion" class="primary">重播</button>
+<label>总时长 <select id="lengthMs"><option>600</option><option selected>1000</option><option>1600</option></select> ms</label>
+<label>缓动 <select id="curve"><option>快速减速</option><option>线性</option><option>平滑起停</option></select></label>
+<label class="opt"><input type="checkbox" id="quiet">减弱动效</label></div>
+<label>入场完成点 <output id="entryLabel"></output><input id="entryEnd" type="range" min="20" max="80" value="45"></label>
+<label>图标起点 <output id="badgeLabel"></output><input id="badgeStart" type="range" min="0" max="80" value="25"></label>
+<button id="saveMotion">下载编排 JSON</button>　<a href="../../motion-studio/index.html">完整动效库 ↗</a>
+</section>
+<section id="simulate" hidden>
+<h1>流程与无障碍复核</h1>
+<p>仅本地演练，不收集身份信息，不连接账户。选择场景后可演练中断与恢复。</p>
+<div id="journeys" class="bar"></div>
+<div id="visionControls" class="bar"><label>颜色预览 <select id="vision"><option>原色</option><option>灰度</option><option>红色辨识弱近似</option><option>绿色辨识弱近似</option></select></label>
+<label>字号 <select id="largeText"><option>100%</option><option>150%</option><option>200%</option></select></label>
+<label class="opt"><input type="checkbox" id="blurPreview">低视力模糊预览</label></div>
+<svg width="0" height="0" aria-hidden="true"><defs>
+<filter id="redWeak" color-interpolation-filters="sRGB"><feColorMatrix values=".45 .55 0 0 0 .35 .65 0 0 0 0 .12 .88 0 0 0 0 0 1 0"/></filter>
+<filter id="greenWeak" color-interpolation-filters="sRGB"><feColorMatrix values=".65 .35 0 0 0 .55 .45 0 0 0 0 .2 .8 0 0 0 0 0 1 0"/></filter>
+</defs></svg>
+<article id="scenario"><small id="phase"></small><h2 id="stepTitle"></h2><p id="stepBody" role="status"></p>
+<div class="bar"><button id="forward" class="primary"></button><button id="interrupt">模拟中断</button></div></article>
+<button id="restart">从头演练</button>
+<p class="hint">滤镜仅粗略示意颜色区分与清晰度变化，不代表真实视觉体验。以下项目需人工验证。</p>
+<div id="accessChecks"></div><output id="accessCount"></output>
+</section>
+<section id="desk" hidden>
+<h1>同一份行情，五种视觉取舍</h1>
+<div id="looks" class="bar"></div><p id="lookHint"></p>
+<div class="bar"><label>布局 <select id="density"><option>主次分栏</option><option>均分</option><option>单列</option></select></label>
+<button id="defaultDesk">恢复布局</button><a href="../trading/index.html">交易组件库 ↗</a></div>
+<p class="hint">仅合成数据。拖动面板标题或用前移、后移排序。窄屏自动单列，切换风格保留当前图表。</p>
+<div id="panels">
+<article><h2>行情图表</h2><div id="plots" class="bar"></div>
+<div id="graph"></div><p id="chartHint"></p><details><summary>数据明细</summary><div id="chartData"></div></details></article>
+<article><h2>持仓概览</h2><span>ETH / USDC · 模拟</span><strong class="figure">2,515.00</strong><p>最近成交价 · USDC</p><hr>
+<span>持仓数量　2 ETH</span><span>开仓均价　2,500 USDC</span><span>浮动盈亏　+30 USDC</span><small>按示例成交价估算，未扣费用</small></article>
+<article><h2>订单进度</h2><span>限价买入 · 部分成交</span><progress value="2" max="5" aria-label="成交比例"></progress><strong>2 / 5 ETH　·　40%</strong><p>剩余 3 ETH 等待撮合</p></article>
+</div>
+<p id="deskStatus" role="status"></p>
+<article id="market"><h2>分时回放 · ETH / USDC</h2><p>合成分钟收盘价与 5 期简单移动平均线（虚线）。每秒推进一根，最多 60 根。</p>
+<div class="bar"><button id="feed">开始回放</button><button id="zoomIn">放大</button><button id="zoomOut">缩小</button><button id="latest">回到最新</button><button id="resetFeed">重置</button></div>
+<canvas id="seriesCanvas" aria-hidden="true"></canvas>
+<label>选择时间点<input type="range" min="0" id="cursor"></label><output id="valueAt"></output></article>
+<h2>审美评审笔记</h2><p>按风格分别记录可观察的问题与修改方向。切换时保留，刷新前请下载。</p>
+<div id="critique" class="grid"></div><button id="saveNotes">下载评审笔记</button>
+</section>
+<section id="handoff" hidden>
+<h1>交付与变更</h1>
+<p>导入含组件清单的单画板 JSON。逐项核对版本、废弃替代和影响范围，生成研发标注与待执行用例。<a href="delivery.json" download>下载输入样例</a></p>
+<div class="bar"><label>交付数据<input id="deliveryFile" type="file" accept=".json"></label><button id="demoDelivery">查看合成案例</button><button id="exportDelivery" class="primary" disabled>下载 HTML 交付单</button></div>
+<p id="deliveryMsg" role="status"></p><div id="deliveryResult"></div>
+</section>
+<section id="route">
+<h1>这次想改什么？</h1>
+<form id="search"><input id="brief" aria-label="设计需求" placeholder="例如，优化多条 Toast 的堆叠动效" required maxlength="400"><button class="primary">查看建议 ↗</button></form>
+<p class="hint">本地规则匹配 · 只输入脱敏后的任务描述</p>
+<div id="samples" class="bar"></div>
+<div id="answer" aria-live="polite"></div>
+</section>
+<section id="library" hidden>
+<h1>设计案例库</h1>
+<p>选择一个场景，查看适用条件、常见误用和复测动作。</p>
+<div class="bar"><label>搜索案例或标签<input type="search" id="findCase"></label>
+<label>范围 <select id="collectionScope"><option>全部案例</option><option>已收藏</option><option>最近打开</option></select></label>
+<button id="forgetRecent">清空最近</button></div>
+<div class="bar"><label>项目名<input id="projectTitle" maxlength="60" placeholder="例如 钱包改版"></label><button id="package">导出收藏清单</button></div>
+<p id="caseInfo" role="status"></p><div id="filters" class="bar"></div>
+<div id="cards" class="grid"></div>
+</section>
+<section id="style" hidden>
+<h1>同一任务，两种设计</h1>
+<p>切换行业，比较相同数据的视觉层级、状态表达和操作路径。以下均为合成示例。</p>
+<div id="sectors" class="bar"></div>
+<div id="comparison" class="pair"></div>
+<p id="rationale"></p><a href="#review" id="rateStyle">带着对照进入审美评审 ↗</a>
+</section>
+<section id="fold" hidden>
+<h1>展开后，任务还在吗？</h1>
+<p>输入数量、打开确认，再切换窗口。画面按比例缩放，数字为试排尺寸，不能代替设备实测。</p>
+<div id="poses" class="bar"></div>
+<div class="bar"><strong id="geometry"></strong><label class="opt"><input type="checkbox" id="fault"> 演示跨缝错误</label></div>
+<div id="stage"><div id="window">
+<div class="pane overview"><small>模拟钱包　/　ETH</small><h2>兑换预览</h2><p>每枚 2,500 USDC</p><label>支付数量 · USDC<input id="draft" inputmode="decimal" value="25"></label></div>
+<div class="pane detail"><small id="step">预计收到</small><strong id="estimate"></strong><p id="notice"></p><button class="primary" id="advance">核对报价</button><button id="again">重置</button></div>
+<div id="gap"></div></div></div>
+<p id="poseNote" role="status"></p>
+<a href="#lint" id="inspectPose">检查当前模拟画板 ↗</a>
+</section>
+<section id="lint" hidden>
+<h1>画板检查</h1>
+<p>导入本地 JSON，检查关键图层的边界、遮挡和触控尺寸。只读取文件，不上传。建议最小触控区 44 × 44 为本样例设置，可按项目调整。</p>
+<div class="bar"><label>节点数据 <input type="file" id="source" accept=".json,application/json"></label><label>触控边长 <input type="number" id="minimum" value="44" min="1" max="200"></label></div>
+<div class="bar"><button id="bad">载入问题样例</button><button id="good">查看修正样例</button><button id="sampleFile">下载当前数据</button></div>
+<details><summary>数据格式与检查边界</summary><p>使用下方样例或仓库 scripts/figma-lint.js 的返回对象。自定义单画板提供 width、height、nodes，各节点含 id、role、x、y、width、height。坐标相对画板左上角，统一使用逻辑单位。role 为 text、button、input、image 或 decoration。可选 hinge 表示实际不可用区域。滚动内容、旋转包围框、装饰出血及文字可读性需人工核实。</p></details>
+<h2 id="findingCount" role="status"></h2><div id="findings"></div>
+</section>
+<section id="platform" hidden>
+<h1>同一任务，不同设备</h1>
+<div class="bar" id="systems"></div>
+<article id="nativeCard"><h2 id="nativeTitle"></h2><p id="nativeText"></p>
+<label for="allocation">模拟委托比例　<output id="percent">50%</output></label>
+<input type="range" id="allocation" min="0" max="100" step="5" value="50">
+<div class="bar"><button id="subtract">减少 5%</button><button id="add">增加 5%</button><button id="restore">恢复 50%</button></div>
+<p id="signal" role="status"></p></article>
+<p class="hint">可拖动滑杆、点按按钮或使用方向键、Home 和 End。Esc 取消当前拖动。这里仅演示触觉时机，不调用系统振动。</p>
+<h2>工作区重排</h2><div id="windows" class="bar"></div>
+<p id="windowHint"></p>
+<div id="wideBox"><iframe src="workspace.html" title="合成行情窗口"></iframe></div>
+<label class="opt"><input type="checkbox" id="actualSize">原始尺寸查看，可在窗口内滚动</label>
+</section>
+<section id="compare" hidden>
+<h1>修改前后验收</h1>
+<p>导入同一场景、视口、主题与语言下的材料。每类可单独使用，只上传 B 也能生成单版报告。数据仅在浏览器本地处理。</p>
+<p>还原度检查请在 A 放设计稿，B 放实现数据。单画板需同尺寸、同节点 ID。<a href="baseline.json" download>下载基准</a> · <a href="implementation.json" download>下载偏差样例</a></p>
+<div class="pair" id="inputs"></div>
+<label>触控参考边长（画板逻辑单位）<select id="targetSize"><option value="44">44 · iOS pt</option><option value="48">48 · Android dp</option></select></label>
+<label>验收范围与环境<input id="context" placeholder="例如 兑换确认 · H5 390 × 844 · 深色 · 中文"></label>
+<h2>B 版专项复核</h2><p>未填证据按未测记录。更换 B 版材料、验收范围或触控参考将清空专项结论，请最后填写。</p>
+<div id="special"></div>
+<div class="bar"><button id="run" class="primary">生成验收报告</button><button id="example">试用合成案例</button><button id="clearInputs">清空</button></div>
+<p class="hint">截图支持 PNG、JPEG，每张最多 12 MB、1200 万像素。评审使用本指南导出的 JSON，画板使用「画板检查」格式。报告含截图和评审记录，请先脱敏。</p>
+<p id="compareStatus" role="status"></p><div id="result"></div>
+<button id="saveReport" class="primary" disabled>下载离线 HTML 报告</button>
+<button id="snapshot" disabled>下载 B 版质量记录</button>
+<article id="history"><h2>版本质量趋势</h2><p>选择同一验收范围的多份质量记录，按生成时间排序。仅在检查口径一致时显示相邻分差。</p>
+<label>导入质量记录<input id="records" type="file" accept=".json" multiple></label>
+<div id="trend" role="status"></div></article>
+</section>
+<section id="review" hidden>
+<h1>设计评审</h1>
+<p>每项等权。满足得 2 分，部分满足得 1 分，未满足得 0 分。不适用项写明理由后排除。未评、缺证据或有阻断时暂停计分。</p>
+<label>评审对象与版本<input id="subject" placeholder="例如，移动端兑换确认页 v2" maxlength="140"></label>
+<label class="opt"><input type="checkbox" id="aesthetic"> 加评视觉与品牌（第七项）</label>
+<p class="hint">用同一内容和窗口对照两版。写出第一眼看到的对象、分组和对齐问题、拟移除的装饰与可验证的改善。只比较同维度的评分。</p>
+<div id="fields"></div>
+<div class="summary bar"><div><strong id="score" role="status"></strong><br><small>人工自评 · 不替代发布验收</small></div><button id="download" class="primary">导出 JSON</button></div>
+<p class="hint">记录仅在本页保留，刷新前请导出。请勿填写真实账户、令牌或私密链接。</p>
+</section>
+</main>
+</html>

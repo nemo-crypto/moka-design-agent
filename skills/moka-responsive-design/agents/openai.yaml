@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 响应式布局"
+  short_description: "处理跨宽度布局重排、断点选择、表格溢出和内容保留策略。"
+  default_prompt: "使用 $moka-responsive-design 把桌面交易记录适配到窄屏，保留金额与状态。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 国际化与极端内容"
+  short_description: "出稿前检查语言切换、长文案、双向排版、区域格式及异常内容恢复"
+  default_prompt: "使用 $moka-localization-design 检查页面语言切换、长译文换行、RTL 和大字适配，给出组件重排规则与可复测场景。"

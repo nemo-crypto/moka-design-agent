@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 组件设计"
+  short_description: "定义可复用组件的结构、变体、交互状态与设计代码接口。"
+  default_prompt: "使用 $moka-component-design 设计包含校验、最大值和手续费提示的金额输入组件。"

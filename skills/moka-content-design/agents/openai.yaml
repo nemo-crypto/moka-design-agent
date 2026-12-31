@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 产品文案"
+  short_description: "设计按钮、空状态、校验、错误和多语言反馈，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-content-design 设计按钮、空状态、校验、错误和多语言反馈。"

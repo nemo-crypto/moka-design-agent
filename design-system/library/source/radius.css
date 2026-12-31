@@ -1,0 +1,13 @@
+@theme {
+  /* ========== Figma Radius (R0-R8) ========== */
+  --radius-r0: 0px;
+  --radius-r1-2: 2px;
+  --radius-r2-4: 4px;
+  --radius-r2a-6: 6px;
+  --radius-r3-8: 8px;
+  --radius-r4-12: 12px;
+  --radius-r5-16: 16px;
+  --radius-r6-20: 20px;
+  --radius-r7-24: 24px;
+  --radius-r8-full: 9999px;
+}

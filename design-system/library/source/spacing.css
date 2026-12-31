@@ -1,0 +1,21 @@
+@theme {
+  /* ========== Figma Spacing (S0-S13) ========== */
+  --spacing-s0: 0px;
+  --spacing-s1-2: 2px;
+  --spacing-s2-4: 4px;
+  --spacing-s3-8: 8px;
+  --spacing-s4-12: 12px;
+  --spacing-s5-16: 16px;
+  --spacing-s6-20: 20px;
+  --spacing-s7-24: 24px;
+  --spacing-s8-32: 32px;
+  --spacing-s9-40: 40px;
+  --spacing-s10-48: 48px;
+  --spacing-s11-64: 64px;
+  --spacing-s12-80: 80px;
+  --spacing-s13-120: 120px;
+
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --opacity-disabled: 0.4;
+}

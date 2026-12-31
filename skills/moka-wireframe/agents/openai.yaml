@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 低保真原型"
+  short_description: "在确定视觉风格前设计页面骨架、信息优先级及关键操作位置。"
+  default_prompt: "使用 $moka-wireframe 设计移动端转账确认页灰阶线框。"

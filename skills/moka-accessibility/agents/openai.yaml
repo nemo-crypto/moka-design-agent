@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 无障碍验收"
+  short_description: "审查界面的键盘路径、焦点、可访问名称、读屏反馈及对比度。"
+  default_prompt: "使用 $moka-accessibility 审查转账确认弹窗的键盘操作和读屏反馈。"

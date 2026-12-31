@@ -1,0 +1,1039 @@
+/* Storybook runtime font weights */
+
+:root { --font-weight-normal:400; --font-weight-medium:500; --font-weight-semibold:600; --font-weight-bold:700; }
+
+/* colors.css */
+:root {
+  /* ========== RGB Channels for Transparency Derivation ========== */
+  --rgb-t: 8 8 8;
+  --color-white: #ffffff;
+  --color-black: #080808;
+
+  /* ========== Primitive Colors ========== */
+  --color-p1: #e9ce8c;
+  --color-p1-dark: #cf9d1e;
+  --color-p2: #38c470;
+  --color-p3: #fb5d5d;
+  --color-p4: #6a7eff;
+  --color-p5: #ec8e37;
+  --color-p6: #0575ff;
+  --color-p1-05: #e9ce8c0d;
+  --color-p1-10: #e9ce8c1a;
+  --color-p1-20: #e9ce8c33;
+  --color-p1-30: #e9ce8c4d;
+  --color-warning-300: #edd8a3;
+
+  /* ========== Background Colors ========== */
+  --color-bg: #ffffff;
+  --color-bg1: #ffffff;
+  --color-bg2: #f5f5f5;
+  --color-bg3: #c8c8c8;
+  --color-bg4: #999999;
+  --color-bg1-1: #151515;
+  --color-bg5: #fbf5e8;
+  --color-bg6: #d7f3e2;
+  --color-bg7: #fedfdf;
+  --color-bg8: #caa3f33d;
+  --color-bg9: #8888880d;
+  --color-bg10: #0000001a;
+  --color-bg11: #ffffff1a;
+  --color-bg05: #0000000d;
+  --color-bg07: #00000012;
+  --color-bgr6: #ffffff1a;
+  --color-be: #00000014;
+  --color-highlight: #ffffffcc;
+
+  --color-tag-neutral: #99999933;
+  --color-tag-brand: #cf9d1e33;
+  --color-tag-success: #38c47033;
+  --color-tag-danger: #fb5d5d33;
+
+  /* ========== Text & Icon Colors ========== */
+  --color-t1: #080808;
+  --color-t2: #666666;
+  --color-t3: #999999;
+  --color-t4: #c8c8c8;
+  --color-t1-1: #ffffff;
+  --color-tr1: #ffffff;
+  --color-t1-dis: #0000004d;
+  --color-t1-bt: #080808;
+  --color-t2-bt: #080808;
+  --color-t2-dis: #0000004d;
+  --color-t5: #e9ce8c;
+  --color-t5-1: #cf9d1e;
+  --color-t6: #38c470;
+  --color-t7: #fb5d5d;
+  /* 不需要反色文字 icon */
+  --color-t8: #ffffff;
+  /* 用在彩色按钮中的文字不可点击 */
+  --color-t8-dis: #ffffff80;
+
+  /* Legacy reversed text aliases */
+  --color-tr2: #ffffffbf;
+  --color-tr3: #ffffff8c;
+  --color-tr4: #ffffff59;
+  --color-tr5: #ffffff40;
+
+  /* ========== Action Colors ========== */
+  --color-bt1: #e9ce8c;
+  --color-bt1-hov: #d2b97e;
+  --color-bt1-dis: #e9ce8c80;
+  --color-bt2: #ededed;
+  --color-bt2-hov: #d5d5d5;
+  --color-bt2-dis: #ededed80;
+  --color-bt3: #38c470;
+  --color-bt3-hov: #32b065;
+  --color-bt3-dis: #38c47080;
+  --color-bt4: #fb5d5d;
+  --color-bt4-hov: #e25454;
+  --color-bt4-dis: #fb5d5d80;
+  --color-bt5: #080808;
+  --color-bt6: #ffffff;
+
+  /* Crypfine extensions */
+  --color-bt7: #ffffff;
+  --color-bt-blue-hov-overlay: #0000001a;
+
+  /* ========== Overlay Colors ========== */
+  --color-m1: #ffffff;
+  --color-m2: #ffffff;
+  --color-m3: #08080880;
+  --color-m4: #393939; /* 用于 Toast 提示 */
+
+  /* ========== Border Colors ========== */
+  --color-l1: #ededed;
+  --color-l2: #080808;
+  --color-l3: #cf9d1e;
+  --color-l4: #fb5d5d;
+  --color-l5: #ededed;
+  --color-l6: #00000026;
+
+  /* Legacy reversed border aliases */
+  --color-lr1: #ffffff26;
+  --color-lr2: #ffffff;
+  --color-lr3: #ffffff1a;
+
+  /* ========== Skeleton Colors ========== */
+  --color-sk-base: #00000014;
+  --color-sk-highlight: #ffffffcc;
+  --color-sk1: var(--color-sk-base);
+  --color-sk2: var(--color-sk-highlight);
+
+  /* ========== Effect Colors ========== */
+  --color-effect-shadow-xs: #0000000f;
+  --color-effect-shadow-sm: #00000014;
+  --color-effect-shadow-md-1: #0000001a;
+  --color-effect-shadow-md-2: #0000000f;
+  --color-effect-shadow-lg-1: #00000024;
+  --color-effect-shadow-lg-2: #00000014;
+  --color-effect-focus-brand: #e9ce8c52;
+}
+
+[data-theme='dark'] {
+  --rgb-t: 255 255 255;
+
+  /* Background Colors */
+  --color-bg: #080808;
+  --color-bg1: #151515;
+  --color-bg2: #2a2a2b;
+  --color-bg3: #393939;
+  --color-bg4: #4e4e4e;
+  --color-bg1-1: #ffffff;
+  --color-bg5: #2f291c;
+  --color-bg6: #227643;
+  --color-bg7: #973838;
+  --color-bg10: #ffffff1a;
+  --color-bg11: #0000001a;
+  --color-bg05: #ffffff1f;
+  --color-bg07: #ffffff26;
+  --color-bgr6: #0000000f;
+  --color-be: #ffffff26;
+  --color-highlight: #ffffff26;
+
+  /* Text & Icon Colors */
+  --color-t1: #f5f5f5;
+  --color-t2: #999999;
+  --color-t3: #666666;
+  --color-t4: #4e4e4e;
+  --color-t1-1: #080808;
+  --color-tr1: #080808;
+  --color-t1-dis: #0000004d;
+  --color-t1-bt: #080808;
+  --color-t2-bt: #ffffff;
+  --color-t2-dis: #ffffff4d;
+  --color-t5-1: #e9ce8c;
+  /* 不需要反色文字 icon */
+  --color-t8: #ffffff;
+  /* 用在彩色按钮中的文字不可点击 */
+  --color-t8-dis: #ffffff80;
+  --color-tr2: #000000bf;
+  --color-tr3: #0000008c;
+  --color-tr4: #0000004d;
+  --color-tr5: #00000033;
+
+  /* Action Colors */
+  --color-bt2: #2a2a2b;
+  --color-bt2-hov: #3f3f40;
+  --color-bt2-dis: #2a2a2b80;
+  --color-bt3-hov: #4cca7e;
+  --color-bt3-dis: #38c47080;
+  --color-bt4-hov: #fb6d6d;
+  --color-bt4-dis: #fb5d5d80;
+  --color-bt5: #ffffff;
+  --color-bt6: #393939;
+  --color-bt7: #313234;
+
+  /* Overlay Colors */
+  --color-m1: #1d1d1d;
+  --color-m2: #393939;
+  --color-m3: #08080880;
+  --color-m4: #2a2a2b; /* 用于 Toast 提示 */
+
+  /* Border Colors */
+  --color-l1: #2a2a2b;
+  --color-l2: #ffffff;
+  --color-l3: #e9ce8c;
+  --color-l5: #393939;
+  --color-l6: #ffffff4d;
+  --color-lr1: #00000012;
+  --color-lr2: #000000;
+  --color-lr3: #00000012;
+
+  /* Skeleton Colors */
+  --color-sk-base: #ffffff26;
+  --color-sk-highlight: #ffffff26;
+  --color-sk1: var(--color-sk-base);
+  --color-sk2: var(--color-sk-highlight);
+
+  /* Effect Colors */
+  --color-effect-shadow-xs: #ffffff66;
+  --color-effect-shadow-sm: #ffffff80;
+  --color-effect-shadow-md-1: #ffffff99;
+  --color-effect-shadow-md-2: #ffffffb2;
+  --color-effect-shadow-lg-1: #ffffffcc;
+  --color-effect-shadow-lg-2: #ffffffe5;
+  --color-effect-focus-brand: #e9ce8c7a;
+}
+
+/* ========== Figma Variable Compatibility Aliases ========== */
+:root {
+  --cf-color-white: var(--color-white);
+  --cf-color-black: var(--color-black);
+  --cf-color-black-alpha-08: #00000014;
+  --cf-color-black-alpha-30: #0000004d;
+  --cf-color-black-alpha-50: #08080880;
+  --cf-color-black-alpha-60: #00000099;
+  --cf-color-white-alpha-15: #ffffff26;
+  --cf-color-white-alpha-30: #ffffff4d;
+  --cf-color-white-alpha-80: #ffffffcc;
+  --cf-color-yellow-500: var(--color-p1);
+  --cf-color-yellow-600: var(--color-p1-dark);
+  --cf-color-yellow-alpha-5: var(--color-p1-05);
+  --cf-color-yellow-alpha-10: var(--color-p1-10);
+  --cf-color-yellow-alpha-20: var(--color-p1-20);
+  --cf-color-yellow-alpha-30: var(--color-p1-30);
+  --cf-color-gray-50: #f5f5f5;
+  --cf-color-gray-100: #f5f5f5;
+  --cf-color-gray-150: #ededed;
+  --cf-color-gray-200: #c8c8c8;
+  --cf-color-gray-300: #999999;
+  --cf-color-gray-400: #666666;
+  --cf-color-gray-500: #4e4e4e;
+  --cf-color-gray-600: #393939;
+  --cf-color-gray-650: #393939;
+  --cf-color-gray-700: #2a2a2b;
+  --cf-color-gray-750: #2a2a2b;
+  --cf-color-gray-800: #1d1d1d;
+  --cf-color-gray-850: #1d1d1d;
+  --cf-color-gray-900: #151515;
+  --cf-color-gray-950: #151515;
+  --cf-color-success-500: var(--color-p2);
+  --cf-color-error-500: var(--color-p3);
+  --cf-color-info-500: var(--color-p4);
+  --cf-color-purple-500: var(--color-p4);
+
+  /* Text & Icon */
+  --cf-color-text-icon-primary: var(--color-t1);
+  --cf-color-text-icon-sencondary: var(--color-t2);
+  --cf-color-text-icon-secondary: var(--color-t2);
+  --cf-color-text-icon-tertiary: var(--color-t3);
+  --cf-color-text-icon-disable: var(--color-t4);
+  --cf-color-text-icon-primary-inverse: var(--color-t1-1);
+  --cf-color-text-icon-primary-dis: var(--color-t1-dis);
+  --cf-color-text-icon-primary-bt: var(--color-t1-bt);
+  --cf-color-text-icon-secondary-bt: var(--color-t2-bt);
+  --cf-color-text-icon-secondary-dis: var(--color-t2-dis);
+  --cf-color-text-icon-brand: var(--color-t5);
+  --cf-color-text-icon-brand-hover: var(--color-t5-1);
+  --cf-color-text-icon-success: var(--color-t6);
+  --cf-color-text-icon-danger: var(--color-t7);
+  --cf-color-text-icon-info: var(--color-t8);
+
+  /* Background */
+  --cf-color-bg-bg1: var(--color-bg1);
+  --cf-color-bg-bg2: var(--color-bg2);
+  --cf-color-bg-bg3: var(--color-bg3);
+  --cf-color-bg-bg4: var(--color-bg4);
+  --cf-color-bg-bg1-inverse: var(--color-bg1-1);
+  --cf-color-bg-Color: var(--color-bg5);
+  --cf-color-bg-succcess-subtle: var(--color-bg6);
+  --cf-color-bg-success-subtle: var(--color-bg6);
+  --cf-color-bg-danger-subtle: var(--color-bg7);
+  --cf-color-bg-info-try1: var(--color-bg8);
+
+  /* Action */
+  --cf-color-action-primary-brand: var(--color-bt1);
+  --cf-color-action-primary-brand-hover: var(--color-bt1-hov);
+  --cf-color-action-primary-success: var(--color-bt3);
+  --cf-color-action-primary-success-hover: var(--color-bt3-hov);
+  --cf-color-action-primary-success-disabled: var(--color-bt3-dis);
+  --cf-color-action-primary-danger: var(--color-bt4);
+  --cf-color-action-primary-danger-hover: var(--color-bt4-hov);
+  --cf-color-action-primary-danger-disabled: var(--color-bt4-dis);
+  --cf-color-action-primary-inverse: var(--color-bt5);
+  --cf-color-action-primary-brand-disabled: var(--color-bt1-dis);
+  --cf-color-action-secondary-default: var(--color-bt2);
+  --cf-color-action-secondary-hover: var(--color-bt2-hov);
+  --cf-color-action-secondary-disabled: var(--color-bt2-dis);
+  --cf-color-action-primary-brand1: var(--color-p4);
+  --cf-color-action-ghost-bg: var(--color-be);
+
+  /* Border */
+  --cf-color-border-default: var(--color-l1);
+  --cf-color-border-black-white: var(--color-l2);
+  --cf-color-border-warning: var(--color-l3);
+  --cf-color-border-error: var(--color-l4);
+  --cf-color-border-subtle: var(--color-l5);
+  --cf-color-border-alpha: var(--color-l6);
+
+  /* Overlay */
+  --cf-color-overlay-tooltip: var(--color-m1);
+  --cf-color-overlay-modal: var(--color-m2);
+  --cf-color-overlay-scrim: var(--color-m3);
+  --cf-color-overlay-tooltip-border: var(--color-l1);
+
+  /* Skeleton */
+  --cf-color-skeleton-base: var(--color-sk1);
+  --cf-color-skeleton-highlight: var(--color-sk2);
+
+  /* Effect */
+  --cf-color-effect-shadow-xs: var(--color-effect-shadow-xs);
+  --cf-color-effect-shadow-sm: var(--color-effect-shadow-sm);
+  --cf-color-effect-shadow-md-1: var(--color-effect-shadow-md-1);
+  --cf-color-effect-shadow-md-2: var(--color-effect-shadow-md-2);
+  --cf-color-effect-shadow-lg-1: var(--color-effect-shadow-lg-1);
+  --cf-color-effect-shadow-lg-2: var(--color-effect-shadow-lg-2);
+  --cf-color-effect-focus-brand: var(--color-effect-focus-brand);
+
+  /* Existing Crypfine semantic aliases */
+  --cf-color-bg-page: var(--color-bg1);
+  --cf-color-bg-surface: var(--color-bg2);
+  --cf-color-bg-elevated: var(--color-m1);
+  --cf-color-bg-subtle: var(--color-bg3);
+  --cf-color-bg-inverse: var(--color-bg1-1);
+  --cf-color-bg-pure: var(--color-bg1);
+  --cf-color-text-primary: var(--color-t1);
+  --cf-color-text-secondary: var(--color-t2);
+  --cf-color-text-tertiary: var(--color-t3);
+  --cf-color-text-inverse: var(--color-tr1);
+  --cf-color-text-brand: var(--color-p1);
+  --cf-color-text-brand-600: var(--color-p1-dark);
+  --cf-color-text-disabled: var(--color-t4);
+  --cf-color-text-t6-bt1: var(--color-black);
+  --cf-color-text-t7: var(--color-tr1);
+  --cf-color-text-green: var(--color-p2);
+  --cf-color-text-red: var(--color-p3);
+  --cf-color-border-yellow: var(--color-l3);
+  --cf-color-status-success: var(--color-p2);
+  --cf-color-status-error: var(--color-p3);
+  --cf-color-status-warning: var(--color-p1);
+  --cf-color-status-info: var(--color-p4);
+  --cf-color-market-up: var(--color-p2);
+  --cf-color-market-down: var(--color-p3);
+  --cf-color-action-primary-bg: var(--color-bt1);
+  --cf-color-action-primary-bg-hover: var(--color-bt1-hov);
+  --cf-color-action-primary-text: var(--color-black);
+  --cf-color-action-primary-disabled: var(--color-bt1-dis);
+  --cf-color-action-primary-disabled-text: var(--color-t1-dis);
+  --cf-color-action-primary-green: var(--color-bt3);
+  --cf-color-action-primary-red: var(--color-bt4);
+  --cf-color-action-primary-capsule-selected: var(--color-bt7);
+  --cf-color-action-secondary-bg: var(--color-bt2);
+  --cf-color-action-secondary-text: var(--color-t1);
+}
+
+/* trade.css */
+[data-trade-color="green-red"] { --color-trade-up: var(--color-p2); --color-trade-chart-up-active: #75dc96; --color-trade-up-hov: var(--color-bt3-hov); --color-trade-up-dis: var(--color-bt3-dis); --color-trade-down: var(--color-p3); --color-trade-down-hov: var(--color-bt4-hov); --color-trade-down-dis: var(--color-bt4-dis); }
+[data-trade-color="green-red"], [data-trade-color="red-green"] { --color-trade-down-hov-overlay: transparent; --opacity-trade-down-dis: 1; }
+[data-trade-color="red-green"], [data-trade-color="red-blue"] { --color-trade-up: var(--color-p3); --color-trade-chart-up-active: #f99993; --color-trade-up-hov: var(--color-bt4-hov); --color-trade-up-dis: var(--color-bt4-dis); }
+[data-trade-color="red-green"] { --color-trade-down: var(--color-p2); --color-trade-down-hov: var(--color-bt3-hov); --color-trade-down-dis: var(--color-bt3-dis); }
+[data-trade-color="red-blue"] { --color-trade-down: var(--color-p6); --color-trade-down-hov: var(--color-p6); --color-trade-down-dis: var(--color-p6); --color-trade-down-hov-overlay: var(--color-bt-blue-hov-overlay); --opacity-trade-down-dis: .5; }
+
+/* typography.css */
+:root {
+  /* ========== Typography ========== */
+
+  /* Heading - 大标题（页面主标题、区块大标题） */
+  --font-size-heading-56: 56px; /* 最大标题 */
+  --line-height-heading-56: 67.2px;
+
+  --font-size-heading-48: 48px;
+  --line-height-heading-48: 57.6px;
+
+  --font-size-heading-40: 40px;
+  --line-height-heading-40: 48px;
+
+  --font-size-heading-32: 32px;
+  --line-height-heading-32: 38.4px;
+
+  /* Title - 小标题（卡片标题、列表标题） */
+  --font-size-title-24: 24px; /* 最大小标题 */
+  --line-height-title-24: 33.6px;
+
+  --font-size-title-20: 20px;
+  --line-height-title-20: 28px;
+
+  --font-size-title-18: 18px;
+  --line-height-title-18: 22px;
+
+  --font-size-title-16: 16px;
+  --line-height-title-16: 22.4px;
+
+  --font-size-title-14: 14px;
+  --line-height-title-14: 19.6px;
+
+  /* Body - 正文（段落正文、表单输入） */
+  --font-size-body-16: 16px; /* 大正文 */
+  --line-height-body-16: 22.4px;
+
+  --font-size-body-14: 14px; /* 常规正文 */
+  --line-height-body-14: 20px;
+
+  /* Medium - 中等字重文本 */
+  --font-size-title-32: 32px;
+  --line-height-title-32: 44.8px;
+
+  --font-size-medium-24: 24px;
+  --line-height-medium-24: 33.6px;
+
+  --font-size-medium-20: 20px;
+  --line-height-medium-20: 28px;
+
+  --font-size-medium-18: 18px;
+  --line-height-medium-18: 25.2px;
+
+  --font-size-medium-16: 16px;
+  --line-height-medium-16: 22.4px;
+
+  --font-size-medium-14: 14px;
+  --line-height-medium-14: 19.6px;
+
+  --font-size-medium-12: 12px;
+  --line-height-medium-12: 16px;
+
+  /* Caption - 说明文字（辅助说明、标签文字） */
+  --font-size-caption-12: 12px; /* 大说明 */
+  --line-height-caption-12: 16px;
+
+  --font-size-caption-11: 11px; /* 小说明 */
+  --line-height-caption-11: 15.4px;
+}
+
+/* ========== Typography Utility Classes ========== */
+/* Heading Classes - 大标题 */
+.text-h56 {
+  font-size: var(--font-size-heading-56);
+  line-height: var(--line-height-heading-56);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-h48 {
+  font-size: var(--font-size-heading-48);
+  line-height: var(--line-height-heading-48);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-h40 {
+  font-size: var(--font-size-heading-40);
+  line-height: var(--line-height-heading-40);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-h32 {
+  font-size: var(--font-size-heading-32);
+  line-height: var(--line-height-heading-32);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Title Classes - 小标题 */
+.text-t32 {
+  font-size: var(--font-size-title-32);
+  line-height: var(--line-height-title-32);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-t24 {
+  font-size: var(--font-size-title-24);
+  line-height: var(--line-height-title-24);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-t20 {
+  font-size: var(--font-size-title-20);
+  line-height: var(--line-height-title-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-t18 {
+  font-size: var(--font-size-title-18);
+  line-height: var(--line-height-title-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-t16 {
+  font-size: var(--font-size-title-16);
+  line-height: var(--line-height-title-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-t14 {
+  font-size: var(--font-size-title-14);
+  line-height: var(--line-height-title-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-t12 {
+  font-size: var(--font-size-caption-12);
+  line-height: var(--line-height-caption-12);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Body Classes - 正文 */
+.text-b16 {
+  font-size: var(--font-size-body-16);
+  line-height: var(--line-height-body-16);
+  font-weight: var(--font-weight-normal);
+}
+
+.text-b14 {
+  font-size: var(--font-size-body-14);
+  line-height: var(--line-height-body-14);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Caption Classes - 说明文字 */
+.text-c12 {
+  font-size: var(--font-size-caption-12);
+  line-height: var(--line-height-caption-12);
+  font-weight: var(--font-weight-normal);
+}
+
+.text-c11 {
+  font-size: var(--font-size-caption-11);
+  line-height: var(--line-height-caption-11);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Medium Classes - 中等字重 */
+.text-m24 {
+  font-size: var(--font-size-medium-24);
+  line-height: var(--line-height-medium-24);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-m20 {
+  font-size: var(--font-size-medium-20);
+  line-height: var(--line-height-medium-20);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-m18 {
+  font-size: var(--font-size-medium-18);
+  line-height: var(--line-height-medium-18);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-m16 {
+  font-size: var(--font-size-medium-16);
+  line-height: var(--line-height-medium-16);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-m14 {
+  font-size: var(--font-size-medium-14);
+  line-height: var(--line-height-medium-14);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-m12 {
+  font-size: var(--font-size-medium-12);
+  line-height: var(--line-height-medium-12);
+  font-weight: var(--font-weight-medium);
+}
+
+/* typography-responsive.css */
+:root {
+  /* ========== Responsive Typography (HM/TM/MM/BM/CM) ========== */
+
+  /* Headline (HM) - Bold */
+  --font-size-hm-56: 56px;
+  --line-height-hm-56: 72px;
+
+  --font-size-hm-48: 48px;
+  --line-height-hm-48: 60px;
+
+  --font-size-hm-40: 40px;
+  --line-height-hm-40: 60px;
+
+  --font-size-hm-32: 32px;
+  --line-height-hm-32: 40px;
+
+  /* Title (TM) - SemiBold */
+  --font-size-tm-28: 28px;
+  --line-height-tm-28: 36px;
+
+  --font-size-tm-24: 24px;
+  --line-height-tm-24: 32px;
+
+  --font-size-tm-20: 20px;
+  --line-height-tm-20: 28px;
+
+  --font-size-tm-18: 18px;
+  --line-height-tm-18: 24px;
+
+  --font-size-tm-16: 16px;
+  --line-height-tm-16: 20px;
+
+  /* Medium (MM) - Medium */
+  --font-size-mm-24: 24px;
+  --line-height-mm-24: 32px;
+
+  --font-size-mm-20: 20px;
+  --line-height-mm-20: 28px;
+
+  --font-size-mm-18: 18px;
+  --line-height-mm-18: 24px;
+
+  --font-size-mm-16: 16px;
+  --line-height-mm-16: 20px;
+
+  --font-size-mm-14: 14px;
+  --line-height-mm-14: 20px;
+
+  --font-size-mm-12: 12px;
+  --line-height-mm-12: 16px;
+
+  --font-size-mm-10: 10px;
+  --line-height-mm-10: 14px;
+
+  /* Body (BM) - Regular */
+  --font-size-bm-18: 18px;
+  --line-height-bm-18: 24px;
+
+  --font-size-bm-16: 16px;
+  --line-height-bm-16: 20px;
+
+  --font-size-bm-14: 14px;
+  --line-height-bm-14: 20px;
+
+  /* Caption (CM) - Regular */
+  --font-size-cm-12: 12px;
+  --line-height-cm-12: 16px;
+
+  --font-size-cm-10: 10px;
+  --line-height-cm-10: 14px;
+
+  /* Legacy compatibility tokens still used by existing pages */
+  --font-size-tm-14: 14px;
+  --line-height-tm-14: 19.6px;
+
+  --font-size-cm-11: 11px;
+  --line-height-cm-11: 15.4px;
+}
+
+/* ========== H5 Responsive ========== */
+@media (max-width: 768px) {
+  :root {
+    --font-size-hm-56: 32px;
+    --line-height-hm-56: 40px;
+
+    --font-size-hm-48: 28px;
+    --line-height-hm-48: 36px;
+
+    --font-size-hm-40: 24px;
+    --line-height-hm-40: 32px;
+
+    --font-size-hm-32: 20px;
+    --line-height-hm-32: 28px;
+
+    --font-size-tm-28: 18px;
+    --line-height-tm-28: 24px;
+
+    --font-size-tm-24: 18px;
+    --line-height-tm-24: 24px;
+
+    --font-size-tm-20: 16px;
+    --line-height-tm-20: 20px;
+
+    --font-size-tm-18: 16px;
+    --line-height-tm-18: 20px;
+
+    --font-size-tm-16: 16px;
+    --line-height-tm-16: 20px;
+
+    --font-size-mm-24: 20px;
+    --line-height-mm-24: 28px;
+
+    --font-size-mm-20: 16px;
+    --line-height-mm-20: 20px;
+
+    --font-size-mm-18: 16px;
+    --line-height-mm-18: 20px;
+
+    --font-size-mm-16: 14px;
+    --line-height-mm-16: 20px;
+
+    --font-size-mm-14: 14px;
+    --line-height-mm-14: 20px;
+
+    --font-size-mm-12: 12px;
+    --line-height-mm-12: 16px;
+
+    --font-size-mm-10: 10px;
+    --line-height-mm-10: 14px;
+
+    --font-size-bm-18: 16px;
+    --line-height-bm-18: 24px;
+
+    --font-size-bm-16: 14px;
+    --line-height-bm-16: 20px;
+
+    --font-size-bm-14: 14px;
+    --line-height-bm-14: 20px;
+
+    --font-size-cm-12: 12px;
+    --line-height-cm-12: 16px;
+
+    --font-size-cm-10: 10px;
+    --line-height-cm-10: 14px;
+
+    --font-size-tm-14: 14px;
+    --line-height-tm-14: 19.6px;
+
+    --font-size-cm-11: 11px;
+    --line-height-cm-11: 15.4px;
+  }
+}
+
+/* ========== Responsive Typography Utility Classes ========== */
+/* Headline (HM) */
+.text-hm56 {
+  font-size: var(--font-size-hm-56);
+  line-height: var(--line-height-hm-56);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-hm48 {
+  font-size: var(--font-size-hm-48);
+  line-height: var(--line-height-hm-48);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-hm40 {
+  font-size: var(--font-size-hm-40);
+  font-style: normal;
+  line-height: var(--line-height-hm-40);
+  font-weight: var(--font-weight-bold);
+}
+
+.text-hm32 {
+  font-size: var(--font-size-hm-32);
+  line-height: var(--line-height-hm-32);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Title (TM) */
+.text-tm28 {
+  font-size: var(--font-size-tm-28);
+  line-height: var(--line-height-tm-28);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-tm24 {
+  font-size: var(--font-size-tm-24);
+  line-height: var(--line-height-tm-24);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-tm20 {
+  font-size: var(--font-size-tm-20);
+  line-height: var(--line-height-tm-20);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-tm18 {
+  font-size: var(--font-size-tm-18);
+  line-height: var(--line-height-tm-18);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-tm16 {
+  font-size: var(--font-size-tm-16);
+  line-height: var(--line-height-tm-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Medium (MM) */
+.text-mm24 {
+  font-size: var(--font-size-mm-24);
+  line-height: var(--line-height-mm-24);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-mm20 {
+  font-size: var(--font-size-mm-20);
+  line-height: var(--line-height-mm-20);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-mm18 {
+  font-size: var(--font-size-mm-18);
+  line-height: var(--line-height-mm-18);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-mm16 {
+  font-size: var(--font-size-mm-16);
+  line-height: var(--line-height-mm-16);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-mm14 {
+  font-size: var(--font-size-mm-14);
+  line-height: var(--line-height-mm-14);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-mm12 {
+  font-size: var(--font-size-mm-12);
+  line-height: var(--line-height-mm-12);
+  font-weight: var(--font-weight-medium);
+}
+
+.text-mm10 {
+  font-size: var(--font-size-mm-10);
+  line-height: var(--line-height-mm-10);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Body (BM) */
+.text-bm18 {
+  font-size: var(--font-size-bm-18);
+  font-style: normal;
+  line-height: var(--line-height-bm-18);
+  font-weight: var(--font-weight-normal);
+}
+
+.text-bm16 {
+  font-size: var(--font-size-bm-16);
+  line-height: var(--line-height-bm-16);
+  font-weight: var(--font-weight-normal);
+}
+
+.text-bm14 {
+  font-size: var(--font-size-bm-14);
+  line-height: var(--line-height-bm-14);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Caption (CM) */
+.text-cm12 {
+  font-size: var(--font-size-cm-12);
+  line-height: var(--line-height-cm-12);
+  font-weight: var(--font-weight-normal);
+}
+
+.text-cm10 {
+  font-size: var(--font-size-cm-10);
+  line-height: var(--line-height-cm-10);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Legacy compatibility utilities */
+.text-tm14 {
+  font-size: var(--font-size-tm-14);
+  line-height: var(--line-height-tm-14);
+  font-weight: var(--font-weight-semibold);
+}
+
+.text-cm11 {
+  font-size: var(--font-size-cm-11);
+  line-height: var(--line-height-cm-11);
+  font-weight: var(--font-weight-normal);
+}
+
+/* spacing.css */
+:root {
+  /* ========== Figma Spacing (S0-S13) ========== */
+  --spacing-s0: 0px;
+  --spacing-s1-2: 2px;
+  --spacing-s2-4: 4px;
+  --spacing-s3-8: 8px;
+  --spacing-s4-12: 12px;
+  --spacing-s5-16: 16px;
+  --spacing-s6-20: 20px;
+  --spacing-s7-24: 24px;
+  --spacing-s8-32: 32px;
+  --spacing-s9-40: 40px;
+  --spacing-s10-48: 48px;
+  --spacing-s11-64: 64px;
+  --spacing-s12-80: 80px;
+  --spacing-s13-120: 120px;
+
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+  --opacity-disabled: 0.4;
+}
+
+/* radius.css */
+:root {
+  /* ========== Figma Radius (R0-R8) ========== */
+  --radius-r0: 0px;
+  --radius-r1-2: 2px;
+  --radius-r2-4: 4px;
+  --radius-r2a-6: 6px;
+  --radius-r3-8: 8px;
+  --radius-r4-12: 12px;
+  --radius-r5-16: 16px;
+  --radius-r6-20: 20px;
+  --radius-r7-24: 24px;
+  --radius-r8-full: 9999px;
+}
+
+/* shadow.css */
+:root {
+  /* ========== Shadow ========== */
+  --shadow-xs: 0px 4px 8px 4px rgba(173, 174, 175, 0.1);
+  --shadow-1: 0px 4px 16px 0px rgba(0, 0, 0, 0.05); /* 一级阴影 - 低层级组件被操作时的反馈状态（悬浮），如：卡片 hover */
+  --shadow-2: 0px 8px 28px 0px rgba(0, 0, 0, 0.06); /* 二级阴影 - 中层级组件阴影，通常为交互展开型组件，如：Popover */
+  --shadow-3: 0px 12px 40px 0px rgba(0, 0, 0, 0.04); /* 三级阴影 - 高层级组件阴影，如：对话框 */
+  --shadow-fixed-left: 8px 0px 8px -8px rgba(0, 0, 0, 0.05); /* 表格最后一个左固定列，向右侧内容区投影 */
+  --shadow-fixed-right: -8px 0px 8px -8px rgba(0, 0, 0, 0.05); /* 表格第一个右固定列，向左侧内容区投影 */
+}
+
+/* breakpoints.css */
+:root {
+  /* 断点 */
+  --breakpoint-md: 768px;
+  --breakpoint-pc: 1200px;
+}
+
+/* animations.css */
+/**
+ * Animations
+ * 所有组件的动画定义
+ */
+
+/**
+ * Spin Animations
+ * 用于 Spin 组件的动画定义
+ * - rect1: 左上角大矩形渐变动画
+ * - rect2: 左下角小矩形渐变动画
+ * - rect3: 右边小矩形渐变动画
+ */
+
+@keyframes rect1 {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+
+  37.5% {
+    opacity: 1;
+  }
+}
+
+@keyframes rect2 {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+
+  3.4% {
+    opacity: 1;
+  }
+}
+
+@keyframes rect3 {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+
+  25% {
+    opacity: 1;
+  }
+}
+
+.animate-rect1 {
+  animation: rect1 1s infinite;
+}
+
+.animate-rect2 {
+  animation: rect2 1s infinite;
+}
+
+.animate-rect3 {
+  animation: rect3 1s infinite;
+}
+
+@keyframes otp-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* About page animations */
+@keyframes aboutFadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.about-fadeIn {
+  animation: 1s aboutFadeIn linear;
+}
+
+@keyframes marquee1 {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(-100%));
+  }
+}
+
+@keyframes marquee2 {
+  0% {
+    transform: translateX(-425px);
+  }
+
+  100% {
+    transform: translateX(calc(-100% - 425px));
+  }
+}
+
+@keyframes marquee3 {
+  0% {
+    transform: translateX(-140px);
+  }
+
+  100% {
+    transform: translateX(calc(-100% - 140px));
+  }
+}

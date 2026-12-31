@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 出稿质量检查"
+  short_description: "新页面或改版提交评审前，检查尺寸、主题、状态、证据与未关闭缺陷，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-design-quality 新页面或改版提交评审前，检查尺寸、主题、状态、证据与未关闭缺陷。"

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moka · 登录主题预览</title>
+<link rel="stylesheet" href="../../design-system/library/tokens.css">
+<script>
+const system=matchMedia('(prefers-color-scheme:dark)');
+let choice;
+try{choice=localStorage.getItem('moka-login-theme')}catch{}
+function sync(){
+ const theme=['dark','light'].includes(choice)?choice:system.matches?'dark':'light';
+ document.documentElement.dataset.theme=theme;
+ const b=document.querySelector('#theme');
+ if(b)b.title=b.ariaLabel=theme==='dark'?'切换到浅色模式':'切换到深色模式';
+}
+sync();system.onchange=sync;
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:48% 1fr;min-height:100svh;padding:24px;font:14px/1.5 system-ui,sans-serif;background:var(--color-bg);color:var(--color-t1)}
+[data-theme=dark]{color-scheme:dark;--error:#ff9292} [data-theme=light]{--error:#b8252c}
+aside,main{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+aside{background:var(--color-black);border-radius:24px;color:white;padding:40px;border:1px solid var(--color-bg2)}
+aside svg{width:100%;max-height:62vh}strong{font-size:26px;letter-spacing:-1px}aside b,aside footer{color:var(--color-p1)}
+main{width:min(100%,400px);margin:auto;height:100%;padding:12px 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{justify-content:flex-end}header strong{display:none}footer{font-size:12px;color:var(--color-t2)}
+button,input{font:inherit;background:transparent;color:inherit;border:0}button{cursor:pointer;min-height:44px;padding:0}button:focus-visible,input:focus-visible{outline:2px solid var(--color-t1);outline-offset:3px}
+#theme{background:var(--color-bg2);border-radius:50%;width:44px;font-size:22px}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+h1{font-size:38px;letter-spacing:-1px;margin:0}p{color:var(--color-t2);margin:4px 0 26px}
+label,.link{font-weight:600}.link{text-decoration:underline}
+input{font-size:16px;width:100%;padding:0 48px 0 14px;height:52px;border-radius:8px;background:var(--color-bg2);border:1px solid var(--color-t2)}
+input::placeholder{color:var(--color-t2)}#email{margin:8px 0 12px}
+.field{position:relative}#eye{position:absolute;right:3px;top:4px;width:44px;display:grid;place-items:center}
+#submit{width:100%;background:var(--color-bt1);color:var(--color-black);height:52px;font-weight:700;border-radius:8px;margin:24px 0 12px}
+#submit:disabled{background:var(--color-bg2);color:var(--color-t2)}
+#status{color:var(--error);margin-top:8px}#status:empty{display:none}
+[aria-invalid=true]{border-color:var(--error)}center{color:var(--color-t2)}center button{color:var(--color-t1)}
+@media(max-width:940px){aside{display:none}body{grid-template-columns:100%;padding:24px}header strong{display:block;margin-right:auto}h1{font-size:32px}main{padding-top:0}}
+</style>
+<aside><strong><b>✳</b> Moka</strong><svg viewBox="0 0 584 584" aria-hidden="true"></svg><footer>FORM　/　01<span>ORBIT</span></footer></aside>
+<main>
+<header><strong>✳ Moka</strong><span>简体中文</span><button id="theme"><span class="moon">☾</span><span class="sun">☀</span></button></header>
+<form autocomplete="off" novalidate>
+<h1>欢迎回来</h1><p>登录你的 Moka 账号</p>
+<label for="email">邮箱地址</label><input type="email" id="email" placeholder="name@example.com" required>
+<div class="row"><label for="password">密码</label><button type="button" class="link">忘记密码？</button></div>
+<div class="field"><input id="password" type="password" placeholder="请输入密码" required><button type="button" id="eye" aria-label="显示密码"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 22 22"><path d="M1 11Q11 -4 21 11Q11 26 1 11Z"/><circle cx="11" cy="11" r="3"/><path id="slash" d="M3 3L19 19" visibility="hidden"/></svg></button></div>
+<div id="status" role="alert"></div>
+<button id="submit">登录</button><center>还没有账号？ <button type="button" class="link">立即注册</button></center>
+</form>
+<footer>© Moka<span>离线演示 · 请使用虚构数据</span></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+$('aside svg').innerHTML=Array.from({length:84},(_,i)=>{
+ const a=i*2*Math.PI/84,x=292+106*Math.cos(a),y=292+106*Math.sin(a);
+ return '<ellipse cx="'+x+'" cy="'+y+'" rx="169" ry="94" transform="rotate('+(i*360/84+36+22*Math.sin(a*3))+' '+x+' '+y+')" fill="none" stroke="#E9CE8C" stroke-width="1.35"/>';
+}).join('');
+sync();
+$('#theme').onclick=()=>{
+ choice=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ try{localStorage.setItem('moka-login-theme',choice)}catch{}
+ sync();
+};
+const pass=$('#password'),email=$('#email'),submit=$('#submit'),msg=$('#status');
+$('#eye').onclick=e=>{
+ const reveal=pass.type==='password';
+ pass.type=reveal?'text':'password';
+ e.currentTarget.ariaLabel=reveal?'隐藏密码':'显示密码';
+ $('#slash').setAttribute('visibility',reveal?'visible':'hidden');
+};
+document.querySelectorAll('.link').forEach(b=>b.onclick=()=>msg.textContent='演示页面未连接账号服务。');
+function clearError(){msg.textContent='';for(const el of [pass,email])el.removeAttribute('aria-invalid')}
+$('form').oninput=clearError;
+$('form').onsubmit=e=>{
+ e.preventDefault();if(submit.disabled)return;
+ clearError();
+ const bad=!email.validity.valid?email:!pass.value?pass:null;
+ if(bad){bad.setAttribute('aria-invalid','true');msg.textContent=bad===email?'请输入有效邮箱地址。':'请输入密码。';bad.focus();return}
+ submit.disabled=email.readOnly=pass.readOnly=true;submit.textContent='登录中…';
+ setTimeout(()=>{
+  submit.disabled=email.readOnly=pass.readOnly=false;submit.textContent='登录';
+  msg.textContent='邮箱或密码不正确，请重新输入。';pass.setAttribute('aria-invalid','true');
+ },1500);
+};
+</script>
+</html>

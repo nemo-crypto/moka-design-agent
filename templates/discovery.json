@@ -1,0 +1,25 @@
+{
+  "version":"demo-v1",
+  "pages":[
+    {"id":"home","route":"/","role":"public"},
+    {"id":"edit","route":"/draft/edit","role":"member","parent":"home","back":"home","denied":"home"}
+  ],
+  "requirements":[
+    {"id":"R1","role":"member","page":"edit","event":"draft_saved","countRule":"同一草稿修订号仅计一次成功，取消和失败不计","scenario":"save"}
+  ],
+  "nodes":[
+    {"id":"start","kind":"start","next":["save"]},
+    {"id":"save","kind":"submit","next":["done","unknown","offline"]},
+    {"id":"offline","kind":"offline","next":["save","cancel"]},
+    {"id":"unknown","kind":"timeout","next":["lookup","cancel"]},
+    {"id":"lookup","kind":"query","next":["done","save","unknown"]},
+    {"id":"done","kind":"end"},
+    {"id":"cancel","kind":"end"}
+  ],
+  "research":[
+    {"id":"U1","version":"demo-v1","sample":"合成样本","finding":"超时后倾向重试","counterexample":"部分用户会先查记录","observed":"2026-12-01","expires":"2026-12-31","evidence":"合成记录 U1"}
+  ],
+  "competitors":[
+    {"id":"C1","task":"保存草稿","region":"示例区","role":"member","experiment":"A","version":"demo","access":"observed","result":"可见保存入口","evidence":"合成记录 C1"}
+  ]
+}

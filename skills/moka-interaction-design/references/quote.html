@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兑换报价 · Moka 交互样例</title>
+<link rel="stylesheet" href="../../../design-system/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:var(--body);overflow-wrap:anywhere}
+main{width:min(100% - 32px,500px);margin:clamp(16px,7vh,72px) auto}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,footer,small,#rate{font:var(--caption);color:var(--muted)}
+header strong{color:var(--ink);font-size:1rem}
+article,dialog{background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad)}
+article{margin:16px 0}
+h1,h2{font:var(--title);margin:0 0 20px}
+p{margin:8px 0}
+button,input{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;border:0;border-radius:var(--control);background:var(--canvas);min-height:44px;padding:9px 15px;font-weight:600}
+button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+button:disabled{cursor:wait}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header button,footer button,#expire{padding:4px;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.field{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin-top:8px;align-items:center}
+.field b{background:var(--canvas);padding:12px;border-radius:var(--control)}
+input,output,#details{font-variant-numeric:tabular-nums}
+input{background:transparent;width:100%;border:1px solid var(--muted);border-radius:var(--control);padding:10px 12px;font-size:1.25rem}
+input[aria-invalid=true]{border-color:var(--error)}
+#error{color:var(--error);grid-column:2;font-size:.875rem}
+#error:empty{display:none}
+.result{border-block:1px solid var(--line);margin:22px 0 14px;padding:18px 0}
+output{display:block;font-size:clamp(1.7rem,6vw,2.3rem);font-weight:650;letter-spacing:-.025em}
+#status{font-size:.94rem;color:var(--accent)}
+#status[data-alert=true]{color:var(--warning)}
+.primary{background:var(--accent);color:var(--on-accent);width:100%;margin-top:12px}
+dialog{color:var(--ink);width:min(100% - 32px,420px);max-height:90dvh}
+dialog::backdrop{background:#07161199}
+dialog[open]{animation:appear var(--duration) var(--ease)}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:360px){.field{gap:6px}.field b{padding-inline:7px}}
+@media(max-width:18rem){.field{grid-template-columns:1fr}#error{grid-column:1}}
+</style>
+<main>
+<header><strong>Moka / 交互样例</strong><button id="theme">切换深色</button></header>
+<article>
+<h1>兑换报价</h1>
+<form id="order" novalidate>
+<div class="row"><label for="amount">支付数量</label><small>可用 125.00 USDC</small></div>
+<div class="field"><b>USDC</b><input id="amount" value="25" inputmode="decimal" aria-describedby="error" aria-label="支付数量 USDC" autocomplete="off">
+<div id="error" role="alert"></div></div>
+<section class="result">
+<small>预计收到</small>
+<output id="receive" for="amount" aria-live="off"></output>
+<div class="row"><span id="rate"></span><button type="button" id="expire">模拟报价过期</button></div>
+</section>
+<p id="status" role="status"></p>
+<button class="primary" id="action">核对兑换</button>
+</form>
+</article>
+<footer><span>本地模拟 · 不连接钱包</span><button id="reset">重置样例</button></footer>
+</main>
+<dialog aria-labelledby="title" aria-describedby="details">
+<h2 id="title">核对兑换</h2>
+<p id="details"></p>
+<p>提交后将模拟回执延迟，可通过原记录查询结果。</p>
+<button class="primary" id="send">模拟提交</button>
+<button id="cancel" style="width:100%;margin-top:8px" autofocus>返回修改</button>
+</dialog>
+<script>
+'use strict'
+const byId=id=>document.getElementById(id)
+const amount=byId('amount'),error=byId('error'),statusText=byId('status')
+const dialog=document.querySelector('dialog'),action=byId('action')
+let phase='ready',price=2500,composing=false,reviewed=''
+const actions={ready:'核对兑换',expired:'刷新报价',unknown:'查询原记录',done:'再试一次'}
+function parse(text){
+  const match=/^(\d{1,3})(?:\.(\d{1,2}))?$/.exec(text.trim())
+  if(!match)return null
+  return Number(match[1])*100+Number((match[2]||'').padEnd(2,'0'))
+}
+function validate(){
+  const cents=parse(amount.value)
+  const reason=cents===null?'请输入 1 至 3 位整数，小数最多两位，使用英文小数点。':
+    cents===0?'支付数量必须大于零。':cents>12500?'支付数量超过可用余额，请将金额调低至 125.00 USDC 或以下。':''
+  error.textContent=reason
+  amount.setAttribute('aria-invalid',String(Boolean(reason)))
+  return !reason
+}
+function preview(){
+  const cents=parse(amount.value)
+  // 两个示例汇率均可用八位 ETH 小数精确展示。
+  const valid=cents>0&&cents<=12500&&phase!=='expired'
+  const units=valid?cents*1000000/price:0
+  byId('receive').textContent=valid?'0.'+String(units).padStart(8,'0')+' ETH':'—'
+  byId('rate').textContent=phase==='expired'?'报价已失效':'1 ETH = '+price.toLocaleString('en-US')+' USDC'
+}
+function update(next,message){
+  phase=next
+  amount.readOnly=next==='unknown'||next==='done'
+  byId('expire').hidden=next!=='ready'
+  statusText.dataset.alert=String(next==='expired'||next==='unknown')
+  statusText.textContent=message
+  action.textContent=actions[next]
+  preview()
+}
+function reset(){
+  price=2500
+  amount.value='25'
+  error.textContent=''
+  amount.removeAttribute('aria-invalid')
+  update('ready','示例报价不计手续费。')
+}
+function edit(){
+  if(composing)return
+  if(error.textContent)validate()
+  preview()
+}
+amount.addEventListener('compositionstart',()=>{composing=true})
+amount.addEventListener('compositionend',()=>{composing=false;edit()})
+amount.oninput=edit
+amount.onkeydown=e=>{if(e.key==='Enter'&&(e.isComposing||composing))e.preventDefault()}
+byId('order').onsubmit=e=>{
+  e.preventDefault()
+  if(composing||dialog.open)return
+  if(phase==='expired'){
+    const previous=price
+    price=price===2500?2000:2500
+    update('ready','报价已更新，单价从 '+previous+' 改为 '+price+' USDC。请重新核对。')
+    return
+  }
+  if(phase==='unknown'){update('done','模拟记录 M-018 已确认，兑换完成。');return}
+  if(phase==='done'){reset();amount.focus();return}
+  if(!validate()){amount.focus();return}
+  reviewed=amount.value
+  byId('details').textContent='支付 '+reviewed.trim()+' USDC，预计收到 '+byId('receive').textContent+'。'
+  dialog.showModal()
+}
+byId('expire').onclick=()=>{
+  update('expired','报价过期，已保留输入。请刷新后核对新价格。')
+  action.focus()
+}
+byId('cancel').onclick=()=>dialog.close()
+byId('send').onclick=()=>{
+  if(!dialog.open||phase!=='ready')return
+  dialog.close()
+  if(amount.value!==reviewed){edit();amount.focus();return}
+  update('unknown','模拟记录 M-018 已提交，结果未知。请查询原记录，避免重复提交。')
+  action.focus()
+}
+byId('reset').onclick=()=>{reset();amount.focus()}
+byId('theme').onclick=e=>{
+  const root=document.documentElement
+  const light=root.dataset.mode==='light'
+  root.dataset.mode=light?'dark':'light'
+  e.currentTarget.textContent=light?'切换浅色':'切换深色'
+}
+reset()
+</script>
+</html>

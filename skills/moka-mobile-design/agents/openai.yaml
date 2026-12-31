@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 移动端体验"
+  short_description: "针对 iOS、Android 与移动 Web 设计触控、输入、导航与系统中断体验。"
+  default_prompt: "使用 $moka-mobile-design 检查 iOS 钱包授权返回页面时的键盘和状态恢复。"

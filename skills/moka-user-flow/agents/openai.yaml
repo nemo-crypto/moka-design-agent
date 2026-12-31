@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 用户流程"
+  short_description: "绘制用户路径与系统分支，明确退出、恢复、重试及重复提交规则。"
+  default_prompt: "使用 $moka-user-flow 绘制钱包转账签名、拒签、广播和超时恢复流程。"

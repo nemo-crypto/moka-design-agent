@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 设计总入口"
+  short_description: "为跨阶段设计、改版与 Web3 业务选择工作流，按交付范围验证结果。"
+  default_prompt: "使用 $moka-design 为移动钱包设计转账确认和异常恢复流程，交付可运行的原型。"

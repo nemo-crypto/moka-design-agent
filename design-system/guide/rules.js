@@ -1,0 +1,107 @@
+'use strict'
+// 浏览器与命令行共用规则。只将本地预设路径作为链接。
+const cases = [
+  ['数据','金额跨位滚动','金额|余额|数字|数值|计数','lab4','从当前显示值平滑接续，固定单位位置。','不要把过渡帧作为可用余额。','连续更新再切换减弱动效，核对最终值。'],
+  ['反馈','多条 Toast','toast|轻提示|通知堆叠','lab5','同一任务更新原消息，不同任务按影响排序。','旧定时器可能关闭新提示。','连发三条后撤销其中一条，检查其余消息。'],
+  ['反馈','分区骨架加载','骨架|首屏|局部加载|加载态','lab15','预留最终内容的高度，优先揭示已就绪区域。','刷新时清空已有数据会丢失阅读位置。','让一个区块失败，只重试该区块。'],
+  ['反馈','提交与回执','提交|回执|结果未知|支付|重试','lab16','区分受理、已完成和结果未知。','进度条走完不能代表到账。','模拟超时，检查查询原记录的入口。'],
+  ['数据','盘口深度取价','盘口|深度图|取价','lab12','价格和数量保持列对齐，所选价格稳定高亮。','刷新不应替换已确认的输入。','切档后重新取价，检查数量与价格。'],
+  ['数据','K 线游标','行情|图表|k线|蜡烛图','lab8','游标同时显示时间和数值。','不能只靠悬停提供详情。','缩放后检查选中时间和触屏替代操作。'],
+  ['交易','滑点与报价','滑点|报价|兑换|dex|swap','lab14','标记报价时效和最少收到，过期后重新确认。','旧报价不能直接用于新订单。','改变滑点再刷新，核对确认内容。'],
+  ['交易','止盈止损拖线','止盈|止损|触发价','lab13','区分触发价和最终成交结果。','触线时不能直接提示成交。','移动触发线，再核对数值输入。'],
+  ['增长','奖励飞入余额','奖励|积分|到账动画','lab19','确认到账后再强调资产变化。','重复回调不要重复累加。','重播并检查余额只增加一次。'],
+  ['增长','转盘减速','转盘|抽奖','lab18','根据已确定的结果计算停止位置。','客户端动画不能决定奖品。','换目标奖格并核对指针落点。'],
+  ['品牌','文字逐字揭示','文字|文案加载|字效','lab17','标题允许短暂揭示，正文保持可读。','不要让关键提示等待特效结束。','切换文案，再检查静态终帧。'],
+  ['品牌','品牌标志演绎','品牌|logo|标志','lab27','保留识别轮廓，明确停留帧。','不要让启动流程等待片头。','比较描边和折叠，检查小尺寸辨识度。'],
+  ['品牌','按钮磁吸反馈','磁吸|悬停|按钮动效','lab22','仅移动视觉层，点击命中区保持稳定。','触屏没有悬停。','用触摸和键盘完成同一动作。'],
+  ['页面','登录与验证','登录|验证码|注册|忘记密码','../../examples/login/index.html','提示与输入列对齐，优先定位首错。','长译文不能覆盖下一个字段。','在窄屏输入错误值，确认修正路径可达。'],
+  ['页面','资产钱包','钱包|资产|转账','../../examples/wallet/index.html','先显示资产归属，再安排金额与操作。','未知余额不能显示成零。','切换主题和窗口宽度，观察信息层级。'],
+  ['页面','交易工作区','交易所|下单|挂单|买卖','../trading/index.html','把当前交易对、报价和委托放在可对照的位置。','不要让方向只由颜色表达。','缩窄窗口后检查报价与操作的归属。'],
+  ['页面','报价异常恢复','报价|交易|金额|弹窗|表单|过期','../../skills/moka-interaction-design/references/quote.html','失效时保留输入，显示新旧价格。','回执迟到时不要重复提交。','模拟过期、刷新、再确认和查询。']
+].map(([group,title,pattern,target,use,avoid,test])=>{
+  const motion = target.startsWith('lab')
+  const href = motion ? '../../motion-studio/index.html?demo='+target : target
+  return {group,title,pattern:new RegExp(pattern,'i'),href,use,avoid,test,motion}
+})
+
+const aesthetic = ['视觉与品牌','比较灰阶主次、对齐节奏、装饰用途与品牌一致性。记录具体偏差和可复查的前后变化。']
+const dimensions = [
+  ['主任务与层级','首屏能看出当前对象、主操作和关键限制吗？'],
+  ['数据与内容','长译文、未知值、精度和单位是否准确？'],
+  ['操作与恢复','重复提交、失败、晚到回执能否安全处理？'],
+  ['适配与主题','所需宽度、主题、键盘和放大模式是否可用？'],
+  ['可访问性','焦点、读屏、颜色以外的提示是否清晰？'],
+  ['动效与性能','动画打断、减弱动态效果和静态终态是否可用？']
+]
+
+function assess(rows,includeStyle=false) {
+  if(rows.length!==dimensions.length+Number(includeStyle))throw Error('评审维度不完整')
+  let total=0, rated=0, pending=0, blockers=0
+  for(const {state,note} of rows){
+    if(state==='block')blockers++
+    if(!note.trim()||!['0','1','2','na','block'].includes(state)){pending++;continue}
+    if(state==='na')continue
+    rated++
+    if(state!=='block')total+=Number(state)
+  }
+  const score=pending||blockers||!rated?null:Math.round(total*100/(rated*2))
+  return {score,pending,blockers,rated}
+}
+
+// 先识别交付目标，再根据业务词推荐案例。无匹配时不推测具体产物。
+function route(input){
+  const text=input.trim().toLowerCase().replace(/\s+/g,'')
+  const suppress=/不要.*(?:动画|动效)|不加动效|无动画|静态稿/.test(text)
+  // 避免将“修复验证码”中的跨词字符当成复验请求。
+  const intent=text.replaceAll('修复验证','验证')
+  const audit=/验收|评审|走查|复验|回归|还原度|对比截图|截图对比|找不同|检查/.test(intent)
+  const full=/从零|跨页面|整套|全流程|完整产品|多页/.test(text)
+  const motion=!suppress&&/动效|动画|滚动效果|弹跳|转场|磁吸|翻牌|堆叠/.test(text)
+  const fold=/折叠|半折|双屏|铰链|iphone(?:duo|dou)|foldable/.test(text)
+  const rules=[
+    [/验收报告|修改前后评分|a\/b对比/.test(text),'design-review','对齐前后范围，复核差异与证据，导出验收记录'],
+    [!audit&&/超宽屏|多窗口|平板|大屏适配/.test(text),'responsive-design','验证多窗口切换、阅读宽度与断点重排'],
+    [!audit&&/ios|android|安卓|触觉/.test(text)&&!fold,'mobile-design','比较原生系统行为和中断恢复'],
+    [!audit&&/手势|鼠标|键盘导航/.test(text),'interaction-design','验证替代操作、取消与焦点恢复'],
+    [/设计稿自动检查|设计稿静态检查|图层越界|跨缝检查|figma.*巡检/.test(text),'design-lint','检查可见节点的布局、遮挡和命名，保留需人工核实的项目'],
+    [audit&&/历史报告|复验|修复后|audit\.json/.test(intent),'design-retest','沿用历史问题和基准，核实修复结果'],
+    [audit&&/https?:\/\/(?!([^/]+\.)?figma\.com\b)|页面url|线上页面/.test(text),'ui-audit','按实际页面采集证据并对照基准'],
+    [audit&&/截图|双图|基准图|找不同/.test(text),'visual-regression','对齐图片条件后检查差异'],
+    [audit&&/发布|交付清单|出稿质量/.test(text),'design-quality','核对交付范围、证据和阻断项'],
+    [audit&&/动效|动画/.test(text),'motion-review','检查时间轴与实际反馈'],
+    [fold&&audit,'design-review','按折叠前后状态、遮挡与输入连续性复核，模拟结果单列'],
+    [audit,'design-review','围绕核心任务评审设计'],
+    [full,'design','按跨阶段任务拆分主路径与恢复分支'],
+    [/figma/.test(text)&&/转代码|实现代码|还原成|生成代码/.test(text),'figma-to-code','从设计节点映射到现有组件'],
+    [/figma/.test(text)&&/出稿|画板|生成设计/.test(text),'figma-design','按指定目标生成设计画板'],
+    [fold&&!motion,'responsive-design','按窗口与姿态重排，核对折叠前后的输入、焦点与请求'],
+    [motion&&/金额|余额|数字|排行|图表/.test(text),'motion-data','核对数据变化、精度和终帧'],
+    [motion&&/toast|加载|提交|回执|成功|失败/.test(text),'motion-feedback','让反馈与实际状态同步'],
+    [motion&&/奖励|抽奖|转盘/.test(text),'motion-marketing','按确认结果展示奖励'],
+    [motion&&/品牌|logo/.test(text),'motion-brand','保留品牌轮廓和静态终态'],
+    [motion&&/磁吸|悬停|按钮/.test(text),'motion-interaction','补齐指针、触屏和键盘操作'],
+    [motion&&/转场/.test(text),'motion-transition','核对进入、退出和中断'],
+    [motion,'motion-design','确定触发、时序和减弱动态效果'],
+    [/字号|行高|字重|小数位|金额精度/.test(text),'typography','检查排版、对齐与精度'],
+    [/配色|颜色|色值/.test(text),'color-system','复用主题变量并检查对比度'],
+    [/多语言|长译文|国际化|rtl/.test(text),'localization-design','按语言方向和内容边界复核'],
+    [/弹窗|验证码|toast|重试|提交|表单|过期|回执|授权/.test(text),'interaction-design','对照入口、状态与恢复动作'],
+    [/适配|断点|响应式/.test(text),'responsive-design','检查断点与内容重排'],
+    [/品牌|风格|模板感|审美/.test(text),'design-style','按品牌约束选择视觉方向'],
+    [/页面|界面|静态稿/.test(text),'visual-design','安排主任务与视觉层级']
+  ]
+  const explicit=input.match(/\$moka-[a-z0-9]+(?:-[a-z0-9]+)*/i)?.[0].slice(1).toLowerCase()
+  const [,skill,reason]=rules.find(([match])=>match)||[true,'design','先明确产物与验收条件，再选择专项']
+  const mode=audit?'Audit':full?'Full':/只改|仅调|只调|微调|局部/.test(text)?'Quick':'Standard'
+  const matches=cases.filter(c=>c.pattern.test(text)&&(!c.motion||(!suppress&&!audit&&(motion||mode!=='Quick'))))
+  matches.sort((a,b)=>Number(b.motion===motion)-Number(a.motion===motion))
+  return {mode,skill:explicit||'moka-'+skill,reason:explicit?'按输入中首个点名的技能展示，请确认当前环境已安装。':reason,examples:matches.slice(0,3)}
+}
+
+if(typeof module!=='undefined'){
+  module.exports={route,cases,assess,dimensions}
+  if(require.main===module){
+    const {examples,...result}=route(process.argv.slice(2).join(' '))
+    console.log(JSON.stringify({...result,examples:examples.map(({title,href})=>({title,file:require('path').resolve(__dirname,href)}))},null,2))
+  }
+}

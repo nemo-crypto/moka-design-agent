@@ -1,0 +1,80 @@
+main{display:grid;grid-template-columns:248px minmax(0,1fr);gap:4%;max-width:1240px;padding-bottom:80px}
+header{max-width:1240px;border-bottom:1px solid var(--color-l1);margin-bottom:20px}
+aside{position:sticky;top:10px;align-self:start}
+aside select{width:100%}nav{max-height:calc(100vh - 200px);overflow:auto}
+nav a,#links a{display:flex;align-items:center;justify-content:space-between;padding:11px;border-radius:8px;gap:6px}
+nav a:hover,#links a:hover{background:var(--color-bg2)}
+nav a[aria-current]{background:var(--color-tag-brand);font-weight:bold}
+#category{font:13px monospace;border-left:4px solid var(--color-p1);padding-left:10px}
+h1{font-size:clamp(24px,4vw,42px);line-height:1.18;overflow-wrap:anywhere}
+#demo{margin:18px 0;padding:clamp(14px,4vw,42px);border-radius:12px;background:var(--color-bg2);min-height:180px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;overflow-wrap:anywhere}
+#demo>*{min-width:0;max-width:100%}
+#demo :is(input,button,select):not(.primary){background:var(--color-bg1);border-color:var(--color-t3)}
+#demo button[aria-pressed=true]{box-shadow:inset 0 -4px var(--color-p1)}
+#demo :is([type=checkbox],[type=radio]){display:inline-block;width:auto;min-height:auto;margin:6px;accent-color:var(--color-t1)}
+#demo label{color:inherit}#demo a{text-decoration:underline}
+#demo svg{width:24px;height:24px}#result{display:block;text-align:center}
+#linksTitle{margin-top:28px}#links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+#links a{border:1px solid var(--color-l1);overflow-wrap:anywhere}
+dialog.drawer{margin:0 0 0 auto;min-height:100dvh;border-radius:0}
+dialog.sheet{margin:auto auto 0;width:100%;max-width:none}
+dialog button{margin:8px}
+#demo .scroll{max-height:235px;width:100%}
+#demo th{position:sticky;top:0;background:var(--color-bg1)}
+#demo .banner{background:var(--color-p1);color:var(--color-black);padding:24px;border-radius:16px;font-weight:bold}
+#demo progress{accent-color:var(--color-p1-dark)}
+#demo [role=tooltip]{padding:8px;background:var(--color-t1);color:var(--color-bg);border-radius:6px}
+@media(max-width:750px){main{display:block}aside{position:static}nav{display:flex;max-height:160px;margin-bottom:16px}nav a{white-space:nowrap}#page{scroll-margin-top:10px}header{margin-bottom:8px}}
+[hidden]{display:none!important}
+.previewActions{margin:16px 0}
+.previewActions select{min-width:0;max-width:100%;flex:1 1 220px}
+#frame{margin:12px auto;max-width:100%}#frame.mobile{width:390px}
+iframe{display:block;width:100%;height:560px;border:1px solid var(--color-l1);border-radius:12px;background:white}
+#snippet{margin-top:20px}
+#snippet textarea{width:100%;font:13px/1.55 monospace;resize:vertical}
+#demo .mk-segment input{width:100%;height:100%;margin:0}
+#demo .mk-skeleton{background:var(--color-bg3)}
+#demo .mk-stack>dl{min-width:0}
+#demo .mk-stepper input{width:72px;min-width:0}
+#demo .mk-stepper{flex-wrap:nowrap}
+#demo .mk-password input{margin:0}
+
+#spec{margin-top:20px}
+#rules{margin:12px 0 0}
+#rules>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px 14px;padding:10px 0;border-top:1px solid var(--color-l1)}
+#rules dt{font-weight:600}
+#rules dd{margin:0;overflow-wrap:anywhere}
+#demo .mk-scroll{min-width:0;max-height:min(235px,50vh);scroll-padding:8px;scrollbar-gutter:stable;background:var(--color-bg1);border-radius:8px}
+.mk-scroll ol{list-style:none;margin:0;padding:0}
+.mk-scroll li{padding:12px;border-bottom:1px solid var(--color-l1)}
+.mk-scroll[data-axis=x] ol{display:flex;width:max-content}
+.mk-scroll[data-axis=both] ol{min-width:1200px}
+#result,#demo :is(button,label,summary),dialog{overflow-wrap:anywhere}
+#demo :is(button,summary,select),dialog button{min-height:44px}
+#demo input:not([type=radio],[type=checkbox]){min-width:0;max-width:100%;min-height:44px}
+#demo :is(label,details,progress){max-width:100%;min-width:0}
+#demo [popover]{max-width:calc(100% - 24px);max-height:80vh;overflow:auto;color:var(--color-t1);background:var(--color-bg1)}
+#toast:not(:empty){max-width:calc(100% - 32px);width:max-content;white-space:normal;overflow-wrap:anywhere;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+dialog{max-height:90vh;max-height:90dvh;overflow:auto}
+dialog.sheet{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));max-height:80vh;max-height:80dvh}
+dialog.drawer{margin-inline:auto 0;max-width:100%;width:min(100%,420px)}
+:dir(rtl) table{text-align:start}
+@media(max-width:480px){dialog.drawer{width:100%}}
+#demo [role=tablist]{display:flex;overflow-x:auto;max-width:100%;padding:5px;gap:6px}
+#demo [role=tab]{flex:none;max-width:100%}
+#demo [aria-selected=true]{box-shadow:inset 0 -4px var(--color-p1);font-weight:700}
+#demo [role=tabpanel]{width:100%;text-align:center}
+#demo [role=menu]{display:grid;gap:4px;max-height:50vh;overflow:auto;padding:5px}
+#demo [role=menuitem]{min-width:0}
+#demo .files{display:grid;min-width:0;gap:12px}
+#demo .files>div{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+#demo .files progress{max-width:100%}
+#demo tfoot{font-weight:600}
+#demo table tr>:first-child{position:sticky;inset-inline-start:0;background:var(--color-bg1)}
+#demo thead tr>:first-child{z-index:1}
+.mk-window{position:relative;width:100%;height:240px;overflow:auto}
+.mk-window [role=rowgroup]{position:relative;min-width:300px}
+.mk-window [role=row]{position:absolute;inset-inline:0;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;height:48px;border-bottom:1px solid var(--color-l1)}
+#demo tbody input[type=number]{width:110px}
+aside .mk-picker{width:100%}
+.previewActions .mk-picker{flex:1 1 220px;max-width:100%}

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moka Motion · 交互实验室</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNb2thIj48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjM1IiBmaWxsPSIjNzA0MEI4Ii8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkgMjkpIj48cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMCAxMDAgMTEgMTdDMTQgLTMgMzkgLTUgNDYgMTNMNjEgNTcgNzYgMTNDODMgLTUgMTA4IC0zIDExMSAxN0wxMjIgMTAwSDk1TDg5IDQ2IDcxIDEwMEg1MUwzMyA0NiAyNyAxMDBaIi8+PC9nPjwvc3ZnPgo=">
+<link rel="stylesheet" href="interactions.css">
+</head>
+<body>
+<header><div class="frame">
+<a href="index.html" class="brand" aria-label="返回 Moka 动效工作台"><svg class="moka-signature" style="color:inherit;width:104px;height:auto;flex:none" xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="-5 -5 412 132" role="img" aria-label="Moka"><path fill="currentColor" d="M0 100 11 17C14 -3 39 -5 46 13L61 57 76 13C83 -5 108 -3 111 17L122 100H95L89 46 71 100H51L33 46 27 100Z"/><path transform="translate(39 0)" fill="currentColor" fill-rule="evenodd" d="M210 1H236V54L257 26H287L259 60 288 100H257L236 69V100H210ZM338 26H363V100H338V93C333 99 326 102 316 102C296 102 283 85 283 63S296 24 316 24Q330 24 338 33ZM323 45C304 45 304 81 323 81C343 81 343 45 323 45Z"/><g transform="translate(183 62) rotate(-22) scale(.96)"><style>
+@media (prefers-reduced-motion:no-preference){
+.moka-orbit{transform-origin:0 0;animation:moka-orbit-turn 6s linear infinite}
+}
+@keyframes moka-orbit-turn{to{transform:rotate(360deg)}}
+</style><g class="moka-orbit"><path fill="var(--key, var(--accent, #BE9DFF))" d="M-41 0A41 41 0 0 1 41 0L41 1Q0 11-41 1ZM-40 9Q0 18 40 9A41 41 0 0 1-40 9Z"/><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M-48 -6C-101 12 95 16 48 -6"/></g></g></svg> <span>Motion</span></a>
+<div class="tools"><label><input type="checkbox" id="reduce"> 减少动效</label><button id="theme">浅色</button></div>
+</div></header>
+<main class="frame">
+<div class="intro"><div><a href="index.html">← 动效工作台</a><h1>交互实验室</h1><a href="growth.html">Web 增长与 GitHub 组件库 ↗</a></div><span class="badge">本地模拟数据</span></div>
+<div class="panels">
+<section aria-labelledby="balance-title">
+<h2 id="balance-title"><small>01</small> 金额滚动 <button class="quiet" id="reset">重置</button></h2>
+<div class="balance">
+<div class="line"><span>可用余额 · USD</span><button id="hide" class="quiet" aria-pressed="false">隐藏金额</button></div>
+<div id="amount" role="status" aria-atomic="true"><span class="sr"></span><div aria-hidden="true" class="digits"></div></div>
+<div id="change">较上次 +$320.86</div>
+<svg id="chart" viewBox="0 0 480 92" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+<path id="area" fill="url(#fade)"/><path id="trend" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"/>
+</svg></div>
+<div class="actions" id="changes"><button data-delta="10001">＋100.01</button><button data-delta="-5088">−50.88</button><button id="stream">连续更新</button></div>
+<form id="setAmount" novalidate><label for="value">目标金额</label><div class="line"><input id="value" aria-describedby="hint" inputmode="decimal" placeholder="例如 −1,280.50" maxlength="32" required><button class="primary">滚动至</button></div>
+<div id="hint" role="status">支持负数、千分位和两位小数</div></form>
+</section>
+<section aria-labelledby="toast-title">
+<h2 id="toast-title"><small>02</small> Toast 通知 <button id="clear" class="quiet">清空</button></h2>
+<div class="stage">
+<div class="line"><span>通知预览</span><span id="count"></span></div>
+<div class="empty" aria-hidden="true"><svg viewBox="0 0 44 44"><g stroke="currentColor" fill="none" stroke-width="2"><rect x="4" y="8" width="36" height="17" rx="5"/><path d="M7 30h30M12 35h20M12 16h2m5 0h11"/></g></svg>点击下方按钮触发提示</div>
+<div id="stack" role="region" aria-label="当前通知"></div>
+</div>
+<div id="announcements" class="sr" role="status" aria-atomic="true"></div>
+<div class="actions" id="types"><button data-kind="success">成功</button><button data-kind="info">信息</button><button data-kind="warning">警告</button><button data-kind="error">错误</button></div>
+<div class="actions"><button class="primary" id="burst">连发 5 条</button><button id="repeat">重复 3 次</button><button id="undo">模拟删除</button></div>
+<p id="notice-state">悬停或聚焦暂停计时，左右滑动关闭。</p>
+</section>
+<section aria-labelledby="rank-title">
+<h2 id="rank-title"><small>03</small> 排名重排 <button class="quiet" id="sort">切换排序</button></h2>
+<ol id="rank" aria-label="资产分布"></ol>
+<div class="actions"><button id="shuffle" class="primary">更新占比</button><button id="restore">恢复分布</button></div>
+</section>
+<section aria-labelledby="task-title">
+<h2 id="task-title"><small>04</small> 任务反馈 <button class="quiet" id="cancel">重置</button></h2>
+<div id="task">
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle id="ring" cx="50" cy="50" r="44" pathLength="100"/><path id="tick" d="M29 50l14 14 28-29" pathLength="1"/></svg>
+<div><b role="status" id="result">准备同步</b><p id="description">试试中途取消或失败后重试</p><progress aria-label="模拟同步进度" value="0" max="100"></progress></div></div>
+<div class="actions"><button id="sync" class="primary">开始同步</button><button id="fail">模拟失败</button></div>
+</section>
+<section data-lab="money" aria-labelledby="money-lab">
+<h2 id="money-lab"><small>05</small>金额过渡对比</h2>
+<canvas width="720" height="416" aria-label="金额过渡对比模拟预览"></canvas>
+<p role="status"></p>
+<label>过渡时长<output></output><input type="range" min="150" max="1200" value="500" data-unit="ms"></label>
+<div class="lab-actions"><button>上涨</button><button>下跌</button><button>归零</button></div>
+</section>
+<section data-lab="notices" aria-labelledby="notices-lab">
+<h2 id="notices-lab"><small>06</small>Toast 通知堆叠</h2>
+<canvas width="720" height="416" aria-label="Toast 通知堆叠模拟预览"></canvas>
+<p role="status"></p>
+<label>堆叠间距<output></output><input type="range" min="4" max="20" value="10" data-unit="px"></label>
+<div class="lab-actions"><button>新增</button><button>展开</button><button>移除</button></div>
+</section>
+<section data-lab="loading" aria-labelledby="loading-lab">
+<h2 id="loading-lab"><small>07</small>Loading 光轨</h2>
+<canvas width="720" height="416" aria-label="Loading 光轨模拟预览"></canvas>
+<p role="status"></p>
+<label>循环速度<output></output><input type="range" min="50" max="200" value="100" data-unit="%"></label>
+<div class="lab-actions"><button>双环</button><button>波列</button><button>星轨</button></div>
+</section>
+<section data-lab="letters" aria-labelledby="letters-lab">
+<h2 id="letters-lab"><small>08</small>文字弹跳与扫光</h2>
+<canvas width="720" height="416" aria-label="文字弹跳与扫光模拟预览"></canvas>
+<p role="status"></p><input class="lab-copy" aria-label="预览文字" maxlength="32" value="正在同步资产">
+<label>逐字间隔<output></output><input type="range" min="20" max="160" value="65" data-unit="ms"></label>
+<div class="lab-actions"><button>弹跳</button><button>扫光</button><button>打字</button></div>
+</section>
+<section data-lab="candles" aria-labelledby="candles-lab">
+<h2 id="candles-lab"><small>09</small>K 线游标与缩放</h2>
+<canvas width="720" height="416" aria-label="K 线游标与缩放模拟预览"></canvas>
+<p role="status"></p>
+<label>可见蜡烛<output></output><input type="range" min="8" max="36" value="20" data-unit="根"></label>
+<div class="lab-actions"><button>上一根</button><button>下一根</button><button>新行情</button></div>
+</section>
+<section data-lab="scratch" aria-labelledby="scratch-lab">
+<h2 id="scratch-lab"><small>10</small>刮奖揭晓</h2>
+<canvas width="720" height="416" aria-label="刮奖揭晓模拟预览"></canvas>
+<p role="status"></p>
+<label>画笔半径<output></output><input type="range" min="10" max="48" value="26" data-unit="px"></label>
+<div class="lab-actions"><button>直接揭晓</button><button>重新覆盖</button></div>
+</section>
+<section data-lab="gold" aria-labelledby="gold-lab">
+<h2 id="gold-lab"><small>11</small>立体金币抛落</h2>
+<canvas width="720" height="416" aria-label="立体金币抛落模拟预览"></canvas>
+<p role="status"></p>
+<label>金币数量<output></output><input type="range" min="4" max="32" value="16" data-unit="枚"></label>
+<div class="lab-actions"><button>喷射</button><button>飘落</button><button>汇入</button></div>
+</section>
+<section data-lab="sparks" aria-labelledby="sparks-lab">
+<h2 id="sparks-lab"><small>12</small>粒子奖励</h2>
+<canvas width="720" height="416" aria-label="粒子奖励模拟预览"></canvas>
+<p role="status"></p>
+<label>粒子数量<output></output><input type="range" min="24" max="160" value="84" data-unit="粒"></label>
+<div class="lab-actions"><button>礼花</button><button>星爆</button><button>涟漪</button></div>
+</section>
+<section data-lab="book" aria-labelledby="book-lab">
+<h2 id="book-lab"><small>13</small>盘口深度与取价</h2>
+<canvas width="720" height="416" aria-label="盘口深度与取价模拟预览"></canvas>
+<p role="status"></p>
+<label>深度档数<output></output><input type="range" min="3" max="7" value="5" data-unit="档"></label>
+<div class="lab-actions"><button>买一</button><button>卖一</button><button>刷新</button></div>
+</section>
+<section data-lab="bracket" aria-labelledby="bracket-lab">
+<h2 id="bracket-lab"><small>14</small>止盈止损拖线</h2>
+<canvas width="720" height="416" aria-label="止盈止损拖线模拟预览"></canvas>
+<p role="status"></p>
+<label>触发距离<output></output><input type="range" min="1" max="15" value="6" data-unit="%"></label>
+<div class="lab-actions"><button>止盈</button><button>止损</button><button>模拟触发</button></div>
+</section>
+<section data-lab="swap" aria-labelledby="swap-lab">
+<h2 id="swap-lab"><small>15</small>滑点与报价刷新</h2>
+<canvas width="720" height="416" aria-label="滑点与报价刷新模拟预览"></canvas>
+<p role="status"></p>
+<label>滑点容差<output></output><input type="range" min="1" max="200" value="50" data-unit="bp"></label>
+<div class="lab-actions"><button>价格波动</button><button>报价过期</button><button>刷新报价</button></div>
+</section>
+<section data-lab="shimmer" aria-labelledby="shimmer-lab">
+<h2 id="shimmer-lab"><small>16</small>骨架屏渐进加载</h2>
+<canvas width="720" height="416" aria-label="骨架屏渐进加载模拟预览"></canvas>
+<p role="status"></p>
+<label>加载时长<output></output><input type="range" min="400" max="3000" value="1600" data-unit="ms"></label>
+<div class="lab-actions"><button>逐行加载</button><button>整屏加载</button><button>模拟失败</button></div>
+</section>
+<section data-lab="submit" aria-labelledby="submit-lab">
+<h2 id="submit-lab"><small>17</small>提交按钮状态</h2>
+<canvas width="720" height="416" aria-label="提交按钮状态模拟预览"></canvas>
+<p role="status"></p>
+<label>响应耗时<output></output><input type="range" min="300" max="2500" value="950" data-unit="ms"></label>
+<div class="lab-actions"><button>提交成功</button><button>提交失败</button><button>取消</button></div>
+</section>
+<section data-lab="decode" aria-labelledby="decode-lab">
+<h2 id="decode-lab"><small>18</small>文字解码与翻牌</h2>
+<canvas width="720" height="416" aria-label="文字解码与翻牌模拟预览"></canvas>
+<p role="status"></p><input class="lab-copy" aria-label="预览文字" maxlength="32" value="Moka 交易完成">
+<label>解码时长<output></output><input type="range" min="350" max="2600" value="1200" data-unit="ms"></label>
+<div class="lab-actions"><button>解码</button><button>翻牌</button><button>聚合</button></div>
+</section>
+<section data-lab="wheel" aria-labelledby="wheel-lab">
+<h2 id="wheel-lab"><small>19</small>幸运转盘减速</h2>
+<canvas width="720" height="416" aria-label="幸运转盘减速模拟预览"></canvas>
+<p role="status"></p>
+<label>旋转圈数<output></output><input type="range" min="1" max="8" value="4" data-unit="圈"></label>
+<div class="lab-actions"><button>旋转</button><button>指定奖格</button><button>重置</button></div>
+</section>
+<section data-lab="collect" aria-labelledby="collect-lab">
+<h2 id="collect-lab"><small>20</small>奖励飞入余额</h2>
+<canvas width="720" height="416" aria-label="奖励飞入余额模拟预览"></canvas>
+<p role="status"></p>
+<label>奖励数量<output></output><input type="range" min="5" max="60" value="25" data-unit="枚"></label>
+<div class="lab-actions"><button>领取</button><button>双倍</button><button>重置</button></div>
+</section>
+<section data-lab="edge" data-visual aria-labelledby="edge-lab">
+<h2 id="edge-lab"><small>21</small>流光边框<button class="quiet viz-pause">暂停</button></h2>
+<div class="viz-stage"><canvas width="720" height="416" aria-label="流光边框预览"></canvas></div>
+<p role="status"></p>
+<label>光带速度<output></output><input type="range" min="20" max="200" value="80" data-unit="%"></label>
+<div class="lab-actions"><button>单束</button><button>双束</button><button>彩虹</button></div>
+</section>
+<section data-lab="tide" data-visual aria-labelledby="tide-lab">
+<h2 id="tide-lab"><small>22</small>液态进度<button class="quiet viz-pause">暂停</button></h2>
+<div class="viz-stage"><canvas width="720" height="416" aria-label="液态进度预览"></canvas></div>
+<p role="status"></p>
+<label>完成比例<output></output><input type="range" min="0" max="100" value="62" data-unit="%"></label>
+<div class="lab-actions"><button>清空</button><button>加载</button><button>满格</button></div>
+</section>
+<section data-lab="magnet" data-visual aria-labelledby="magnet-lab">
+<h2 id="magnet-lab"><small>23</small>磁吸按钮</h2>
+<div class="viz-stage"><canvas width="720" height="416" aria-label="磁吸按钮预览"></canvas></div>
+<p role="status"></p>
+<label>吸附强度<output></output><input type="range" min="0" max="100" value="70" data-unit="%"></label>
+<div class="lab-actions"><button>弱吸附</button><button>强吸附</button><button>触发</button></div>
+</section>
+<section data-lab="pass" data-visual aria-labelledby="pass-lab">
+<h2 id="pass-lab"><small>24</small>全息会员卡</h2>
+<div class="viz-stage"><canvas width="720" height="416" aria-label="全息会员卡预览"></canvas></div>
+<p role="status"></p>
+<label>倾斜上限<output></output><input type="range" min="0" max="24" value="14" data-unit="°"></label>
+<div class="lab-actions"><button>左倾</button><button>右倾</button><button>翻面</button></div>
+</section>
+<section data-lab="sky" data-visual aria-labelledby="sky-lab">
+<h2 id="sky-lab"><small>25</small>全屏粒子星云<button class="quiet viz-pause">暂停</button></h2>
+<div class="viz-stage"><canvas width="720" height="416" aria-label="全屏粒子星云预览"></canvas></div>
+<p role="status"></p>
+<label>粒子数量<output></output><input type="range" min="40" max="420" value="220" data-unit="颗"></label>
+<div class="lab-actions"><button>引力</button><button>扩散</button><button>全屏</button></div>
+</section>
+<section data-lab="orbitpen" data-visual aria-labelledby="orbitpen-lab">
+<h2 id="orbitpen-lab"><small>26</small>指针彗星拖尾</h2>
+<div class="viz-stage"><canvas width="720" height="416" aria-label="指针彗星拖尾预览"></canvas></div>
+<p role="status"></p>
+<label>轨迹长度<output></output><input type="range" min="6" max="60" value="32" data-unit="点"></label>
+<div class="lab-actions"><button>彗星</button><button>双轨</button><button>重播</button></div>
+</section>
+<section data-lab="layers" data-visual aria-labelledby="layers-lab">
+<h2 id="layers-lab"><small>27</small>滚动视差山景</h2>
+<div class="viz-stage"><canvas width="720" height="416" aria-label="滚动视差山景预览"></canvas></div>
+<p role="status"></p>
+<label>视差进度<output></output><input type="range" min="0" max="100" value="34" data-unit="%"></label>
+<div class="lab-actions"><button>起点</button><button>中景</button><button>远景</button></div>
+</section>
+<section data-lab="identity" data-visual aria-labelledby="identity-lab">
+<h2 id="identity-lab"><small>28</small>品牌标志演绎</h2>
+<div class="viz-stage"><canvas width="720" height="416" aria-label="品牌标志演绎预览"></canvas></div>
+<p role="status"></p>
+<label>演绎时长<output></output><input type="range" min="400" max="2800" value="1450" data-unit="ms"></label>
+<div class="lab-actions"><button>聚合</button><button>描边</button><button>折叠</button></div>
+</section>
+</div>
+</main>
+<script src="feedback.js"></script><script src="interactions.js"></script>
+<script src="section.js"></script></body></html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 用户研究"
+  short_description: "规划访谈及可用性测试，整理真实观察并区分证据与产品假设。"
+  default_prompt: "使用 $moka-ux-research 设计一次测试，观察用户能否判断转账是否到账。"

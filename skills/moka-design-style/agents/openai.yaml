@@ -1,0 +1,4 @@
+interface:
+  display_name: "Moka · 品牌与视觉方向"
+  short_description: "设计新界面、重做视觉风格或去除模板化装饰，交付执行依据与复核结果。"
+  default_prompt: "使用 $moka-design-style 设计新界面、重做视觉风格或去除模板化装饰。"

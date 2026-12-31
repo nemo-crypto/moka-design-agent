@@ -1,0 +1,32 @@
+{
+  "react-icons": {
+    "package": "react-icons",
+    "version": "5.7.0",
+    "url": "https://registry.npmjs.org/react-icons/-/react-icons-5.7.0.tgz",
+    "sha256": "303a6555d6433f4368ed96802bf0e2ec0fa05164bb1918cdc090d7deabef3a5e"
+  },
+  "lucide-react": {
+    "package": "lucide-react",
+    "version": "1.98.0",
+    "url": "https://registry.npmjs.org/lucide-react/-/lucide-react-1.98.0.tgz",
+    "sha256": "975d71a244663c1880a84e7c28206e7ce176fb0276fc47f61c901added3d1c5d"
+  },
+  "iconify-react": {
+    "package": "@iconify/react",
+    "version": "6.0.5",
+    "url": "https://registry.npmjs.org/@iconify/react/-/react-6.0.5.tgz",
+    "sha256": "db85d8552e289db45ef0b9c75dbcee55401bffe5545adf8bf1ed1c46f8dd2470"
+  },
+  "hugeicons": {
+    "package": "@hugeicons/core-free-icons",
+    "version": "4.5.2",
+    "url": "https://registry.npmjs.org/@hugeicons/core-free-icons/-/core-free-icons-4.5.2.tgz",
+    "sha256": "f1ad81fcd7f7e2a16e20a8fa9b78d54a18a963a0609d0de9a1ace203d1ef81ca"
+  },
+  "hugeicons-react": {
+    "package": "@hugeicons/react",
+    "version": "1.1.11",
+    "url": "https://registry.npmjs.org/@hugeicons/react/-/react-1.1.11.tgz",
+    "sha256": "c7c4ec172087db0356783587788c00677750ba23d28703b5b174022368f67435"
+  }
+}
