@@ -35,6 +35,7 @@ with sync_playwright() as w:
     p.set_content('<main>'+''.join(v[2] for v in examples.values())+'</main>')
     for path in ('../library/tokens.css','common.css'):
         p.add_style_tag(path=base/path)
+    p.add_script_tag(path=base/'../select.js')
     p.add_script_tag(path=base/'common.js')
     p.evaluate('MokaCommon.init(); MokaCommon.init()')
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')

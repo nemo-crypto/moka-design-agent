@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert p.evaluate('s.keys.length===1')
         p.click('#redo')
         p.click('[data-view=compare]')
-        p.locator('figure button').first.click()
+        p.locator('figure').first.get_by_role('button',name='单独播放',exact=True).click()
         assert p.evaluate('total()===800')
         p.click('#replay')
         assert p.evaluate('total()===1600')

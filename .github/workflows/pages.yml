@@ -7,6 +7,7 @@ on:
       - 'examples/**'
       - 'motion-studio/**'
       - 'brand/**'
+      - 'skills/moka-interaction-design/references/quote.html'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +32,8 @@ jobs:
         run: |
           mkdir _site
           cp -R design-system examples motion-studio brand _site/
+          install -D -m 644 skills/moka-interaction-design/references/quote.html _site/skills/moka-interaction-design/references/quote.html
+          test -s _site/skills/moka-interaction-design/references/quote.html
           printf '%s\n' '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Moka Design Agent</title><meta http-equiv="refresh" content="0;url=design-system/"><a href="design-system/">Moka Design</a></html>' > _site/index.html
           test -f _site/design-system/index.html
       - uses: actions/upload-pages-artifact@v3

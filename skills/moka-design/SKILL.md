@@ -15,6 +15,8 @@ description: 为跨阶段界面设计、改版及 Web3 钱包、交易所、DEX�
 
 [选择原型画布与交付方式](../../workflows/prototype-builder.md)
 
+[技能协作与交接条件](../../workflows/skill-routing.md)
+
 ## 先选择本次范围
 
 需要比较入口时使用[本地指南](../../design-system/guide/index.html)或从项目根目录运行 `node design-system/guide/rules.js "脱敏后的设计需求"`。规则只提供候选；用户点名的技能、真实交付目标和已有项目约定优先。不要把候选当成已调用的技能。

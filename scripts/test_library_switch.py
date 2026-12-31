@@ -1,11 +1,41 @@
 """检查三个库之间的往返、主题状态及动效工作视图中的导航可达性。"""
 from pathlib import Path
+from contextlib import contextmanager
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-with sync_playwright() as pw:
+
+
+class StaticHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@contextmanager
+def local_site(directory):
+    with TemporaryDirectory() as folder:
+        site = Path(folder) / 'preview'
+        site.mkdir()
+        for name in ('motion-studio', 'design-system'):
+            (site/name).symlink_to(directory/name, target_is_directory=True)
+        handler = partial(StaticHandler, directory=folder)
+        with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                yield f'http://127.0.0.1:{server.server_port}/preview/design-system/'
+            finally:
+                server.shutdown()
+                worker.join()
+
+
+with local_site(root) as site, sync_playwright() as pw:
     browser=pw.chromium.launch(channel='chrome')
-    for base in ['http://127.0.0.1:5173/design-system/',(root/'design-system').as_uri()+'/']:
+    for base in [site,(root/'design-system').as_uri()+'/']:
         page=browser.new_page(offline=base.startswith('file:'))
         page.set_default_timeout(4500)
         errors=[]

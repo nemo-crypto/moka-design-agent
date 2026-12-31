@@ -1,5 +1,5 @@
 'use strict'
-function designAdvice(text){
+function designAdvice(text,still=route(text).suppressMotion){
   const presets=[
     [/登录|验证码|kyc|注册/i,'极简','单列，错误紧跟对应字段','输入框、验证步骤、重试','验证成功后切换步骤','#simulate'],
     [/交易|盘口|图表|k线|行情/i,'科技金融','桌面主次分栏，手机行情优先','价格游标、深度图、委托进度','只更新变化数值，保持游标时间','#desk'],
@@ -11,7 +11,6 @@ function designAdvice(text){
   const panel=element('article','')
   if(!preset){panel.append(element('p','请补充用户任务和目标设备，再选择视觉方向。'));return panel}
   const [,style,layout,controls,motion,href]=preset
-  const still=/不要.*(?:动画|动效)|不加动效|无动画|静态稿/.test(text)
   panel.append(element('strong','场景建议 · '+style),element('p',layout+'　/　'+controls),
     element('p',still?'直接呈现静态终态':motion))
   const link=element('a','查看对应演练 ↗')

@@ -22,6 +22,10 @@ with sync_playwright() as w:
       });
     }""")
     assert len(samples)==40
+    page.goto((root/'catalog/index.html').as_uri()+'?storybook=https://storybook.example.org')
+    page.evaluate("render(Object.keys(stories).find(key=>key!=='CHANGELOG'))")
+    assert page.locator('#remote').is_visible()
+    assert not errors, errors
     prefix = samples[0].split('<moka-sample')[0]
     assert all(s.startswith(prefix) for s in samples)
     markup = ''.join(s[len(prefix):] for s in samples)

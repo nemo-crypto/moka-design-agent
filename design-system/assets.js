@@ -3,11 +3,7 @@
  const $=s=>document.querySelector(s)
  const main=$('#assets'),root=document.documentElement,theme=$('#appearance')
  const kind=document.body.dataset.library
- const local=location.protocol==='file:'
- if(!local){
-  $('#motionLink').href='/motion-library/'
-  $('.wordmark').href='/motion-library/'
- }
+ if(location.protocol!=='file:')$('.wordmark').href=$('#motionLink').href
  $('.asset-links a[href="'+kind+'-library.html"]').setAttribute('aria-current','page')
  function setMode(mode){
   root.dataset.mode=mode==='light'?'light':'dark'

@@ -7,7 +7,7 @@ description: 收到已开发页面 URL，要求设计验收、UI 走查、Figma 
 
 ## 01 只给 URL 时
 
-先解析本文件的真实路径，再从其所在目录向上两级定位 Moka-Design 根目录，核对 moka.json 和 scripts/check.py，脚本为 `skills/moka-ui-audit/scripts/audit.py`。在仓库根目录执行。需要 Python 3.9+、Pillow、Playwright 和 Chrome。依赖缺失时在本地虚拟环境安装 `python3 -m pip install pillow playwright`。下列网址为占位，实际只访问用户指定的页面。
+先解析本文件的真实路径，再从其所在目录向上两级定位 Moka-Design 根目录，核对 moka.json 和 scripts/check.py，脚本为 `skills/moka-ui-audit/scripts/audit.py`。在仓库根目录执行。需要 Python 3.11+ 和 Chrome。在仓库根目录使用独立虚拟环境，按 `python3 -m pip install -r requirements.txt` 安装锁定依赖。下列网址为占位，实际只访问用户指定的页面。
 
 ```sh
 tool=skills/moka-ui-audit/scripts/audit.py

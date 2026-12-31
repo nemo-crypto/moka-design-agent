@@ -532,7 +532,7 @@ if(hasLibraries){
   const link=document.createElement('a')
   link.textContent=title
   if(kind==='motion'){
-   link.href=location.protocol==='file:'?'./index.html?shelf=all':'/motion-library/'
+   link.href='../motion-studio/index.html?shelf=all'
    link.setAttribute('aria-current','page')
    link.onclick=e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return

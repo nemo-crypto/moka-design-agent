@@ -53,6 +53,11 @@ with sync_playwright() as pw, TemporaryDirectory() as folder:
     def fits():
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),page.url
     fits()
+    page.fill('#brief', '$moka-unknown Figma 转代码')
+    page.evaluate('recommend()')
+    expect(page.locator('#answer')).to_contain_text('已忽略 moka-unknown')
+    expect(page.locator('#answer')).to_contain_text('moka-visual-regression')
+    fits()
     page.click('a[href="#library"]')
     links=page.locator('#cards article a').evaluate_all('links=>links.map(a=>a.href)')
     assert len(links)==len(set(links))>=17

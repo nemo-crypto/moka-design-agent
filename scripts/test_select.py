@@ -13,7 +13,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as d:
     p.on('pageerror',lambda e:errors.append(str(e)))
     def go(name,fragment=''):
         p.goto((ROOT/name).as_uri()+fragment)
-        p.wait_for_selector('.mk-trigger')
+        p.locator('.mk-trigger:visible').first.wait_for()
         assert p.evaluate("Array.from(document.querySelectorAll('select')).every(s=>s.size>1||s.closest('.mk-picker'))")
     def trigger(key):
         return p.locator(f'.mk-picker[data-field="{key}"] .mk-trigger')
