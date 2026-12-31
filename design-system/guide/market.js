@@ -24,7 +24,7 @@
     canvas.height=h*dpr
     const ctx=canvas.getContext('2d')
     ctx.scale(dpr,dpr)
-    const style=getComputedStyle(canvas),ink=style.color,accent=getComputedStyle(document.querySelector('#desk a')).color
+    const style=getComputedStyle(canvas),ink=style.color,accent=style.getPropertyValue('--accent').trim()||ink
     const x=i=>44+(w-72)*(i-start)/(last-start),y=v=>h-30-(v-2480)*(h-48)/60
     function line(points,color,dash=[],weight=1){
       ctx.beginPath()

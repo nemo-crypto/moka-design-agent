@@ -1,5 +1,6 @@
 """公共组件目录及脱离目录后的复用检查。"""
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from playwright.sync_api import sync_playwright
 
 base=Path(__file__).resolve().parents[1]/'design-system/catalog'
@@ -32,9 +33,16 @@ with sync_playwright() as w:
     p.on('pageerror',lambda e:errors.append(e))
     p.set_default_timeout(3500)
     p.set_viewport_size(dict(width=320,height=800))
-    p.set_content('<main>'+''.join(v[2] for v in examples.values())+'</main>')
-    for path in ('../library/tokens.css','common.css'):
-        p.add_style_tag(path=base/path)
+    # 保留真实 CSS 基址，让 WebKit 也能解析 common.css 中的相对导入。
+    with NamedTemporaryFile(dir=base,suffix='.html',mode='w',encoding='utf-8') as html:
+        html.write('<!doctype html><meta charset="utf-8">'
+                   '<link rel="stylesheet" href="../library/tokens.css">'
+                   '<link rel="stylesheet" href="common.css">'
+                   '<main>'+''.join(v[2] for v in examples.values())+'</main>')
+        html.flush()
+        p.goto(Path(html.name).as_uri())
+    assert p.locator('.mk-password input').evaluate(
+        "el=>getComputedStyle(el).getPropertyValue('--field-edge').trim()") == 'transparent'
     p.add_script_tag(path=base/'../select.js')
     p.add_script_tag(path=base/'common.js')
     p.evaluate('MokaCommon.init(); MokaCommon.init()')
