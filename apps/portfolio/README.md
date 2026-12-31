@@ -26,4 +26,4 @@ npm run dev -- --port 3186
 
 生产站自动读取 Vercel 的 VERCEL_PROJECT_PRODUCTION_URL。绑定独立域名时可在生产环境设置 SITE_URL（包含 https 协议，不带路径），然后重新构建。预览部署和没有正式地址的本地构建默认 noindex。中文与英文各有独立规范地址，默认语言为中文。
 
-新增作品时更新 app/data.ts 中的 alt 双语说明，补充 public/share 下对应的 1200 × 630 JPEG 封面。上线后执行 `python3 seo_test.py https://你的正式域名`，检查服务端输出与站点地图。该测试不代表搜索引擎已收录。
+新增作品时更新 app/data.ts 中的 alt 双语说明。中英文首页和案例共用 `public/share/moka-orbit.jpg`。运行本地开发服务后，用 `python3 share_card.py` 从首页生成 1200 × 630 品牌封面。旧图片保留给历史链接。上线后执行 `python3 seo_test.py https://你的正式域名`，检查服务端输出与站点地图。该测试不代表搜索引擎已收录。

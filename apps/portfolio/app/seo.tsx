@@ -31,6 +31,7 @@ export function alternates(p?: Project) {
     "x-default": address("zh", p),
   };
 }
+const shareImage = origin + "/share/moka-orbit.jpg";
 export function meta(lang: string, p?: Project): Metadata {
   const en = lang === "en",
     copy = p?.[en ? "en" : "cn"];
@@ -46,14 +47,11 @@ export function meta(lang: string, p?: Project): Metadata {
       : "我是 Moka，专注产品设计与创意开发。通过动效编辑器、Web3 钱包和响应式组件库三个案例，了解我的设计思路，亲手体验交互原型。";
   const canonical = address(lang, p);
   const image = {
-    url: origin + "/share/" + (p?.slug ?? "home") + ".jpg",
+    url: shareImage,
+    type: "image/jpeg",
     width: 1200,
     height: 630,
-    alt: p
-      ? p.alt[en ? 1 : 0]
-      : en
-        ? "Moka wordmark with a violet planet"
-        : "Moka 紫色星球品牌字标",
+    alt: en ? "Moka wordmark with a violet planet" : "Moka 紫色星球品牌字标",
   };
   return {
     metadataBase: url,
@@ -61,7 +59,7 @@ export function meta(lang: string, p?: Project): Metadata {
     description,
     authors: [{ name: "Moka", url: github }],
     alternates: { canonical, languages: alternates(p) },
-    robots: { index: indexable, follow: true },
+    robots: { index: indexable, follow: true, "max-image-preview": "large" },
     openGraph: {
       type: "website",
       siteName: "Moka",
@@ -108,6 +106,12 @@ export function Schema({
         description,
         url: page,
         inLanguage: locale(lang),
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: shareImage,
+          width: 1200,
+          height: 630,
+        },
         isPartOf: site,
         author,
         mainEntity: p
