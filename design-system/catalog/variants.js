@@ -436,3 +436,11 @@ window.addEventListener('message',e=>{
  root.dataset.tradeColor=e.data.tradeColor==='red-green'?'red-green':'green-red';
  root.dir=e.data.direction==='rtl'?'rtl':'ltr';
 });
+if(key==='Search'&&parent!==window){
+ const resize=new ResizeObserver(()=>{
+  const pad=parseFloat(getComputedStyle(main.parentElement).paddingTop);
+  const height=Math.ceil(main.offsetHeight+2*pad+2);
+  parent.postMessage({kind:'moka-search-height',height},location.protocol==='file:'?'*':location.origin);
+ });
+ resize.observe(main);
+}

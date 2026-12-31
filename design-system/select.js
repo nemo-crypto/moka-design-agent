@@ -174,7 +174,9 @@
   btn.type='button';btn.dataset.name=label;btn.append(value);btn.setAttribute('aria-label',label)
   btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false')
   box.dataset.field=select.id
+  const unselected=select.selectedIndex===-1
   select.before(box);box.append(select,btn)
+  if(unselected&&select.selectedIndex!==-1)select.selectedIndex=-1
   select.classList.add('mk-field');select.tabIndex=-1;select.setAttribute('aria-hidden','true')
   function sync(){
    const text=[...select.selectedOptions].map(o=>o.label).join('、')||select.dataset.placeholder||'请选择'

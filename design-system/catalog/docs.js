@@ -1,17 +1,26 @@
 const localReact=['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).get('react')==='1';
-function syncDocs(){
+function syncPreview(frame){
  const {theme,tradeColor}=document.documentElement.dataset;
- document.querySelectorAll('#chapters iframe').forEach(frame=>{
-  const page=frame.contentDocument?.documentElement;
-  if(!page){
-   frame.contentWindow?.postMessage({kind:'moka-view',theme,tradeColor,direction:document.querySelector('#direction').textContent.toLowerCase()},'*');
-  }else{
-   page.dataset.theme=theme;
-   page.dataset.tradeColor=tradeColor;
-   page.dir=document.querySelector('#direction').textContent.toLowerCase();
-  }
- });
+ const direction=document.querySelector('#direction').textContent.toLowerCase();
+ if(localReact&&frame.dataset.react&&frame.contentDocument){
+  const page=frame.contentDocument.documentElement;
+  Object.assign(page.dataset,{theme,tradeColor});
+  page.dir=direction;
+  return;
+ }
+ // file: 在 WebKit 中使用不透明来源，仅传递展示偏好。
+ frame.contentWindow?.postMessage({kind:'moka-view',theme,tradeColor,direction},location.protocol==='file:'?'*':location.origin);
 }
+function syncDocs(){
+ document.querySelectorAll('#chapters iframe').forEach(syncPreview);
+}
+window.addEventListener('message',event=>{
+ const {kind,height}=event.data||{};
+ if(kind!=='moka-search-height'||!Number.isSafeInteger(height)||height<1||height>10000)return;
+ if(event.origin!==location.origin||!event.source)return;
+ const frame=Array.from(document.querySelectorAll('#chapters iframe[data-fit]')).find(el=>el.contentWindow===event.source);
+ if(frame)frame.style.height=height+'px';
+});
 function jumpToStory(){
  const id=location.hash.split('/')[1];
  const section=document.getElementById('case-'+id);
@@ -41,18 +50,9 @@ function previewCase(key,name,id){
  const url=(react?'../../react-ui/index.html':'preview.html')+'?story='+id;
  const frame=element('iframe','',box);
  frame.loading='lazy';frame.title=key+' / '+name;
- frame.onload=()=>{
-  syncDocs();
-  if(react||key!=='Search'||!frame.contentDocument)return;
-  const content=frame.contentDocument.querySelector('main');
-  const fit=()=>{
-   if(!frame.isConnected)return;
-   const pad=parseFloat(getComputedStyle(content.parentElement).paddingTop);
-   frame.style.height=Math.ceil(content.offsetHeight+2*pad+2)+'px';
-  };
-  new frame.contentWindow.ResizeObserver(fit).observe(content);
-  fit();
- };
+ if(react)frame.dataset.react='true';
+ if(!react&&key==='Search')frame.dataset.fit='search';
+ frame.onload=()=>syncPreview(frame);
  frame.src=url;
  frame.height=react?540:/table|calendar|date|drawer|dialog|scroll|upload|popover|select|tooltip|carousel|popconfirm|dropdown/i.test(key)?430:236;
  const resize=element('button','窄屏',actions);

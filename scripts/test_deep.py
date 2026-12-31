@@ -129,6 +129,16 @@ with sync_playwright() as w:
     upload.set_input_files(dict(name='valid.png',mimeType='image/png',buffer=buf.getvalue()))
     demo.get_by_text('开始',exact=True).click()
     expect(demo.locator('progress')).to_have_js_property('value',100)
+    page.goto(url+'#Search/ui-search--state')
+    selector='#case-ui-search--state iframe'
+    preview=page.frame_locator(selector)
+    preview.locator('main input').first.wait_for(state='attached')
+    page.wait_for_function("selector=>document.querySelector(selector).clientHeight>236",arg=selector)
+    page.click('#theme')
+    page.click('#direction')
+    theme=page.locator('html').get_attribute('data-theme')
+    expect(preview.locator('html')).to_have_attribute('data-theme',theme)
+    expect(preview.locator('html')).to_have_attribute('dir',page.inner_text('#direction').lower())
     assert not errors,errors
     browser.close()
 print('PASS 10k rows, editing, selection, search, upload, spec panel')

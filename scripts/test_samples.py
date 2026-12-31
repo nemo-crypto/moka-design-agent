@@ -110,7 +110,10 @@ with sync_playwright() as w:
         touch.goto((root/'catalog/index.html').as_uri()+'#SelectMobile')
         touch.locator('#demo button').tap()
         touch.get_by_text('取消',exact=True).tap()
-        assert touch.locator('#demo button').inner_text()=='选择交易对'
+        trigger=touch.locator('#demo button')
+        expect(trigger).to_have_attribute('aria-expanded','false')
+        expect(trigger).to_have_text('选择交易对')
+        expect(touch.locator('#demo select')).to_have_js_property('selectedIndex',-1)
         touch.goto((root/'catalog/index.html').as_uri()+'#Tooltip')
         touch.locator('#demo [aria-describedby=hint]').wait_for()
         touch.locator('#demo button').tap()
