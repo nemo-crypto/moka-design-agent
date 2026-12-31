@@ -10,6 +10,11 @@
     save.disabled=true
     $('snapshot').disabled=true
   }
+  const joint=setupJointReview(invalidate)
+  function resetEvidence(material=false){
+    quality.reset()
+    joint.scopeChanged(material)
+  }
   for(const side of ['A','B']){
     const box=element('article','')
     box.append(element('h2',side==='A'?'A · 修改前':'B · 修改后'))
@@ -18,7 +23,7 @@
       input.type='file'
       input.accept=key==='shot'?'image/png,image/jpeg':'.json'
       input.id=side+key
-      input.onchange=()=>{if(side==='B')quality.reset();invalidate()}
+      input.onchange=()=>{if(side==='B')resetEvidence(true);else invalidate()}
       const label=element('label',title)
       label.append(input)
       box.append(label)
@@ -26,16 +31,16 @@
     $('inputs').append(box)
   }
   const threshold=()=>Number($('targetSize').value)
-  $('targetSize').onchange=()=>{quality.reset();invalidate()}
-  $('context').oninput=()=>{quality.reset();invalidate()}
+  $('targetSize').onchange=()=>resetEvidence()
+  $('context').oninput=()=>resetEvidence()
   $('special').oninput=invalidate
   $('previousBoard').onchange=invalidate
   $('clearInputs').onclick=()=>{
+    if(!joint.clear())return
     $('previousBoard').value=''
     for(const input of $('inputs').querySelectorAll('input'))input.value=''
-    quality.reset()
     $('context').value=''
-    invalidate()
+    resetEvidence()
   }
   function review(data){
     if(typeof data.includeStyle!=='boolean'||typeof data.subject!=='string'||!data.subject.trim()||!Array.isArray(data.rows))throw Error('评审缺少对象、维度配置或记录')
@@ -160,6 +165,7 @@
       const diffSection=section('节点偏差 · A 基准 → B 实现')
       for(const change of implementationDiff(a.raw,b.raw))diffSection.append(element('p',change))
     }
+    if(!demo)joint.render(section,scores)
     quality.render(section,demo)
     const images=section('像素对比')
     const pair=element('div','')

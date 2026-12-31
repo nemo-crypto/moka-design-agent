@@ -53,6 +53,8 @@ python3 scripts/matrix.py check page.csv --sizes 320 390 1440 --locales zh-CN:lt
 
 ## 专项验收
 
+涉及 Web3 异常恢复时，按[联合验收说明](../../workflows/joint-review.md)选取业务、设备、语言和辅助操作，模拟与真机分别记录。
+
 格式化插值需保留变量名、类型和样式，如 `{cost, number, currency}`。若本地化需要修改样式，人工复查格式化结果并记录原因。复杂 ICU 转义和自定义格式需在运行时验证。
 
 区分顺序参数和具名参数，补 ICU 复数、组合字符和 RTL 数字隔离验证。

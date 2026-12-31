@@ -66,6 +66,8 @@ python3 scripts/states.py check login.csv --action sign-in --groups login toast 
 
 ## 专项验收
 
+涉及 Web3 异常恢复时，按[联合验收说明](../../workflows/joint-review.md)选取业务、设备、语言和辅助操作，模拟与真机分别记录。
+
 补充自定义场景时采用独立 ID，例如 custom-otp-retry，并保留本次尺寸和主题。内置编号需与选定分组一致。凭据错误等需要持续提示的失败场景不得只写“仅 Toast”。
 
 为请求乱序、重复提交、取消后迟到结果和断网恢复提供确定性模拟用例，检查最终状态。

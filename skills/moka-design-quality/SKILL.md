@@ -31,6 +31,8 @@ description: 新页面或改版提交评审前，检查尺寸、主题、状态�
 
 ## 专项验收
 
+涉及 Web3 异常恢复时，按[联合验收说明](../../workflows/joint-review.md)选取业务、设备、语言和辅助操作，模拟与真机分别记录。
+
 复验已确认版本时，按[发布流程](../../workflows/release.md)运行 snapshot 和带 --snapshot 的 check。材料变更后重新核对对应场景。没有既有快照的历史版本只核对材料完整性。
 
 按[证据格式](../../workflows/acceptance.md)检测全空及跨状态重复图，要求例外备注，并对每种证据做结构检查。

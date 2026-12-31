@@ -1,5 +1,7 @@
 # 从设计基准到版本质量看板
 
+[Web3 异常与跨端联合验收](joint-review.md)
+
 打开 [A/B 验收](../design-system/guide/index.html#compare)。先导入 [A 基准](../design-system/guide/baseline.json) 和 [B 偏差样例](../design-system/guide/implementation.json)，填入同一环境后生成报告。B 应有五项画板提示，分别为字色、字号、左边缘、垂直间距和内容宽度。节点差异单列，避免与画板提示重复统计。
 
 ## 设计约束

@@ -57,6 +57,8 @@ python3 "$tool" check login-default.csv --layers page form form/input form/submi
 
 ## 专项验收
 
+涉及 Web3 异常恢复时，按[联合验收说明](../../workflows/joint-review.md)选取业务、设备、语言和辅助操作，模拟与真机分别记录。
+
 检查窄容器时固定页面宽度，单独缩小宿主。查看 inspect_page.py 中的 overflow、localScroll 和 clipping，分别定位根页面、允许横滚的区域和隐藏内容。
 
 尺寸标注生成器默认从项目 moka.json 读取 screens。临时方案用 --screens 指定，生成和检查传入相同视口列表。
