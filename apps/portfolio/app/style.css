@@ -133,7 +133,7 @@ sup {
   color: var(--ink);
   padding: 10px 0;
 }
-i {
+.eyebrow i {
   background: var(--accent);
   width: 8px;
   height: 8px;

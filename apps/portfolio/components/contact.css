@@ -87,11 +87,6 @@ html:has(.contact-card[open]) {
   overflow-wrap: anywhere;
   display: inline;
 }
-.contact-content [role="status"] {
-  min-height: 21px;
-  font-size: 13px;
-  color: var(--accent);
-}
 @keyframes contact-enter {
   from {
     opacity: 0;
@@ -110,5 +105,76 @@ html:has(.contact-card[open]) {
   .contact-card[open],
   .contact-art {
     animation: none;
+  }
+}
+.contact-notices {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: min(320px, calc(100vw - 32px));
+  z-index: 1;
+}
+.contact-notices .toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  min-height: 60px;
+  padding: 8px 6px 8px 16px;
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px #08041930;
+  touch-action: pan-y;
+  user-select: none;
+}
+.contact-notices .error {
+  color: #ff879c;
+}
+[data-theme="light"] .contact-notices .error {
+  color: #bc2347;
+}
+.contact-notices i {
+  font: 700 14px/20px system-ui;
+  border: 1.5px solid;
+  border-radius: 50%;
+  width: 23px;
+  flex: none;
+  text-align: center;
+}
+.contact-notices strong {
+  flex: 1;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.contact-notices button {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  color: var(--dim);
+  font-size: 21px;
+}
+.contact-notices button:hover {
+  color: var(--ink);
+}
+.contact-notices button:focus-visible {
+  outline-offset: -5px;
+}
+.contact-notices .life {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: currentColor;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-notices .life {
+    visibility: hidden;
   }
 }

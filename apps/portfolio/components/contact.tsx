@@ -1,26 +1,83 @@
 "use client";
 
 import { ArrowUpRight, Check, Copy, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { contact } from "../app/data";
 import "./contact.css";
 
 export function Contact({ en }: { en: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [result, setResult] = useState("");
+  const stack = useRef<HTMLDivElement>(null);
+  const notices = useRef<{
+    push(key: string, kind: "success" | "error", text: string): void;
+    clear(): void;
+    refresh(): void;
+  } | null>(null);
+  const sequence = useRef(0);
+
+  useEffect(() => {
+    // 动效库在浏览器中注册 MokaFeedback。
+    require("../../../motion-studio/feedback.js");
+    const feedback = (
+      window as Window & {
+        MokaFeedback?: {
+          notifications(
+            stack: HTMLElement,
+            update: (count: number) => void,
+            announce: (message: string) => void,
+            options: object,
+          ): NonNullable<typeof notices.current>;
+        };
+      }
+    ).MokaFeedback!;
+    const host = stack.current!;
+    const queue = feedback.notifications(
+      host,
+      (count) => {
+        if (!count) setResult("");
+      },
+      () => {},
+      {
+        closeLabel: en ? "Dismiss notification" : "关闭通知",
+        duration: { success: 3000, error: 5000 },
+        exitHost: host.parentElement,
+      },
+    );
+    notices.current = queue;
+    document.addEventListener("visibilitychange", queue.refresh);
+    return () => {
+      document.removeEventListener("visibilitychange", queue.refresh);
+      notices.current = null;
+      queue.clear();
+    };
+  }, [en]);
+
   const title = en ? "Get in touch" : "联系我";
   const channels = [
-    { label: en ? "WeChat" : "微信号", value: contact.wechat },
+    { label: en ? "WeChat ID" : "微信号", value: contact.wechat },
     { label: en ? "Email" : "邮箱", value: contact.email },
   ];
 
-  async function copy(value: string) {
+  async function copy(value: string, label: string) {
+    const id = ++sequence.current;
+    let success = true;
     try {
       await navigator.clipboard.writeText(value);
-      setResult(value);
     } catch {
-      setResult("error");
+      success = false;
     }
+    if (id !== sequence.current || !dialog.current?.open) return;
+    const message = success
+      ? en
+        ? label + " copied"
+        : label + "已复制"
+      : en
+        ? "Copy failed. Select the text to copy manually."
+        : "复制失败，请选中文本手动复制";
+    notices.current?.clear();
+    notices.current?.push(value, success ? "success" : "error", message);
+    setResult(success ? value : "");
   }
 
   return (
@@ -39,6 +96,10 @@ export function Contact({ en }: { en: boolean }) {
         ref={dialog}
         aria-labelledby="contact-title"
         className="contact-card"
+        onClose={() => {
+          sequence.current++;
+          notices.current?.clear();
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
@@ -66,19 +127,15 @@ export function Contact({ en }: { en: boolean }) {
               </div>
               <button
                 aria-label={en ? "Copy " + label : "复制" + label}
-                onClick={() => copy(value)}
+                onClick={() => copy(value, label)}
               >
                 {result === value ? <Check size={18} /> : <Copy size={18} />}
               </button>
             </div>
           ))}
-          <p role="status">
-            {result === "error"
-              ? en
-                ? "Select the text to copy it manually."
-                : "复制失败，请选中文本手动复制"
-              : result && (en ? "Copied " + result : "已复制 " + result)}
-          </p>
+        </div>
+        <div className="contact-notices">
+          <div ref={stack} tabIndex={-1} role="status" aria-atomic="true" />
         </div>
       </dialog>
     </>

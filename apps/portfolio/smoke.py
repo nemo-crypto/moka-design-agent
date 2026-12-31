@@ -7,6 +7,10 @@ origin = (sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:3186').rstrip(
 with sync_playwright() as w:
     browser = w.chromium.launch(channel='chrome')
     page = browser.new_page(reduced_motion='reduce')
+    # 模拟系统剪贴板，避免改写本机内容。
+    page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
+        value: {writeText: async value => {window.copied = value}}
+    })""")
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     for lang in ('zh', 'en'):
@@ -19,6 +23,15 @@ with sync_playwright() as w:
             card = page.get_by_role('dialog')
             expect(card).to_contain_text('Virtuos_z')
             expect(card.locator('a')).to_have_attribute('href', 'mailto:zhoug285@gmail.com')
+            if not route:
+                card.locator('.contact-channel button').last.click()
+                notice = card.locator('.toast.success')
+                expect(notice).to_be_visible()
+                assert page.evaluate('window.copied') == 'zhoug285@gmail.com'
+                icon = notice.locator('i').bounding_box()
+                assert abs(icon['width'] - icon['height']) <= 1
+                assert notice.bounding_box()['y'] <= 20
+                expect(notice.locator('.life')).to_have_count(1)
             page.keyboard.press('Escape')
             expect(trigger).to_be_focused()
             if not route:

@@ -66,9 +66,10 @@
     return {set, finish: () => finish()}
   }
 
-  function move(container, change) {
+  function move(container, change, skipMotion = false) {
     const before = new Map([...container.children].map(el => [el,el.getBoundingClientRect().top]))
     change()
+    if (skipMotion) return
     let delay = 0
     for (const el of container.children) {
       if (reduced()) continue
@@ -82,14 +83,15 @@
     }
   }
 
-  function notifications(stack, update, announce) {
+  function notifications(stack, update, announce, options = {}) {
     const items = []
+    const skipMotion = () => reduced() || window.matchMedia('(prefers-reduced-motion: reduce)').matches
     function remove(item) {
       const index = items.indexOf(item)
       if (index < 0) return
       const focused = item.node?.contains(document.activeElement)
       clearTimeout(item.timer)
-      if (!reduced() && item.node) {
+      if (!skipMotion() && item.node) {
         const rect = item.node.getBoundingClientRect()
         const ghost = item.node.cloneNode(true)
         ghost.inert = true
@@ -97,7 +99,8 @@
         ghost.classList.add('leaving')
         Object.assign(ghost.style,{position:'fixed',pointerEvents:'none',translate:'none',
           top:rect.top+'px',left:rect.left+'px',width:rect.width+'px'})
-        document.body.append(ghost)
+        const host = options.exitHost || document.body
+        host.append(ghost)
         const exit = ghost.animate([{opacity:.85},{opacity:0,transform:'scale(.96)'}],{duration:145})
         exit.onfinish = exit.oncancel = () => ghost.remove()
       }
@@ -112,6 +115,7 @@
       node.innerHTML = '<i aria-hidden="true"></i><strong></strong><button aria-label="关闭通知">×</button><span class="life"></span>'
       node.querySelector('i').textContent = {success:'✓',info:'i',warning:'!',error:'×'}[item.kind]
       const close = node.querySelector('button')
+      if (options.closeLabel) close.setAttribute('aria-label', options.closeLabel)
       close.onclick = () => remove(item)
       if (item.undo) {
         const button = document.createElement('button')
@@ -122,7 +126,7 @@
       stack.append(node)
       const bar = node.querySelector('.life')
       let remaining, start, drag, hover = false
-      const duration = item.kind === 'error' ? 0 : item.undo ? 9000 : 5000
+      const duration = options.duration?.[item.kind] ?? (item.kind === 'error' ? 0 : item.undo ? 9000 : 5000)
       bar.hidden = !duration
       function schedule(reset = false) {
         if (!duration) return
@@ -136,7 +140,7 @@
         if (paused) return
         start = performance.now()
         item.timer = setTimeout(() => remove(item),remaining)
-        if (!reduced()) {
+        if (!skipMotion()) {
           bar.getBoundingClientRect()
           bar.style.transition = 'transform '+Math.max(0,remaining)+'ms linear'
           bar.style.transform = 'scaleX(0)'
@@ -155,7 +159,7 @@
         schedule()
       }
       node.onpointermove = e => {
-        if (drag?.id === e.pointerId && !reduced()) node.style.translate = (e.clientX-drag.x)+'px'
+        if (drag?.id === e.pointerId && !skipMotion()) node.style.translate = (e.clientX-drag.x)+'px'
       }
       node.onlostpointercapture = node.onpointercancel = node.onpointerup = e => {
         if (drag?.id !== e.pointerId) return
@@ -176,7 +180,7 @@
           if (!item.node) { mount(item); messages.push(item.text) }
           item.node.querySelector('strong').textContent = item.text + (item.count > 1 ? ' ×'+item.count : '')
         }
-      })
+      }, skipMotion())
       update(visible.length, items.length-visible.length)
       if (messages.length) announce(messages.join('，'))
     }
@@ -193,7 +197,7 @@
       render()
     }
     function clear() {
-      document.querySelectorAll('.toast.leaving').forEach(el => el.remove())
+      (options.exitHost || document).querySelectorAll('.toast.leaving').forEach(el => el.remove())
       items.splice(0).forEach(i => clearTimeout(i.timer))
       render()
       announce('')

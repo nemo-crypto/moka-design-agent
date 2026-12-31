@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 const pages = [
   "motion-studio",
@@ -42,7 +43,7 @@ const config: NextConfig = {
       })),
     ];
   },
-  turbopack: { root: process.cwd() },
+  turbopack: { root: path.resolve(process.cwd(), "../..") },
   devIndicators: false,
 };
 export default config;
