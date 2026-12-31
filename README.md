@@ -211,7 +211,7 @@ $moka-ui-audit https://example.com/login
 
 ## 06　维护与验证
 
-在仓库根目录执行 `python3 scripts/check.py`，检查技能索引、相对链接及主题对比度。完整浏览器检查推荐使用 Python 3.11、Node.js 22 和已安装的 Google Chrome。
+在仓库根目录执行 `python3 scripts/check.py`，检查技能索引、相对链接及主题对比度。完整浏览器检查需要 Python 3.11 或以上，推荐 Node.js 22 和已安装的 Google Chrome。如果默认 Python 版本偏旧，可执行 `PYTHON=python3.12 sh scripts/setup.sh`。
 
 ```sh
 sh scripts/setup.sh
