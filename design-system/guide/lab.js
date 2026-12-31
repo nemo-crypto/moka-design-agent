@@ -5,6 +5,10 @@ const sectors=[
   ['DeFi 借贷','ink','模拟健康因子','1.42 → 1.18','操作后下降 · 风险增加','核对风险','比较操作前后风险，数据缺失时停用依赖该数据的确认按钮。'],
   ['钱包授权','wave','授权上限','80 USDC','仅限示例站点','核对授权','优先显示站点、网络、额度、授权对象。签名和交易完成分别反馈。'],
   ['跨链转账','grove','跨链记录 M-018','目标链待确认','源链已确认 · 请勿重复发送','查询原记录','明确源链和目标链状态，保留原记录查询路径。'],
+  ['现货委托','ink','限价买入 · BTC','已成交 0.03 BTC','剩余 0.02 BTC 仍在挂单','核对剩余委托','区分成交量、委托总量和挂单余量，撤单只作用于剩余部分。'],
+  ['提币确认','wave','预计到账','98 USDC','网络为 Arbitrum · 请核对收款端','核对网络','并列展示扣款和费用，到账金额与网络名称紧邻确认入口。'],
+  ['质押赎回','grove','本次可领取','0 ETH','2 ETH 解锁中 · 预计还需 3 天','查看解锁进度','区分已申请和可领取数量，等待期间保留进度查询入口。'],
+  ['钱包签名','ink','登录请求','app.example','签名仅用于登录 · 未发起转账','查看签名内容','优先展示请求来源与用途，再核对账户和网络，签名内容可展开。'],
   ['金融交易','grove','可用余额','12,840.50 USDC','报价已过期','刷新报价','先核对单位与报价时效。旧价不可提交，刷新后再确认。'],
   ['电商零售','ink','订单合计','¥ 369.00','已含运费 ¥ 12.00','核对订单','费用与合计就近展示，避免用户在末步才发现额外支出。'],
   ['企业后台','wave','待审核','18 条','3 条即将超时','先看临期','减少装饰干扰，把异常和处理入口放在同一阅读路径。'],
@@ -34,6 +38,10 @@ function detail(name,bad){
     'DeFi 借贷':['当前 1.42','预计 1.18'],
     '钱包授权':['app.example','以太坊','合约 …A82C'],
     '跨链转账':['源链 ✓','中继 ✓','目标链 …'],
+    '现货委托':['委托 0.05 BTC','成交 60%'],
+    '提币确认':['扣款 100 USDC','手续费 2 USDC'],
+    '质押赎回':['已申请 2 ETH','解锁中'],
+    '钱包签名':['账户 …72A1','以太坊'],
     '金融交易':['09:00','12:00','15:00'],
     '电商零售':['商品 ¥ 357','运费 ¥ 12'],
     '企业后台':['临期 3','常规 15'],
@@ -73,6 +81,24 @@ function detail(name,bad){
   group.append(strip)
   return group
 }
+const pitfalls={
+  '合约交易':'标记价与开仓价同样突出，亏损方向和未结算状态难以扫读。',
+  'DEX 兑换':'预计到账和最少收到挤在一起，过期提示落在操作之后。',
+  'DeFi 借贷':'当前值与预计值争抢注意力，风险变化被操作按钮抢先呈现。',
+  '钱包授权':'站点、网络与合约被拆成装饰标签，额度与授权对象难以对应。',
+  '跨链转账':'源链成功比目标链待确认更醒目，容易误判为整笔完成。',
+  '现货委托':'成交进度与剩余挂单分离，容易把部分成交当成全部完成。',
+  '提币确认':'扣款、费用与到账金额同样醒目，网络核对提示落在操作之后。',
+  '质押赎回':'申请数量比可领取数量更抢眼，解锁时间需要回头寻找。',
+  '钱包签名':'账户和网络标签挤占来源信息，签名用途出现在操作之后。',
+  '金融交易':'趋势图和余额同样醒目，报价过期信息排在操作之后。',
+  '电商零售':'运费与商品金额使用同等强调，难以快速确认总价是否含运费。',
+  '企业后台':'所有数量都加边框，临期任务淹没在常规记录中。',
+  '内容阅读':'章节、阅读进度和时长争抢视线，恢复位置不突出。',
+  '出行服务':'时间与站台缺少主次，站台变更被放到操作之后。',
+  '会员增长':'积分与签到条件分离，用户可能把预期奖励理解为已到账。'
+}
+let selectedReference
 choices('sectors',sectors,([name,style,title,value,context,action,reason])=>{
   $('comparison').replaceChildren()
   for(const bad of [true,false]){
@@ -81,13 +107,55 @@ choices('sectors',sectors,([name,style,title,value,context,action,reason])=>{
     panel.className=bad?'noisy':'clear'
     panel.append(element('small',title),element('strong',value),detail(name,bad),element('p',context),element('span',action))
     group.append(element('h2',bad?'反例 · 主次混杂':'改进 · 先读再操作'),panel)
+    group.append(element('p',bad?pitfalls[name]:reason))
     $('comparison').append(group)
   }
-  $('rationale').textContent=name+' · '+reason
+  selectedReference={name,reason}
+  $('rationale').textContent=name+' · 对照任务 · 先找到「'+title+'」，再判断何时可以「'+action+'」。'
   // 仅在样例区域应用项目已有风格变量。
   $('comparison').dataset.style=style
 })
+const visualAxes=[
+  ['首读层级','主操作掩盖关键信息','主任务可见，仍有同权干扰','第一眼能定位对象、状态和主操作'],
+  ['分组对齐','标签和数值关系不清','局部分组或基线不齐','相关信息相邻，跨行对齐清楚'],
+  ['装饰干扰','装饰遮挡内容或误导点击','重点可辨，仍有冗余修饰','装饰服务于内容，状态易辨认'],
+  ['品牌一致性','与品牌规范或语义色冲突','少量控件偏离既有规范','主题、字体和控件沿用同一规范']
+]
+const axisInputs=visualAxes.map(([name,...levels],index)=>{
+  const row=element('fieldset','')
+  row.append(element('legend',name))
+  levels.forEach((label,i)=>{
+    const choice=element('label','')
+    const radio=element('input','')
+    radio.type='radio'
+    radio.name='visual-axis-'+index
+    radio.value=String(i)
+    choice.append(radio,element('span',i+' · '+label))
+    row.append(choice)
+  })
+  $('visualAxes').append(row)
+  return row
+})
+function showVisualScore(){
+  const values=axisInputs.map(row=>row.querySelector(':checked')?.value)
+  const pending=values.filter(value=>value===undefined).length
+  const total=values.reduce((sum,value)=>sum+Number(value??0),0)
+  $('visualResult').textContent=pending?'还需观察 '+pending+' 项':'参考均分 '+(total/values.length).toFixed(2)+' / 2　·　'+(values.includes('0')?'优先复核零分项':'请记录实际依据')
+}
+function clearAxes(){
+  for(const radio of $('visualAxes').querySelectorAll(':checked'))radio.checked=false
+  showVisualScore()
+}
+$('visualAxes').onchange=showVisualScore
+$('resetAxes').onclick=clearAxes
+showVisualScore()
 $('rateStyle').onclick=()=>{
+  const {name,reason}=selectedReference
+  const context=$('caseContext')
+  if(context.dataset.sector!==name)clearAxes()
+  context.dataset.sector=name
+  context.hidden=false
+  context.textContent='合成对照 · '+name+'　'+pitfalls[name]+' '+reason
   $('aesthetic').checked=true
   summary()
 }

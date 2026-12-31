@@ -46,6 +46,17 @@ function recommend(){
   intro.append(element('h2',result.mode+'  /  $'+result.skill),element('span',result.reason))
   if(result.unknown.length)intro.append(element('p','未收录的技能，已忽略 '+result.unknown.join('、')))
   if(result.supporting.length)intro.append(element('p','可选协作 · '+result.supporting.join(' → ')))
+  for(const name of [result.skill,...result.supporting]){
+    const details=element('details','')
+    details.open=name===result.skill
+    details.append(element('summary',details.open?'本次交付要求':'协作 · '+name))
+    skillGuide[name].forEach((value,i)=>{
+      const line=element('p','')
+      line.append(element('strong',['输入','产物','验收'][i]+'　'),value)
+      details.append(line)
+    })
+    intro.append(details)
+  }
   intro.style.overflowWrap='anywhere'
   const grid=element('div','')
   grid.className='grid'
@@ -98,6 +109,7 @@ const fields=[...dimensions,aesthetic].map(([name,question])=>{
 function summary(){
   const includeStyle=$('aesthetic').checked
   $('fields').lastElementChild.hidden=!includeStyle
+  $('visualRubric').hidden=!includeStyle
   const rows=fields.slice(0,dimensions.length+Number(includeStyle)).map(read=>read())
   const result=assess(rows,includeStyle)
   const {score,pending,blockers}=result

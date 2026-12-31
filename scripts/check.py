@@ -1,6 +1,9 @@
 """Validate this checkout with the standard Python library."""
 from pathlib import Path
 import subprocess, sys, re
+from build_skill_guide import check as check_skill_guide
+
+check_skill_guide()
 root=Path(__file__).resolve().parents[1]
 skills=list((root/'skills').glob('*/SKILL.md'))
 assert len(skills)>=35

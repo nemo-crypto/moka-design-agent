@@ -5,6 +5,14 @@ description: 核对 Storybook、CSS、JSON 和 Figma 变量的一致性。
 
 # 设计系统同步
 
+## 本次交付要求
+
+- **输入** 设计库与代码库的明确版本
+- **产物** 属性映射、差异、兼容方案与回退点
+- **验收** 核对双端状态和默认值，冲突项在确认前不覆盖
+
+## 执行说明
+
 1. 离线执行 python3 scripts/build_library.py --check。明确需要核对原站时执行 python3 scripts/check_story_colors.py。
 
 2. 将原始声明、解析值和分支模式分别比对，列出新增、删除、重命名和引用链。使用 library-preview 预览 Figma 计划。

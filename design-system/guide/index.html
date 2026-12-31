@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="guide.css">
 <script defer src="rules.js"></script>
 <script defer src="collection.js"></script>
+<script defer src="skill-guide.js"></script>
 <script defer src="guide.js"></script>
 <script defer src="inspection.js"></script>
 <script defer src="lab.js"></script>
@@ -195,6 +196,14 @@
 <label class="opt"><input type="checkbox" id="aesthetic"> 加评视觉与品牌（第七项）</label>
 <p class="hint">用同一内容和窗口对照两版。写出第一眼看到的对象、分组和对齐问题、拟移除的装饰与可验证的改善。只比较同维度的评分。</p>
 <div id="fields"></div>
+<article id="visualRubric" hidden>
+<h2>视觉与品牌 · 评分参考</h2>
+<p id="caseContext" hidden></p>
+<p class="hint">对照实际页面选择每项最接近的表现。四项等权，仅供参考。第七项结论和实测证据请在上方独立填写。</p>
+<div id="visualAxes"></div>
+<div class="bar"><strong id="visualResult" role="status"></strong><button id="resetAxes">清空参考选择</button></div>
+<p class="hint">参考选择仅在当前页面保留，不写入正式评审记录。</p>
+</article>
 <div class="summary bar"><div><strong id="score" role="status"></strong><br><small>人工自评 · 不替代发布验收</small></div><button id="download" class="primary">导出 JSON</button></div>
 <p class="hint">记录仅在本页保留，刷新前请导出。请勿填写真实账户、令牌或私密链接。</p>
 </section>

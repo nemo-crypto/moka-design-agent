@@ -23,3 +23,9 @@
 ## 维护
 
 新增技能时同步更新 `design-system/guide/rules.js` 和 `scripts/test_skill_routes.py`。执行 `python3 scripts/test_skill_routes.py` 核对目录覆盖、优先级与协作项，再运行 `python3 scripts/test_design_guide.py` 复核离线显示。用例数衡量场景覆盖，不能推算真实用户命中率。
+
+## 维护技能交付要求
+
+各技能正文的「本次交付要求」按输入、产物、验收三行描述本次任务。输入可从项目已有资料获取，按具体范围补充，避免要求用户重复提供。验收只记录实际执行过的检查，标注剩余风险。
+
+用 Python 3.11 或更新版本执行 `python3 scripts/build_skill_guide.py`，将技能正文同步到离线索引。运行 `python3 scripts/check.py` 校验索引一致性。运行 `python3 scripts/test_skill_guide.py` 检查推荐结果、窄屏显示和审美评分隔离。

@@ -178,3 +178,16 @@ nav{gap:8px 20px}
 #curveInputs input{margin:0;min-height:34px}
 #curveInputs label[hidden]{display:none}
 #boardShell{margin-block:0}
+
+#answer details{margin-block:12px}
+#answer details p{margin-block:6px}
+#comparison>div>p,#caseContext{border-inline-start:3px solid var(--line);padding-inline-start:12px}
+#comparison>div:last-child>p,#caseContext{border-color:var(--accent)}
+#visualRubric{margin-block:20px}
+#visualRubric[hidden]{display:none}
+#visualAxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin-block:18px}
+#visualAxes fieldset{min-width:0;margin:0;border:1px solid var(--line);border-radius:12px;padding:8px}
+#visualAxes legend{font-weight:700;padding-inline:6px}
+#visualAxes label{display:flex;align-items:center;gap:10px;font-weight:400;padding:8px;min-height:44px;border-radius:8px;cursor:pointer}
+#visualAxes label:has(:checked){background:var(--canvas);box-shadow:inset 0 0 0 1px var(--accent)}
+#visualAxes input{padding:0;min-height:0;width:18px;height:18px;flex:none;margin:0;accent-color:var(--accent)}
