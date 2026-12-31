@@ -8,7 +8,6 @@ with sync_playwright() as w:
     page = browser.new_page(reduced_motion='reduce')
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    libraries = {}
     for lang in ('zh', 'en'):
         for route in ('', '/work/motion', '/work/system', '/work/wallet'):
             assert page.goto(f'{origin}/{lang}{route}').status == 200
@@ -23,9 +22,9 @@ with sync_playwright() as w:
             expect(trigger).to_be_focused()
             if not route:
                 assert page.locator('a.lab').evaluate_all('els => els.map(e => e.getAttribute("href"))') == [
-                    f'/{lang}/motion-studio/', f'/{lang}/design-system/icon-library.html',
-                    f'/{lang}/design-system/font-library.html', f'/{lang}/design-system/catalog/']
-                libraries[lang] = page.locator('a.lab').evaluate_all('els => els.map(e => e.href)')
+                    '/motion-studio/', '/design-system/icon-library.html',
+                    '/design-system/font-library.html', '/design-system/catalog/']
+                expect(page.locator('a.lab[target="_blank"][rel~="noopener"]')).to_have_count(4)
             else:
                 assert page.locator('main a.contact').get_attribute('href').startswith(f'/{lang}/')
             for width in (320,390,768,1024,1440):
@@ -35,16 +34,21 @@ with sync_playwright() as w:
     expect(page).to_have_url(origin+'/zh')
     expect(page.locator('vercel-live-feedback, iframe[src*="vercel.live"]')).to_have_count(0)
     if '--libraries' in sys.argv:
-        preview = browser.new_page()
-        for links in libraries.values():
-            for link, title in zip(links, ('Motion Studio', '图标库', '字体库', '公共组件库')):
-                response = preview.goto(link, wait_until='domcontentloaded', timeout=60000)
-                assert response.status == 200 and preview.url == link, (link, preview.url)
-                assert title in preview.title(), (link, preview.title())
-                if title == '图标库':
-                    assert preview.locator('.asset-links a').evaluate_all(
-                        'els => els.every(e => e.pathname.split("/")[1] === location.pathname.split("/")[1])')
-        preview.close()
+        for lang in ('en', 'zh'):
+            home = f'{origin}/{lang}'
+            page.goto(home)
+            for i, title in enumerate(('Motion Studio', '图标库', '字体库', '公共组件库')):
+                link = page.locator('a.lab').nth(i)
+                destination = origin + link.get_attribute('href')
+                with page.expect_popup() as popup:
+                    link.click()
+                preview = popup.value
+                preview.wait_for_load_state('domcontentloaded', timeout=60000)
+                expect(preview).to_have_url(destination)
+                assert title in preview.title(), (destination, preview.title())
+                assert preview.evaluate('window.opener === null')
+                preview.close()
+                expect(page).to_have_url(home)
         print('PASS zh/en × 4 same-origin libraries')
     page.locator('.theme').click()
     expect(page.locator('html')).to_have_attribute('data-theme','light')

@@ -109,7 +109,13 @@ export default async function Home({ params }: Props) {
           <span className="eyebrow">03 / LAB</span>
         </div>
         {labs.map(([name, path], i) => (
-          <a className="line lab" href={`/${lang}/${path}`} key={name}>
+          <a
+            className="line lab"
+            href={`/${path}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            key={name}
+          >
             <span>
               {name}{" "}
               {!en && (
