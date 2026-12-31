@@ -329,23 +329,7 @@ article p {
   transform: translate(4px, -4px);
 }
 footer {
-  padding-bottom: 36px;
-}
-.talk {
-  display: flex;
-  font-size: clamp(40px, 9vw, 160px);
-  letter-spacing: -0.065em;
-  margin: 24px 0 60px;
-  color: var(--accent);
-  gap: 3vw;
-}
-.talk svg {
-  width: 1em;
-  height: 1em;
-  stroke-width: 1.5;
-}
-.talk:hover {
-  color: var(--ink);
+  padding: 32px 0;
 }
 footer .line {
   color: var(--dim);

@@ -1,4 +1,4 @@
-export const base = "https://nemo-crypto.github.io/moka-design-agent/";
+export const base = "/";
 export const github = "https://github.com/nemo-crypto";
 export const projects = [
   {

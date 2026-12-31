@@ -49,17 +49,13 @@ export default async function Layout({
           </nav>
           <div className="tools">
             <Theme en={en} />
-            <a className="contact" href="#contact">
+            <a className="contact" href={github}>
               {en ? "Get in touch" : "联系我"} <ArrowUpRight size={17} />
             </a>
           </div>
         </header>
         {children}
-        <footer id="contact">
-          <span className="eyebrow">CONTACT / GITHUB</span>
-          <a className="talk" href={github}>
-            {en ? "Let’s talk" : "聊聊新想法"} <ArrowUpRight />
-          </a>
+        <footer>
           <div className="line">
             <span>© Moka Studio</span>
             <a href="#top">

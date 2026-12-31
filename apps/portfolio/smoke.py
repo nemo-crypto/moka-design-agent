@@ -12,6 +12,12 @@ with sync_playwright() as w:
         for route in ('', '/work/motion', '/work/system', '/work/wallet'):
             assert page.goto(f'{origin}/{lang}{route}').status == 200
             expect(page.locator('h1')).to_have_count(1)
+            expect(page.locator('footer a[href*="github.com"], .talk, #contact')).to_have_count(0)
+            expect(page.locator('header .contact')).to_have_attribute('href', 'https://github.com/nemo-crypto')
+            if not route:
+                assert page.locator('a.lab').evaluate_all('els => els.map(e => e.getAttribute("href"))') == [
+                    '/motion-studio/', '/design-system/icon-library.html',
+                    '/design-system/font-library.html', '/design-system/catalog/']
             for width in (320,390,768,1024,1440):
                 page.set_viewport_size(dict(width=width,height=900))
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,route,width)
