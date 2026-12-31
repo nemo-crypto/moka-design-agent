@@ -1,6 +1,6 @@
 function createMokaDemos(root){
-const $=selector=>root.querySelector(selector);
-const demo=$('#demo'), dlg=$('dialog');
+const demo=root.querySelector('#demo'), dlg=root.querySelector('dialog');
+const $=selector=>demo.querySelector(selector)||root.querySelector(selector);
 let timeout;
 function feedback(text){$('#result').textContent=text}
 function clear(){
@@ -404,7 +404,7 @@ register('DropdownMenu','用上下键选择排序，Esc 取消，关闭后返回
  trigger.setAttribute('aria-controls','sort-menu');
  const menu=document.createElement('div');
  menu.id='sort-menu';menu.hidden=true;menu.setAttribute('role','menu');menu.setAttribute('aria-label','排序方式');
- demo.append(menu);
+ const wrap=document.createElement('div');wrap.className='sort-anchor';wrap.append(trigger,menu);demo.append(wrap);
  function close(restore=true){
   menu.hidden=true;trigger.setAttribute('aria-expanded','false');
   if(restore)trigger.focus();

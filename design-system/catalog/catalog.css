@@ -78,3 +78,8 @@ dialog.drawer{margin-inline:auto 0;max-width:100%;width:min(100%,420px)}
 #demo tbody input[type=number]{width:110px}
 aside .mk-picker{width:100%}
 .previewActions .mk-picker{flex:1 1 220px;max-width:100%}
+#demo .sort-anchor{position:relative;align-self:flex-start;min-height:184px;width:min(190px,100%)}
+#demo .sort-anchor>button{width:100%}
+#demo .sort-anchor [role=menu]{position:absolute;inset:46px 0 auto;border-radius:12px;background:var(--color-bg1);border:1px solid var(--color-l1);box-shadow:0 6px 20px #12141a14}
+#demo .sort-anchor [role=menuitem]{border:none;text-align:start}
+#demo .sort-anchor [role=menuitem]:is(:focus,:hover){background:var(--color-bg2)}

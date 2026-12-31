@@ -52,11 +52,13 @@ function render(requested){
  closeOnline();
  const q=$('#query').value.toLowerCase().trim(),scene=$('#scene').value;
  const keys=Object.keys(entries).filter(k=>(!scene||scenes[scene].split(' ').includes(k))&&
- [k,names[k],...entries[k].map(x=>x[0])].join(' ').toLowerCase().includes(q));
- const target=typeof requested==='string'?requested:location.hash.slice(1);
+ [k,names[k],...(usageCases[k]||[]),...entries[k].map(x=>x[0])].join(' ').toLowerCase().includes(q));
+ const target=typeof requested==='string'?requested:location.hash.slice(1).split('/')[0];
  current=keys.includes(target)?target:keys[0];
  $('#counts').textContent=keys.filter(k=>k!=='CHANGELOG').length+' 个组件'+(keys.includes('CHANGELOG')?' · 1 份更新日志':'');
  nav.replaceChildren();$('#page').hidden=!current;
+ $('#chapters').replaceChildren();
+ $('#page').classList.remove('single');
  const local=Object.hasOwn(commonExamples,current);
  const template=commonExamples[current];
  const spec=specs[current]||(template&&[...extensionSpec[current],template[1]]);
@@ -83,13 +85,14 @@ function render(requested){
  if(spec) $('#deps').textContent+=' 在 html 设置 data-theme="light" 或 "dark"，宿主使用 background:var(--color-bg1) 和 color:var(--color-t1)。';
  if(!current){$('#counts').textContent='暂无匹配，请更换关键词';return}
  keys.forEach(k=>{
-  const a=document.createElement('a');a.href='#'+k;a.textContent=names[k]+' · '+k;
+  const a=document.createElement('a');a.href='#'+k;a.textContent=k;a.title=names[k];a.lang='en';
   if(k===current)a.setAttribute('aria-current','page');
   nav.append(a);
  });
  $('#category').textContent=Object.keys(scenes).filter(s=>scenes[s].split(' ').includes(current)).join(' / ');
- $('h1').textContent=names[current]+' · '+current;
- $('#note').textContent=notes[current];
+ $('h1').textContent=current;
+ $('#note').textContent=current==='AdvancedTable'?'处理大批量记录，支持排序、分页、虚拟滚动和固定列。窄屏可切换卡片布局，或在表格内部横向滚动。':notes[current];
+ buildDocs(current,entries[current],spec,q);
  $('#links').replaceChildren();
  $('#variant').replaceChildren();
  const variants=entries[current].filter(x=>x[1]==='story');
@@ -113,10 +116,23 @@ $('#copy').onclick=async()=>{
 $('#query').oninput=render;
 $('#scene').onchange=render;
 $('#reset').onclick=draw;
+$('#wide').onclick=()=>document.body.classList.toggle('wide');
+document.addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+  e.preventDefault();document.body.classList.remove('wide');$('#query').focus();$('#query').select();
+ }
+ if(e.key==='Escape')document.body.classList.remove('wide');
+});
 $('#theme').onclick=e=>{
  const r=document.documentElement;
  r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
- e.target.textContent=r.dataset.theme==='dark'?'浅色':'深色';
+ syncDocs();
+ e.currentTarget.textContent=r.dataset.theme==='dark'?'Dark':'Light';
 };
-window.onhashchange=()=>{render();scrollTo(0,0)};
+window.onhashchange=()=>{
+ if(location.hash.slice(1).split('/')[0]!==current)render();
+ jumpToStory();
+};
 render();
+
+jumpToStory();

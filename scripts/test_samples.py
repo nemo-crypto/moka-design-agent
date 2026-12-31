@@ -16,7 +16,7 @@ with sync_playwright() as w:
       const keys=Object.keys(stories).filter(k=>k!=='CHANGELOG');
       return keys.map(key=>{
         render(key);
-        if(document.querySelectorAll('#rules dd').length!==5||!specs[key]||$('#snippet').hidden||$('#remote').hidden)
+        if(document.querySelectorAll('#rules dd').length!==5||!specs[key]||$('#snippet').hidden||!$('#remote').hidden)
           throw Error(key);
         return $('#snippet textarea').value;
       });

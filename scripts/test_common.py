@@ -21,7 +21,8 @@ with sync_playwright() as w:
             p.click('#theme')
             for key,(_,_,markup) in examples.items():
                 p.evaluate('(key)=>render(key)',key)
-                assert p.locator('#snippet textarea').input_value()==markup
+                prefix = '<script src="select.js"></script>\n' if key=='Cascader' else ''
+                assert p.locator('#snippet textarea').input_value()==prefix+markup, key
                 assert p.locator('#remote').is_hidden()
                 assert p.evaluate("['html','#demo'].every(s=>{let e=document.querySelector(s);return e.scrollWidth<=e.clientWidth})"),(width,key)
     print('PASS catalog 59 x 5 x 2')

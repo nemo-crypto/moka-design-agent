@@ -8,17 +8,18 @@
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="catalog.css">
 <link rel="stylesheet" href="common.css">
-<header><a href="../index.html">✳ Moka <em>UI</em></a><div class="tools"><a href="../library/index.html">变量库</a><button id="theme">深色</button></div></header>
+<link rel="stylesheet" href="docs.css">
+<header><a href="../index.html"><img src="../../brand/motion-light.svg" alt="Moka"><span>UI</span></a><div class="tools"><button id="theme" aria-label="切换明暗主题">Light</button><button id="trade">绿涨红跌</button><button id="direction" aria-label="切换阅读方向">LTR</button><a href="../library/index.html">变量库 ↗</a><button id="wide" aria-label="切换全宽预览" title="全宽预览">⛶</button></div></header>
 <main>
 <aside>
-<input id="query" type="search" placeholder="搜索组件或变体" aria-label="搜索组件或变体">
-<select id="scene" aria-label="组件分类"><option value="">全部组件分类</option></select>
-<p id="counts"></p><nav></nav>
+<input id="query" type="search" placeholder="搜索组件或示例　　⌘ K" aria-label="搜索组件或变体">
+<details id="filters"><summary>组件分类</summary><select id="scene" aria-label="组件分类"><option value="">全部组件分类</option></select></details>
+<p id="counts"></p><nav aria-label="组件目录"></nav>
 </aside>
 <div id="page">
-<div class="row"><b id="category"></b><small>99 COMPONENTS　/　233 STORIES</small></div>
-<h1></h1><p id="note"></p>
-<section><div class="row"><h2>本地交互</h2><button id="reset">重置</button></div><div id="demo"></div><output id="result" role="status"></output></section>
+<div class="row"><b id="category"></b><span id="total"></span></div>
+<h1></h1><p id="note"></p><div id="intro"></div>
+<div id="properties"></div><div id="recipes"></div><div id="chapters"></div><section id="play"><div class="row"><h2>交互练习</h2><button id="reset">重置</button></div><div id="demo"></div><output id="result" role="status"></output></section>
 <section id="spec" hidden><h2>尺寸与验收</h2><dl id="rules"></dl></section>
 <section id="snippet" hidden>
 <div class="row"><h2>复用代码</h2><button id="copy">复制 HTML</button></div>
@@ -36,5 +37,5 @@
 </main>
 <dialog aria-label="操作确认"></dialog>
 <div role="status" id="toast"></div>
-<script src="../icons.js"></script><script src="stories.js"></script><script src="demos.js"></script><script src="common.js"></script><script src="common-examples.js"></script><script src="specs.js"></script><script src="acceptance.js"></script><script src="catalog.js"></script>
+<script src="../icons.js"></script><script src="stories.js"></script><script src="demos.js"></script><script src="common.js"></script><script src="common-examples.js"></script><script src="specs.js"></script><script src="acceptance.js"></script><script src="usage.js"></script><script src="api.js"></script><script src="docs.js"></script><script src="catalog.js"></script>
 </html>

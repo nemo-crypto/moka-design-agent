@@ -23,7 +23,7 @@ with sync_playwright() as w:
         p.click('#theme')
         for k,items in stories.items():
             p.evaluate('(k)=>{history.replaceState(null,"","#"+k);render()}',k)
-            assert p.locator('h1').inner_text().endswith('· '+k)
+            assert p.locator('h1').inner_text()==k
             assert p.locator('#demo>*').count() and p.locator('#note').inner_text(), k
             assert p.eval_on_selector_all('#links a','els=>els.map(a=>a.href)')==['https://storybook.example.org/?path=/'+t+'/'+i for n,t,i in items]
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,k)
@@ -32,10 +32,10 @@ with sync_playwright() as w:
     p.fill('#query','Virtual Scroll')
     assert p.locator('nav a').count()==1
     p.click('th button')
-    assert p.locator('tbody tr').count()==10
+    assert p.locator('#demo tbody tr').count()==10
     p.get_by_text('下一页',exact=True).click()
     p.get_by_text('下一页',exact=True).click()
-    assert p.locator('tbody tr').count()==5
+    assert p.locator('#demo tbody tr').count()==5
     p.fill('#query','')
     p.click('a[href="#Checkbox"]')
     p.locator('#demo input').first.check()
