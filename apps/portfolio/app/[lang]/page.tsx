@@ -1,3 +1,4 @@
+import { meta, Schema } from "../seo";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MoveHorizontal } from "lucide-react";
@@ -5,21 +6,14 @@ import { Planet } from "../../components/controls";
 import { projects, labs, base } from "../data";
 type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props) {
-  const en = (await params).lang === "en";
-  return {
-    title: en
-      ? "Moka — Designer & Creative Developer"
-      : "Moka — 产品设计师与创意开发者",
-    description: en
-      ? "Selected interfaces, motion studies and Web3 prototypes by Moka."
-      : "Moka 的个人作品集，涵盖 Web3 产品、交互动效与设计系统。",
-  };
+  return meta((await params).lang);
 }
 export default async function Home({ params }: Props) {
   const { lang } = await params,
     en = lang === "en";
   return (
     <main>
+      <Schema lang={lang} />
       <section className="intro">
         <div className="line eyebrow">
           <span>
@@ -30,7 +24,12 @@ export default async function Home({ params }: Props) {
           </Link>
         </div>
         <div className="art">
-          <h1 aria-label="Moka">
+          <h1>
+            <span className="sr-only">
+              {en
+                ? "Moka — Product Designer & Creative Developer"
+                : "Moka 产品设计与创意开发作品集"}
+            </span>
             <svg viewBox="0 0 402 104" aria-hidden="true">
               <path d="M0 100 11 17C14 -3 39 -5 46 13L61 57 76 13C83 -5 108 -3 111 17L122 100H95L89 46 71 100H51L33 46 27 100Z" />
               <path
@@ -76,7 +75,7 @@ export default async function Home({ params }: Props) {
               <div className="cover">
                 <Image
                   src={"/" + p.slug + ".png"}
-                  alt={p.title}
+                  alt={p.alt[en ? 1 : 0]}
                   width={1280}
                   height={830}
                   unoptimized

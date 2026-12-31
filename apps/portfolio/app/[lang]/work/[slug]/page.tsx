@@ -1,3 +1,4 @@
+import { meta, Schema } from "../../../seo";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,10 +12,7 @@ export async function generateMetadata({ params }: Props) {
   const { lang, slug } = await params,
     p = projects.find((x) => x.slug === slug);
   if (!p) notFound();
-  return {
-    title: p.title + " — Moka",
-    description: (lang === "en" ? p.en : p.cn)[1],
-  };
+  return meta(lang, p);
 }
 export default async function Case({ params }: Props) {
   const { lang, slug } = await params,
@@ -26,6 +24,7 @@ export default async function Case({ params }: Props) {
     copy = en ? p.en : p.cn;
   return (
     <main className="case">
+      <Schema lang={lang} project={p} />
       <div className="line eyebrow">
         <Link href={"/" + lang + "#work"}>
           ← {en ? "All work" : "全部作品"}
@@ -43,7 +42,7 @@ export default async function Case({ params }: Props) {
             height={830}
             src={"/" + slug + ".png"}
             unoptimized
-            alt={p.title}
+            alt={p.alt[en ? 1 : 0]}
             priority
           />
         </div>

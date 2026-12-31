@@ -3,6 +3,10 @@ export const github = "https://github.com/nemo-crypto";
 export const projects = [
   {
     slug: "motion",
+    alt: [
+      "动效工作台的到账预览、关键帧时间线与参数面板",
+      "Confirmation preview, keyframe timeline and settings in Motion Studio",
+    ],
     title: "Motion Studio",
     type: "Motion design",
     url: "motion-studio/",
@@ -19,6 +23,10 @@ export const projects = [
   },
   {
     slug: "wallet",
+    alt: [
+      "钱包转账确认页的收款地址、网络、手续费和总支出",
+      "Transfer review with recipient, network, fee and total in Moka Wallet",
+    ],
     title: "Moka Wallet",
     type: "Web3 · UX prototype",
     url: "examples/wallet/",
@@ -35,6 +43,10 @@ export const projects = [
   },
   {
     slug: "system",
+    alt: [
+      "Moka UI 搜索框填充和描边外观的五种交互状态",
+      "Five states of filled and outlined search fields in Moka UI",
+    ],
     title: "Moka UI",
     type: "Design system",
     url: "design-system/catalog/#Search/ui-search--state",

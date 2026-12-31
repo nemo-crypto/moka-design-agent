@@ -21,3 +21,9 @@ npm run dev -- --port 3186
 ## Vercel
 
 导入 `nemo-crypto/moka-design-agent`，Root Directory 选 `apps/portfolio`，框架选 Next.js，生产分支选 main，保留默认安装及构建命令。无需环境变量。部署后可将站点根地址传给 smoke.py 复测。
+
+## SEO 验证
+
+生产站自动读取 Vercel 的 VERCEL_PROJECT_PRODUCTION_URL。绑定独立域名时可在生产环境设置 SITE_URL（包含 https 协议，不带路径），然后重新构建。预览部署和没有正式地址的本地构建默认 noindex。中文与英文各有独立规范地址，默认语言为中文。
+
+新增作品时更新 app/data.ts 中的 alt 双语说明，补充 public/share 下对应的 1200 × 630 JPEG 封面。上线后执行 `python3 seo_test.py https://你的正式域名`，检查服务端输出与站点地图。该测试不代表搜索引擎已收录。
