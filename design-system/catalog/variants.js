@@ -59,18 +59,16 @@ function textFields(){
    return f;
   });return;
  }
- const search=key==='Search';
  const modes=has('state')&&!has('error')?['默认','只读','禁用']:has('size')?['小','中','大']:has('type')?['text','password','number']:['默认'];
  modes.forEach((m,i)=>{
   const row=el('div','');row.className='row';
-  const f=input(search?'search':has('type')?m:'text',search?'搜索交易对':'请输入内容',row);
+  const f=input(has('type')?m:'text','请输入内容',row);
   if(m==='只读'){f.readOnly=true;f.value=m}
   if(m==='禁用'){f.disabled=true;f.placeholder=m}
   if(has('size'))f.style.height=(32+i*10)+'px';
   if(has('error')){f.setAttribute('aria-invalid','true');say('该字段不能为空')}
   f.oninput=()=>{
    if(has('error')){f.setAttribute('aria-invalid',!f.value.trim());say(f.value.trim()?'':'该字段不能为空')}
-   if(search)say(data.filter(s=>s.toLowerCase().includes(f.value.toLowerCase())).join(' · ')||'未找到交易对');
   };
   if(!f.disabled&&!f.readOnly)btn('清空',()=>{f.value='';f.oninput();f.focus()},row);
  });
@@ -419,7 +417,7 @@ function misc(){
  }
 }
 const families=[
- ['Table AdvancedTable',tableExample],['Checkbox Radio Switch',checks],['Search Input',textFields],
+ ['Table AdvancedTable',tableExample],['Checkbox Radio Switch',checks],['Search',v=>searchExample(main,v)],['Input',textFields],
  ['Calendar PureDateRange DatePicker',dateFields],['Select SelectMobile SearchSelect',selectExample],['DropdownMenu',dropdown],
  ['Slider',sliders],['Drawer Dialog',overlays],['Tooltip Popover Popconfirm',floating],
  ['Carousel',carousel],['Pagination',pagination],['Alert Toast',feedbackDemo],['Button Tag Badge',buttons],

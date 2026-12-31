@@ -41,7 +41,18 @@ function previewCase(key,name,id){
  const url=(react?'../../react-ui/index.html':'preview.html')+'?story='+id;
  const frame=element('iframe','',box);
  frame.loading='lazy';frame.title=key+' / '+name;
- frame.onload=syncDocs;
+ frame.onload=()=>{
+  syncDocs();
+  if(react||key!=='Search'||!frame.contentDocument)return;
+  const content=frame.contentDocument.querySelector('main');
+  const fit=()=>{
+   if(!frame.isConnected)return;
+   const pad=parseFloat(getComputedStyle(content.parentElement).paddingTop);
+   frame.style.height=Math.ceil(content.offsetHeight+2*pad+2)+'px';
+  };
+  new frame.contentWindow.ResizeObserver(fit).observe(content);
+  fit();
+ };
  frame.src=url;
  frame.height=react?540:/table|calendar|date|drawer|dialog|scroll|upload|popover|select|tooltip|carousel|popconfirm|dropdown/i.test(key)?430:236;
  const resize=element('button','窄屏',actions);
@@ -55,7 +66,7 @@ function previewCase(key,name,id){
  element('summary','使用代码',details);
  const code=element('pre','',details);
  code.textContent='<iframe title="'+frame.title+'" src="design-system/catalog/'+url+'" width="100%" height="'+frame.height+'"></iframe>';
- element('a','查看本地实现 ↗',details).href=id.startsWith('usage--')?'usage.js':/^(AdvancedTable|Table)$/.test(key)?'tables.js':'variants.js';
+ element('a','查看本地实现 ↗',details).href=id.startsWith('usage--')?'usage.js':key==='Search'?'demos.js':/^(AdvancedTable|Table)$/.test(key)?'tables.js':'variants.js';
 }
 function buildDocs(key,entries,spec,q){
  showRecipes(key);

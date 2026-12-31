@@ -1,3 +1,62 @@
+function searchExample(host,variant='playground'){
+ const node=(parent,tag,cls,text='')=>{
+  const item=document.createElement(tag);
+  item.className=cls;item.textContent=text;parent.append(item);
+  return item;
+ };
+ function card(title,description,layout){
+  const panel=node(host,'div','search-card');
+  node(panel,'div','search-title',title);
+  node(panel,'div','search-description',description);
+  return node(panel,'div','search-examples '+layout);
+ }
+ function field(parent,label,{line=false,size=48,state='Default',submit}={}){
+  const item=node(parent,'div','search-item');
+  if(label)node(item,'div','search-label',label);
+  const box=node(item,'div','search-control'+(line?' is-line':''));
+  box.dataset.size=size;
+  box.dataset.state=state;
+  box.innerHTML=mokaIcon('search');
+  const input=node(box,'input','search-entry');
+  input.type='search';input.placeholder='Search';input.autocomplete='off';
+  input.setAttribute('aria-label',label||'Search');
+  input.disabled=state==='Disable';
+  if(state==='Error')input.setAttribute('aria-invalid','true');
+  if(!input.disabled&&state!=='Default')input.value='Search';
+  const clear=node(box,'button','search-clear');
+  clear.type='button';clear.setAttribute('aria-label','清空搜索');
+  clear.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.3" fill="currentColor"/><path d="M7 7l6 6m0-6l-6 6" stroke="var(--color-bg1)" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  clear.onmousedown=e=>e.preventDefault();
+  clear.onclick=()=>{
+   input.value='';input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  input.onkeydown=e=>{
+   if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)submit?.(input.value);
+  };
+ }
+ if(variant==='type'){
+  const grid=card('Type','General 使用 Bg2 填充，Line 使用透明背景与 L1 描边','types');
+  field(grid,'General · L 48px');field(grid,'Line · L 48px',{line:true});
+ }else if(variant==='size'){
+  const grid=card('Size','搜索框提供 S、M、L 三档尺寸，默认使用 L。','sizes');
+  for(const [name,size] of [['S',32],['M',40],['L',48]]){
+   field(grid,name+' · '+size+'px · Icon '+(size===48?20:16)+'px · BM '+(size===48?16:14),{size});
+  }
+ }else if(variant==='state'){
+  const states=['Default','Inputting','Error','Filled','Disable'];
+  for(const line of [false,true]){
+   const grid=card((line?'Line':'General')+' States','依次展示默认、输入中、错误、已填写和禁用状态。','states');
+   for(const state of states)field(grid,state,{line,state});
+  }
+ }else{
+  const grid=card('Interactive Search','默认尺寸为 L / 48px；输入内容后按 Enter 触发 onSearch','playground');
+  const prefix='Press Enter to search · Last query: ';
+  field(grid,'',{submit:value=>result.textContent=prefix+(value||'Not searched yet')});
+  const result=node(grid,'div','search-result',prefix+'Not searched yet');
+  result.setAttribute('role','status');
+ }
+}
+
 function createMokaDemos(root){
 const demo=root.querySelector('#demo'), dlg=root.querySelector('dialog');
 const $=selector=>demo.querySelector(selector)||root.querySelector(selector);
@@ -222,14 +281,13 @@ function progress(step){
 }
 register('Progress','模拟任务完成后禁用推进。',()=>progress(false));
 register('ProgressStep','展示身份审核阶段，检查当前步骤。',()=>progress(true));
-function search(pick){
+function searchSelect(){
  html('<label>交易对<input type="search" placeholder="输入 BTC"></label><div id="matches"></div>');
  const input=$('#demo input'),matches=$('#matches');
  function update(){
   const items=pairs.filter(x=>x.includes(input.value.trim().toUpperCase()));
   matches.replaceChildren();feedback(items.length?'匹配 '+items.length+' 项':'暂无结果');
   for(const x of items){
-   if(!pick){matches.append(x+' ');continue}
    const b=button(x,()=>{input.value=x;matches.replaceChildren();input.focus();feedback('已选择 '+x)},matches);
    b.onkeydown=e=>{
     if(e.key==='Escape'){matches.replaceChildren();input.focus()}
@@ -255,13 +313,13 @@ function search(pick){
  input.oncompositionend=()=>input.oninput({isComposing:false});
  input.onkeydown=e=>{
   if(e.isComposing)return;
-  if(e.key==='ArrowDown'&&pick){e.preventDefault();cancel();update();matches.firstElementChild?.focus()}
+  if(e.key==='ArrowDown'){e.preventDefault();cancel();update();matches.firstElementChild?.focus()}
   if(e.key==='Escape'){cancel();matches.replaceChildren()}
  };
  update();
 }
-register('Search','大小写不敏感，清空恢复，输入不存在的交易对查看空态。',()=>search(false));
-register('SearchSelect','搜索后点击选择，核对输入框回填。',()=>search(true));
+register('Search','按 Enter 提交搜索，输入时可清空，最近一次提交的关键词显示在下方。',()=>searchExample(demo));
+register('SearchSelect','搜索后点击选择，核对输入框回填。',searchSelect);
 register('Select','分组选择计价币，禁用不可用选项。',()=>{
  html('<select aria-label="交易对"><optgroup label="USDT"><option>BTC/USDT</option><option>ETH/USDT</option></optgroup><optgroup label="USDC"><option>BTC/USDC</option><option disabled>SOL/USDC</option></optgroup></select>');
  const select=$('#demo select');
@@ -521,7 +579,7 @@ return {demos,notes,register,html,feedback,draw,clear};
   connectedCallback(){
    const root=this.shadowRoot||this.attachShadow({mode:'open'});
    root.innerHTML='<style>:host{display:block;background:var(--color-bg1);min-width:0;max-width:100%;color:var(--color-t1);--gap:12px;--up:var(--color-trade-up);--down:var(--color-trade-down)}</style><div id="demo"></div><output id="result" role="status"></output><dialog aria-label="操作确认"></dialog><div id="toast" role="status"></div>';
-   for(const file of ['base.css','catalog.css']){
+   for(const file of ['base.css','catalog.css','search.css']){
     const link=document.createElement('link');
     link.rel='stylesheet';link.href=new URL(file,base);root.append(link);
    }

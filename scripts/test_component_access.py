@@ -21,7 +21,7 @@ with sync_playwright() as w, TemporaryDirectory() as tmp:
     entry.write_text('<!doctype html><html lang="zh-CN"><title>组件测试</title><main><button></button></main></html>')
     p.goto(entry.as_uri())
     for f in ['library/tokens.css','catalog/common.css']:
-        p.add_style_tag(path=base/f)
+        p.add_style_tag(url=(base/f).as_uri())
     for f in ['icons.js','catalog/demos.js','catalog/common.js','../node_modules/axe-core/axe.min.js']:
         p.add_script_tag(url=(base/f).resolve().as_uri())
     assert p.evaluate("async()=> (await axe.run()).violations.some(v=>v.id==='button-name')")

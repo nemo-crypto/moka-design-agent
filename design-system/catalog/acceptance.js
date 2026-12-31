@@ -24,7 +24,7 @@ const acceptance = {
   "PureDateRange": "跨年快捷范围",
   "Radio": "同名实例隔离",
   "ScrollArea": "键盘滚动至末项",
-  "Search": "输入法和请求乱序",
+  "Search": "输入法选词不提交，清空后焦点保留",
   "SearchSelect": "搜索无结果后回车",
   "Select": "选中项被异步删除",
   "SelectMobile": "取消后保留原值",
