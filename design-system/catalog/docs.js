@@ -96,19 +96,18 @@ function buildDocs(key,entries,spec,q){
  }
  $('#total').textContent=items.length?items.length+' 个示例 · '+(localReact?'本地工作台':'Moka UI'):'Moka UI';
  const props=$('#properties');props.replaceChildren();
- if(spec){
+ if(spec&&componentAPI[key]){
   element('h2','属性一览',props);
   const grid=element('table','',props);
   const header=grid.createTHead().insertRow();
   for(const h of ['属性','说明','默认值'])element('th',h,header);
-  const rows=componentAPI[key]||[['layout',spec[0],'自适应'],['desktop',spec[1],'1440 px'],['tablet',spec[2],'1024 px'],['mobile',spec[3],'768 px']];
-  if(!componentAPI[key])header.cells[0].textContent='布局约束';
+  const rows=componentAPI[key];
   const body=grid.createTBody();
   for(const [prop,hint,val] of rows){
    const tr=body.insertRow();element('code',prop,tr.insertCell());
    tr.insertCell().textContent=hint;const cell=tr.insertCell();if(!val||val==='-')cell.textContent='—';else element('code',val,cell);
   }
-  if(componentAPI[key])element('small','参考组件 API · 下方为 Moka 本地交互示例，接入方式见各示例的使用代码。',props);
+  element('small','参考组件 API · 下方为 Moka 本地交互示例，接入方式见各示例的使用代码。',props);
  }
  for(const [name,,id] of items)previewCase(key,name,id);
  const match=q&&items.find(([name])=>name.toLowerCase().includes(q));

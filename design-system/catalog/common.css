@@ -1,3 +1,4 @@
+@import "./fields.css";
 /* 依赖 library/tokens.css。仅作用于 mk- 前缀组件。 */
 .mk-box,.mk-stack,.mk-line,.mk-stepper,.mk-split,.mk-avatar,.mk-skeleton,.mk-kbd,.mk-tree,.mk-segment,.mk-count,.mk-password{box-sizing:border-box;color:var(--color-t1);font:inherit}
 .mk-box,.mk-tree,.mk-count,.mk-password{display:block;width:min(100%,420px);padding:var(--spacing-s5-16);background:var(--color-bg1);border:1px solid var(--color-l1);border-radius:var(--radius-r4-12)}
@@ -46,3 +47,16 @@
 
 /* 无宿主背景的独立模板也能切换主题。 */
 :where(.mk-stack,.mk-split,.mk-kbd){background-color:var(--color-bg1);color:var(--color-t1)}
+.mk-extra[data-kind=Form]{padding:clamp(16px,3vw,26px);border-radius:16px}
+.mk-extra[data-kind=Form] form{display:grid;gap:0}
+.mk-extra[data-kind=Form] label{display:block;color:var(--color-t1);font-size:14px;font-weight:500}
+.mk-extra[data-kind=Form] input[type=email]{margin:8px 0 0;padding:0 14px;height:48px;font-size:16px;font-weight:400}
+.mk-extra[data-kind=Form] input::placeholder{color:var(--color-t2);font-size:14px}
+.mk-extra[data-kind=Form] button[type=submit]{width:100%;min-height:46px;border:0;border-radius:10px;background:var(--color-t1);color:var(--color-bg1);font-weight:600}
+.mk-extra[data-kind=Form] button[type=submit]:hover:enabled{opacity:.88}
+.mk-extra[data-kind=Form] button[type=submit]:focus-visible{outline:2px solid var(--color-bg1);outline-offset:-4px}
+.mk-extra[data-kind=Form] .mk-error{display:block;min-height:24px;line-height:20px;padding-top:2px}
+.mk-extra[data-kind=Form] output:empty{display:none}
+.mk-extra[data-kind=Form] output{margin:12px 0 0;font-size:13px}
+.mk-extra .mk-error,.mk-extra[data-kind=FormItem]:has([aria-invalid=true]) output{color:#b42332;font-size:13px;font-weight:400}
+[data-theme=dark] .mk-extra :is(.mk-error,[aria-invalid=true]~output){color:#ff9298}

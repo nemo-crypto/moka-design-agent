@@ -1,0 +1,25 @@
+/* 仅接管输入类控件。复选框、滑块和文件选择保留各自的焦点行为。 */
+:is(#demo,.mk-extra,.mk-password,.mk-count,.mk-stepper,.mk-preview,#snippet,aside:has(#query))
+:is(input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=button],[type=submit]),textarea,[role=textbox],select:not(.mk-field),.mk-trigger) {
+  --field-edge: transparent;
+  box-sizing:border-box;
+  color:var(--color-t1);
+  background:var(--color-bg2);
+  border:2px solid var(--field-edge);
+  border-radius:10px;
+  box-shadow:none;
+  &:hover:where(:not(:disabled,[aria-disabled=true])) {--field-edge:var(--color-t3)}
+  &:is(:focus,[aria-expanded=true]) {
+    --field-edge:var(--color-l3);
+    background:var(--color-bg1);
+    outline:none;
+  }
+  &[aria-invalid=true]:not(:disabled) {
+    --field-edge:var(--color-l4);
+    background:var(--color-bg1);
+  }
+  &:is(:disabled,[aria-disabled=true]){cursor:not-allowed;color:var(--color-t2)}
+}
+@media(forced-colors:active){
+  :is(input,textarea,select,[role=textbox],.mk-trigger):focus{outline:2px solid Highlight!important;outline-offset:-2px!important}
+}

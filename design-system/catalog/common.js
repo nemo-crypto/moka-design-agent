@@ -84,20 +84,51 @@ function bindExtra(box){
  const [left,right]=box.querySelectorAll('select');
  switch(kind){
  case 'Form':{
-  const form=find('form'),confirm=form.querySelectorAll('input')[1];
-  let request=0;
-  form.oninput=()=>{request++;first.disabled=false;confirm.setCustomValidity('');write('')};
+  const form=find('form'),fields=[...form.querySelectorAll('input')];
+  const messages=fields.map(field=>{
+   const tip=field.parentElement.querySelector('.mk-error')||field.parentElement.appendChild(document.createElement('span'));
+   tip.className='mk-error';
+   tip.id ||= 'moka-email-'+(++mokaFieldId);
+   field.setAttribute('aria-describedby',tip.id);
+   return tip;
+  });
+  form.noValidate=true;
+  let request=0,occupied=false;
+  function showError(i,text){
+   messages[i].textContent=text;
+   fields[i].setAttribute('aria-invalid',String(!!text));
+   return !text;
+  }
+  function validate(i){
+   const field=fields[i];
+   if(!field.value)return showError(i,i?'请再次输入邮箱':'请输入联系邮箱');
+   if(!i&&occupied)return showError(0,'邮箱已占用');
+   if(field.validity.typeMismatch)return showError(i,'请输入有效的邮箱地址');
+   if(i&&input.validity.valid&&field.value!==input.value)return showError(i,'两次邮箱不一致');
+   return showError(i,'');
+  }
+  fields.forEach((field,i)=>{
+   field.onblur=()=>validate(i);
+   field.oninput=()=>{
+    if(!i)occupied=false;
+    request++;first.disabled=false;write('');
+    if(messages[i].textContent)validate(i);
+    if(!i&&fields[1].value)validate(1);
+   };
+  });
   form.onsubmit=e=>{
    e.preventDefault();
    if(first.disabled)return;
-   if(input.value!==confirm.value){
-    confirm.setCustomValidity('两次邮箱不一致');confirm.reportValidity();write('两次邮箱不一致');return;
-   }
+   const invalid=fields.map((_,i)=>validate(i)).indexOf(false);
+   if(invalid!==-1){fields[invalid].focus();return}
    const current=++request;
-   first.disabled=true;write('正在校验');
+   first.disabled=true;write('正在校验…');
    setTimeout(()=>{
     if(current!==request||!form.isConnected)return;
-    first.disabled=false;write(input.value==='taken@example.com'?'邮箱已占用':'校验通过，未发送数据');
+    first.disabled=false;
+    if(input.value==='taken@example.com'){
+     occupied=true;write('');showError(0,'邮箱已占用');input.focus();
+    }else write('校验通过，未发送数据');
    },450);
   };break;
  }

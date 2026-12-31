@@ -42,7 +42,7 @@ for(const [k,t,n,s] of [
  ['Flex','弹性布局','宽屏两端对齐，放不下自动折行。','<div class="mk-split" style="justify-content:space-between">个人资料'+action('编辑')+'</div>'],
  ['AspectRatio','宽高比','16:9 容器，插图居中，防止资源加载后布局跳动。','<div style="aspect-ratio:16/9;display:grid;align-items:center">'+art+'</div>']
 ])extend(layoutGroup,k,t,n,s);
-extend(inputGroup,'Form','表单','比对两次输入。使用 taken@example.com 模拟占用，等待期间拦截重复提交。','<form><label>联系邮箱<input type="email" required></label><label>再次输入邮箱<input type="email" required></label><button>保存</button><output></output></form>');
+extend(inputGroup,'Form','表单','比对两次输入。使用 taken@example.com 模拟占用，等待期间拦截重复提交。','<form><label>联系邮箱<input type="email" required autocomplete="email" placeholder="name@example.com"><span class="mk-error" aria-live="polite"></span></label><label>再次输入邮箱<input type="email" required autocomplete="off" placeholder="请再次输入联系邮箱"><span class="mk-error" aria-live="polite"></span></label><button type="submit">保存</button><output></output></form>');
 extend(inputGroup,'FormItem','表单项','输入为空时失焦反馈，修改后清除错误。','<label>昵称（必填）<input required maxlength="20"></label><output></output>');
 extend(inputGroup,'FormGroup','字段组','相同信息用 fieldset 和 legend 分组。','<fieldset><legend>收件信息</legend><label>地区<input autocomplete="off"></label><label>街道<input autocomplete="off"></label></fieldset>');
 extend(inputGroup,'OTPInput','验证码','保留前导零，兼容全角数字与整段粘贴，只检查本地格式。','<label>六位验证码<input inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" dir="ltr"></label><output></output>');
