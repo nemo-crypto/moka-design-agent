@@ -23,6 +23,16 @@ with sync_playwright() as w:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,route,width)
     page.goto(origin)
     expect(page).to_have_url(origin+'/zh')
+    expect(page.locator('vercel-live-feedback, iframe[src*="vercel.live"]')).to_have_count(0)
+    if '--libraries' in sys.argv:
+        preview = browser.new_page()
+        links = page.locator('a.lab').evaluate_all('els => els.map(e => e.href)')
+        for link, title in zip(links, ('Motion Studio', '图标库', '字体库', '公共组件库')):
+            response = preview.goto(link, wait_until='domcontentloaded', timeout=60000)
+            assert response.status == 200 and preview.url == link, (link, preview.url)
+            assert title in preview.title(), (link, preview.title())
+        preview.close()
+        print('PASS 4 same-origin libraries')
     page.locator('.theme').click()
     expect(page.locator('html')).to_have_attribute('data-theme','light')
     slider = page.get_by_role('slider')

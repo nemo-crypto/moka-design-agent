@@ -1,6 +1,6 @@
 # Moka Portfolio
 
-个人作品站独立于仓库根目录的设计资源与 GitHub Pages。首页默认中文，英文入口为 `/en`。
+个人作品站使用 Next.js，四个资源库通过同域路径读取 GitHub Pages 上的静态文件。首页默认中文，英文入口为 `/en`。
 
 ## 本地运行
 
@@ -20,7 +20,9 @@ npm run dev -- --port 3186
 
 ## Vercel
 
-导入 `nemo-crypto/moka-design-agent`，Root Directory 选 `apps/portfolio`，框架选 Next.js，生产分支选 main，保留默认安装及构建命令。无需环境变量。部署后可将站点根地址传给 smoke.py 复测。
+`nemo-crypto/moka-design-agent` 已关联 Vercel 项目 `moka-portfolio`，Root Directory 为 `apps/portfolio`。推送到 `main` 自动部署生产站，保留默认安装及构建命令。关闭按目录跳过构建，生产与预览均允许匿名访问，两个环境的 Vercel Toolbar 均设为 Off。
+
+部署后运行 `python3 smoke.py https://moka-design.vercel.app --libraries` 验证四个资源库的最终地址和标题。此检查依赖 GitHub Pages 可用，资源更新需等待仓库的 Pages 工作流发布。
 
 ## SEO 验证
 
