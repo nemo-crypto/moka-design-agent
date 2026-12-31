@@ -20,6 +20,7 @@ nav a,.demo{padding:12px 15px;border-radius:var(--control);gap:14px;margin-botto
 nav a[aria-current],nav a:hover,.demo:hover{background:var(--canvas);color:var(--accent)}
 nav a[aria-current]{font-weight:700}
 .demo{margin-top:32px;border:1px solid var(--line);font-size:14px}
+.field-help{font-size:13px;line-height:1.6;color:var(--tone,var(--muted));margin-block:8px 18px}
 main{min-width:0;outline:0!important}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.5px;line-height:1.24}

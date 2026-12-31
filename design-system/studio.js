@@ -51,7 +51,6 @@ function overview(){
  const bars=['print','accent','muted','line','poster'].map(k=>'<i style="background:var(--'+k+')"></i>').join('');
  main.innerHTML='<div class="hero">'+poster()+'<small>DESIGN SYSTEM　 /　 V.02</small><div><h1>Moka.</h1><h3>界面设计系统</h3></div><small>01 — 05　 /　 '+$('#style').value.toUpperCase()+'</small></div>'+
  '<a class="mk-card row catalog-link" href="catalog/index.html"><div><h3>组件库 ↗</h3><p>99 个组件分组 · HTML 示例 · Storybook 场景索引</p></div></a>'+
- '<a class="mk-card row catalog-link" href="trading/index.html"><div><h3>现货交易工作台 ↗</h3><p>K 线 · 盘口 · 模拟挂单与资产冻结</p></div></a>'+
  '<a class="mk-card row library-link" href="library/index.html"><div><h3>原始 Token 库 ↗</h3><p>354 个变量 · 交易涨跌色 · 明暗主题 · CSS / JSON</p></div></a>'+
  '<div class="row section"><h2>基础规范</h2><small>FOUNDATIONS</small></div><div class="panels">'+
  card('color','色彩规范','<p>12 个语义色 · 明暗模式</p><div class="preview">'+bars+'</div>')+
@@ -89,9 +88,9 @@ function updateGrid(){
 function components(){
  main.innerHTML=title('组件状态','使用组件样式表 components.css。下方表单只进行本地校验。')+
  '<h2 class="section">按钮与标签</h2><div class="mk-card"><div class="wrap"><button class="mk-btn primary" id="add">'+mokaIcon('plus')+'新建</button><button class="mk-btn" id="clear">清空</button><button class="mk-btn" disabled>不可用</button></div><div class="wrap"><span class="mk-badge" data-tone="success">已完成</span><span class="mk-badge" data-tone="warning">待确认</span><span class="mk-badge" data-tone="error">已失败</span></div></div>'+
- '<h2 class="section">输入与反馈</h2><form class="mk-card"><label for="amount">金额（元）</label><input class="mk-field" id="amount" inputmode="decimal" placeholder="0.00" aria-describedby="msg"><div id="msg" class="mk-alert" role="status">请输入正数，最多两位小数。</div><div class="wrap"><button class="mk-btn primary">验证金额</button><button class="mk-btn" type="reset">重置</button></div></form>';
+ '<h2 class="section">输入与反馈</h2><form class="mk-card"><label for="amount">金额（元）</label><input class="mk-field" id="amount" inputmode="decimal" placeholder="0.00" aria-describedby="msg"><div id="msg" class="field-help" role="status">请输入正数，整数最多 12 位，小数最多 2 位。</div><div class="wrap"><button class="mk-btn primary">验证金额</button><button class="mk-btn" type="reset">重置</button></div></form>';
  const input=$('#amount'),msg=$('#msg'),form=main.querySelector('form');
- function reset(){input.removeAttribute('aria-invalid');delete msg.dataset.tone;msg.textContent='请输入正数，最多两位小数。'}
+ function reset(){input.removeAttribute('aria-invalid');delete msg.dataset.tone;msg.textContent='请输入正数，整数最多 12 位，小数最多 2 位。'}
  input.oninput=reset;form.onreset=reset;
  $('#add').onclick=()=>{form.reset();input.focus()};
  $('#clear').onclick=()=>{form.reset();notify('已清空金额')};

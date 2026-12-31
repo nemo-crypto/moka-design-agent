@@ -19,6 +19,8 @@ with sync_playwright() as w:
             page.locator(f'nav a[href="#{name}"]').click()
             page.wait_for_selector(selector)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (width,name)
+            if name == 'overview':
+                assert not page.get_by_role('link', name='现货交易工作台').count()
             if name == 'color':
                 assert page.locator('.chips button').count() == 12
                 for style in ('violet','grove','ink','wave'):
@@ -39,11 +41,25 @@ with sync_playwright() as w:
             if name == 'layout':
                 assert page.locator('.grid i').count() == columns
             if name == 'components':
+                field = page.locator('#amount')
+                for style in ('violet','grove','ink','wave'):
+                    page.select_option('#style', style)
+                    for mode in ('light','dark'):
+                        field.fill('121212')
+                        assert field.evaluate('''e=>{
+                            const s=getComputedStyle(e);
+                            return s.outlineStyle==='none' && s.boxShadow==='none'
+                                && s.borderColor===getComputedStyle(document.querySelector('form .primary')).borderColor;
+                        }'''), (width,style,mode)
+                        page.click('#mode')
                 for amount, tone in [('0','error'),('1.234','error'),('1.20','success')]:
                     page.fill('#amount',amount)
                     page.click('form .primary')
                     assert page.get_attribute('#msg','data-tone') == tone
+                    if tone == 'error':
+                        assert field.evaluate("e=>e.matches(':focus') && getComputedStyle(e).borderColor===getComputedStyle(document.querySelector('#msg')).color")
                 page.click('button[type=reset]')
+                assert not field.get_attribute('aria-invalid')
                 assert not page.input_value('#amount')
             if name == 'icons':
                 page.wait_for_selector(".icons button")

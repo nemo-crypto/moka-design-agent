@@ -11,7 +11,8 @@
  .mk-trigger:after{content:"";width:6px;height:6px;flex:none;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);opacity:.72;margin-inline:3px}
  .mk-trigger[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
  .mk-picker>.mk-trigger:is(:hover,:focus-visible,[aria-expanded=true]){border-color:var(--key,var(--accent,currentColor))}
- .mk-picker>.mk-trigger:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+ .mk-picker>.mk-trigger:focus-visible{outline:none}
+ @media(forced-colors:active){.mk-picker>.mk-trigger:focus-visible{border-color:Highlight!important}}
  .mk-picker>.mk-trigger[aria-disabled=true]{cursor:not-allowed;opacity:.46}
  .mk-picker:has(select:invalid[required])>.mk-trigger{border-color:#d66056}
  .mk-picker:has(select[hidden]){display:none}

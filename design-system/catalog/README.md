@@ -70,7 +70,6 @@
 | 资产筛选 | [搜索选择](index.html#SearchSelect) · [空状态](index.html#Empty) | 输入 btc，再输入 xyz，检查空态与清除行为 |
 | 手机选币 | [移动选择器](index.html#SelectMobile) · [抽屉](index.html#Drawer) | 选中后回填，取消保持原值，键盘关闭后焦点返回 |
 | 增长活动 | [轮播](index.html#Carousel) · [进度](index.html#Progress) | 首尾切换与完成后禁用 |
-| 交易操作 | [现货模拟](../trading/index.html) | 盘口选价、重复确认、余额不足、挂单冻结与撤单解冻 |
 
 ## 对照 Storybook
 
@@ -78,18 +77,11 @@
 
 搜索 Virtual Scroll，选择高级表格，在下拉框中切换变体。点击「加载在线示例」才会访问外部站点。手机宽度将预览限制在 390px 以内。关闭预览后移除 iframe。链接列表可单独打开原站的文档和示例。原站需网络及相应权限，部分交互可能需要在原站完整环境下使用。
 
-## 现货模拟练习
-
-1. 初始 10,000 USDT 和 0.5 BTC。选买入，价格 68420.00，数量 0.1000，确认弹窗应列出冻结 6842 USDT。
-2. 返回修改时不创建订单。确认后打开现货资产，可用 3158 USDT，冻结 6842 USDT。撤单后检查历史委托和恢复后的可用金额。
-3. 切换卖出，价格 68421.00，数量 0.1000，确认后冻结 0.1 BTC。修改数量超过可用余额，检查拦截。
-4. 示例采用整数分和万分之一 BTC，金额按百万分之一 USDT 计算。仅限被动挂单，买价必须低于卖一，卖价必须高于买一。K 线与盘口是合成数据，周期独立生成。刷新清空状态。
-
 ## 维护与验证
 
 组件名称及分组在 catalog.js，演示在 demos.js，原站索引快照在 stories.js。新增分组需同时补齐名称、场景和 register 注册。目录快照不会自动更新。
 
-安装 Python Playwright 和 Chrome 后从仓库根目录运行 `python3 scripts/test_catalog.py`。若已保存新版 Storybook 索引，使用 `python3 scripts/test_catalog.py /path/to/index.json` 对照条目。测试覆盖各组渲染和链接，交互抽查排序分页、协议、弹窗及交易流程。线上示例需另行抽验。
+安装 Python Playwright 和 Chrome 后从仓库根目录运行 `python3 scripts/test_catalog.py`。若已保存新版 Storybook 索引，使用 `python3 scripts/test_catalog.py /path/to/index.json` 对照条目。测试覆盖各组渲染和链接，交互抽查排序分页、协议和弹窗。线上示例需另行抽验。
 
 ## 键盘和输入法复测
 

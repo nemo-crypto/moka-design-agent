@@ -90,7 +90,7 @@ body{background:var(--canvas)}
 /* 项目目录的筛选与下方字体试排相互独立。 */
 .project-tools{display:grid;grid-template-columns:minmax(180px,1fr) 190px 180px auto;gap:10px}
 .project-tools input{background:var(--canvas);color:var(--ink);border:1px solid var(--line);border-radius:var(--control);min-width:0;padding:10px 14px;font:inherit}
-.project-tools input:focus-visible{outline:2px solid var(--accent)}
+.project-tools input:focus,.settings input:not([type=range],[type=color]):focus{outline:none;border-color:var(--accent)}
 #project-reset,.records article>div:nth-child(2) a{color:var(--accent)}
 #project-count{margin:12px 0}
 .records{max-height:min(58vh,680px);overflow:auto;scrollbar-color:var(--line) transparent}

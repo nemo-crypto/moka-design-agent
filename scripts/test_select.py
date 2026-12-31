@@ -57,7 +57,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as d:
     p.locator('#demo .mk-trigger').first.click()
     option('开发').click()
     assert '前端' in p.locator('#demo .mk-trigger').last.inner_text()
-    for name in ['design-system/index.html','design-system/trading/index.html','design-system/library/index.html','motion-studio/growth.html','examples/wallet/index.html']:
+    for name in ['design-system/index.html','design-system/library/index.html','motion-studio/growth.html','examples/wallet/index.html']:
         go(name)
         p.locator('.mk-trigger:visible').first.click()
         bounds()

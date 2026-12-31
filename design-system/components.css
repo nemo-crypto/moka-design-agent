@@ -15,4 +15,9 @@
 [data-tone=error]{--tone:var(--error)}
 [data-tone=success]{--tone:var(--success)}
 [data-tone=warning]{--tone:var(--warning)}
-:is(.mk-field,.mk-btn):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mk-field{border:2px solid var(--line);padding:8px 15px}
+.mk-field:hover:enabled:not([aria-invalid=true]):not(:focus){border-color:var(--muted)}
+.mk-field:focus{outline:none;border-color:var(--accent)}
+.mk-field[aria-invalid=true]:focus{border-color:var(--error)}
+@media(forced-colors:active){.mk-field:focus{border-color:Highlight!important}}
+.mk-btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}

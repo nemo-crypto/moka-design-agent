@@ -20,6 +20,8 @@ button{font-weight:600;cursor:pointer;transition:border-color var(--duration)}
 button:hover,article:hover{border-color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .primary,[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color]):focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+@media(forced-colors:active){:is(input,textarea,select):focus{border-color:Highlight!important}}
 form input{flex:1 1 360px;font-size:1.1rem}
 form button{padding:12px 24px}
 .hint{font-size:.875rem;margin:10px 0 20px}

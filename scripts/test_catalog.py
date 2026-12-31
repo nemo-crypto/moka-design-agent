@@ -46,27 +46,5 @@ with sync_playwright() as w:
     p.click('#demo button')
     p.keyboard.press('Escape')
     assert not p.locator('dialog').is_visible()
-    p.goto((root/'trading/index.html').as_uri())
-    for width in (320,390,768,1440):
-        p.set_viewport_size(dict(width=width,height=840))
-        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),width
-    p.click('#period button+button')
-    assert p.locator('svg g').count()==24
-    for side,price,balance in [(1,'68421','10000.000000 USDT'),(2,'68420','0.5000 BTC')]:
-        p.click(f'#side button:nth-child({side})')
-        assert p.inner_text('#available')==balance
-        p.fill('#price',price)
-        p.fill('#qty','0.1')
-        p.click('#submit')
-        assert not p.locator('dialog').is_visible()
-        p.click('#bids button' if side==1 else '#asks button:last-child')
-        p.click('#submit')
-        p.click('#confirm')
-        assert p.inner_text('#available')==('3158.000000 USDT' if side==1 else '0.4000 BTC')
-        p.click('td button')
-        assert p.inner_text('#available')==balance
-    p.click('#views button:nth-child(2)')
-    assert p.locator('td button').count()==0 and p.locator('tr').count()==3
     assert not errors,errors
-    print('PASS trade')
     b.close()

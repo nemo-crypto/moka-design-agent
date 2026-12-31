@@ -114,7 +114,6 @@ $moka-ui-audit https://example.com/login
 | --- | --- | --- |
 | [主题变量](https://nemo-crypto.github.io/moka-design-agent/design-system/library/) | 搜索色值、切换明暗与涨跌偏好、复制 CSS 变量 | [变量来源与更新](design-system/library/README.md) |
 | [公共组件](https://nemo-crypto.github.io/moka-design-agent/design-system/catalog/) | 按组件浏览属性、233 个示例与 12 个组合用法，切换窄屏和 RTL | [组件操作与验收](design-system/catalog/README.md) |
-| [交易工作台](https://nemo-crypto.github.io/moka-design-agent/design-system/trading/) | 在同一页面查看行情、下单与表格的组合布局 | [金额与行情排版](skills/moka-typography/references/amounts.md) |
 | [图标库](https://nemo-crypto.github.io/moka-design-agent/design-system/icon-library.html) | 按风格或 Web3 场景筛选，收藏并导出 SVG | [来源与许可](design-system/icon-packs/README.md) · [React 接入](design-system/icon-packs/REACT.md) |
 | [字体库](https://nemo-crypto.github.io/moka-design-agent/design-system/font-library.html) | 用同一段品牌文案和报价数字对照字形、字重与间距 | [资源导出](design-system/asset-libraries.md) |
 | [动效工作台](https://nemo-crypto.github.io/moka-design-agent/motion-studio/) | 按场景筛选，在资源卡片上演示，再比较时长、节奏与主题 | [本地启动与导出](workflows/motion.md) |
