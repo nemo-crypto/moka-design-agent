@@ -19,19 +19,45 @@ import {
 } from "lucide-react";
 
 export function Identity({ en }: { en: boolean }) {
-  const [split, set] = useState(50);
+  const wire = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const host = wire.current!;
+    let active = true,
+      dispose: (() => void) | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        import("./globe")
+          .then(({ mountGlobe }) => {
+            if (active) dispose = mountGlobe(host);
+          })
+          .catch(() => {
+            /* 保留静态 SVG */
+          });
+      },
+      { rootMargin: "250px" },
+    );
+    observer.observe(host);
+    return () => {
+      active = false;
+      observer.disconnect();
+      dispose?.();
+    };
+  }, []);
   return (
     <div className="identity">
       <div>
-        <h3>Designer</h3>UI / UX
+        <h3>UI Design</h3>
+        {en ? "Product design" : "产品设计"}
         <br />
-        Design systems
+        {en ? "Design systems" : "设计系统"}
         <br />
-        Motion design
+        {en ? "Interactive prototypes" : "交互原型"}
       </div>
-      <div className="compare">
+      <div className="compare" id="globe">
         <div className="solid" />
-        <div className="wire" style={{ clipPath: `inset(0 0 0 ${split}%)` }}>
+        <div className="wire" ref={wire} aria-hidden="true">
           <svg
             viewBox="0 0 300 300"
             fill="none"
@@ -40,12 +66,12 @@ export function Identity({ en }: { en: boolean }) {
           >
             <g transform="rotate(-22 150 150)">
               {Array.from({ length: 13 }, (_, i) => {
-                const r = 119 * Math.cos((i * Math.PI) / 26);
+                const r = 117 * Math.cos((i * Math.PI) / 26);
                 return (
                   <g key={i}>
-                    <ellipse cx="150" cy="150" rx={r} ry="119" />
+                    <ellipse cx="150" cy="150" rx={r} ry="117" />
                     <path
-                      d={`M${150 - r} ${150 + 119 * Math.sin((i * Math.PI) / 26)}h${2 * r} M${150 - r} ${150 - 119 * Math.sin((i * Math.PI) / 26)}h${2 * r}`}
+                      d={`M${150 - r} ${150 + 117 * Math.sin((i * Math.PI) / 26)}h${2 * r} M${150 - r} ${150 - 117 * Math.sin((i * Math.PI) / 26)}h${2 * r}`}
                     />
                   </g>
                 );
@@ -54,22 +80,31 @@ export function Identity({ en }: { en: boolean }) {
             </g>
           </svg>
         </div>
-        <span style={{ left: split + "%" }}>↔</span>
+        <span aria-hidden="true">↔</span>
         <input
           type="range"
           min="5"
           max="95"
-          value={split}
-          onChange={(e) => set(+e.target.value)}
-          aria-label={en ? "Compare design and code" : "拖动对比设计与代码"}
+          defaultValue={50}
+          onInput={(e) =>
+            e.currentTarget.parentElement?.style.setProperty(
+              "--split",
+              e.currentTarget.value + "%",
+            )
+          }
+          aria-label={
+            en
+              ? "Compare UI design and 3D motion"
+              : "拖动对比界面设计与三维动效"
+          }
         />
       </div>
       <div>
-        <h3>Developer</h3>React / Next.js
+        <h3>Motion &amp; 3D</h3>Three.js · WebGL
         <br />
-        TypeScript
+        GSAP · Motion
         <br />
-        Interactive prototypes
+        {en ? "3D animation" : "三维交互动效"}
       </div>
     </div>
   );
@@ -81,7 +116,9 @@ const toolkit = [
   ["CSS Motion", Zap, 2, 0],
   ["TypeScript", Braces, 3, 0],
   ["Prototyping", MousePointer2, 1, 1],
-  ["Keyframes", Layers, 2, 0],
+  ["Three.js", Globe, 2, 3],
+  ["GSAP", Layers, 2, 4],
+  ["Motion", Box, 2, 4],
   ["Codex", Terminal, 4, 2],
 ] as const;
 export function Tools({ en }: { en: boolean }) {
@@ -104,11 +141,17 @@ export function Tools({ en }: { en: boolean }) {
           .map(([name, Icon, , project]) => (
             <a
               key={name}
+              target={project === 4 ? "_blank" : undefined}
+              rel={project === 4 ? "noopener noreferrer" : undefined}
               href={
-                "/" +
-                (en ? "en" : "zh") +
-                "/work/" +
-                ["motion", "wallet", "system"][project]
+                project === 3
+                  ? "#globe"
+                  : project === 4
+                    ? "/motion-studio/"
+                    : "/" +
+                      (en ? "en" : "zh") +
+                      "/work/" +
+                      ["motion", "wallet", "system"][project]
               }
             >
               <Icon />
@@ -152,14 +195,26 @@ export function Effects({ en }: { en: boolean }) {
       "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
     );
     let magnet: HTMLElement | null = null;
+    let frame = 0;
     function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
       el.hidden = true;
       hero.removeAttribute("data-side");
       hero.style.removeProperty("--tilt");
       magnet?.style.removeProperty("translate");
       magnet = null;
     }
+    let latest: PointerEvent;
     function move(e: PointerEvent) {
+      latest = e;
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          paint(latest);
+        });
+    }
+    function paint(e: PointerEvent) {
       if (!media.matches || e.pointerType !== "mouse") {
         reset();
         return;
@@ -177,12 +232,13 @@ export function Effects({ en }: { en: boolean }) {
         button.style.translate = `${(e.clientX - b.left - b.width / 2) * 0.12}px ${(e.clientY - b.top - b.height / 2) * 0.12}px`;
       }
       const action = target.closest<HTMLElement>("[data-cursor]");
-      el.hidden = !action;
+      if (el.hidden === Boolean(action)) el.hidden = !action;
       if (action) {
-        el.textContent = action.dataset.cursor || "";
+        if (el.textContent !== action.dataset.cursor)
+          el.textContent = action.dataset.cursor || "";
         el.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
       }
-      if (hero.contains(target)) {
+      if (hero.contains(target) && !e.buttons) {
         const b = hero.getBoundingClientRect(),
           x = (e.clientX - b.left) / b.width - 0.5;
         hero.dataset.side = x < -0.17 ? "draw" : x > 0.17 ? "code" : "";
@@ -196,6 +252,7 @@ export function Effects({ en }: { en: boolean }) {
     document.addEventListener("scroll", reset);
     document.documentElement.addEventListener("pointerleave", reset);
     return () => {
+      reset();
       document.removeEventListener("pointermove", move);
       document.removeEventListener("scroll", reset);
       document.documentElement.removeEventListener("pointerleave", reset);

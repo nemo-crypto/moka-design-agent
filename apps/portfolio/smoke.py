@@ -73,6 +73,10 @@ with sync_playwright() as w:
     compare = page.locator('.compare input')
     compare.press('ArrowRight')
     expect(compare).to_have_value('51')
+    expect(page.locator('.identity')).to_contain_text('Motion & 3D')
+    assert page.locator('#globe').evaluate("e => e.style.getPropertyValue('--split')") == '51%'
+    page.locator('.filters button').nth(2).click()
+    expect(page.locator('.kit-grid a[href="#globe"]')).to_contain_text('Three.js')
     page.locator('.filters button').last.click()
     expect(page.locator('.kit-grid a')).to_have_count(1)
     page.locator('.theme').click()

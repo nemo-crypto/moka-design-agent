@@ -49,6 +49,7 @@ export function Reel({ en }: { en: boolean }) {
     };
   }, []);
   const time = useRef(0);
+
   useEffect(() => {
     time.current = 0;
   }, [index]);
@@ -57,10 +58,17 @@ export function Reel({ en }: { en: boolean }) {
     if (!playing) return;
     clip.play().catch(() => {});
     const start = performance.now();
+    const stage = clip.parentElement!;
+    const exit = setTimeout(
+      () => stage.classList.add("outgoing"),
+      Math.max(0, 5600 - time.current),
+    );
     const timer = setTimeout(() => step(1), Math.max(0, 6000 - time.current));
     return () => {
       time.current += performance.now() - start;
       clearTimeout(timer);
+      clearTimeout(exit);
+      stage.classList.remove("outgoing");
       clip.pause();
     };
   }, [index, playing]);

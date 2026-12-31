@@ -1,6 +1,6 @@
 "use client";
 import { Sun, Moon, RotateCcw } from "lucide-react";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 export function Theme({ en }: { en: boolean }) {
   return (
     <button
@@ -39,6 +39,8 @@ export function Theme({ en }: { en: boolean }) {
 export function Planet({ en }: { en: boolean }) {
   const [angle, set] = useState(0);
   const start = useRef(0);
+  const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
   return (
     <div className="planet" style={{ transform: "rotate(" + angle + "deg)" }}>
       <div
@@ -53,15 +55,18 @@ export function Planet({ en }: { en: boolean }) {
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
-          if (e.currentTarget.hasPointerCapture(e.pointerId))
-            set(
-              Math.max(
-                -180,
-                Math.min(180, Math.round(e.clientX - start.current)),
-              ),
-            );
+          if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+          const value = Math.max(
+            -180,
+            Math.min(180, Math.round(e.clientX - start.current)),
+          );
+          cancelAnimationFrame(frame.current);
+          frame.current = requestAnimationFrame(() => set(value));
         }}
         onKeyDown={(e) => {
+          if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key))
+            e.preventDefault();
+          if (e.key === "End") set(180);
           if (e.key === "ArrowLeft") set(Math.max(-180, angle - 10));
           if (e.key === "ArrowRight") set(Math.min(180, angle + 10));
           if (e.key === "Home") set(0);
