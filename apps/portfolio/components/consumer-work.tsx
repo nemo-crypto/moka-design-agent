@@ -1,3 +1,4 @@
+import { TapbitLibrary } from "./tapbit-library";
 import { WalletCardDemo } from "./wallet-card-demo";
 import { ShotGroup } from "./shot-group";
 import "./consumer-work.css";
@@ -1090,6 +1091,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
             {p.name} ↓
           </a>
         ))}
+        <a href="#tapbit">Tapbit ↓</a>
         <a href="#jd">{t("京东", "JD")} ↓</a>
         <a href="#wuba-data">{t("58同城", "58.com")} ↓</a>
       </nav>
@@ -1146,6 +1148,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
           ))}
         </section>
       ))}
+      <TapbitLibrary en={en} />
     </div>
   );
 }

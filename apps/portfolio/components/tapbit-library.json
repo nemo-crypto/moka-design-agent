@@ -1,0 +1,1099 @@
+[
+  {
+    "zh": "基础样式",
+    "en": "Basic Styles",
+    "group": 1,
+    "boards": [
+      {
+        "key": "5-37",
+        "label": "Color · Light & Dark",
+        "width": 1920,
+        "height": 6668
+      },
+      {
+        "key": "5-0",
+        "label": "Typography · Web & H5",
+        "width": 2759,
+        "height": 4228
+      },
+      {
+        "key": "5-1",
+        "label": "Text decoration",
+        "width": 2759,
+        "height": 280
+      },
+      {
+        "key": "5-2",
+        "label": "Effects Documentation",
+        "width": 3040,
+        "height": 1720
+      },
+      {
+        "key": "5-35",
+        "label": "Spacing & radius",
+        "width": 1920,
+        "height": 1692
+      }
+    ]
+  },
+  {
+    "zh": "设计准则",
+    "en": "Design criteria",
+    "group": 1,
+    "boards": [
+      {
+        "key": "6-0",
+        "label": "Layout / Documentation",
+        "width": 1920,
+        "height": 3032
+      },
+      {
+        "key": "6-1",
+        "label": "Divider / Documentation",
+        "width": 1920,
+        "height": 764
+      }
+    ]
+  },
+  {
+    "zh": "状态栏与底部指示条",
+    "en": "Status & Home bar",
+    "group": 1,
+    "boards": [
+      {
+        "key": "4-0",
+        "label": "Status & Home bar",
+        "width": 2000,
+        "height": 3003
+      },
+      {
+        "key": "4-1",
+        "label": "Components",
+        "width": 1147,
+        "height": 696
+      }
+    ]
+  },
+  {
+    "zh": "标志",
+    "en": "Logo",
+    "group": 1,
+    "boards": [
+      {
+        "key": "10-0",
+        "label": "Logo / Examples",
+        "width": 1920,
+        "height": 2194
+      }
+    ]
+  },
+  {
+    "zh": "图标",
+    "en": "Icon",
+    "group": 1,
+    "boards": [
+      {
+        "key": "12-0",
+        "label": "Icon",
+        "width": 1920,
+        "height": 4112
+      },
+      {
+        "key": "12-2",
+        "label": "Icon",
+        "width": 1828,
+        "height": 396
+      },
+      {
+        "key": "12-3",
+        "label": "Icon//Action / Navigation/AddressBook18",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "key": "12-4",
+        "label": "mail-fill 2",
+        "width": 16,
+        "height": 16
+      }
+    ]
+  },
+  {
+    "zh": "头像",
+    "en": "Avatar",
+    "group": 1,
+    "boards": [
+      {
+        "key": "13-1",
+        "label": "Avatar / Documentation",
+        "width": 1920,
+        "height": 940
+      },
+      {
+        "key": "13-0",
+        "label": "Avatar / Documentation",
+        "width": 1920,
+        "height": 835
+      }
+    ]
+  },
+  {
+    "zh": "光标",
+    "en": "Cursor",
+    "group": 1,
+    "boards": [
+      {
+        "key": "14-0",
+        "label": "Cursor / Documentation",
+        "width": 1920,
+        "height": 783
+      },
+      {
+        "key": "14-1",
+        "label": "ScrollBar",
+        "width": 1920,
+        "height": 1910
+      }
+    ]
+  },
+  {
+    "zh": "滚动条",
+    "en": "scroll bar",
+    "group": 1,
+    "boards": [
+      {
+        "key": "15-1",
+        "label": "ScrollBar",
+        "width": 1920,
+        "height": 1633
+      },
+      {
+        "key": "15-0",
+        "label": "Scroll Bar",
+        "width": 140,
+        "height": 72
+      },
+      {
+        "key": "15-2",
+        "label": "driving lever",
+        "width": 89,
+        "height": 50
+      }
+    ]
+  },
+  {
+    "zh": "按钮",
+    "en": "Button",
+    "group": 2,
+    "boards": [
+      {
+        "key": "9-1",
+        "label": "Button / Documentation",
+        "width": 1920,
+        "height": 3044
+      },
+      {
+        "key": "9-0",
+        "label": "Button / Examples",
+        "width": 5452,
+        "height": 5754
+      }
+    ]
+  },
+  {
+    "zh": "标签页",
+    "en": "Tabs",
+    "group": 2,
+    "boards": [
+      {
+        "key": "16-1",
+        "label": "Tabs / Web",
+        "width": 2845,
+        "height": 6423
+      },
+      {
+        "key": "16-0",
+        "label": "Tabs / Documentation",
+        "width": 2009,
+        "height": 3494
+      },
+      {
+        "key": "16-2",
+        "label": "Tabs / H5",
+        "width": 1920,
+        "height": 6057
+      }
+    ]
+  },
+  {
+    "zh": "面包屑",
+    "en": "Breadcrumb",
+    "group": 2,
+    "boards": [
+      {
+        "key": "17-1",
+        "label": "Breadcrumb / Documentation",
+        "width": 1920,
+        "height": 1676
+      },
+      {
+        "key": "17-0",
+        "label": "Breadcrumb / Atomic component",
+        "width": 1920,
+        "height": 574
+      }
+    ]
+  },
+  {
+    "zh": "导航菜单",
+    "en": "Menu",
+    "group": 2,
+    "boards": [
+      {
+        "key": "18-1",
+        "label": "Menu",
+        "width": 1920,
+        "height": 3428
+      },
+      {
+        "key": "18-0",
+        "label": "Menu / Atomic component",
+        "width": 2292,
+        "height": 1975
+      },
+      {
+        "key": "18-2",
+        "label": "Menu",
+        "width": 1920,
+        "height": 1704
+      }
+    ]
+  },
+  {
+    "zh": "步进器",
+    "en": "Stepper",
+    "group": 2,
+    "boards": [
+      {
+        "key": "19-5",
+        "label": "Stepper / Documentation",
+        "width": 1920,
+        "height": 1862
+      },
+      {
+        "key": "19-0",
+        "label": "Step",
+        "width": 432,
+        "height": 217
+      },
+      {
+        "key": "19-1",
+        "label": "Challenge",
+        "width": 434,
+        "height": 173
+      },
+      {
+        "key": "19-2",
+        "label": "Progress",
+        "width": 168,
+        "height": 114
+      },
+      {
+        "key": "19-3",
+        "label": "Default",
+        "width": 483,
+        "height": 258
+      },
+      {
+        "key": "19-4",
+        "label": "Stepper atom",
+        "width": 242,
+        "height": 506
+      }
+    ]
+  },
+  {
+    "zh": "轮播点",
+    "en": "Carousel Button",
+    "group": 2,
+    "boards": [
+      {
+        "key": "20-4",
+        "label": "Carousel Button / Documentation",
+        "width": 3205,
+        "height": 5032
+      },
+      {
+        "key": "20-0",
+        "label": "Carousel Indicator",
+        "width": 96,
+        "height": 3
+      },
+      {
+        "key": "20-1",
+        "label": "Carousel Indicator",
+        "width": 3,
+        "height": 116
+      },
+      {
+        "key": "20-2",
+        "label": "Carousel Indicator",
+        "width": 3,
+        "height": 96
+      },
+      {
+        "key": "20-3",
+        "label": "Carousel Button",
+        "width": 2187,
+        "height": 5223
+      },
+      {
+        "key": "20-5",
+        "label": "Carousel Button / H5",
+        "width": 1920,
+        "height": 3038
+      }
+    ]
+  },
+  {
+    "zh": "分页",
+    "en": "Pagination",
+    "group": 2,
+    "boards": [
+      {
+        "key": "21-2",
+        "label": "Pagination / web",
+        "width": 1920,
+        "height": 5901
+      },
+      {
+        "key": "21-0",
+        "label": "Pagination / Documentation",
+        "width": 1920,
+        "height": 2380
+      },
+      {
+        "key": "21-1",
+        "label": "Pagination · Mobile",
+        "width": 375,
+        "height": 916
+      },
+      {
+        "key": "21-3",
+        "label": "Pagination / h5·App",
+        "width": 1920,
+        "height": 5230
+      }
+    ]
+  },
+  {
+    "zh": "页脚",
+    "en": "Footer",
+    "group": 2,
+    "boards": [
+      {
+        "key": "46-0",
+        "label": "Footer",
+        "width": 2258,
+        "height": 2515
+      }
+    ]
+  },
+  {
+    "zh": "滑块",
+    "en": "Slider",
+    "group": 3,
+    "boards": [
+      {
+        "key": "22-1",
+        "label": "Slider / Documentation",
+        "width": 1560,
+        "height": 1649
+      },
+      {
+        "key": "22-0",
+        "label": "Slider / Documentation",
+        "width": 1920,
+        "height": 1390
+      },
+      {
+        "key": "22-2",
+        "label": "Slider / Documentation",
+        "width": 1560,
+        "height": 1667
+      }
+    ]
+  },
+  {
+    "zh": "输入",
+    "en": "Input",
+    "group": 3,
+    "boards": [
+      {
+        "key": "23-2",
+        "label": "Input / Web",
+        "width": 4086,
+        "height": 5860
+      },
+      {
+        "key": "23-0",
+        "label": "Input / Atomic Components",
+        "width": 3264,
+        "height": 2887
+      },
+      {
+        "key": "23-1",
+        "label": "Input / Atomic Components",
+        "width": 1952,
+        "height": 1154
+      },
+      {
+        "key": "23-3",
+        "label": "Input / H5",
+        "width": 2784,
+        "height": 1622
+      },
+      {
+        "key": "23-4",
+        "label": "Input · Spot",
+        "width": 456,
+        "height": 106
+      }
+    ]
+  },
+  {
+    "zh": "搜索",
+    "en": "Search",
+    "group": 3,
+    "boards": [
+      {
+        "key": "24-1",
+        "label": "Search / Documentation",
+        "width": 2343,
+        "height": 1760
+      },
+      {
+        "key": "24-0",
+        "label": "Search / Documentation",
+        "width": 1920,
+        "height": 736
+      }
+    ]
+  },
+  {
+    "zh": "选择器",
+    "en": "Selection",
+    "group": 3,
+    "boards": [
+      {
+        "key": "25-0",
+        "label": "Select / Web",
+        "width": 1920,
+        "height": 7872
+      },
+      {
+        "key": "25-1",
+        "label": "Select / H5",
+        "width": 2660,
+        "height": 5918
+      },
+      {
+        "key": "25-2",
+        "label": "Select / Web / Atomic Components",
+        "width": 2814,
+        "height": 6022
+      },
+      {
+        "key": "25-3",
+        "label": "Select / H5 / Atomic Components",
+        "width": 2985,
+        "height": 2036
+      },
+      {
+        "key": "25-4",
+        "label": "Dropdown Menu Slot / H5",
+        "width": 1292,
+        "height": 628
+      }
+    ]
+  },
+  {
+    "zh": "下拉选择",
+    "en": "Dropdown",
+    "group": 3,
+    "boards": [
+      {
+        "key": "26-1",
+        "label": "Dropdown / Web",
+        "width": 1920,
+        "height": 5373
+      },
+      {
+        "key": "26-0",
+        "label": "Dropdown  / Atomic Components",
+        "width": 1920,
+        "height": 4524
+      },
+      {
+        "key": "26-2",
+        "label": "Dropdown / H5",
+        "width": 1840,
+        "height": 5029
+      }
+    ]
+  },
+  {
+    "zh": "上传",
+    "en": "Uploading",
+    "group": 3,
+    "boards": [
+      {
+        "key": "27-1",
+        "label": "Uploading / Documentation / Web",
+        "width": 2577,
+        "height": 2604
+      },
+      {
+        "key": "27-0",
+        "label": "Uploading / Examples",
+        "width": 2316,
+        "height": 1462
+      },
+      {
+        "key": "27-2",
+        "label": "Uploading / Documentation / H5",
+        "width": 2577,
+        "height": 2832
+      },
+      {
+        "key": "27-3",
+        "label": "Uploading / States",
+        "width": 2316,
+        "height": 832
+      }
+    ]
+  },
+  {
+    "zh": "日期选择器",
+    "en": "Date Picker",
+    "group": 3,
+    "boards": [
+      {
+        "key": "28-0",
+        "label": "Date Picker / Web",
+        "width": 1920,
+        "height": 4534
+      },
+      {
+        "key": "28-1",
+        "label": "Date Picker / H5",
+        "width": 1920,
+        "height": 3126
+      },
+      {
+        "key": "28-2",
+        "label": "Date Picker / H5",
+        "width": 1920,
+        "height": 3126
+      },
+      {
+        "key": "28-3",
+        "label": "Date Picker / Atomic Components",
+        "width": 5014,
+        "height": 5807
+      }
+    ]
+  },
+  {
+    "zh": "开关",
+    "en": "Switch",
+    "group": 3,
+    "boards": [
+      {
+        "key": "33-1",
+        "label": "Switch / Web",
+        "width": 1440,
+        "height": 1920
+      },
+      {
+        "key": "33-0",
+        "label": "Switch / Atomic Components",
+        "width": 1440,
+        "height": 612
+      }
+    ]
+  },
+  {
+    "zh": "复选框",
+    "en": "Checkbox",
+    "group": 3,
+    "boards": [
+      {
+        "key": "34-1",
+        "label": "Checkbox / Web",
+        "width": 1920,
+        "height": 1484
+      },
+      {
+        "key": "34-0",
+        "label": "Checkbox / Documentation",
+        "width": 1920,
+        "height": 1229
+      },
+      {
+        "key": "34-2",
+        "label": "Checkbox / H5",
+        "width": 1920,
+        "height": 1152
+      }
+    ]
+  },
+  {
+    "zh": "单选框",
+    "en": "Radio",
+    "group": 3,
+    "boards": [
+      {
+        "key": "35-1",
+        "label": "Radio / Web",
+        "width": 1200,
+        "height": 588
+      },
+      {
+        "key": "35-0",
+        "label": "Radio",
+        "width": 1920,
+        "height": 596
+      },
+      {
+        "key": "35-2",
+        "label": "Radio / H5",
+        "width": 1354,
+        "height": 549
+      }
+    ]
+  },
+  {
+    "zh": "弹窗",
+    "en": "Dialog",
+    "group": 4,
+    "boards": [
+      {
+        "key": "29-2",
+        "label": "Dialog / web h5",
+        "width": 4287,
+        "height": 9884
+      },
+      {
+        "key": "29-0",
+        "label": "Dialog / Documentation",
+        "width": 6651,
+        "height": 2122
+      },
+      {
+        "key": "29-1",
+        "label": "Dialog / Examples",
+        "width": 4487,
+        "height": 2626
+      }
+    ]
+  },
+  {
+    "zh": "抽屉",
+    "en": "Drawer",
+    "group": 4,
+    "boards": [
+      {
+        "key": "30-4",
+        "label": "Drawer  / Examples / Web",
+        "width": 1920,
+        "height": 3054
+      },
+      {
+        "key": "30-0",
+        "label": "Drawer / Title",
+        "width": 412,
+        "height": 276
+      },
+      {
+        "key": "30-1",
+        "label": "Drawer / Slot",
+        "width": 412,
+        "height": 224
+      },
+      {
+        "key": "30-2",
+        "label": "Drawer",
+        "width": 2328,
+        "height": 1294
+      },
+      {
+        "key": "30-3",
+        "label": "Drawer  / Examples / H5",
+        "width": 1560,
+        "height": 4828
+      }
+    ]
+  },
+  {
+    "zh": "警示",
+    "en": "Alert",
+    "group": 4,
+    "boards": [
+      {
+        "key": "36-1",
+        "label": "Alert / web",
+        "width": 1920,
+        "height": 3850
+      },
+      {
+        "key": "36-0",
+        "label": "Alert / M",
+        "width": 1235,
+        "height": 2210
+      },
+      {
+        "key": "36-2",
+        "label": "Alert / h5",
+        "width": 1920,
+        "height": 3554
+      },
+      {
+        "key": "36-3",
+        "label": "Alert / S",
+        "width": 400,
+        "height": 2144
+      }
+    ]
+  },
+  {
+    "zh": "悬浮提示",
+    "en": "Tooltip",
+    "group": 4,
+    "boards": [
+      {
+        "key": "37-4",
+        "label": "Tooltip / web",
+        "width": 2130,
+        "height": 2297
+      },
+      {
+        "key": "37-0",
+        "label": "Tooltip / Slot",
+        "width": 296,
+        "height": 328
+      },
+      {
+        "key": "37-1",
+        "label": "Tooltip / Content",
+        "width": 280,
+        "height": 348
+      },
+      {
+        "key": "37-2",
+        "label": "Tooltip / Indicator",
+        "width": 350,
+        "height": 134
+      },
+      {
+        "key": "37-3",
+        "label": "Tooltip",
+        "width": 769,
+        "height": 1331
+      },
+      {
+        "key": "37-5",
+        "label": "Tooltip / H5",
+        "width": 2130,
+        "height": 2297
+      }
+    ]
+  },
+  {
+    "zh": "气泡确认框",
+    "en": "Popconfirm",
+    "group": 4,
+    "boards": [
+      {
+        "key": "38-0",
+        "label": "Popconfirm / Web",
+        "width": 1920,
+        "height": 4478
+      },
+      {
+        "key": "38-1",
+        "label": "Popover / H5",
+        "width": 1920,
+        "height": 4470
+      },
+      {
+        "key": "38-2",
+        "label": "Popconfirm / Indicator",
+        "width": 350,
+        "height": 104
+      },
+      {
+        "key": "38-3",
+        "label": "Popconfirm / Button",
+        "width": 412,
+        "height": 228
+      },
+      {
+        "key": "38-4",
+        "label": "Popconfirm / Title",
+        "width": 412,
+        "height": 264
+      },
+      {
+        "key": "38-5",
+        "label": "Popconfirm / Slot",
+        "width": 412,
+        "height": 484
+      },
+      {
+        "key": "38-6",
+        "label": "Popconfirm / Direction",
+        "width": 2214,
+        "height": 978
+      },
+      {
+        "key": "38-7",
+        "label": "Popconfirm / Content",
+        "width": 1360,
+        "height": 240
+      },
+      {
+        "key": "38-8",
+        "label": "Popconfirm",
+        "width": 352,
+        "height": 664
+      }
+    ]
+  },
+  {
+    "zh": "轻提示",
+    "en": "Toast",
+    "group": 4,
+    "boards": [
+      {
+        "key": "39-0",
+        "label": "Toast / Web",
+        "width": 1920,
+        "height": 6412
+      },
+      {
+        "key": "39-1",
+        "label": "Toast / H5",
+        "width": 1920,
+        "height": 4114
+      },
+      {
+        "key": "39-2",
+        "label": "Toast / default",
+        "width": 760,
+        "height": 1924
+      },
+      {
+        "key": "39-3",
+        "label": "Toast / Title",
+        "width": 685,
+        "height": 1844
+      }
+    ]
+  },
+  {
+    "zh": "表格",
+    "en": "Table",
+    "group": 5,
+    "boards": [
+      {
+        "key": "31-1",
+        "label": "Table / Web",
+        "width": 2829,
+        "height": 6585
+      },
+      {
+        "key": "31-0",
+        "label": "Table",
+        "width": 3209,
+        "height": 7938
+      },
+      {
+        "key": "31-2",
+        "label": "Table Head",
+        "width": 257,
+        "height": 32
+      },
+      {
+        "key": "31-3",
+        "label": "Table / H5",
+        "width": 1920,
+        "height": 6697
+      }
+    ]
+  },
+  {
+    "zh": "标签",
+    "en": "Tag",
+    "group": 5,
+    "boards": [
+      {
+        "key": "32-1",
+        "label": "Tag / Documentation",
+        "width": 1920,
+        "height": 1730
+      },
+      {
+        "key": "32-0",
+        "label": "Tag / Documentation",
+        "width": 1920,
+        "height": 760
+      }
+    ]
+  },
+  {
+    "zh": "空状态",
+    "en": "Empty Data",
+    "group": 5,
+    "boards": [
+      {
+        "key": "11-0",
+        "label": "Empty Data / Documentation",
+        "width": 3096,
+        "height": 2402
+      },
+      {
+        "key": "11-1",
+        "label": "Empty Data / Documentation",
+        "width": 3096,
+        "height": 2402
+      }
+    ]
+  },
+  {
+    "zh": "卡片",
+    "en": "Card",
+    "group": 5,
+    "boards": [
+      {
+        "key": "40-1",
+        "label": "Card / Documentation",
+        "width": 1920,
+        "height": 3436
+      },
+      {
+        "key": "40-0",
+        "label": "Card",
+        "width": 2988,
+        "height": 2025
+      },
+      {
+        "key": "40-2",
+        "label": "Card / Variant Examples",
+        "width": 552,
+        "height": 462
+      }
+    ]
+  },
+  {
+    "zh": "徽标",
+    "en": "Badge",
+    "group": 5,
+    "boards": [
+      {
+        "key": "41-0",
+        "label": "Badge / Documentation",
+        "width": 1920,
+        "height": 621
+      }
+    ]
+  },
+  {
+    "zh": "说明",
+    "en": "Explain",
+    "group": 5,
+    "boards": [
+      {
+        "key": "42-0",
+        "label": "Explain",
+        "width": 1920,
+        "height": 1406
+      }
+    ]
+  },
+  {
+    "zh": "状态",
+    "en": "Status",
+    "group": 5,
+    "boards": [
+      {
+        "key": "43-1",
+        "label": "Status / Documentation",
+        "width": 1920,
+        "height": 1614
+      },
+      {
+        "key": "43-0",
+        "label": "Status / Examples",
+        "width": 1920,
+        "height": 475
+      }
+    ]
+  },
+  {
+    "zh": "缺省页",
+    "en": "Empty",
+    "group": 5,
+    "boards": [
+      {
+        "key": "44-0",
+        "label": "Empty / Documentation",
+        "width": 2929,
+        "height": 4912
+      },
+      {
+        "key": "44-1",
+        "label": "Empty / Assets",
+        "width": 2929,
+        "height": 2434
+      }
+    ]
+  },
+  {
+    "zh": "列表",
+    "en": "List",
+    "group": 5,
+    "boards": [
+      {
+        "key": "45-0",
+        "label": "List / Documentation",
+        "width": 1920,
+        "height": 2423
+      },
+      {
+        "key": "45-1",
+        "label": "List/Right",
+        "width": 223,
+        "height": 236
+      },
+      {
+        "key": "45-2",
+        "label": "List/Left",
+        "width": 267,
+        "height": 351
+      },
+      {
+        "key": "45-3",
+        "label": "List / Original",
+        "width": 317,
+        "height": 66
+      },
+      {
+        "key": "45-4",
+        "label": "List",
+        "width": 357,
+        "height": 438
+      }
+    ]
+  }
+]

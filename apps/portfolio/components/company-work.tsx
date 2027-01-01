@@ -84,7 +84,18 @@ export function CompanyWork({
                   />
                 </span>
               </div>
-              <strong>{name}</strong>
+              <strong>
+                {name === "Tapbit" ? (
+                  <a
+                    className="tapbit-link"
+                    href={en ? "/en/work#tapbit" : "/zh/work#tapbit"}
+                  >
+                    {name}
+                  </a>
+                ) : (
+                  name
+                )}
+              </strong>
             </li>
           ))}
         </ol>
@@ -96,7 +107,7 @@ export function CompanyWork({
     <div id="company-work">
       <section className="consumer-study" id="jd">
         <div className="consumer-meta">
-          MOKA　/　07　·　ENTERPRISE PROCUREMENT
+          MOKA　/　08　·　ENTERPRISE PROCUREMENT
         </div>
         <h2>{en ? "JD · Enterprise procurement" : "京东 · 政企采购"}</h2>
         <p className="consumer-note">
@@ -135,7 +146,7 @@ export function CompanyWork({
         ))}
       </section>
       <section className="consumer-study" id="wuba-data">
-        <div className="consumer-meta">MOKA　/　08　·　DATA PRODUCTS</div>
+        <div className="consumer-meta">MOKA　/　09　·　DATA PRODUCTS</div>
         <h2>{en ? "58.com · Data products" : "58同城 · 数据产品"}</h2>
         <p className="consumer-note">
           {en

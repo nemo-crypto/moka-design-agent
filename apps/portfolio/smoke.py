@@ -88,11 +88,23 @@ with sync_playwright() as w:
             expect(clips.locator('.clip-link')).to_have_attribute('href',f'/{lang}'+target)
             clips.locator('.clip-next').click()
         expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
-        expect(page.locator(".consumer-study")).to_have_count(8)
-        order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'bitget-wallet', 'jd', 'wuba-data']
+        expect(page.locator(".consumer-study")).to_have_count(9)
+        order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'bitget-wallet', 'tapbit', 'jd', 'wuba-data']
         assert page.locator('.consumer-work > nav > a').evaluate_all('links => links.map(a => a.hash.slice(1))') == order
         assert page.locator('.consumer-study').evaluate_all('items => items.map(item => item.id)') == order
         expect(page.locator(".consumer-images img")).to_have_count(250)
+        library = page.locator('#tapbit')
+        expect(library.locator('.tb-gallery button')).to_have_count(41)
+        library.locator('.tb-modes button').first.click()
+        expect(library.locator('.tb-demo')).to_have_attribute('data-dark','false')
+        search = library.locator('input[type=search]')
+        search.fill('Date Picker')
+        library.locator('.tb-gallery button').first.click()
+        expect(library.locator('dialog img')).to_have_attribute('src','/tapbit/28-0.png')
+        page.keyboard.press('ArrowRight')
+        expect(library.locator('dialog img')).to_have_attribute('src','/tapbit/28-1.png')
+        page.keyboard.press('Escape')
+        search.fill('')
         expect(page.locator("#bitget-wallet .case-shot")).to_have_count(96)
         expect(page.locator("#bitget-wallet .flow-group")).to_have_count(18)
         demo = page.locator("#bitget-wallet .wallet-demo")

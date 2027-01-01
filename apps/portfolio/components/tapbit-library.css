@@ -1,0 +1,334 @@
+.consumer-work #tapbit {
+  --tone: #85620b;
+}
+[data-theme="dark"] .consumer-work #tapbit {
+  --tone: #e9ce8c;
+}
+#tapbit h2 {
+  color: var(--tone);
+  letter-spacing: -0.05em;
+}
+#tapbit h3 {
+  font-size: clamp(21px, 2vw, 34px);
+  letter-spacing: -0.02em;
+}
+#tapbit button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+#tapbit button:focus-visible,
+#tapbit input:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 2px;
+}
+.tb-intro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 6%;
+  margin: 34px 0 45px;
+}
+.tb-intro p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--dim);
+  margin: 15px 0 26px;
+}
+.tb-stats,
+.tb-flex,
+.tb-filters,
+.tb-toolbar label,
+.tb-modes,
+.tb-gallery small,
+#tapbit .tb-demo button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.tb-flex {
+  justify-content: space-between;
+}
+.tb-stats {
+  font-size: 14px;
+  color: var(--dim);
+}
+.tb-stats b {
+  font-size: 26px;
+  color: var(--tone);
+  letter-spacing: -0.04em;
+}
+.tb-stats b + b {
+  margin-left: 12px;
+}
+.tb-demo {
+  --base: #fff;
+  --text: #080808;
+  --weak: #666;
+  --gold: #cf9d1e;
+  --edge: #0002;
+  color-scheme: light;
+  background: var(--base);
+  color: var(--text);
+  box-shadow: 0 18px 55px #0001;
+  border: 1px solid #8884;
+  border-radius: 22px;
+  padding: clamp(18px, 2vw, 36px);
+  font-size: 15px;
+}
+.tb-demo[data-dark="true"] {
+  --base: #151515;
+  --text: #f5f5f5;
+  --weak: #999;
+  --gold: #e9ce8c;
+  --edge: #fff2;
+  color-scheme: dark;
+}
+.tb-values {
+  margin: 26px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font: 600 13px monospace;
+}
+.tb-values i {
+  display: block;
+  height: 45px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.tb-values small,
+.tb-head small {
+  display: block;
+  color: var(--weak);
+  margin-top: 4px;
+  font-size: 11px;
+}
+.tb-demo input {
+  width: 100%;
+  margin: 14px 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.tb-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+#tapbit .tb-demo button {
+  font-size: 13px;
+  gap: 5px;
+  border: 1px solid var(--edge);
+  padding: 8px 4px;
+  justify-content: center;
+  border-radius: 8px;
+}
+#tapbit .tb-modes button {
+  padding: 8px 10px;
+}
+#tapbit .tb-demo button[aria-pressed="true"] {
+  color: #080808;
+  background: #e9ce8c;
+  font-weight: 600;
+}
+.tb-toolbar {
+  border-top: 1px solid var(--line);
+  padding: 26px 0;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.tb-filters {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#tapbit .tb-filters button,
+.tb-toolbar label {
+  font-size: 14px;
+  border-radius: 30px;
+  padding: 10px 15px;
+  color: var(--dim);
+  border: 1px solid transparent;
+}
+#tapbit .tb-filters button[aria-pressed="true"] {
+  background: var(--tone);
+  color: var(--bg);
+}
+#tapbit .tb-filters button:hover,
+.tb-toolbar label {
+  border-color: var(--line);
+}
+.tb-toolbar input {
+  width: 145px;
+  font: inherit;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+}
+.tb-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 22px;
+}
+.tb-cover {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #f7f8fa;
+}
+.tb-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.tb-gallery button:hover .tb-cover {
+  border-color: var(--tone);
+}
+.tb-gallery .tb-flex {
+  margin-top: 12px;
+  font-size: 17px;
+  text-align: left;
+}
+.tb-gallery small {
+  color: var(--dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+#tapbit dialog {
+  border: 0;
+  padding: 0;
+  width: min(96vw, 1560px);
+  max-width: 96vw;
+  max-height: 94dvh;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 16px;
+}
+#tapbit dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+#tapbit dialog::backdrop {
+  background: #060608e0;
+}
+.tb-head,
+.tb-paging {
+  padding: 10px 16px;
+  flex: none;
+}
+.tb-head > div {
+  margin-right: auto;
+  --weak: var(--dim);
+  overflow-wrap: anywhere;
+}
+#tapbit dialog button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #8882;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+#tapbit dialog button:hover {
+  color: var(--tone);
+}
+#tapbit .tb-gallery > button {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  align-self: start;
+}
+#tapbit .tb-cover {
+  width: 100%;
+}
+body:has(#tapbit dialog[open]) {
+  overflow: hidden;
+}
+.tb-stage {
+  min-height: 0;
+  overflow: auto;
+  background: #f7f8fa;
+  overscroll-behavior: contain;
+}
+.tb-stage img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  cursor: zoom-in;
+}
+.tb-stage[data-zoom="true"] img {
+  max-width: none;
+
+  cursor: zoom-out;
+}
+.tb-paging {
+  justify-content: center;
+  gap: 24px;
+  font: 600 14px monospace;
+}
+@media (max-width: 950px) {
+  .tb-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 12px 0 28px;
+  }
+  .tb-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .tb-gallery {
+    gap: 24px 12px;
+  }
+  .tb-gallery .tb-flex {
+    font-size: 14px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .tb-gallery small {
+    font-size: 11px;
+  }
+  .tb-gallery small svg {
+    display: none;
+  }
+  .tb-demo {
+    padding: 14px;
+  }
+  .tb-values {
+    gap: 5px;
+  }
+  .tb-values small {
+    font-size: 10px;
+  }
+  .tb-modes {
+    gap: 3px;
+  }
+  #tapbit .tb-modes button {
+    padding: 6px;
+  }
+  #tapbit .tb-filters button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .tb-toolbar label {
+    width: 100%;
+  }
+  .tb-toolbar input {
+    flex: 1;
+    min-width: 0;
+  }
+  .tb-stats {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .tb-head {
+    padding: 8px;
+    gap: 5px;
+  }
+}
