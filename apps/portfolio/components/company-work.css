@@ -15,21 +15,13 @@
   display: grid;
   justify-items: center;
   align-items: center;
-  grid-template-rows: auto auto 48px auto;
-  padding: 32px 0 12px;
+  grid-template-rows: auto auto 48px;
+  padding: 32px 0 0;
   font-size: clamp(18px, 1.55vw, 26px);
 }
 .employers strong {
   margin-top: 20px;
   letter-spacing: -0.035em;
-}
-.employment-period {
-  grid-row: 4;
-  color: color-mix(in srgb, var(--ink) 72%, transparent);
-  font:
-    500 clamp(12px, 1vw, 16px)/1.5 Menlo,
-    monospace;
-  white-space: nowrap;
 }
 .employers li::before,
 .employers li::after {
@@ -60,9 +52,6 @@
   transition:
     box-shadow 0.3s,
     background 0.3s;
-}
-.employers li:first-child .employment-period {
-  color: var(--accent);
 }
 .employers li:first-child::after {
   width: 24px;
@@ -142,15 +131,15 @@
   }
   .employers li {
     grid-template-columns: 24px 48px 1fr;
-    grid-template-rows: auto auto;
-    gap: 4px 18px;
+    grid-template-rows: auto;
+    column-gap: 18px;
     padding: 17px 0;
     justify-items: start;
     font-size: 20px;
   }
   .employers li::before,
   .employers li::after {
-    grid-area: 1 / 1 / 3;
+    grid-area: 1 / 1;
     justify-self: center;
   }
   .employers li::before {
@@ -164,16 +153,12 @@
     background: linear-gradient(var(--rail) 50%, transparent);
   }
   .employer-icon {
-    grid-area: 1 / 2 / 3;
+    grid-area: 1 / 2;
     width: 48px;
   }
   .employers strong {
     grid-area: 1 / 3;
     margin: 0;
-  }
-  .employment-period {
-    grid-area: 2 / 3;
-    font-size: 13px;
   }
 }
 .case-sheets {
