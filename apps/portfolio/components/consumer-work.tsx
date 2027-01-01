@@ -309,100 +309,148 @@ export function ConsumerWork({ en }: { en: boolean }) {
     {
       id: "prediction",
       name: "Yoyo Market",
-      type: t("预测市场 / 概念设计", "PREDICTION / DESIGN STUDY"),
+      type: t("预测市场 / 移动端", "PREDICTION MARKET / MOBILE"),
       note: t(
-        "英文移动端概念稿。账号、事件和体验积分均为虚构示例，不涉及真实支付。",
-        "Mobile concept screens with a fictional account, events and practice credits. No real payment.",
+        "基于 Yoyo Market 前端源码在本地运行截图。以世界杯冠军预测为例，演示从入金、下单到结算分享的过程。账户、行情、赛果与资金记录均为模拟数据，各场景独立演示。",
+        "Captured from a local build of Yoyo Market. A World Cup example follows deposits, orders and settlement through to sharing. Accounts, prices, outcomes and transfers are simulated in separate scenarios.",
       ),
       groups: [
         {
-          title: t("登录与注册", "Account access"),
+          title: t("账户入口", "Account access"),
           text: t(
-            "老用户可用邮箱验证码登录。新用户填写昵称和邮箱，验证后进入账户。",
-            "Returning users sign in by email. New users choose a name and verify their address.",
+            "登入和注册共用一个入口。进入个人中心后，可以查看账户、入金或出金，也可以在设置里修改个人资料。",
+            "Sign-in and registration share one entry. The profile brings together funding, withdrawals and account settings.",
           ),
-          images: ["prediction-7", "prediction-8", "prediction-9"],
+          images: ["yoyo-login", "yoyo-profile", "yoyo-settings"],
           labels: en
-            ? ["Sign in", "Create account", "Verify email"]
-            : ["邮箱登录", "创建账户", "邮箱验证"],
+            ? ["Sign in or register", "Profile", "Settings"]
+            : ["登录与注册入口", "个人中心", "账户设置"],
         },
         {
-          title: t("充值体验积分", "Add practice credits"),
+          title: t("链上入金", "On-chain deposit"),
           text: t(
-            "首次进入钱包时余额为零。确认前并列显示充值前后的余额，到账后保留编号和记录入口。",
-            "An empty wallet leads to a balance preview. A receipt confirms the new balance and links to activity.",
+            "先对比两种入金方式的费用和到账时间。选择链上转账后，二维码下方列出地址，并提示仅支持 Arbitrum 网络的 USDC。",
+            "Compare fees and processing times, then scan the code or copy the address. The network warning sits directly below it.",
           ),
-          images: ["prediction-10", "prediction-11", "prediction-12"],
+          images: ["yoyo-method", "yoyo-deposit", "yoyo-dh"],
           labels: en
-            ? ["Empty wallet", "Review top-up", "Receipt"]
-            : ["钱包空状态", "确认充值", "到账回执"],
+            ? ["Deposit methods", "USDC deposit address", "On-chain history"]
+            : ["选择入金方式", "链上收款地址", "链上入金记录"],
         },
         {
-          title: t("找到想追踪的事件", "Find an event"),
+          title: t("信用卡入金", "Card deposit"),
           text: t(
-            "从科学分类或热门搜索找到 Lyra。先收藏，稍后再决定是否参与。收藏本身不扣积分。",
-            "Find Lyra by topic or trending search. Saving it to the watchlist keeps it handy without spending any credits.",
+            "输入 14.99 美元时，页面提示最低金额为 15 美元。调整金额后可前往付款，回到入金记录查看处理状态。",
+            "An amount of $14.99 triggers the $15 minimum notice. After correcting the amount, users can continue to payment and check their deposit history.",
           ),
-          images: ["prediction-19", "prediction-20", "prediction-21"],
+          images: ["yoyo-minimum", "yoyo-credit", "yoyo-th"],
           labels: en
-            ? ["Topics", "Search results", "Watchlist"]
-            : ["话题与搜索", "搜索结果", "关注列表"],
+            ? [
+                "Minimum amount notice",
+                "Revised amount",
+                "Card deposit history",
+              ]
+            : ["最低金额提示", "修改入金金额", "信用卡入金记录"],
         },
         {
-          title: t("截止前半小时提醒我", "Set a reminder"),
+          title: t("查找预测市场", "Find a market"),
           text: t(
-            "用户选择提前半小时提醒。通知里写明 18:00 UTC 截止，点开后回到同一场发射任务，仍能核对判定规则。",
-            "A reminder arrives at 17:30 UTC for an 18:00 close. Opening it returns to the same mission with the resolution criteria in view.",
+            "首页推荐世界杯冠军预测。可以按足球分类浏览，也可以直接搜索球队，查看对应的市场和截止时间。",
+            "The home feed features the World Cup. Browse the football category or search for a team to see its market and deadline.",
           ),
-          images: ["prediction-22", "prediction-23", "prediction-24"],
+          images: ["yoyo-discover", "yoyo-tag", "yoyo-found"],
           labels: en
-            ? ["Reminder settings", "Notifications", "Event update"]
-            : ["提醒设置", "通知中心", "回到事件"],
+            ? ["Discover", "Football category", "Team search"]
+            : ["发现页", "足球分类", "球队搜索结果"],
         },
         {
-          title: t("预测 Lyra 能否如期发射", "Will Lyra launch in time?"),
+          title: t("比较球队走势", "Compare teams"),
           text: t(
-            "5 月 31 日 18:00 UTC 停止参与，6 月 1 日零点才到判定时限。确认时再次核对方向和使用的 10 积分。",
-            "Entries close May 31 at 18:00 UTC, six hours before the launch cutoff. Review the pick and ten credits before submitting.",
+            "在同一张图里比较几支球队，再点进阿根廷的市场。展开订单簿，可以看到不同价格下的买卖份数。",
+            "Compare teams on one chart, then open Argentina’s market. The order book shows the number of shares available at each price.",
           ),
-          images: ["prediction-1", "prediction-2", "prediction-3"],
+          images: ["yoyo-group", "yoyo-market", "yoyo-depth"],
           labels: en
-            ? ["Discover", "Criteria", "Review pick"]
-            : ["发现事件", "判定规则", "核对选择"],
+            ? ["Team comparison", "Argentina market", "Order book"]
+            : ["多球队走势", "单个市场详情", "订单簿"],
+        },
+        {
+          title: t("市价单与限价单", "Market and limit orders"),
+          text: t(
+            "市价单直接填金额。换成限价单后，按每份 50 美分买入 20 份，总计 10 美元。提交成功后，实际成交情况还要看历史记录。",
+            "A market order takes a dollar amount. The limit order requests 20 shares at 50¢ each. The receipt confirms submission. Trade history confirms execution.",
+          ),
+          images: ["yoyo-order", "yoyo-limit", "yoyo-done"],
+          labels: en
+            ? ["Market order", "Limit order", "Submission receipt"]
+            : ["市价买入", "限价买入", "下单回执"],
+        },
+        {
+          title: t("查看持仓", "Review positions"),
+          text: t(
+            "资产页将现金和持仓分开。示例中的 20 份持仓从每份 50 美分涨到 56 美分，当前价值 11.20 美元，浮盈 1.20 美元。",
+            "The balance separates cash from holdings. At 56¢ per share, the 20 shares are worth $11.20, up $1.20 from the purchase price.",
+          ),
+          images: ["yoyo-watch", "yoyo-hold", "yoyo-pos"],
+          labels: en
+            ? ["Asset overview", "Open holdings", "Position detail"]
+            : ["资产概览", "当前持仓", "持仓详情"],
+        },
+        {
+          title: t("加仓与平仓", "Adjust a position"),
+          text: t(
+            "加仓时核对追加金额，平仓时可以按持仓比例选择卖出份数。两张面板分别演示操作，历史记录保留原始买单。",
+            "The add screen shows the extra cost. The close screen offers percentage shortcuts. These are alternative previews. The history shows the original purchase.",
+          ),
+          images: ["yoyo-add", "yoyo-close", "yoyo-history"],
+          labels: en
+            ? ["Add preview", "Partial close preview", "Trade history"]
+            : ["加仓预览", "部分平仓预览", "成交记录"],
         },
         {
           id: "prediction-result",
-          title: t("提交、等待与公布", "Follow the outcome"),
+          title: t("结算与分享", "Settlement and sharing"),
           text: t(
-            "提交后余额为 90。截止后可查规则，公布后用同一编号核对原选择、实际发射时间和结果来源。",
-            "The balance is now 90. One reference connects the waiting state with the original pick, liftoff time and final source.",
+            "假设预测正确，20 份合约共结算 20 美元，扣除 10 美元成本后净收益为 10 美元。分享时可在持仓和交易两种卡片间切换。",
+            "In this simulated outcome, the $20 payout less the $10 cost leaves a $10 gain. Switch between position and trade summaries before sharing.",
           ),
-          images: ["prediction-4", "prediction-5", "prediction-6"],
+          images: ["yoyo-settled", "yoyo-resultcard", "yoyo-tradecard"],
           labels: en
-            ? ["Recorded", "Pending", "Resolved"]
-            : ["提交成功", "等待公布", "结果核对"],
+            ? ["Settlement record", "Position share card", "Trade share card"]
+            : ["结算明细", "持仓分享卡", "交易分享卡"],
         },
         {
-          title: t("确认时刚好截止，积分扣了吗？", "Closed during review"),
+          title: t("出金与到账记录", "Withdrawals"),
           text: t(
-            "另一场赛事在确认时截止。页面明确告知选择未提交、积分未扣除。回到详情，余额仍为 90。",
-            "A second event closes during review. The screen confirms that no entry was recorded and the balance remains at 90.",
+            "先核对收款地址、网络和可用余额，再填写金额。提交后可以从历史记录查看这笔 4 USDC 的出金状态。",
+            "Check the address, network and available balance before entering an amount. The withdrawal history shows the status of the 4 USDC transfer.",
           ),
-          images: ["prediction-13", "prediction-14", "prediction-15"],
+          images: ["yoyo-withdraw", "yoyo-filled", "yoyo-wh"],
           labels: en
-            ? ["Countdown", "Submission closed", "Balance check"]
-            : ["临近截止", "提交已关闭", "核对余额"],
+            ? ["Withdrawal form", "Address and amount", "Withdrawal history"]
+            : ["出金表单", "核对地址与金额", "出金记录"],
         },
         {
-          title: t("从积分流水查到判定依据", "Trace a pick"),
+          title: t("世界杯活动与排行", "World Cup and rankings"),
           text: t(
-            "流水里只有充值 100 和 Lyra 提交的 10 点支出。用 LY-1048 打开记录，按时间对照参与截止、实际升空和判定时限。",
-            "The wallet lists only the 100-credit top-up and the 10-credit Lyra pick. Follow LY-1048 to compare entry close, liftoff and cutoff.",
+            "活动页提供单抽和十连抽。玩法说明列出球队档位和规则，收益榜可以按时间范围查看排名。",
+            "The event offers single and ten-card draws. The rules explain team tiers, and the leaderboard lets users compare results by period.",
           ),
-          images: ["prediction-16", "prediction-17", "prediction-18"],
+          images: ["yoyo-world", "yoyo-rules", "yoyo-rank"],
           labels: en
-            ? ["Wallet activity", "My picks", "Event timeline"]
-            : ["积分流水", "我的预测", "事件时间线"],
+            ? ["World Cup event", "Draw rules", "Leaderboard"]
+            : ["世界杯活动", "玩法说明", "收益排行榜"],
+        },
+        {
+          title: t("个人偏好", "Preferences"),
+          text: t(
+            "头像、语言和默认下单金额都能在设置页直接修改。金额面板既提供常用选项，也可以手动输入。",
+            "Edit the avatar, language and default order size in settings. Choose a preset amount or enter a custom value.",
+          ),
+          images: ["yoyo-avatar", "yoyo-language", "yoyo-amount"],
+          labels: en
+            ? ["Avatar picker", "Language picker", "Default amount"]
+            : ["选择头像", "切换语言", "默认金额"],
         },
       ],
     },
