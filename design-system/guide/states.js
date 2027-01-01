@@ -27,7 +27,6 @@ function collect(board){
     throw Error('节点 ID 或样式值过长，请缩短后重试')
   const nodes=controls.filter(n=>[n.component,n.variant].every(v=>typeof v==='string'&&v.trim()&&v.length<=100)&&labels.has(n.state))
   if(!nodes.length)throw Error('没有有效控件，请核对组件、变体、角色和状态')
-  if(nodes.some(n=>n.contentHeight!==undefined&&(!Number.isFinite(n.contentHeight)||n.contentHeight<0)))throw Error('内容高度无效')
   return {nodes,skipped:controls.length-nodes.length}
 }
 function refresh(){

@@ -56,6 +56,12 @@ function sameStyle(key,a,b){
   const left=opaqueRGB(a),right=opaqueRGB(b)
   return !!left&&!!right&&left.every((v,i)=>v===right[i])
 }
+// 只吸收坐标相减产生的浮点舍入误差，保留亚像素偏差。
+function verticalGap(node,anchor,expected){
+  const gap=node.y-anchor.y-anchor.height
+  const tolerance=4*Number.EPSILON*Math.max(1,Math.abs(node.y),Math.abs(anchor.y),anchor.height)
+  return Math.abs(gap-expected)<=tolerance?expected:gap
+}
 function checkIntent(board,add){
   const {nodes,tokens={}}=board
   const visible=nodes.filter(n=>n.visible!==false&&n.role!=='decoration')
@@ -84,8 +90,16 @@ function checkIntent(board,add){
     if(n.after!==undefined){
       const prev=byId.get(n.after)
       if(!prev||prev===n||!Number.isFinite(n.gap))throw Error(n.id+' 缺少可见前项或有效间距')
-      const gap=n.y-prev.y-prev.height
+      const gap=verticalGap(n,prev,n.gap)
       if(gap!==n.gap)add(n.id,'垂直间距 '+gap,'相对 '+prev.id+' 调整为 '+n.gap)
+    }
+    if(n.contentHeight!==undefined){
+      if(!Number.isFinite(n.contentHeight)||n.contentHeight<0)throw Error('内容高度无效')
+      if(n.contentHeight>n.height){
+        const fix=n.role==='button'?'检查操作名末行、固定高度和点击区。':
+          n.role==='input'?'复核输入光标、内部滚动和失焦后的完整值。':'核对行高、行数限制和末行，确认是否允许滚动。'
+        add(n.id,'内容高度超出 '+(n.contentHeight-n.height),'可用 '+n.height+'，内容 '+n.contentHeight+'。'+fix)
+      }
     }
     if(n.contentWidth!==undefined){
       if(!Number.isFinite(n.contentWidth)||n.contentWidth<0)throw Error('内容宽度无效')

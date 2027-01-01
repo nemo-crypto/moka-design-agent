@@ -27,8 +27,8 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     def check(current, previous=prior, reference=base):
         return page.evaluate('args=>recheckLayout(...args)', [reference, current, previous])
 
-    assert len(check(prior, None)['rows']) == 5
-    assert [r['state'] for r in check(base)['rows']] == ['本次未检出'] * 5
+    assert len(check(prior, None)['rows']) == 6
+    assert [r['state'] for r in check(base)['rows']] == ['本次未检出'] * 6
     assert check(dict(base, width=400))['notice']
     assert check(base, dict(prior, height=850))['notice']
     assert check(base, {'checkedFrames': 2})['notice']
@@ -42,8 +42,37 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     mixed['nodes'][0].update(fontSize=21, height=36, color='rgb(24,45,39)')
     del mixed['nodes'][1]['contentWidth']
     states = {r['key']: r['state'] for r in check(mixed)['rows']}
-    assert states == {'fontSize': '仍存在', 'height': '新增', 'color': '本次未检出',
+    assert states == {'fontSize': '仍存在', 'height': '新增', '垂直间距': '仍存在', 'color': '本次未检出',
                       'x': '本次未检出', 'y': '本次未检出', '横向溢出': '无法复验'}
+    gap = next(r for r in check(mixed)['rows'] if r['key'] == '垂直间距')
+    assert (gap['before'], gap['value'], gap['expected']) == (10, 12, 16)
+    assert gap['category'] == '布局'
+    assert any(r['key'] == '垂直间距' and r['state'] == '无法复验' for r in check(hidden)['rows'])
+    shifted = deepcopy(base)
+    for n in shifted['nodes']:
+        n['y'] += 10
+    assert all(r['key'] != '垂直间距' for r in check(shifted, base)['rows'])
+    fractional = deepcopy(base)
+    fractional['nodes'][0].update(y=48.1, height=32.2)
+    fractional['nodes'][1]['y'] = 96.3
+    assert not page.evaluate('b=>inspect(b)', fractional)
+    assert not check(fractional, None, fractional)['conflicts']
+    shifted = deepcopy(fractional)
+    shifted['nodes'][1]['y'] += 0.125
+    assert any(r['key'] == '垂直间距' for r in check(shifted, None, fractional)['rows'])
+    cropped = deepcopy(base)
+    cropped['nodes'][1]['contentHeight'] = 54
+    assert any(f['issue'] == '内容高度超出 14' for f in page.evaluate('b=>inspect(b)', cropped))
+    row, = check(cropped, base)['rows']
+    assert (row['category'], row['state'], row['value']) == ('内容与操作', '缺少上版数据', 14)
+    row, = check(base, cropped)['rows']
+    assert row['state'] == '无法复验' and row['category'] == '补齐数据'
+    measured = deepcopy(base)
+    measured['nodes'][1]['contentHeight'] = 40
+    row, = check(measured, cropped)['rows']
+    assert row['state'] == '本次未检出' and row['category'] == '待确认恢复'
+    measured['nodes'][1]['contentHeight'] = -1
+    assert page.evaluate('b=>{try{inspect(b)}catch(e){return e.message}}', measured) == '内容高度无效'
     conflict = deepcopy(base)
     conflict['tokens']['type.title'] = 30
     del conflict['tokens']['text.primary']
@@ -62,7 +91,7 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     page.locator('#special input').first.fill('测试样例')
     page.click('#run')
     expect(page.locator('#result')).to_contain_text('专项失败 1 · 专项未测 11')
-    expect(page.locator('#result')).to_contain_text('本次未检出 5')
+    expect(page.locator('#result')).to_contain_text('本次未检出 6')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     with page.expect_download() as download:
         page.click('#saveReport')
@@ -70,6 +99,7 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     download.value.save_as(exported)
     html = exported.read_text()
     assert '同基准复验' in html and '上版 20 → 当前 24' in html
+    assert '上版 10 → 当前 16' in html and '待确认恢复 6' in html
     page.set_input_files('#previousBoard', [])
     expect(page.locator('#saveReport')).to_be_disabled()
     page.click('#clearInputs')
