@@ -1,259 +1,155 @@
-/* 光晕置于页面内容下方，切换路由时沿用同一对图层。 */
 html {
   background: var(--bg);
 }
 body {
   background: transparent;
-  --north: #8754ff;
-  --south: #4146ec;
-  --a: 53vw 16vh;
-  --b: 0vw 81vh;
-  --strength: 0.21;
 }
-[data-theme="light"] body {
-  --strength: 0.125;
-}
-body:has(.portfolio-index) {
-  --north: #fc7257;
-  --south: #ac54fa;
-  --a: 91vw 0vh;
-  --b: 8vw 67vh;
-}
-body:has(.case .wallet) {
-  --north: #008bff;
-  --south: #5a48ed;
-  --a: 73vw 9vh;
-  --b: 23vw 96vh;
-}
-body:has(.case .motion) {
-  --north: #d938b3;
-  --south: #773dff;
-  --a: 92vw 23vh;
-  --b: 14vw 84vh;
-}
-body:has(.case .system) {
-  --north: #13b597;
-  --south: #4975ff;
-  --a: 9vw 6vh;
-  --b: 88vw 78vh;
-}
-body:has(#design-tools) {
-  --north: #07b79f;
-  --south: #ef943d;
-  --a: 87vw 4vh;
-  --b: 0vw 95vh;
-}
-body:has(#lab) {
-  --north: #9754ff;
-  --south: #00baba;
-  --a: 22vw 4vh;
-  --b: 98vw 47vh;
-}
-body:has(.workflow) {
-  --north: #6346ff;
-  --south: #aa43de;
-  --a: 82vw 12vh;
-  --b: 6vw 86vh;
-}
-body:has(.vibe) {
-  --north: #295fff;
-  --south: #ac54fd;
-  --a: 12vw 0vh;
-  --b: 79vw 71vh;
-}
-body::before,
-body::after {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  z-index: -1;
-  width: clamp(570px, 92vw, 1650px);
-  height: clamp(530px, 86vh, 1080px);
-  left: 0;
-  top: 0;
-  translate: var(--a);
-  transform: translate(-50%, -50%);
-  color: var(--north);
-  opacity: var(--strength);
-  background: radial-gradient(ellipse closest-side, currentColor, transparent);
-}
-body::after {
-  translate: var(--b);
-  color: var(--south);
-  opacity: calc(var(--strength) * 0.74);
-}
-@media (prefers-reduced-motion: no-preference) {
-  body::before,
-  body::after {
-    transition:
-      translate 1s cubic-bezier(0.2, 0.7, 0.25, 1),
-      color 0.86s,
-      opacity 0.5s;
-    animation: moka-halo 16s ease-in-out infinite alternate;
-  }
-  body::after {
-    animation-duration: 21s;
-    animation-direction: alternate-reverse;
-  }
-  @keyframes moka-halo {
-    to {
-      transform: translate(-44%, -43%) scale(1.12);
-    }
-  }
-}
+
+/* 光色沿边缘流动，中央留给文字和作品。 */
 .site-sky {
+  --first: #8457ef;
+  --second: #4864da;
+  --third: #aa78ee;
+  --origin: 77% 5%;
+  --end: 9% 82%;
+  --tilt: -26deg;
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
   z-index: -1;
-  mask-image: linear-gradient(180deg, #0007, black 20%, black 90%, #0009);
+  opacity: 0.23;
+  mask-image: radial-gradient(ellipse 66% 65%, #0002, #0007 58%, black);
+}
+.site-sky[data-scene="work"] {
+  --first: #ee7866;
+  --second: #b14c89;
+  --third: #edab78;
+  --origin: 12% 16%;
+  --end: 96% 66%;
+  --tilt: 34deg;
+}
+.site-sky[data-scene="design-tools"] {
+  --first: #12b79e;
+  --second: #228ba3;
+  --third: #a0dc8a;
+  --origin: 92% 18%;
+  --end: 18% 92%;
+  --tilt: -45deg;
+}
+.site-sky[data-scene="libraries"] {
+  --first: #f5a051;
+  --second: #dd6279;
+  --third: #ffcb89;
+  --origin: 30% 0%;
+  --end: 90% 90%;
+  --tilt: 14deg;
+}
+.site-sky[data-scene="ai-workflow"] {
+  --first: #596bf5;
+  --second: #3988be;
+  --third: #64dbfc;
+  --origin: 5% 32%;
+  --end: 91% 78%;
+  --tilt: 55deg;
+}
+.site-sky[data-scene="vibe-coding"] {
+  --first: #ae49de;
+  --second: #6652e9;
+  --third: #fd74aa;
+  --origin: 88% 28%;
+  --end: 6% 70%;
+  --tilt: -58deg;
+}
+.site-sky[data-scene="work/wallet"] {
+  --first: #45be88;
+  --second: #138671;
+  --third: #7acbb8;
+  --origin: 91% 8%;
+  --end: 6% 64%;
+  --tilt: -18deg;
+}
+.site-sky[data-scene="work/motion"] {
+  --first: #a977ff;
+  --second: #734bc4;
+  --third: #ed8bdf;
+  --origin: 12% 6%;
+  --end: 97% 53%;
+  --tilt: 23deg;
+}
+.site-sky[data-scene="work/system"] {
+  --first: #5080cb;
+  --second: #59709e;
+  --third: #a2cafa;
+  --origin: 70% 0%;
+  --end: 10% 92%;
+  --tilt: -36deg;
+}
+
+/* 位移与旋转用于路由切换，transform 独立控制连续流动。 */
+.site-sky span {
+  position: absolute;
+  inset: 0;
+  color: var(--first);
+  translate: var(--origin);
+  rotate: var(--tilt);
+  transform-origin: 0 0;
+  background: radial-gradient(ellipse closest-side, currentColor, transparent);
+  transform: translate(-50%, -50%) scale(1.42, 0.86);
+}
+.site-sky span:nth-child(2) {
+  color: var(--second);
+  translate: var(--end);
+  rotate: calc(-1 * var(--tilt));
+  opacity: 0.85;
+}
+.site-sky span:last-child {
+  color: var(--third);
+  opacity: 0.48;
+  transform: translate(-50%, -50%) scale(1, 0.42);
+}
+[data-theme="light"] .site-sky {
+  opacity: 0.15;
+}
+@media (max-width: 700px) {
+  .site-sky {
+    opacity: 0.17;
+  }
+  [data-theme="light"] .site-sky {
+    opacity: 0.11;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-sky {
+    transition: opacity 0.7s;
+  }
+  .site-sky span {
+    transition: color 1s, translate 1.4s, rotate 1.4s;
+    animation: sand-flow 19s ease-in-out -6s infinite alternate;
+  }
+  .site-sky span:nth-child(2) {
+    animation-duration: 23s;
+    animation-delay: -14s;
+  }
+  .site-sky span:last-child {
+    animation-duration: 14s;
+    animation-delay: -8s;
+    scale: 0.82 0.52;
+  }
+  @keyframes sand-flow {
+    0% {
+      transform: translate(-64%, -54%) rotate(-12deg) scale(1.54, 0.72);
+    }
+    48% {
+      transform: translate(-43%, -42%) rotate(9deg) scale(1.18, 1.08);
+    }
+    100% {
+      transform: translate(-31%, -56%) rotate(-6deg) scale(1.62, 0.85);
+    }
+  }
 }
 @media (forced-colors: active), print {
   .site-sky {
     display: none;
-  }
-}
-
-/* 首页聚光灯：光源在视口上方，亮度随距离衰减。 */
-body:has(main > .intro) {
-  --strength: 0;
-}
-.home-light {
-  --beam: 198 211 238;
-  position: absolute;
-  inset: 0 0 auto;
-  height: min(1056px, 100svh);
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0;
-  background: radial-gradient(
-    ellipse 46% 85% at 50% 0%,
-    rgb(var(--beam) / 0.105),
-    transparent
-  );
-  mask-image: linear-gradient(black, #0009 42%, transparent 99%);
-}
-.home-light[data-active="true"] {
-  opacity: 1;
-}
-.home-light::before,
-.home-light::after {
-  content: "";
-  position: absolute;
-  inset: -4% -8%;
-  transform-origin: 50% -20%;
-  background: conic-gradient(
-    from 120deg at 50% -20%,
-    transparent 0deg,
-    rgb(var(--beam) / 0.025) 24deg,
-    transparent 28deg,
-    rgb(var(--beam) / 0.115) 33deg,
-    rgb(var(--beam) / 0.048) 39deg,
-    rgb(var(--beam) / 0.085) 45deg,
-    rgb(var(--beam) / 0.17) 51deg,
-    rgb(var(--beam) / 0.19) 60deg,
-    rgb(var(--beam) / 0.17) 69deg,
-    rgb(var(--beam) / 0.085) 75deg,
-    rgb(var(--beam) / 0.048) 81deg,
-    rgb(var(--beam) / 0.115) 87deg,
-    transparent 92deg,
-    rgb(var(--beam) / 0.025) 96deg,
-    transparent 120deg
-  );
-}
-.home-light::after {
-  --power: 0.55;
-  opacity: var(--power);
-  scale: 1.45 1;
-}
-/* 夜间收束主光，外围沿用较宽的柔光。 */
-[data-theme="dark"] .home-light {
-  --sweep: 17deg;
-  mask-image: linear-gradient(black 10%, #000c 45%, transparent 98%);
-}
-[data-theme="dark"] .home-light::before {
-  background: conic-gradient(
-    from 135deg at 50% -20%,
-    transparent,
-    rgb(var(--beam) / 0.09) 19deg,
-    transparent 24deg,
-    rgb(var(--beam) / 0.21) 31deg,
-    rgb(var(--beam) / 0.14) 34deg,
-    rgb(var(--beam) / 0.32) 41deg,
-    rgb(var(--beam) / 0.36) 45deg,
-    rgb(var(--beam) / 0.29) 50deg,
-    rgb(var(--beam) / 0.12) 56deg,
-    rgb(var(--beam) / 0.19) 59deg,
-    transparent 66deg,
-    rgb(var(--beam) / 0.07) 71deg,
-    transparent 90deg
-  );
-}
-[data-theme="light"] .home-light {
-  --beam: 255 255 255;
-  background: radial-gradient(ellipse 53% 86% at 50% 15%, #fff, #d4dae9 90%);
-}
-[data-theme="light"] .home-light::before {
-  background-color: #a0adc428;
-  background-blend-mode: screen;
-}
-@media (max-width: 700px) {
-  [data-theme="dark"] .home-light {
-    --sweep: 14deg;
-  }
-  [data-theme="dark"] .home-light::before,
-  [data-theme="dark"] .home-light::after {
-    inset-inline: -110%;
-  }
-  .home-light {
-    height: min(100svh, 880px);
-  }
-  .home-light::before,
-  .home-light::after {
-    inset: -3% -60%;
-    scale: 0.56 1;
-  }
-  .home-light::after {
-    scale: 0.76 1;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .home-light {
-    transition: opacity 0.85s ease;
-  }
-  .home-light::before {
-    animation: spotlight-drift 9s ease-in-out infinite alternate;
-  }
-  .home-light::after {
-    animation: spotlight-drift 12s ease-in-out infinite alternate-reverse;
-  }
-  [data-theme="dark"] .home-light::before,
-  [data-theme="dark"] .home-light::after {
-    animation: spotlight-sweep 4.8s ease-in-out -2.4s infinite alternate;
-  }
-  @keyframes spotlight-sweep {
-    from {
-      transform: skewX(calc(-1 * var(--sweep)));
-    }
-    to {
-      transform: skewX(var(--sweep));
-    }
-  }
-  .home-light[data-active="false"]::before,
-  .home-light[data-active="false"]::after {
-    animation-play-state: paused;
-  }
-  @keyframes spotlight-drift {
-    from {
-      transform: skewX(-2deg);
-      opacity: calc(var(--power, 1) * 0.86);
-    }
-    to {
-      transform: skewX(2deg);
-      opacity: var(--power, 1);
-    }
   }
 }
