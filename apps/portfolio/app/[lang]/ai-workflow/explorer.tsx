@@ -101,11 +101,13 @@ const steps = [
 ] as const;
 const symbols = [Layers, GitBranch, PanelsTopLeft, Orbit, ClipboardCheck];
 export function Walkthrough({ en }: { en: boolean }) {
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [frame, seek] = useState(0);
   const index = Math.floor(frame / 3);
   const beat = frame % 3;
   const selectFrame = (next: number) => {
     if (Math.floor(next / 3) !== index) setReading(false);
+    setToolsOpen(false);
     seek(next);
   };
   const step = steps[index];
@@ -114,7 +116,7 @@ export function Walkthrough({ en }: { en: boolean }) {
   const lang = en ? 1 : 0;
   const [motionEnabled, setMotionEnabled] = useState(false);
   const [reading, setReading] = useState(false);
-  const playing = motionEnabled && !reading;
+  const playing = motionEnabled && !reading && !toolsOpen;
   const [visible, show] = useState(false);
   const duration = 4200;
   const remaining = useRef(duration);
@@ -164,8 +166,8 @@ export function Walkthrough({ en }: { en: boolean }) {
           <h1>{en ? "AI design workflow" : "AI 设计工作流"}</h1>
           <p>
             {en
-              ? "This simulated wallet transfer shows where I use AI in the design process. Each step includes the skills and examples I use."
-              : "以钱包转账为例。这五步里用到的 AI 技能和检查方法，列在演示下方。"}
+              ? "Follow a wallet transfer from brief to design review. Switch to AI tools to explore the prompts behind each stage."
+              : "跟着一笔转账，看我如何从需求梳理走到界面验收。切换到「AI 工具」，可以查看每个阶段的提示词。"}
           </p>
           <div className="flow-example">
             <code>$moka-{step[6]}</code>
@@ -184,6 +186,8 @@ export function Walkthrough({ en }: { en: boolean }) {
           choose={selectFrame}
           index={index}
           en={en}
+          toolsOpen={toolsOpen}
+          setToolsOpen={setToolsOpen}
           boardRef={stage}
         />
       </div>

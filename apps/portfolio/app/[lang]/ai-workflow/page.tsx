@@ -1,4 +1,3 @@
-import { SkillMap } from "./skill-map";
 import { SourcePreview } from "./source-preview";
 import { meta, Schema } from "../../seo";
 import { groups } from "./catalog";
@@ -21,7 +20,6 @@ export default async function Workflow({ params }: Props) {
         <h2>
           {en ? "Design skills" : "设计技能"} <sup>{count}</sup>
         </h2>
-        <SkillMap en={en} />
         <p>
           {en
             ? "Hover over a bubble or tap it to read about the skill."

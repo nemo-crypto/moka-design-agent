@@ -86,7 +86,11 @@ export default async function Layout({
               {resources.map(({ name, cn, path }) => (
                 <a
                   key={path}
-                  href={"/" + path}
+                  href={
+                    name === "Components"
+                      ? home + "/work#tapbit-system"
+                      : "/" + path
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                 >

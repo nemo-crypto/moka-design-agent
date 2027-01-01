@@ -69,7 +69,8 @@ with sync_playwright() as w:
                     '/design-system/font-library.html', '/design-system/catalog/']
                 footer_resources = page.locator('footer .footer-links a[target="_blank"][rel~="noopener"]')
                 expect(footer_resources).to_have_text(page.locator('a.lab h2').all_text_contents())
-                assert footer_resources.evaluate_all('els => els.map(e => e.href)') == page.locator('a.lab').evaluate_all('els => els.map(e => e.href)')
+                assert footer_resources.evaluate_all('els => els.slice(0,3).map(e => e.href)') == page.locator('a.lab').evaluate_all('els => els.slice(0,3).map(e => e.href)')
+                expect(footer_resources.last).to_have_attribute('href',f'/{lang}/work#tapbit-system')
                 expect(page.locator('a.lab[target="_blank"][rel~="noopener"]')).to_have_count(4)
             else:
                 expect(page.locator('.case-notes li')).to_have_count(4)
@@ -322,9 +323,16 @@ with sync_playwright() as w:
         expect(page.locator('.demo + #skills')).to_have_count(1)
         expect(page.locator('.play-flow')).to_have_count(0)
         expect(page.locator('.workflow > :is(#skills,.demo,.repo)').last).to_have_class('repo')
+        expect(page.locator('#skills .skill-map')).to_have_count(0)
+        page.locator('.board-views button').last.click()
+        expect(page.locator('.board .map-graph [aria-pressed=true]')).to_have_text('Codex')
         for tool in ('Claude Code','Cursor','Codex'):
             page.locator('.map-graph button',has_text=tool).click()
             expect(page.locator('.map-prompt')).to_contain_text(tool)
+            assert page.locator('.board').evaluate('el=>el.querySelector(".map-prompt p").getBoundingClientRect().bottom <= el.getBoundingClientRect().bottom')
+        page.locator('.board-views button').first.click()
+        expect(page.locator('.board')).to_have_attribute('data-beat','2')
+        expect(page.locator('.scene .review')).to_be_visible()
         bubbles = page.locator('.skill-orb')
         expect(bubbles).to_have_count(47)
         assert bubbles.evaluate_all("""els => els.every(e => e.textContent.startsWith('$moka-')) &&

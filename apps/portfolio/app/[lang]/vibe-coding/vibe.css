@@ -403,7 +403,14 @@
   color: var(--bg);
   box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 40%, transparent);
 }
+.vc-process h2 {
+  text-wrap: balance;
+}
+.vc-process article p {
+ margin: 10px 0 0;
+}
 .vc-process article h3 {
+  margin: 0;
   padding-top: 4px;
 }
 @media (min-width: 851px) {

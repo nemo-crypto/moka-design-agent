@@ -21,38 +21,38 @@ export default async function Vibe({ params }: Props) {
   ).replace('lang="zh"', 'lang="' + lang + '"');
   const processSteps = [
     [
-      t("梳理领取流程", "Start with one action"),
+      t("用票面建立视觉焦点", "Give the pass visual priority"),
       t(
-        "先画出领取通行证的流程，再请 AI 找遗漏。比如，连点两次怎么办？请求超时后还能再领吗？",
-        "I sketch the claim flow and ask AI what I missed. What happens after a double tap? Can someone retry after a timeout?",
+        "让通行证占据画面中心，用大字号突出 Orbit Pass。编号与辅助文字沿边缘排布，给主操作留出独立的空间。",
+        "The pass sits at the center. Large type establishes its identity, while the serial number and supporting text sit near the edges, clear of the primary action.",
       ),
     ],
     [
-      t("做一个能点的原型", "Test a working demo"),
+      t("让材质随视角变化", "Make the surface respond"),
       t(
-        "AI 帮我搭页面、填测试数据。我在手机上试用，再调整按钮的位置和动画的快慢。",
-        "AI helps with the first layout and sample data. I try it on my phone and adjust button placement and timing.",
+        "指针移动时，票面轻微倾斜，光泽随之偏移。我控制高光的范围和倾斜角度，让深浅两种底色上的文字都能看清。",
+        "The pass tilts with the pointer and the highlight shifts across it. I tune the angle and spread of the light to keep the type readable across colorways.",
       ),
     ],
     [
-      t("选择前端框架", "Build for the team’s stack"),
+      t("让等待有迹可循", "Show progress as it happens"),
       t(
-        "这个站用 Next.js 在服务端生成正文，交互部分用 React。换成 Nuxt 项目，同样的逻辑可以写成 Vue 组件和组合式函数。",
-        "Next.js renders the content on the server. React handles the interactions. In Nuxt, the same logic can live in Vue components and composables.",
+        "点击领取，按钮立即切换为“领取中”，票面随即出现扫描光。进度条走完，成功提示中的编号与票面呼应。",
+        "On tap, the button changes to “Working” and a sweep of light crosses the pass. When the bar fills, the confirmation repeats the number printed on the pass.",
       ),
     ],
     [
-      t("核对设计稿和动效", "Review motion and hand off"),
+      t("为超时保留退路", "Keep recovery in reach"),
       t(
-        "我把浏览器截图叠在 Figma 稿上检查间距，再慢放动画核对起点和终点。交给前端的文件里附有源码、时长和缓动参数。",
-        "I overlay screenshots on the Figma design to check spacing and replay animations slowly to check where they start and stop. The handoff includes code, durations and easing values.",
+        "请求超时时，票面和配色保持原样。提示说明名额已保留，原来的按钮变为“重新领取”，手指不用再找入口。",
+        "On timeout, the pass keeps its color. A message confirms the spot is reserved, and “Try again” appears where the original action was.",
       ),
     ],
     [
-      t("上线检查", "Test the live release"),
+      t("在真机上校准细节", "Refine the details on device"),
       t(
-        "代码推到 GitHub 后，Vercel 会自动部署。我再用手机打开正式链接，检查导航、标题和语言切换。",
-        "Vercel deploys each release from GitHub. I open the live link on my phone to check navigation, titles and language switching.",
+        "把手机截图与 Figma 稿叠放，检查文字基线、票面留白和按钮位置。再慢放领取动画，核对扫光结束与成功提示出现的时机。",
+        "I overlay mobile screenshots on the Figma frame to check baselines, spacing and button placement. Then I slow the animation down to inspect the transition from the light sweep to confirmation.",
       ),
     ],
   ];
@@ -91,12 +91,7 @@ export default async function Vibe({ params }: Props) {
           <h1>
             Vibe <span>Coding</span>
           </h1>
-          <h2>
-            {t(
-              "本站是怎么做的",
-              "How I built this site",
-            )}
-          </h2>
+          <h2>{t("本站是怎么做的", "How I built this site")}</h2>
           <p>
             {t(
               "这个作品集是我用 Next.js 写的。AI 帮我搭了初版，星球怎么转、手机上标题在哪儿换行，这些细节我都在浏览器里调。",
@@ -334,11 +329,11 @@ export default async function Vibe({ params }: Props) {
       <section className="vc-process">
         <div>
           <code>04 / DESIGN TO DELIVERY</code>
-          <h2>{t("我怎么做原型", "How I prototype")}</h2>
+          <h2>{t("通行证的交互细节", "Designing a digital pass")}</h2>
           <p>
             {t(
-              "评审时，我喜欢直接拿原型讨论。比如网络慢的时候，按钮要等多久才有反应，大家点一次就知道了。",
-              "I bring a working prototype to reviews. On a slow connection, a single tap tells us how long the button takes to respond.",
+              "我希望领取通行证的瞬间，像拿到一张有质感的实体票。光影表现材质，动效交代进度，领取成功时，提示里的编号与票面一一对应。",
+              "Claiming a digital pass should feel like receiving a printed ticket. Light gives it texture, motion shows progress, and a serial number confirms it’s yours.",
             )}
           </p>
         </div>
