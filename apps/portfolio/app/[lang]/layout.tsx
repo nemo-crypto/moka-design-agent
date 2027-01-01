@@ -1,3 +1,4 @@
+import { resources } from "../resources";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Link from "next/link";
@@ -95,15 +96,17 @@ export default async function Layout({
             </div>
             <div className="footer-links">
               <b>{en ? "Resources" : "设计资源"}</b>
-              <Link href={home + "/design-tools"}>
-                {en ? "Design tools" : "设计工具"}
-              </Link>
-              <Link href={home + "/libraries"}>
-                {en ? "Libraries" : "资源库"}
-              </Link>
-              <Link href={home + "/vibe-coding#motion-demo"}>
-                {en ? "Harbor City · 3D" : "港湾城 · 3D"}
-              </Link>
+              {resources.map(({ name, cn, path }) => (
+                <a
+                  key={path}
+                  href={"/" + path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {en ? name : cn}
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
           <div className="line">

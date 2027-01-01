@@ -1,3 +1,4 @@
+import { resources } from "../app/resources";
 import {
   ArrowUpRight,
   Type,
@@ -107,41 +108,12 @@ function ComponentArt() {
     </div>
   );
 }
-const resources = [
-  {
-    name: "Motion",
-    cn: "动效库",
-    path: "motion-studio/",
-    Art: MotionPreview,
-    zh: "拖动时间轴，逐帧调整动效的节奏。",
-    en: "Scrub the timeline to fine-tune the timing of a tap.",
-  },
-  {
-    name: "Icons",
-    cn: "图标库",
-    path: "design-system/icon-library.html",
-    Art: IconArt,
-    zh: "按风格挑选图标，预览动效，复制 SVG。",
-    en: "Browse by style, preview animated icons and copy SVGs.",
-  },
-  {
-    name: "Type",
-    cn: "字体库",
-    path: "design-system/font-library.html",
-    Art: TypeArt,
-    zh: "用同一句话比较不同字体的字形和字重。",
-    en: "Set the same phrase in different typefaces and compare weights.",
-  },
-  {
-    name: "Components",
-    cn: "组件库",
-    path: "design-system/catalog/",
-    Art: ComponentArt,
-    zh: "切换明暗主题，体验组件的不同交互状态。",
-    en: "Try component states in both light and dark themes.",
-  },
-];
-
+const previews = {
+  Motion: MotionPreview,
+  Icons: IconArt,
+  Type: TypeArt,
+  Components: ComponentArt,
+};
 export function Libraries({ en }: { en: boolean }) {
   return (
     <section id="lab" aria-labelledby="library-title">
@@ -160,34 +132,37 @@ export function Libraries({ en }: { en: boolean }) {
         </div>
       </div>
       <div className="library-grid">
-        {resources.map(({ name, cn, path, Art, zh, en: description }, i) => (
-          <div className="library-card" key={name}>
-            <div className={"library-art art-" + name.toLowerCase()}>
-              <span aria-hidden="true">
-                0{i + 1} / {name.toUpperCase()}
-              </span>
-              {Art === MotionPreview ? (
-                <MotionPreview en={en} />
-              ) : (
-                <div className="library-demo" aria-hidden="true">
-                  <Art en={en} />
-                </div>
-              )}
-            </div>
-            <a
-              className="lab"
-              href={"/" + path}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div className="library-caption">
-                <h2>{en ? name : cn}</h2>
-                <ArrowUpRight aria-hidden="true" />
+        {resources.map(({ name, cn, path, zh, en: description }, i) => {
+          const Art = previews[name];
+          return (
+            <div className="library-card" key={name}>
+              <div className={"library-art art-" + name.toLowerCase()}>
+                <span aria-hidden="true">
+                  0{i + 1} / {name.toUpperCase()}
+                </span>
+                {Art === MotionPreview ? (
+                  <MotionPreview en={en} />
+                ) : (
+                  <div className="library-demo" aria-hidden="true">
+                    <Art en={en} />
+                  </div>
+                )}
               </div>
-              <p>{en ? description : zh}</p>
-            </a>
-          </div>
-        ))}
+              <a
+                className="lab"
+                href={"/" + path}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="library-caption">
+                  <h2>{en ? name : cn}</h2>
+                  <ArrowUpRight aria-hidden="true" />
+                </div>
+                <p>{en ? description : zh}</p>
+              </a>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

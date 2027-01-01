@@ -54,6 +54,9 @@ with sync_playwright() as w:
                 assert page.locator('a.lab').evaluate_all('els => els.map(e => e.getAttribute("href"))') == [
                     '/motion-studio/', '/design-system/icon-library.html',
                     '/design-system/font-library.html', '/design-system/catalog/']
+                footer_resources = page.locator('footer .footer-links a[target="_blank"][rel~="noopener"]')
+                expect(footer_resources).to_have_text(page.locator('a.lab h2').all_text_contents())
+                assert footer_resources.evaluate_all('els => els.map(e => e.href)') == page.locator('a.lab').evaluate_all('els => els.map(e => e.href)')
                 expect(page.locator('a.lab[target="_blank"][rel~="noopener"]')).to_have_count(4)
             else:
                 expect(page.locator('.case-notes li')).to_have_count(4)
@@ -263,7 +266,7 @@ with sync_playwright() as w:
     page.locator('.filters button').last.click()
     expect(page.locator('.kit > .kit-grid a')).to_have_count(3)
     expect(page.locator('footer a[href="#top"]')).to_have_count(0)
-    expect(page.locator('footer .footer-links a')).to_have_count(6)
+    expect(page.locator('footer .footer-links a')).to_have_count(7)
     top = page.locator('.back-top')
     page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
     expect(top).to_be_hidden()
