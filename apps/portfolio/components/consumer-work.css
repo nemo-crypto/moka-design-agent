@@ -112,7 +112,7 @@
   height: auto;
   border-radius: 6.15% / 2.84%;
 }
-:is(#oripa, #pearl, #tennyo) .consumer-images img {
+:is(#oripa, #pearl, #tennyo) .consumer-images:not(.mobile-shots) img {
   border-radius: 12px;
 }
 .consumer-images span {
@@ -153,10 +153,10 @@
     flex: 0 0 min(80%, 270px);
     scroll-snap-align: start;
   }
-  :is(#oripa, #pearl, #tennyo) .consumer-images {
+  :is(#oripa, #pearl, #tennyo) .consumer-images:not(.mobile-shots) {
     flex-direction: column;
   }
-  :is(#oripa, #pearl, #tennyo) .consumer-images > * {
+  :is(#oripa, #pearl, #tennyo) .consumer-images:not(.mobile-shots) > * {
     flex: auto;
   }
   .consumer-images span {

@@ -3,7 +3,21 @@ import "./consumer-work.css";
 
 export function ConsumerWork({ en }: { en: boolean }) {
   const t = (zh: string, english: string) => (en ? english : zh);
-  const projects = [
+  const projects: {
+    id: string;
+    name: string;
+    type: string;
+    site?: string;
+    note: string;
+    groups: {
+      id?: string;
+      mobile?: boolean;
+      title: string;
+      text: string;
+      images: string[];
+      labels: string[];
+    }[];
+  }[] = [
     {
       id: "oripa",
       site: "https://oripa.xyz/",
@@ -361,7 +375,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
       id: "pearl",
       name: "Pearl",
       site: "https://pearl.eco/",
-      type: "WEB / NETWORK DASHBOARD",
+      type: "WEB + H5 / NETWORK DASHBOARD",
       note: t(
         "Yoyo Market · Pearl 网络数据看板。截图来自英文站，图中数据为当时的快照。",
         "Yoyo Market · Pearl Network Dashboard. Figures reflect the English site at capture time.",
@@ -403,16 +417,36 @@ export function ConsumerWork({ en }: { en: boolean }) {
             t("单卡压力测试", "GPU stress test"),
           ],
         },
+        {
+          mobile: true,
+          title: t("H5 · 看板与显卡对比", "Mobile · Dashboard and GPUs"),
+          text: t(
+            "手机上，算力和发行量上下排列。调整电价后，按型号查看每天扣除电费后的余额。",
+            "On mobile, hashrate and issuance charts stack vertically. Set the electricity rate to compare daily margins by GPU.",
+          ),
+          images: [
+            "h5-pearl-home",
+            "h5-pearl-trend",
+            "h5-pearl-mining",
+            "h5-pearl-cost",
+          ],
+          labels: [
+            t("网络概览", "Network overview"),
+            t("算力走势", "Hashrate trend"),
+            t("设置电价", "Electricity rate"),
+            t("显卡收支对比", "GPU margins"),
+          ],
+        },
       ],
     },
     {
       id: "tennyo",
       name: "Tennyo",
       site: "https://tennyo-staking-web.vercel.app/#deposit",
-      type: "WEB / PRL STAKING",
+      type: "WEB + H5 / PRL STAKING",
       note: t(
-        "Yoyo Market · PRL 质押。前两张图来自测试网站，后续用本地模拟账户演示存入和提取，不涉及真实资产或签名。",
-        "Yoyo Market · PRL staking. The first two screens show the testnet site. The rest use a local simulation with no real funds or signatures.",
+        "Yoyo Market · PRL 质押。钱包连接画面来自测试网，存入和提取使用本地模拟账户，不涉及真实资产或签名。",
+        "Yoyo Market · PRL staking. Wallet selection is shown on the testnet site. Deposits and withdrawals use a local simulation with no real funds or signatures.",
       ),
       groups: [
         {
@@ -487,6 +521,26 @@ export function ConsumerWork({ en }: { en: boolean }) {
             t("账户流水", "Account activity"),
           ],
         },
+        {
+          mobile: true,
+          title: t("H5 · 钱包与质押", "Mobile · Wallet and staking"),
+          text: t(
+            "手机上从底部面板选择钱包。首图来自测试网，其余三张用模拟账户展示金额填写、存入确认和提取待结算状态。",
+            "Choose a wallet from the bottom sheet on the testnet site. The next three screens show a simulated deposit, review and pending withdrawal.",
+          ),
+          images: [
+            "h5-tn-wallet",
+            "h5-tn-amount",
+            "h5-tn-review",
+            "h5-tn-pending",
+          ],
+          labels: [
+            t("选择钱包", "Choose a wallet"),
+            t("输入金额", "Enter amount"),
+            t("确认存入", "Review deposit"),
+            t("提取待结算", "Pending withdrawal"),
+          ],
+        },
       ],
     },
   ];
@@ -537,15 +591,24 @@ export function ConsumerWork({ en }: { en: boolean }) {
                 </h3>
                 <p>{g.text}</p>
               </div>
-              <div className="consumer-images">
+              <div
+                className={
+                  g.mobile ? "consumer-images mobile-shots" : "consumer-images"
+                }
+              >
                 {g.images.map((img, n) => {
                   const src = "/consumer/" + img + ".png";
                   const desktop =
-                    p.id === "oripa" || p.id === "pearl" || p.id === "tennyo";
+                    !g.mobile &&
+                    (p.id === "oripa" || p.id === "pearl" || p.id === "tennyo");
                   const screenshot = (
                     <Image
                       src={src}
-                      id={p.id === "pearl" && n > 0 ? "case-" + img : undefined}
+                      id={
+                        !g.mobile && p.id === "pearl" && n > 0
+                          ? "case-" + img
+                          : undefined
+                      }
                       alt={g.labels[n]}
                       width={desktop ? 1440 : 390}
                       height={desktop ? 920 : 844}
