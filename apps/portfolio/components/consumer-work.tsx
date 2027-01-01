@@ -849,7 +849,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
         {
           title: t("U 卡开通与充值", "Card setup and top-up"),
           text: t(
-            "从 Pay 进入银行卡。首次使用先申请并完成身份审核。已有卡片可以直接充值，确认前核对卡号尾数和入账金额。",
+            "从 Pay 进入 U 卡。首次使用先申请并完成身份审核。已有卡片可以直接充值，确认前核对卡号尾数和入账金额。",
             "Apply and verify identity for a new card, or top up an existing one from Pay. Check the last four digits and the amount before confirming.",
           ),
           images: [
@@ -872,7 +872,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
               ],
         },
         {
-          title: t("银行卡首页与常用设置", "Card and controls"),
+          title: t("U 卡首页与常用设置", "Card and controls"),
           text: t(
             "卡面显示余额和尾号。邀请码、设置、交易额度和更多操作都放在卡片下方，往下是返现进度和最近交易。",
             "Balance and last four digits sit above four shortcuts. Cashback progress and recent transactions follow.",
@@ -894,10 +894,10 @@ export function ConsumerWork({ en }: { en: boolean }) {
                 "Limits",
                 "More",
               ]
-            : ["银行卡", "邀请码", "卡片设置", "卡号查看", "交易额度", "更多"],
+            : ["U 卡", "邀请码", "卡片设置", "卡号查看", "交易额度", "更多"],
         },
         {
-          title: t("支付、拒付与冻结", "Approve, decline or freeze"),
+          title: t("U 卡支付、拒付与冻结", "Approve, decline or freeze"),
           text: t(
             "同一笔 24 美元的请求，拒绝时不扣款，确认后余额从 100 美元变为 76 美元。遇到陌生交易可以冻结卡片。",
             "Declining leaves the balance unchanged. Approval takes it from $100 to $76. Freeze the card to block another payment.",
@@ -922,7 +922,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
               ],
         },
         {
-          title: t("用卡服务与返现", "Card services and rewards"),
+          title: t("U 卡服务与返现", "Card services and rewards"),
           text: t(
             "从最近交易核对消费与退款，或查看实体卡状态。返现页分别显示可领取金额、累计返现和领取记录。",
             "Review purchases and refunds, check physical card availability, or see available rewards and claim history.",

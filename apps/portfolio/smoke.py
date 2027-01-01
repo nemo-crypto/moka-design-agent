@@ -141,6 +141,11 @@ with sync_playwright() as w:
         expect(page.locator("#bitget-wallet .case-shot")).to_have_count(96)
         expect(page.locator("#bitget-wallet .flow-group")).to_have_count(18)
         demo = page.locator("#bitget-wallet .wallet-demo")
+        if lang == "zh":
+            expect(clips.locator(".clip-link")).to_have_attribute("aria-label", "U 卡")
+            expect(page.locator("#case-bgw-active h3")).to_contain_text("U 卡首页")
+            expect(demo).not_to_contain_text("银行卡")
+            expect(page.locator("#case-bgw-cash")).to_contain_text("卖币提现到银行卡")
         def step(selector, state, index=0):
             demo.locator(selector).nth(index).click(timeout=4000)
             expect(demo).to_have_attribute("data-step", state)

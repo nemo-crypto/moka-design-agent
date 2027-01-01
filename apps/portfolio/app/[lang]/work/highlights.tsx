@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./highlights.css";
 
 const clips = [
-  ["case-bgw-active", "银行卡", "Wallet Card", "active", "settings", "#62e8f3"],
+  ["case-bgw-active", "U 卡", "Wallet Card", "active", "settings", "#62e8f3"],
   [
     "tapbit-futures",
     "合约交易",

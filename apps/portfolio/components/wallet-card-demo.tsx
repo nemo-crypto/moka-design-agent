@@ -131,10 +131,10 @@ export function WalletCardDemo({
     bill: t("交易记录", "Transactions"),
     auth: "3D Secure",
     paid: t("付款详情", "Payment"),
-    reward: t("银行卡返现", "Cashback"),
+    reward: t("U 卡返现", "Cashback"),
     assets: t("切换返现资产", "Reward asset"),
-    gold: t("银行卡返现", "Cashback"),
-    claimed: t("银行卡返现", "Cashback"),
+    gold: t("U 卡返现", "Cashback"),
+    claimed: t("U 卡返现", "Cashback"),
     apply: "Bitget Wallet Card",
     kyc: t("申请进度", "Application"),
   };
@@ -333,7 +333,7 @@ export function WalletCardDemo({
       </div>
       <div className="wc-bank">
         <button onClick={home}>
-          <CreditCard />　{t("银行卡", "Card")}
+          <CreditCard />　{t("U 卡", "Card")}
           <b>{money(funds)}</b>
           <small>****　0428</small>
         </button>
@@ -414,7 +414,7 @@ export function WalletCardDemo({
                 >
                   <ChevronLeft />
                 </button>
-                {title[step] || t("银行卡", "Card")}
+                {title[step] || t("U 卡", "Card")}
                 <Headphones />
               </div>
               <div className="wc-content" key={step}>
@@ -511,7 +511,7 @@ export function WalletCardDemo({
                     <div className="wc-heading">$24.00</div>
                     <div className="wc-panel">
                       {row(t("商户", "Merchant"), "Studio Supply")}
-                      {row(t("银行卡", "Card"), "•••• 0428")}
+                      {row(t("U 卡", "Card"), "•••• 0428")}
                       {row(
                         t("状态", "Status"),
                         step === "paid"
@@ -543,7 +543,7 @@ export function WalletCardDemo({
                       {row(t("商户", "Merchant"), "Studio Supply")}
                       {row(t("实际扣款", "Charged"), "$0.00")}
                     </div>
-                    {main(t("返回银行卡", "Back to card"), home)}
+                    {main(t("返回 U 卡", "Back to card"), home)}
                   </>
                 ) : step === "bill" ? (
                   <>
@@ -558,7 +558,7 @@ export function WalletCardDemo({
                         <b>+{money(balance)}</b>
                       </div>
                     </div>
-                    {main(t("返回银行卡", "Back to card"), home)}
+                    {main(t("返回 U 卡", "Back to card"), home)}
                   </>
                 ) : ["reward", "gold", "claimed"].includes(step) ? (
                   rewardPage
@@ -685,15 +685,15 @@ export function WalletCardDemo({
         <small>
           {t("U 卡交互演示 · 模拟账户", "CARD DEMO · SIMULATED ACCOUNT")}
         </small>
-        <h3>{t("试用银行卡", "Try the card")}</h3>
+        <h3>{t("试用 U 卡", "Try the card")}</h3>
         <p>
           {t(
-            "在 Pay 点「充值」，或点银行卡查看返现和账单。打开「更多」冻结卡片后，模拟支付会暂停。",
+            "在 Pay 点「充值」，或点 U 卡查看返现和账单。打开「更多」冻结卡片后，模拟支付会暂停。",
             "Top up in Pay, check cashback progress or freeze the card under More before trying a payment.",
           )}
         </p>
         <div className="wallet-controls">
-          <button onClick={home}>{t("银行卡首页", "Card home")}</button>
+          <button onClick={home}>{t("U 卡首页", "Card home")}</button>
           <button
             onClick={() => {
               setBalance(0);
