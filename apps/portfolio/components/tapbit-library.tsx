@@ -95,7 +95,7 @@ function ThemePreview({ en }: { en: boolean }) {
   );
 }
 
-export function TapbitLibrary({ en }: { en: boolean }) {
+export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
   const t = (zh: string, english: string) => (en ? english : zh);
   const [filter, setFilter] = useState(0);
   const [query, setQuery] = useState("");
@@ -140,7 +140,7 @@ export function TapbitLibrary({ en }: { en: boolean }) {
   return (
     <section id="tapbit" className="consumer-study">
       <div className="consumer-meta">
-        <span>MOKA　/　07　·　DESIGN SYSTEM</span>
+        <span>MOKA　/　0{number}　·　DESIGN SYSTEM</span>
         <span>WEB　/　H5</span>
       </div>
       <div className="tb-intro">

@@ -89,10 +89,12 @@ with sync_playwright() as w:
             clips.locator('.clip-next').click()
         expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
         expect(page.locator(".consumer-study")).to_have_count(9)
-        order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'bitget-wallet', 'tapbit', 'jd', 'wuba-data']
+        order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'tapbit', 'bitget-wallet', 'jd', 'wuba-data']
         assert page.locator('.consumer-work > nav > a').evaluate_all('links => links.map(a => a.hash.slice(1))') == order
         assert page.locator('.consumer-study').evaluate_all('items => items.map(item => item.id)') == order
         expect(page.locator(".consumer-images img")).to_have_count(250)
+        expect(page.locator('#tapbit .consumer-meta')).to_contain_text('06')
+        expect(page.locator('#bitget-wallet .consumer-meta')).to_contain_text('07')
         library = page.locator('#tapbit')
         expect(library.locator('.tb-gallery button')).to_have_count(41)
         library.locator('.tb-modes button').first.click()

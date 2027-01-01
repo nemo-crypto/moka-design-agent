@@ -5,7 +5,7 @@ import "./consumer-work.css";
 
 export function ConsumerWork({ en }: { en: boolean }) {
   const t = (zh: string, english: string) => (en ? english : zh);
-  const projects: {
+  type Project = {
     id: string;
     name: string;
     type: string;
@@ -19,7 +19,8 @@ export function ConsumerWork({ en }: { en: boolean }) {
       images: string[];
       labels: string[];
     }[];
-  }[] = [
+  };
+  const projects: (Project | { id: "tapbit"; name: string })[] = [
     {
       id: "pearl",
       name: "Pearl",
@@ -631,6 +632,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
         },
       ],
     },
+    { id: "tapbit", name: "Tapbit" },
     {
       id: "bitget-wallet",
       name: "Bitget Wallet",
@@ -1091,11 +1093,12 @@ export function ConsumerWork({ en }: { en: boolean }) {
             {p.name} ↓
           </a>
         ))}
-        <a href="#tapbit">Tapbit ↓</a>
         <a href="#jd">{t("京东", "JD")} ↓</a>
         <a href="#wuba-data">{t("58同城", "58.com")} ↓</a>
       </nav>
-      {projects.map((p, index) => (
+      {projects.map((p, index) => !("groups" in p) ? (
+        <TapbitLibrary key={p.id} en={en} number={index + 1} />
+      ) : (
         <section key={p.id} id={p.id} className="consumer-study">
           <div className="consumer-meta">
             <span>
@@ -1140,7 +1143,6 @@ export function ConsumerWork({ en }: { en: boolean }) {
           ))}
         </section>
       ))}
-      <TapbitLibrary en={en} />
     </div>
   );
 }
