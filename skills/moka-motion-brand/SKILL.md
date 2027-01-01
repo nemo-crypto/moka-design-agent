@@ -21,4 +21,4 @@ description: 在产品动效设计中处理品牌演绎，适用于logo。
 
 浅深背景和最小显示尺寸都能识别，跳过播放后可直接进入产品。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。

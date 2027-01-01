@@ -39,4 +39,4 @@ description: 绘制用户路径与系统分支，明确退出、恢复、重试�
 
 用流程节点检查超时后重复确认、离线恢复和无出口节点。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/user-flow`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/user-flow`。

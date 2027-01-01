@@ -21,4 +21,4 @@ description: 在产品动效设计中处理滚动叙事，适用于scroll。
 
 反向滚动、锚点跳转和改变窗口后无内容遮挡与滚动陷阱。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。

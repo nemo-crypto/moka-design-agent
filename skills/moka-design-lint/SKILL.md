@@ -21,7 +21,7 @@ description: 批量检查 Figma 节点或交付清单的布局和命名。
 
 3. 按节点输出风险、实际值与修复建议。人工确认设计例外，禁止自动覆盖布局。
 
-脚本从仓库根目录执行。交付时记录实际覆盖项、证据与未测条件。参考[项目交付表](../../templates/handoff.md)。
+脚本在仓库根目录执行。按需填写[交付表](../../templates/handoff.md)。
 
 ## 专项验收
 
@@ -35,6 +35,6 @@ description: 批量检查 Figma 节点或交付清单的布局和命名。
 
 为旋转与嵌套裁剪建立反例，列出被跳过规则，避免默认为正常。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-lint`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/design-lint`。
 
 使用[排版压力测试](../../design-system/guide/stress.html)。按画板报告中的可用宽度和内容宽度定位溢出，分别复验按钮高度、输入光标与金额完整性。

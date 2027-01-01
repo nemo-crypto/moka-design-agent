@@ -43,6 +43,6 @@ description: 优化中英文混排、数字对齐、字号层级、字重与换�
 
 分开验证 CSS 根字号、整页缩放和系统字号。记录代码块滚动、混排基线与回退字体。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/typography`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/typography`。
 
 使用[排版压力测试](../../design-system/guide/stress.html)。对照极小值、超大金额、负数、零值与缺失值，确认换行后符号、小数和单位能连续读取。

@@ -57,7 +57,7 @@ description: 用户要求把需求、草图或组件规范自动生成 Figma 可
 
 ## 专项验收
 
-frames-check 默认按项目配置读取全部主题。单主题追加 --themes light 或 --themes dark。检查画板数是否等于视口数乘本次主题数。
+frames-check 默认按项目配置读取全部主题。单主题追加 --themes light 或 --themes dark。按[统一视口](../../workflows/release.md#统一视口)指定 --screens，按页面和场景分别选中画板，每组数量为本次视口数乘主题数。
 
 检查 frames-check 返回的 unreadable 和 broken。前者表示引用暂时无法读取，后者表示未返回主组件。保留实例 ID，恢复访问后再查，不能直接认定实例已被拆分。
 
@@ -67,4 +67,4 @@ frames-check 默认按项目配置读取全部主题。单主题追加 --themes 
 
 验证命名正确但主题绑定反转的画板，回读模式 ID 后与清单对照。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/figma-design`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/figma-design`。

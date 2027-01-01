@@ -17,6 +17,18 @@ python skills/moka-figma-design/scripts/compose.py library-preview > /tmp/moka-p
 
 以上只生成本地文件。由 Figma MCP 在指定文件执行预览，检查四个集合和模式权限。获准后将 library-preview 替换为 library-apply 生成写入代码。写入只涉及 Moka Library 命名空间，重跑会更新同名同类型变量，不删除其他对象。先保存版本并检查冲突，失败后回读，避免重复新建。字符串型复合值仅保留声明，不能直接作为复合效果样式。现有 16 项示例与完整库分开。使用 [Figma 检查脚本](../scripts/figma-lint.js) 和截图人工复核。
 
+## 统一视口
+
+按本次需求确定必交视口。默认沿用 moka.json 三端配置。自定义范围时，宽高标注、Figma 回读和发布清单共用 `--screens 名称=宽x高`，多项空格分隔。手机主稿用 `phone=390x844`，其余边界仅按需求复核。状态表与国际化矩阵使用对应的 `--sizes 390`。新建、检查、快照与回读保持相同范围。
+
+```sh
+python3 skills/moka-figma-design/scripts/compose.py frames-check --screens phone=390x844 --themes dark
+python3 scripts/quality.py new phone.json --screens phone=390x844 --themes dark --states default
+python3 scripts/quality.py check phone.json --screens phone=390x844 --themes dark --states default
+```
+
+每次只选择一个页面的一个场景。推荐画板名 `钱包 / phone-390×844 / dark / default`，兼容旧名 `phone-dark`。同视口同主题只能选一个。旧名缺少页面和场景，需人工确认。仅局部改动时无需生成全量发布清单。
+
 ## 4. 交付检查
 
 ```sh
@@ -25,7 +37,7 @@ python scripts/quality.py new artifacts/demo/v1/release.json --states default er
 python scripts/quality.py check artifacts/demo/v1/release.json --states default error
 ```
 
-先看[证据格式与示例](acceptance.md)。第二条检查命令在材料未填时应退回。将每个 image 填为同目录下的 1× 视口 PNG 相对路径，evidence 逐项填入本版本内的记录文件路径。issues 中每项填写 id、status、proof。两次命令使用同一份独立确认的状态范围，默认 default、loading、error、success。证据可读仅表示材料齐备，需另行判断内容是否有效。交付[研发清单](../templates/handoff.md)，按三套视口和两种主题核对主流程。
+先看[证据格式与示例](acceptance.md)。第二条检查命令在材料未填时应退回。将每个 image 填为同目录下的 1× 视口 PNG 相对路径，evidence 逐项填入本版本内的记录文件路径。issues 中每项填写 id、status、proof。两次命令使用同一份独立确认的状态范围，默认 default、loading、error、success。证据可读仅表示材料齐备，需另行判断内容是否有效。交付[研发清单](../templates/handoff.md)，按本次视口和主题核对主流程。
 
 ## 5. 测试环境走查
 
@@ -54,4 +66,4 @@ python3 scripts/quality.py check artifacts/demo/v1/release.json --states default
 - 快照记录清单、每张画板、五类文字证据和缺陷证明的相对路径与 SHA-256。清单格式变化也会触发复核。
 - 将快照保存在有版本记录的交付目录。校验只说明与指定快照的内容相符，无法证明最初材料正确或审批人身份。不能把快照和材料一起修改后沿用旧结论。
 - 发现变更时按文件路径回查场景。确认修订后创建新版本目录和新快照。重复生成同名快照会被拒绝。
-- Figma 只读检查使用 `python3 skills/moka-figma-design/scripts/compose.py frames-check --themes dark`。默认尺寸来自 moka.json，单主题返回三张画板，双主题返回六张。状态表、国际化矩阵与发布清单沿用同一主题参数。
+- Figma 只读检查使用 `python3 skills/moka-figma-design/scripts/compose.py frames-check --themes dark`。默认尺寸来自 moka.json，默认三端时单主题返回三张画板，双主题返回六张。状态表、国际化矩阵与发布清单沿用同一主题参数。

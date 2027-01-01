@@ -21,4 +21,4 @@ description: 在产品动效设计中处理页面与浮层转场，适用于page
 
 半程按 Escape、浏览器返回、重复打开时只保留一个可交互层。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。

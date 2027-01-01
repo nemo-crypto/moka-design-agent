@@ -35,4 +35,4 @@ description: 将产品想法或 PRD 拆为用户任务、业务约束和可测�
 
 将业务指标与可观察事件绑定，明确取消、重复点击和失败重试如何计数。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/product-analysis`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/product-analysis`。

@@ -57,7 +57,7 @@ description: 对已有产品做综合 UI 与 UX 评审，按任务影响给出�
 
 分开显示受影响场景、独立问题和复现次数，避免多端重复计入严重问题。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-review`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/design-review`。
 
 按[联合验收说明](../../workflows/joint-review.md)执行。选择视觉层级与信息密度，记录第一眼注意到的元素、对应任务和遮挡位置，附上空列表与密集列表对照。
 

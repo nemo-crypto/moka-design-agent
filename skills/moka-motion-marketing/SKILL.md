@@ -21,4 +21,4 @@ description: 在产品动效设计中处理营销动效，适用于reward。
 
 连续点击与恢复后台不重复发放，减少动态效果时保留静态奖励明细。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。

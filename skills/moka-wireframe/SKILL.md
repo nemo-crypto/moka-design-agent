@@ -33,4 +33,4 @@ description: 在确定视觉风格前设计页面骨架、信息优先级及关�
 
 在内容长度变化时验证主操作和错误恢复是否仍可到达，保留三尺寸对照。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/wireframe`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/wireframe`。

@@ -35,4 +35,4 @@ description: 梳理站点或 App 的内容层级、导航分组、页面归属�
 
 同名菜单用稳定路由或节点 ID 区分，复制深链后复核面包屑与返回位置。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/information-architecture`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/information-architecture`。

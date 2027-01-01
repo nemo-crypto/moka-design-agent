@@ -4,16 +4,17 @@ from itertools import product
 import argparse,json,hashlib,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'skills/moka-ui-audit/scripts'))
 from review import has_proof
+from moka_scope import parse_screens
 from PIL import Image
 
 CONFIG=json.loads((Path(__file__).resolve().parents[1]/'moka.json').read_text())
 FIELDS=['组件标注','异常恢复','多语言','键盘与读屏','研发交付']
 
 
-def generate(states,themes=None):
+def generate(states,themes=None,*,screens=None):
     return dict(states=states,issues=[],frames=[
         dict(screen=s,theme=t,state=k,image='',evidence={f:'' for f in FIELDS})
-        for s,t,k in product(CONFIG['screens'],themes or CONFIG['themes'],states)])
+        for s,t,k in product(screens or CONFIG['screens'],themes or CONFIG['themes'],states)])
 
 
 def inventory(path,data):
@@ -36,11 +37,12 @@ def inventory(path,data):
     return files
 
 
-def check(path,states,themes=None,*,snapshot=None,version=None,create=False):
+def check(path,states,themes=None,*,screens=None,snapshot=None,version=None,create=False):
     if snapshot and not (version or '').strip():
         raise ValueError('快照必须指定版本')
     data=json.loads(path.read_text())
-    required=set(product(CONFIG['screens'],themes or CONFIG['themes'],states))
+    screens=screens or CONFIG['screens']
+    required=set(product(screens,themes or CONFIG['themes'],states))
     hashes={}
     passed=set()
     seen=set()
@@ -64,13 +66,13 @@ def check(path,states,themes=None,*,snapshot=None,version=None,create=False):
             image=file(row['image'])
             if not image: raise FileNotFoundError()
             with Image.open(image) as img:
-                if img.format!='PNG' or list(img.size)!=CONFIG['screens'][key[0]]:
+                if img.format!='PNG' or list(img.size)!=screens[key[0]]:
                     failures.append('视口或格式')
                 if img.mode in ('RGBA','LA','P') and img.convert('RGBA').getchannel('A').getextrema()[0]<255:
                     failures.append('含透明区域')
                 rgb=img.convert('RGB')
                 if all(a==b for a,b in rgb.getextrema()): failures.append('纯色画板')
-                digest=hashlib.sha256(rgb.tobytes()).hexdigest()
+                digest=(rgb.size,hashlib.sha256(rgb.tobytes()).digest())
                 if digest in hashes and not (isinstance(row.get('reuseReason'),str) and row['reuseReason'].strip()):
                     failures.append('截图重复，说明与 '+str(hashes[digest])+' 相同的原因')
                 hashes.setdefault(digest,key)
@@ -122,6 +124,7 @@ if __name__=='__main__':
     parser.add_argument('file',type=Path)
     parser.add_argument('--states',nargs='+',default=['default','loading','error','success'])
     parser.add_argument('--themes',nargs='+',choices=CONFIG['themes'])
+    parser.add_argument('--screens',nargs='+',metavar='NAME=WxH')
     parser.add_argument('--snapshot',type=Path)
     parser.add_argument('--version')
     args=parser.parse_args()
@@ -130,11 +133,15 @@ if __name__=='__main__':
     if (len(set(args.states))!=len(args.states) or any(not k.strip() or k!=k.strip() for k in args.states)
             or len(set(args.themes or []))!=len(args.themes or [])):
         parser.error('状态和主题必须唯一，状态不能为空或含首尾空格')
+    try:
+        screens=parse_screens(args.screens) if args.screens else None
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.action=='new':
-        with args.file.open('x') as out:json.dump(generate(args.states,args.themes),out,ensure_ascii=False,indent=2)
+        with args.file.open('x') as out:json.dump(generate(args.states,args.themes,screens=screens),out,ensure_ascii=False,indent=2)
     else:
         try:
-            raise SystemExit(check(args.file,args.states,args.themes,snapshot=args.snapshot,
+            raise SystemExit(check(args.file,args.states,args.themes,screens=screens,snapshot=args.snapshot,
                                    version=args.version,create=args.action=='snapshot'))
         except (OSError,ValueError,KeyError,TypeError,AttributeError,Image.DecompressionBombError) as exc:
             parser.error('无法核对交付材料 '+str(exc))

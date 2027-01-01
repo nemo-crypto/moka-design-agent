@@ -41,7 +41,7 @@ description: 将视觉规范映射为 Figma Variables、语义 Token 和前端 C
 
 比较同值不同别名，输出别名变化及下游组件清单。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-tokens`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/design-tokens`。
 
 ## 工具复验
 
@@ -49,4 +49,4 @@ description: 将视觉规范映射为 Figma Variables、语义 Token 和前端 C
 
 在[验收页](../../design-system/guide/review.html)先筛选引用与语法问题，再按属性复核字面量。保留局部例外理由。
 
-按[可选 Token 规范检查](../../workflows/token-performance.md)核对命名、语义变量、主题继承与废弃引用，分主题验证实际效果。
+启用可选 Token 检查时核对命名、语义变量、主题继承与废弃引用，分主题验证实际效果。

@@ -21,4 +21,4 @@ description: 在产品动效设计中处理三维空间，适用于cube。
 
 从正面、侧面和旋转终点检查遮挡、穿模、比例及降级静帧。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。

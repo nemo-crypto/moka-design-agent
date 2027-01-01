@@ -49,4 +49,4 @@ iOS 检查边缘返回和底部安全区，Android 检查系统返回先收键�
 
 真机验证全角输入、短信自动填充、触控取消及系统返回后的状态恢复。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/mobile-design`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/mobile-design`。

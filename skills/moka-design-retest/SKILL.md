@@ -21,7 +21,7 @@ description: 收到修复版本或历史走查报告时比较前后问题。
 
 3. 逐项查看截图，补充复测状态及 owner、ticket、version。未检出不自动关闭，修复结论需证据。
 
-脚本从仓库根目录执行。交付时记录实际覆盖项、证据与未测条件。参考[项目交付表](../../templates/handoff.md)。
+脚本在仓库根目录执行。按需填写[交付表](../../templates/handoff.md)。
 
 ## 专项验收
 
@@ -37,4 +37,4 @@ description: 收到修复版本或历史走查报告时比较前后问题。
 
 修复跨时区排序，记录本次与上次版本，新增、仍存在、回归及未测分开。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-retest`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/design-retest`。

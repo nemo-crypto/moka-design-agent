@@ -55,7 +55,7 @@ function assess(rows,includeStyle=false) {
 // 先识别交付目标，再根据业务词推荐案例。无匹配时不推测具体产物。
 function classifyBrief(input){
   const clauses=input.toLowerCase().split(/[，,。；;！!\n]|但是|而是|改为|只需|(?=只改|仅调|只调)|(?:^|\s)but\s/i)
-  const negative=/不要|不用|不想要|无需|不做|不加|不需要|别做|跳过|排除|避免使用|\b(?:without|skip|no)\s/i
+  const negative=/不要|不使用|不用|不想要|无需|不做|不加|不需要|别做|跳过|排除|避免使用|\b(?:without|skip|no)\s/i
   const positive=clauses.map(part=>part.split(negative)[0]).join(' ')
   const text=positive.replace(/\$moka-[\w-]+/g,'').replace(/\s+/g,'')
   const suppress=/静态稿|无动画|无动效/.test(text)||clauses.some(part=>negative.test(part)&&/动画|动效|animation|motion/.test(part.slice(part.search(negative))))
@@ -67,21 +67,25 @@ function route(input){
   const {positive,text,suppress,excluded}=classifyBrief(input)
   // 避免将“修复验证码”中的跨词字符当成复验请求。
   const intent=text.replaceAll('修复验证','验证')
-  const audit=/验收|评审|走查|复验|回归|还原度|对比截图|截图对比|找不同|检查/.test(intent.replace(/验收条件|验收标准/g,""))
+  const audit=/验收|评审|走查|复验|回归|还原度|对比(?:两张|两版)?截图|截图对比|a\/b对比|找不同|检查/.test(intent.replace(/验收条件|验收标准/g,""))
   const full=/从零|跨页面|整套|全流程|完整产品|多页/.test(text)
   const motion=!suppress&&/lottie|rive动画|动画|动效|滚动效果|弹跳|转场|磁吸|翻牌|堆叠/.test(text)
   const fold=/折叠|半折|双屏|铰链|iphone(?:duo|dou)|foldable/.test(text)
   const localeStress=/排版压力|文案扩展|长文案换行|阿拉伯语排版|德语长文案|多语言压力|长译文溢出/.test(text)
   const amountStress=/超大金额|极小余额|负数金额/.test(text)
+  const quick=!audit&&!full&&/只改|仅改|仅修改|仅调|只调|微调|局部/.test(text)
   const rules=[
+    [audit&&/历史报告|复验|修复后|audit\.json/.test(intent),'design-retest','沿用历史问题和基准，核实修复结果'],
+    [audit&&/https?:\/\/(?!([^/]+\.)?figma\.com\b)|页面url|线上页面/.test(text),'ui-audit','按实际页面采集证据并对照基准'],
+    [audit&&/截图|双图|基准图|找不同/.test(text),'visual-regression','对齐图片条件后检查差异'],
+    [full&&!audit,'design','按跨阶段任务拆分主路径与恢复分支'],
+    [quick&&!motion&&/字号|行高|字重|小数位|金额精度/.test(text),'typography','按指定平台检查排版与精度'],
+    [quick&&!motion&&/配色|颜色|色值/.test(text),'color-system','保留平台组件，复核当前主题配色'],
     [/验收报告|修改前后评分|a\/b对比/.test(text),'design-review','对齐前后范围，复核差异与证据，导出验收记录'],
     [!audit&&/超宽屏|多窗口|平板|大屏适配/.test(text),'responsive-design','验证多窗口切换、阅读宽度与断点重排'],
     [!audit&&/ios|android|安卓|触觉/.test(text)&&!fold,'mobile-design','比较原生系统行为和中断恢复'],
     [!audit&&/手势|鼠标|键盘导航/.test(text),'interaction-design','验证替代操作、取消与焦点恢复'],
     [/设计稿自动检查|设计稿静态检查|图层越界|跨缝检查|figma.*(?:巡检|图层命名)/.test(text),'design-lint','检查可见节点的布局、遮挡和命名，保留需人工核实的项目'],
-    [audit&&/历史报告|复验|修复后|audit\.json/.test(intent),'design-retest','沿用历史问题和基准，核实修复结果'],
-    [audit&&/https?:\/\/(?!([^/]+\.)?figma\.com\b)|页面url|线上页面/.test(text),'ui-audit','按实际页面采集证据并对照基准'],
-    [audit&&/截图|双图|基准图|找不同/.test(text),'visual-regression','对齐图片条件后检查差异'],
     [audit&&/发布|交付清单|出稿质量/.test(text),'design-quality','核对交付范围、证据和阻断项'],
     [audit&&/动效|动画/.test(text),'motion-review','检查时间轴与实际反馈'],
     [fold&&audit,'design-review','按折叠前后状态、遮挡与输入连续性复核，模拟结果单列'],
@@ -100,7 +104,6 @@ function route(input){
     [/token治理|废弃变量|主题继承|设计令牌|设计变量|designtokens?|主题变量|语义变量/.test(text),'design-tokens','梳理基础值、语义别名和主题映射'],
     [/素材管理|资产归档|资源命名|切图导出|设计资产管理/.test(text),'asset-management','整理命名、格式、版权与来源'],
     [!motion&&/开发交接|交付标注|设计交付|交接文档/.test(text),'design-handoff','交付组件映射、状态和验收说明'],
-    [full,'design','按跨阶段任务拆分主路径与恢复分支'],
     [/figma/.test(text)&&/转代码|实现代码|还原成|生成代码/.test(text),'figma-to-code','从设计节点映射到现有组件'],
     [/figma/.test(text)&&/出稿|画板|生成设计/.test(text),'figma-design','按指定目标生成设计画板'],
     [fold&&!motion,'responsive-design','按窗口与姿态重排，核对折叠前后的输入、焦点与请求'],
@@ -131,13 +134,16 @@ function route(input){
   ]
   const known=new Set(rules.map(([,name])=>'moka-'+name))
   const requested=[...new Set((positive.match(/\$moka-[\w-]+/g)||[]).map(name=>name.slice(1)))]
-  const explicit=requested.filter(name=>known.has(name))
+  const allowed=name=>!excluded.has('$'+name)&&(!suppress||!name.startsWith('moka-motion-'))
+  const explicit=requested.filter(name=>known.has(name)&&allowed(name))
   const unknown=requested.filter(name=>!known.has(name))
-  const [,skill,reason]=rules.find(([match])=>match)||[true,'design','先明确产物与验收条件，再选择专项']
-  const mode=audit?'Audit':full?'Full':/只改|仅调|只调|微调|局部/.test(text)?'Quick':'Standard'
+  const fallback=allowed('moka-design')?[true,'design','先明确产物与验收条件，再选择专项']:
+    [false,null,'没有符合范围的技能，请调整需求或排除项。']
+  const [,skill,reason]=rules.find(([match,name])=>match&&allowed('moka-'+name))||fallback
+  const mode=audit?'Audit':full?'Full':quick?'Quick':'Standard'
   const matches=cases.filter(c=>c.pattern.test(text)&&(!c.motion||(!suppress&&!audit&&(motion||mode!=='Quick'))))
   matches.sort((a,b)=>Number(b.motion===motion)-Number(a.motion===motion))
-  const primary=explicit[0]||'moka-'+skill
+  const primary=explicit[0]||(skill&&'moka-'+skill)
   const next={
     design:full?['product-analysis','user-flow','interaction-design','design-quality']:[],
     'figma-to-code':['design-tokens','component-design','visual-regression'],
@@ -145,11 +151,11 @@ function route(input){
     'design-system-sync':['design-version','component-design'],
     'user-flow':['wireframe','interaction-design']
   }
-  const suggestions=mode==='Quick'||audit?[]:(next[primary.slice(5)]||[])
+  const suggestions=!primary||mode==='Quick'||audit?[]:(next[primary.slice(5)]||[])
   const supporting=[...new Set([...explicit.slice(1),...suggestions.map(name=>'moka-'+name)])]
-    .filter(name=>name!==primary&&!excluded.has("$"+name)&&(!suppress||!name.startsWith('moka-motion-')))
+    .filter(name=>name!==primary&&allowed(name))
   return {mode,skill:primary,reason:explicit.length?'按点名顺序推荐，请确认当前环境已安装。':reason,
-    supporting,unknown,suppressMotion:suppress,examples:matches.slice(0,3)}
+    supporting,explicit,unknown,suppressMotion:suppress,examples:matches.slice(0,3)}
 
 }
 

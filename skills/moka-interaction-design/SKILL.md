@@ -64,9 +64,11 @@ python3 scripts/states.py check login.csv --action sign-in --groups login toast 
 
 从可聚焦控件、手势区域、表单提交和自动刷新反查动作台账。每个动作必须存在明确退出路径。提交中的切换账号、重复回调、缓存恢复和过期请求分别验证，禁止旧响应覆盖新状态。 记录到[交付单](../../templates/handoff.md)。
 
+两张表共同交付时，按[证据关联](../../workflows/trace.md#跨表证据)复用同一版本的本地材料。
+
 ## 专项验收
 
-涉及 Web3 异常恢复时，按[联合验收说明](../../workflows/joint-review.md)选取业务、设备、语言和辅助操作，模拟与真机分别记录。
+涉及 Web3 异常恢复时，按[联合验收说明](../../workflows/joint-review.md)选取业务、设备、语言和辅助操作，模拟与真机分别记录。选择加载、空态与中断恢复，按请求顺序记录重试和旧响应到达后的界面变化。
 
 补充自定义场景时采用独立 ID，例如 custom-otp-retry，并保留本次尺寸和主题。内置编号需与选定分组一致。凭据错误等需要持续提示的失败场景不得只写“仅 Toast”。
 
@@ -80,9 +82,7 @@ python3 scripts/states.py check login.csv --action sign-in --groups login toast 
 
 为输入框统一原生有效性、可访问状态及提交结果，增加表单级真实提交拦截测试。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/interaction-design`。
-
-按[联合验收说明](../../workflows/joint-review.md)执行。选择加载、空态与中断恢复，按请求顺序记录重试和旧响应到达后的界面变化。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/interaction-design`。
 
 用[中断演练](../../design-system/guide/index.html#simulate)核对报价失效、跨链延迟及还款同步。区分重新确认和查询原记录，演练结果与真实回执分开记录。
 

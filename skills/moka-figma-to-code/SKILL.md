@@ -47,4 +47,4 @@ Vue 映射 props、emits 和插槽，React 映射受控值和事件，Next.js �
 
 显示脱离原组件的硬编码覆盖，回查组件名、状态、变量与源码位置。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/figma-to-code`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/figma-to-code`。

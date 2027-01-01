@@ -25,4 +25,4 @@ description: 在产品动效设计中处理状态反馈，适用于success、pai
 
 断网、晚到回包、重复提交、取消、减少动态效果后仍能读到状态。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。

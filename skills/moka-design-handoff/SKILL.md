@@ -19,7 +19,7 @@ description: 将已确认的 Figma 页面整理为可实现的研发任务。
 
 3. 按相同数据与场景验收。附版本差异、设计节点、未决项及开发负责人。
 
-脚本从仓库根目录执行。交付时记录实际覆盖项、证据与未测条件。参考[项目交付表](../../templates/handoff.md)。
+脚本在仓库根目录执行。按需填写[交付表](../../templates/handoff.md)。
 
 [从单画板生成标注、交互说明与待测用例](../../workflows/desk-handoff.md)
 
@@ -31,4 +31,4 @@ description: 将已确认的 Figma 页面整理为可实现的研发任务。
 
 需求、画板、实现、状态和证据建立稳定引用。设计稿更新后旧审批应提示重验。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-handoff`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/design-handoff`。

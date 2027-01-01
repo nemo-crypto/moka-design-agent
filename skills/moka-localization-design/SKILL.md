@@ -51,9 +51,11 @@ python3 scripts/matrix.py check page.csv --sizes 320 390 1440 --locales zh-CN:lt
 
 在仓库根目录执行 `python3 skills/moka-localization-design/scripts/resources.py check zh.json en.json`，逐语言核对重复键、漏译、多余键、空值和简单占位符的出现次数。使用 `pseudo zh.json long.json` 生成加长样本，保留原文件。仅处理非空字符串和对象，复杂 ICU 复数、HTML、参数语义及 RTL 阅读顺序要在实际渲染后复核。
 
+两张表共同交付时，按[证据关联](../../workflows/trace.md#跨表证据)复用同一版本的本地材料。
+
 ## 专项验收
 
-涉及 Web3 异常恢复时，按[联合验收说明](../../workflows/joint-review.md)选取业务、设备、语言和辅助操作，模拟与真机分别记录。
+涉及 Web3 异常恢复时，按[联合验收说明](../../workflows/joint-review.md)选取业务、设备、语言和辅助操作，模拟与真机分别记录。选择长译文与双向排版。德语和阿拉伯语分组记录，分别保留原始输入、显示值与复制结果的脱敏样例。
 
 格式化插值需保留变量名、类型和样式，如 `{cost, number, currency}`。若本地化需要修改样式，人工复查格式化结果并记录原因。复杂 ICU 转义和自定义格式需在运行时验证。
 
@@ -63,8 +65,6 @@ python3 scripts/matrix.py check page.csv --sizes 320 390 1440 --locales zh-CN:lt
 
 补 ICU 分支、格式化精度与带空格插值漏报，增加不支持格式的明确提示。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/localization-design`。
-
-按[联合验收说明](../../workflows/joint-review.md)执行。选择长译文与双向排版。德语和阿拉伯语分组记录，分别保留原始输入、显示值与复制结果的脱敏样例。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/localization-design`。
 
 使用[排版压力测试](../../design-system/guide/stress.html)。分别改变文案长度和字号，核对 RTL 顺序。复现溢出记录时对齐卡片宽度，检查单行截断与换行后固定高度裁切。扩展文本只用于布局测试，交付前替换为正式译文。

@@ -3,7 +3,11 @@ import argparse
 import json
 import csv
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'scripts'))
+from moka_scope import parse_screens
 
 CONFIG = json.loads((Path(__file__).resolve().parents[3]/'moka.json').read_text())
 SCREENS = [f'{name}={w}x{h}' for name,(w,h) in CONFIG['screens'].items()]
@@ -69,9 +73,10 @@ def main():
             args.screens = PHONE_SCREENS
         elif args.wide:
             args.screens = WIDE_SCREENS
-    names = {s.split('=')[0] for s in args.screens}
-    if len(names) != len(args.screens) or not all(re.fullmatch(r'[\w-]+=[1-9]\d*x[1-9]\d*', s) for s in args.screens):
-        parser.error('视口名称必须唯一，格式如 ipad=1024x768')
+    try:
+        parse_screens(args.screens)
+    except ValueError as exc:
+        parser.error(str(exc))
     if len(set(args.layers)) != len(args.layers) or not all(s.strip() for s in args.layers):
         parser.error('图层路径不能为空或重复')
     expected = [(s, layer) for s in args.screens for layer in args.layers]

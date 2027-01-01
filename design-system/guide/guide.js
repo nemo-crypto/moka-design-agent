@@ -47,14 +47,21 @@ function recommend(){
   const result=route(input)
   const {positive:text}=classifyBrief(input)
   const intro=element('div','')
+  if(!result.skill){
+    $('answer').replaceChildren(element('p',result.reason))
+    return
+  }
   intro.append(element('h2',result.mode+'  /  $'+result.skill),element('span',result.reason))
   if(result.unknown.length)intro.append(element('p','未收录的技能，已忽略 '+result.unknown.join('、')))
-  if(result.supporting.length)intro.append(element('p','可选协作 · '+result.supporting.join(' → ')))
+  const included=new Set([result.skill,...result.explicit])
+  const optional=result.supporting.filter(name=>!included.has(name))
+  if(optional.length)intro.append(element('p','可选协作 · '+optional.join(' → ')))
   const plan=[result.skill,...result.supporting]
   const progress=element('output','')
+  progress.setAttribute('aria-live','polite')
   const verified=new Set()
   function update(){
-    progress.textContent='人工自检 '+verified.size+' / '+plan.length+' · 仅当前推荐有效'
+    progress.textContent='人工自检 '+verified.size+' / '+included.size+' · 仅当前推荐有效'
   }
   update()
   for(const name of plan){
@@ -68,6 +75,23 @@ function recommend(){
     })
     const label=element('label',''),check=element('input','')
     check.type='checkbox'
+    if(optional.includes(name)){
+      const choice=element('label',''),toggle=element('input','')
+      toggle.type='checkbox'
+      check.disabled=true
+      toggle.onchange=()=>{
+        check.disabled=!toggle.checked
+        if(toggle.checked)included.add(name)
+        else{
+          included.delete(name)
+          check.checked=false
+          verified.delete(name)
+        }
+        update()
+      }
+      choice.append(toggle,'纳入本次范围 · '+name)
+      details.append(choice)
+    }
     check.onchange=()=>{
       if(check.checked)verified.add(name)
       else verified.delete(name)

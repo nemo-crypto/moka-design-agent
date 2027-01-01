@@ -35,4 +35,4 @@ description: 规划访谈及可用性测试，整理真实观察并区分证据�
 
 加入反例记录和证据失效日期，旧访谈无法支持新版判断时标待验证。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/ux-research`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/ux-research`。

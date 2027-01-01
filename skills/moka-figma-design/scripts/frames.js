@@ -2,15 +2,36 @@
 const frames=figma.currentPage.selection.filter(n=>n.type==='FRAME');
 const local=figma.variables?await figma.variables.getLocalVariableCollectionsAsync():[];
 const colors=local.filter(c=>c.name==='Moka Library / Color');
+// 长名仅在同一页面、同一场景内比较，保留旧版短名。
+const longNames=new Map();
+const scopes=new Set();
+for(const frame of frames){
+ const parts=frame.name.split('/').map(part=>part.trim());
+ if(parts.length!==4||!parts.every(Boolean))continue;
+ const size=parts[1].match(/^(.+)-(\d+)[×x](\d+)$/i);
+ if(!size)continue;
+ const device=Object.keys(config.screens).find(key=>key.toLowerCase()===size[1].toLowerCase());
+ const theme=parts[2].toLowerCase();
+ if(!device||!config.themes.includes(theme))continue;
+ scopes.add(JSON.stringify([parts[0],parts[3]]));
+ longNames.set(frame,{name:device+'-'+theme,width:Number(size[2]),height:Number(size[3])});
+}
 const results=[];
 for(const [device,[width,height]] of Object.entries(config.screens)){
  for(const theme of config.themes){
   const name=device+'-'+theme;
-  const matches=frames.filter(f=>f.name===name);
+  if(scopes.size>1){
+   results.push({name,error:'请按同一页面和场景分别选择画板'});continue;
+  }
+  const matches=frames.filter(f=>f.name===name||longNames.get(f)?.name===name);
   if(matches.length!==1){
    results.push({name,error:matches.length?'画板重名':'缺少画板'});continue;
   }
-  const f=matches[0],nodes=f.findAll(()=>true);
+  const f=matches[0],declared=longNames.get(f);
+  if(declared&&(declared.width!==width||declared.height!==height)){
+   results.push({name,error:'画板名称中的尺寸与验收范围不符'});continue;
+  }
+  const nodes=f.findAll(()=>true);
   const instances=nodes.filter(n=>n.type==='INSTANCE');
   const broken=[],unreadable=[],references=[];
   const mode=colors.length===1?colors[0].modes.find(m=>m.modeId===f.resolvedVariableModes?.[colors[0].id]):null;

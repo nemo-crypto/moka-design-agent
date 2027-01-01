@@ -19,7 +19,7 @@ description: 绘制或验收 SVG、纯图标按钮和方向性图标。
 
 3. 验证暗色、禁用和焦点。装饰图形对读屏隐藏，独立按钮提供可访问名称。交付 SVG 与状态示例。
 
-脚本从仓库根目录执行。交付时记录实际覆盖项、证据与未测条件。参考[项目交付表](../../templates/handoff.md)。
+脚本在仓库根目录执行。按需填写[交付表](../../templates/handoff.md)。
 
 ## 选图与复用
 
@@ -39,4 +39,4 @@ description: 绘制或验收 SVG、纯图标按钮和方向性图标。
 
 补双向箭头、品牌标志及非图形按钮的 RTL 镜像白名单和焦点检查。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/icon-design`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/icon-design`。

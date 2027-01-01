@@ -19,7 +19,7 @@ description: 整理插图、图片、动效和字体并准备发布。
 
 3. 交付文件路径、体积、校验值、回退资源和实际引用页面。未知授权列为阻塞项。
 
-脚本从仓库根目录执行。交付时记录实际覆盖项、证据与未测条件。参考[项目交付表](../../templates/handoff.md)。
+脚本在仓库根目录执行。按需填写[交付表](../../templates/handoff.md)。
 
 [收藏、标注与交接案例清单](../../workflows/rehearsal.md)
 
@@ -33,4 +33,4 @@ description: 整理插图、图片、动效和字体并准备发布。
 
 零字节与解码失败分别报错，暗图和回退图单独留摘要。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/asset-management`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/asset-management`。

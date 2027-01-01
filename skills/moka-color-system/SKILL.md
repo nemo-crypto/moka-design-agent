@@ -37,4 +37,4 @@ description: 建立亮暗主题语义色与可读性配色，检查实际前景�
 
 增加组合背景、多层半透明、焦点环与禁用态测试，区分可操作和装饰元素。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/color-system`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/color-system`。

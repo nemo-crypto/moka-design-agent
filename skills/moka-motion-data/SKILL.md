@@ -29,4 +29,4 @@ description: 在产品动效设计中处理数据变化，适用于number、char
 
 零值、负值、短时间连续更新和排序变化不丢数据，不逐帧播报。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。

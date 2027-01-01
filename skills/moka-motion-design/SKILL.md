@@ -43,7 +43,7 @@ description: 定义转场与微交互的触发条件、时序、打断和减少�
 
 测试动画被后退、切换主题、进入后台打断后，遮罩和焦点是否释放。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/motion-design`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/motion-design`。
 
 ## 从需求到可播放文件
 

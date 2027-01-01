@@ -21,7 +21,7 @@ description: 在产品动效设计中处理逐帧复验，适用于scripts/motio
 
 不同分辨率、帧数和实际内容变化都要分别标记，未取得实现视频时不得声称已通过。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。
 
 ## 工具复验
 

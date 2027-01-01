@@ -11,6 +11,16 @@ python3 scripts/trace.py new artifacts/demo-v1/button.csv --version demo-v1 --sk
 python3 scripts/trace.py check artifacts/demo-v1/button.csv --version demo-v1 --skills motion-feedback --components Button
 ```
 
+## 跨表证据
+
+独立草稿可用外部编号。`--verified` 核对表内进度和必填字段。两张表共同交付本地证据时，每个动作使用一对 CSV，放在同一版本目录。沿用建表时的动作、分组、宽度、主题和正式语种。每条已验证记录的证据栏填写该目录内非空文件的相对路径，可共用一份分场景记录。
+
+```sh
+python3 scripts/check_evidence.py artifacts/v1/states.csv artifacts/v1/locale.csv --action 确认 --sizes 390 --themes dark
+```
+
+联合检查先按各表原规则复核，再用场景 ID、宽度和主题把国际化记录关联到已验证动作。没有译文专项的动作无需补行。文件存在不代表内容正确，正式台账另验摘要。交付物记录实际覆盖范围、模拟与真机条件、未测项及证据位置，后续技能只补差异。
+
 ## 1. 建立本次范围
 
 在仓库根目录运行以下命令，版本号换成实际设计或构建版本。创建命令不会覆盖旧表。

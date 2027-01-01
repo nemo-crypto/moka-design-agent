@@ -21,4 +21,4 @@ description: 在产品动效设计中处理基础交互，适用于button、swit
 
 按住移出、连续反向操作、Tab 和触控取消后，焦点与最终值正确。
 
-交付时标明已测环境和未测条件，在[验收记录](../../templates/motion-review.md)保留可复验依据。
+[动效验收](../../templates/motion-review.md)记录环境、证据与未测项。

@@ -31,7 +31,7 @@
 
 执行 `python3 skills/moka-figma-design/scripts/compose.py library-preview` 生成预览代码，在目标文件由 Figma MCP 运行。检查 create、update、unchanged、changes、modes、conflicts。预览结果保存到本次版本目录，变更前另存 Figma 版本。模式权限不足或出现冲突时停止，部分写入后先重跑预览。仅在确认范围后用 library-apply。同步不会删除旧变量，重命名和废弃项需要回查引用。
 
-在 Figma 中选择六个 Frame，名称用 desktop-light、desktop-dark、ipad-light、ipad-dark、h5-light、h5-dark。执行 `python3 skills/moka-figma-design/scripts/compose.py frames-check` 生成只读代码，检查返回的尺寸、布局、缺字、失联实例和变量绑定数量。模式 ID 与目标主题、预期组件类型仍需对照原稿。已分离为普通图层的实例需要旧版清单辅助识别。用 [节点检查](../scripts/figma-lint.js) 逐项判断裁剪与出血。
+按[统一视口](release.md#统一视口)选择同一页面和场景的 Frame，默认三端双主题共六张。执行 `python3 skills/moka-figma-design/scripts/compose.py frames-check` 并附上本次视口与主题参数，生成只读代码，检查返回的尺寸、布局、缺字、失联实例和变量绑定数量。模式 ID 与目标主题、预期组件类型仍需对照原稿。已分离为普通图层的实例需要旧版清单辅助识别。用 [节点检查](../scripts/figma-lint.js) 逐项判断裁剪与出血。
 
 素材示例保存为 assets.json。路径相对清单，替换占位哈希并确认授权。运行 `python3 scripts/assets.py assets.json`。独立暗图和备用图分别填写 darkSha256 和 fallbackSha256，引用同一主文件时复用 sha256。脚本检查文件和声明，授权真实性由负责人复核。
 

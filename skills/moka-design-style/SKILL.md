@@ -25,7 +25,7 @@ description: 设计新界面、重做视觉风格或去除模板化装饰。
 
 3. 并排展示同内容的两种取舍、选择理由及暗色和窄屏效果。延续已有品牌时保留其识别元素。
 
-脚本从仓库根目录执行。交付时记录实际覆盖项、证据与未测条件。参考[项目交付表](../../templates/handoff.md)。
+脚本在仓库根目录执行。按需填写[交付表](../../templates/handoff.md)。
 
 [对照五种风格，固定行情与窗口后评审](../../workflows/desk-handoff.md)
 
@@ -39,6 +39,6 @@ description: 设计新界面、重做视觉风格或去除模板化装饰。
 
 用同一业务内容和屏幕宽度比较两种密度，记录可见信息量和取舍。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-style`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/design-style`。
 
 在[行业对照](../../design-system/guide/index.html#style)核对 AI 引用可信度、SaaS 权限范围、基金估值日期与多签执行状态。先记录用户必须读到的限制，再安排主操作。

@@ -65,6 +65,15 @@ assert set(expected.values()) == skills, set(expected.values()) ^ skills
 
 expected.update({
     '价格提醒联动': 'moka-interaction-design',
+    '复验历史报告并输出验收报告': 'moka-design-retest',
+    '走查 https://example.com 并输出验收报告': 'moka-ui-audit',
+    '检查截图并生成验收报告': 'moka-visual-regression',
+    '仅对比两张截图': 'moka-visual-regression',
+    '只改 iOS 按钮字号': 'moka-typography',
+    '只改 Android 按钮颜色': 'moka-color-system',
+    '从零设计钱包全流程，包含设计交付': 'moka-design',
+    '不要 $moka-typography，只改字号': 'moka-design',
+    '不使用 $moka-ui-audit，检查 https://example.com': 'moka-design-review',
     '表单草稿恢复': 'moka-interaction-design',
     '资产分布图': 'moka-visual-design',
     'Token 治理': 'moka-design-tokens',

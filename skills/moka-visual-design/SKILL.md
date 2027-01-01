@@ -43,6 +43,6 @@ description: 为界面建立视觉方向，设计高保真布局、图形语言�
 
 同页组合长标题、空数据、数字极值和异常提示，检查视觉层级是否被打乱。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/visual-design`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/visual-design`。
 
 使用[行情工作台](../../design-system/guide/index.html#desk)对照不同密度的图表与文字明细，核对单位、占比和正负方向。

@@ -35,4 +35,4 @@ description: 在同一任务下比较竞品的入口、操作成本、错误恢�
 
 地区、权限、实验分组不同的截图并列说明，无法访问不判定功能缺失。
 
-列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/competitor-analysis`。
+区分实测、模拟、未测。[正式追溯](../../workflows/trace.md) `skill/competitor-analysis`。
