@@ -162,26 +162,6 @@ function legend(a, b, dark = false) {
     "</div>"
   );
 }
-function skyline() {
-  return svg(
-    355,
-    140,
-    repeat(26, (i) => {
-      let x = i * 15,
-        h = 15 + Math.abs(Math.sin(i * 33)) * 53;
-      return (
-        '<rect x="' +
-        x +
-        '" y="' +
-        (140 - h) +
-        '" width="13" height="' +
-        h +
-        '" fill="#9fe9ff" opacity=".18"/>'
-      );
-    }) +
-      '<path d="M188 140V92H205V140M224 140L244 36 256 140M238 140L251 58 267 140M286 140V72L295 61V140M314 140V86H336V140" fill="#bdfaff" opacity=".38"/><path d="M245 47V11M145 123Q200 94 246 113T355 94" stroke="#d2fbff" fill="none" opacity=".5"/>',
-  );
-}
 const months = ["11月", "12月", "1月", "2月", "3月", "4月"];
 const industries = ["互联网 / 电商", "制造业", "生活服务", "物流运输", "其他"];
 const pct = [32, 24, 19, 15, 10];
@@ -251,7 +231,7 @@ function mobile() {
   const [name, inflow, out, jobs, people, pay] = cities[city];
   const hero = (s, v, n) =>
     '<div class="hero">' +
-    skyline() +
+    heroArt() +
     "<span>" +
     s +
     "</span><strong>" +
@@ -296,11 +276,18 @@ function mobile() {
               '<button onclick="pick(' +
               i +
               ')">' +
-              row("<b>" + c[0] + "</b>", i === city ? "✓" : "›") +
+              row(
+                "<b>" + c[0] + "</b>",
+                "<span>" +
+                  sign(c[1] - c[2]) +
+                  " 万人　　 " +
+                  (i === city ? "✓" : "›") +
+                  "</span>",
+              ) +
               "</button>",
           )
           .join(""),
-        "共 8 座",
+        "人口净流入",
       ) +
       "</div>";
   if (screen === 2 || screen === 3) {
@@ -443,13 +430,25 @@ function go(i) {
   render();
 }
 function render() {
-  screen = /^#[0-7]$/.test(location.hash) ? Number(location.hash.slice(1)) : 0;
-  $.innerHTML = screen < 6 ? mobile() : board();
+  screen = /^#([0-9]|1[0-7])$/.test(location.hash)
+    ? Number(location.hash.slice(1))
+    : 0;
+  $.innerHTML =
+    screen < 6
+      ? mobile()
+      : screen < 8
+        ? board()
+        : screen < 14
+          ? report(screen)
+          : screen < 16
+            ? admin()
+            : studio();
   fit();
 }
 function fit() {
-  const w = screen < 6 ? 390 : 1600,
-    h = screen < 6 ? 844 : 900;
+  const small = screen < 6 || (screen >= 8 && screen < 14),
+    w = small ? 390 : 1600,
+    h = small ? 844 : 900;
   $.style.cssText =
     "width:" +
     w +
@@ -543,6 +542,20 @@ function routes() {
     470,
     '<defs><linearGradient id="beam" x2="0" y2="1"><stop stop-color="#09dcff" stop-opacity="0"/><stop offset="1" stop-color="#29faff"/></linearGradient></defs>' +
       mesh +
+      cities
+        .map(
+          (c, i) =>
+            '<g transform="translate(' +
+            c[6] +
+            " " +
+            c[7] +
+            ")scale(" +
+            (city === i ? 0.77 : 0.37) +
+            ')">' +
+            towers() +
+            "</g>",
+        )
+        .join("") +
       arcs +
       dots,
   );
@@ -602,7 +615,13 @@ function jobsPlot() {
                   k * 27 +
                   " " +
                   -c[j] / 400 +
-                  'h21" stroke="#fff" stroke-width="2"/>',
+                  'l5 -5h21l-5 5Z" fill="#d8ffff"/><path fill="#589aff77" d="M' +
+                  (21 + k * 27) +
+                  " 0v-" +
+                  c[j] / 400 +
+                  "l5 -5v" +
+                  c[j] / 400 +
+                  'Z"/>',
               )
               .join("") +
             '<text x="24" y="32" text-anchor="middle">' +
@@ -616,8 +635,8 @@ function pickBoard(i) {
   city = i;
   render();
 }
-function board() {
-  const flow = screen === 6,
+function board(screenMode = screen) {
+  const flow = screenMode === 6,
     [name, a, b, j, p, salary] = cities[city],
     other = cities.filter((c) => c[0] !== name);
   const rank = (arr, col, unit, ink) =>
@@ -742,6 +761,7 @@ function board() {
           v +
           "</strong>" +
           u +
+          (i < 2 ? spark(i, flow) : "") +
           "</div>",
       )
       .join("") +

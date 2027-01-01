@@ -1,5 +1,4 @@
 import { ShotGroup } from "./shot-group";
-import { SalaryDemo } from "./salary-demo";
 import { JdBoard } from "./jd-board";
 import Image from "next/image";
 import "./company-work.css";
@@ -147,8 +146,8 @@ export function CompanyWork({
         <h2>{en ? "58.com · Data products" : "58同城 · 数据产品"}</h2>
         <p className="consumer-note">
           {en
-            ? "I worked on the front end of the research portal, WeChat mini program and dashboard editor."
-            : "在 58 同城，我做的是前端开发。主要参与了研报平台、微信小程序和数据大屏的界面与交互实现。"}
+            ? "I worked on the front end of the research portal, WeChat mini program and dashboard editor. The following reconstructions use simulated data."
+            : "在 58 同城，我做的是前端开发。主要参与了研报平台、微信小程序和数据大屏的界面与交互实现。以下为概念复原稿，图表使用模拟数据。"}
         </p>
         <div className="flow-group">
           <div className="flow-head">
@@ -162,6 +161,57 @@ export function CompanyWork({
                 : "编辑上传研报后，可以设置阅读范围、预约邮件发送时间。读者从企业微信、公众号或邮件进入，都能在手机上读正文、看图表。"}
             </p>
           </div>
+          <a
+            className="insights-link"
+            href="/58-insights/index.html#8"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {en ? "Explore reports · Chinese" : "体验研报阅读"} ↗
+          </a>
+          <ShotGroup
+            en={en}
+            project="wuba"
+            desktop={false}
+            mobile={true}
+            images={[
+              "wuba-8",
+              "wuba-9",
+              "wuba-10",
+              "wuba-11",
+              "wuba-12",
+              "wuba-13",
+            ]}
+            labels={
+              en
+                ? [
+                    "Library",
+                    "Cover",
+                    "Migration",
+                    "Industries",
+                    "Cities",
+                    "Share",
+                  ]
+                : [
+                    "研报中心",
+                    "月刊封面",
+                    "迁徙趋势",
+                    "行业结构",
+                    "城市榜单",
+                    "分享研报",
+                  ]
+            }
+          />
+          <div className="wuba-pair">
+            <ShotGroup
+              en={en}
+              project="wuba"
+              desktop={true}
+              mobile={false}
+              images={["wuba-14", "wuba-15"]}
+              labels={en ? ["Reports", "Publishing"] : ["研报管理", "发布设置"]}
+            />
+          </div>
         </div>
         <div className="flow-group">
           <div className="flow-head">
@@ -171,8 +221,8 @@ export function CompanyWork({
             </h3>
             <p>
               {en
-                ? "These concept screens compare population flows, jobs and salaries across eight cities. The province view below compares monthly pay. All figures are simulated."
-                : "这组概念稿把视角从省份细化到城市。切换城市，查看人口从哪里来、往哪里去，再对照岗位数、求职人数和平均月薪。图中数据均为模拟值。"}
+                ? "These concept screens compare population flows, jobs and salaries across eight cities. All figures are simulated."
+                : "切换城市，查看人口从哪里来、往哪里去，再对照岗位数、求职人数和平均月薪。图中数据均为模拟值。"}
             </p>
           </div>
           <a
@@ -216,7 +266,6 @@ export function CompanyWork({
                   ]
             }
           />
-          <SalaryDemo en={en} />
         </div>
         <div className="flow-group">
           <div className="flow-head">
@@ -238,6 +287,18 @@ export function CompanyWork({
           >
             {en ? "Explore both dashboards · Chinese" : "体验两张交互大屏"} ↗
           </a>
+          <div className="wuba-pair">
+            <ShotGroup
+              en={en}
+              project="wuba"
+              desktop={true}
+              mobile={false}
+              images={["wuba-16", "wuba-17"]}
+              labels={
+                en ? ["Canvas", "Data bindings"] : ["大屏布局", "数据联动"]
+              }
+            />
+          </div>{" "}
           <ShotGroup
             en={en}
             project="wuba"
