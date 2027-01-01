@@ -339,5 +339,21 @@ with sync_playwright() as w:
     expect(page.locator('html')).to_have_attribute('data-theme','light')
     page.get_by_text('EN',exact=True).click()
     expect(page).to_have_url(origin+'/en/work/wallet')
+    # 悬停后按住再松开，指示器应留在同一位置，导航后也不重建星形。
+    page.emulate_media(reduced_motion='no-preference')
+    page.goto(origin+'/zh/design-tools')
+    star = page.locator('header .nav-star')
+    expect(star).to_be_visible()
+    page.locator('header nav a[href$="/libraries"]').hover()
+    star.evaluate("el => Promise.all(el.getAnimations().map(a => a.finished))")
+    spark = star.locator('svg').element_handle()
+    before = star.bounding_box()
+    page.mouse.down()
+    page.wait_for_timeout(100)
+    assert star.bounding_box() == before
+    page.mouse.up()
+    expect(page).to_have_url(origin+'/zh/libraries')
+    expect(page.locator('header nav [aria-current]')).to_have_text('资源库')
+    assert spark.evaluate('el => el.isConnected') and star.bounding_box() == before
     assert not errors, errors
     print('PASS 18 routes × 5 widths, language, theme, rotation and navigation')
