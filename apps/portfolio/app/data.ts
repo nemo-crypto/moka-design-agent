@@ -43,12 +43,12 @@ export const projects = [
     type: ["Web3 钱包设计", "Web3 wallet design"],
     url: "examples/wallet/",
     cn: [
-      "转账确认页",
+      "完整转账流程 · 从选人到查回执",
       "确认页把手续费单独列了一行。这样在转账前，就能核对对方会收到多少、自己一共要付多少。",
       "可模拟等待确认和拒绝签名。原型不会连接真实钱包，也不会转出资金。",
     ],
     en: [
-      "Reviewing a transfer",
+      "Sending ETH, from recipient to receipt",
       "The review screen lists the fee separately so you can check both what the recipient gets and what leaves your wallet.",
       "Try a pending transfer or decline the signature. This prototype never connects to a real wallet or sends money.",
     ],

@@ -1,0 +1,33 @@
+.transfer{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;margin-top:40px}
+.transfer-story small,.transfer-note b{color:var(--accent)}
+.transfer-story h2{font-size:clamp(32px,3.4vw,66px);margin:20px 0}
+.transfer-story p{line-height:1.8;color:var(--dim);margin-top:10px}
+.transfer-story ol{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:28px 0;padding:0}
+.transfer-story li{display:flex;align-items:center;gap:6px;border-radius:30px;padding:7px 12px;border:1px solid var(--line);font-size:13px}
+.transfer-story [aria-current]{background:var(--accent);color:var(--bg)}
+.transfer-note{border-left:2px solid var(--accent);padding-left:18px;min-height:132px}
+.transfer-story button{margin-top:16px}
+.transfer-stage{display:grid;place-items:center;background:radial-gradient(ellipse at 20% 0,#d1ffdf,transparent 60%),#95d5c2;border-radius:24px;padding:32px 12px}
+.wallet-demo{width:min(100%,344px);min-width:0;display:flex;flex-direction:column;gap:12px;min-height:554px;background:#fbfbf5;color:#132e25;border:4px solid #17382e;border-radius:28px;box-shadow:0 20px 40px #11362630;padding:24px 20px;font-size:14px}
+.wd-brand{display:flex;justify-content:space-between;align-items:center;font:bold italic 24px Georgia;color:#165c45}
+.wd-brand span,.wallet-demo small{font:600 11px monospace;color:#45625a}
+.wallet-demo h3{font-size:26px;letter-spacing:-.05em;line-height:1.25}
+.wallet-demo code{font:12px/1.6 monospace;overflow-wrap:anywhere;color:#345849}
+.wallet-demo button,.wallet-demo input{border-radius:12px;display:block;text-align:left;min-height:42px;width:100%;padding:10px;background:white;color:#17382e;border:1px solid #d5e0da}
+.wallet-demo input{font-size:20px;margin-top:4px}
+.wallet-demo button code{display:block;margin-top:8px}
+.wallet-demo button:is(:hover,[aria-pressed=true]){border-color:#165c45;background:#e1f5ea;color:#17382e}
+.wallet-demo dl{display:grid;grid-template-columns:1fr auto;gap:10px 4px;border-block:1px solid #cad9d1;padding:12px 0;font-size:13px}
+.wallet-demo dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.wallet-demo [role=alert]{color:#a63517}
+.wd-actions{margin-top:auto;display:grid;gap:6px}
+.wd-actions button{display:flex;justify-content:center}
+.wd-actions .wd-next,.wd-actions .wd-next:hover{background:#165c45;color:white}
+.wd-actions .wd-next:disabled{opacity:.45;cursor:not-allowed}
+.case-copy .study-link{display:flex;width:fit-content;color:var(--accent);margin-top:20px}
+@media(max-width:850px){
+ .transfer{grid-template-columns:minmax(0,1fr);gap:24px}
+ .transfer-note{min-height:0}
+ .transfer-stage{padding:16px 6px}
+ .wallet-demo{padding:18px 13px}
+}

@@ -1,3 +1,4 @@
+import { TransferStudy } from "../../../../components/transfer-study";
 import { meta, Schema } from "../../../seo";
 import { notFound } from "next/navigation";
 
@@ -40,13 +41,14 @@ export default async function Case({ params }: Props) {
             <h1>{p.title}</h1>
             <h2>{copy[0]}</h2>
             <p>{copy[1]}</p>
+            {slug === "wallet" && <a className="study-link" href="#transfer">{en ? "Try the full transfer flow ↓" : "体验完整转账流程 ↓"}</a>}
             <a
               className="contact"
               href={`/${lang}/${p.url}`}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {en ? "Try the prototype" : "打开原型"} <ArrowUpRight size={18} />
+              {slug === "wallet" ? (en ? "Review screen demo" : "单独预览确认页") : (en ? "Try the prototype" : "打开原型")} <ArrowUpRight size={18} />
             </a>
           </div>
           <div className="cover" style={{ viewTransitionName: "case-" + slug }}>
@@ -84,6 +86,7 @@ export default async function Case({ params }: Props) {
           </div>
         </div>
       </article>
+      {slug === "wallet" && <TransferStudy en={en} />}
       <Link className="line lab" href={"/" + lang + "/work/" + next.slug}>
         {en ? "Next" : "下一件作品"} · {next.title}
         <ArrowUpRight />
