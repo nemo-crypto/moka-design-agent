@@ -16,51 +16,59 @@ import {
 } from "lucide-react";
 import "./libraries.css";
 
-function MotionArt() {
-  return (
-    <svg
-      viewBox="0 0 500 210"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-    >
-      <g transform="translate(250 105)">
-        {Array.from({ length: 30 }, (_, i) => (
-          <ellipse
-            key={i}
-            cx={0}
-            cy={0}
-            rx="64"
-            ry="86"
-            transform={`translate(${(i - 14.5) * 6.6} ${32 * Math.cos((i * Math.PI) / 29)}) rotate(${i * 4})`}
-          />
-        ))}
-      </g>
-    </svg>
-  );
-}
+import { LibraryPlayback, MotionPreview } from "./motion-preview";
+
 function IconArt() {
+  const icons = [
+    Orbit,
+    Heart,
+    Box,
+    Fingerprint,
+    Command,
+    Sparkle,
+    Layers,
+    Globe,
+    Zap,
+    Aperture,
+    AudioLines,
+    Hexagon,
+  ];
   return (
     <div className="icon-sheet">
-      {[
-        Orbit,
-        Heart,
-        Box,
-        Fingerprint,
-        Command,
-        Sparkle,
-        Layers,
-        Globe,
-        Zap,
-        Aperture,
-        AudioLines,
-        Hexagon,
-      ].map((Icon, i) => (
-        <Icon
-          key={i}
-          strokeWidth={1.6}
-          fill={[1, 5, 8].includes(i) ? "currentColor" : "none"}
-        />
+      {[0, 1].map((row) => (
+        <div key={row}>
+          {Array.from({ length: 16 }, (_, n) => {
+            const i = (row * 6 + (n % 8)) % icons.length,
+              Icon = icons[i];
+            return (
+              <b
+                key={n}
+                style={{
+                  background: [
+                    "#633bfc",
+                    "#ff5981",
+                    "#ffcc55",
+                    "#1760ec",
+                    "#18112e",
+                    "#ecfc67",
+                    "#ff8548",
+                    "#065b4c",
+                    "#f9fffb",
+                    "#a350eb",
+                    "#49f1bb",
+                    "#ff5736",
+                  ][i],
+                  color: [2, 5, 8, 10].includes(i) ? "#17132d" : "white",
+                }}
+              >
+                <Icon
+                  strokeWidth={1.7}
+                  fill={[1, 5, 8].includes(i) ? "currentColor" : "none"}
+                />
+              </b>
+            );
+          })}
+        </div>
       ))}
     </div>
   );
@@ -68,24 +76,31 @@ function IconArt() {
 function TypeArt() {
   return (
     <div className="type-sheet">
-      <em>Aa</em>
-      <strong>Aa</strong>
+      {["Sans", "Serif", "Mono"].map((style) => (
+        <div key={style}>Moka</div>
+      ))}
     </div>
   );
 }
 function ComponentArt() {
   return (
     <div className="control-sheet">
-      <div>
-        <i />
-        <i />
-        <i />
+      <div className="meter">
+        {Array.from({ length: 14 }, (_, i) => (
+          <i
+            key={i}
+            style={{
+              animationDelay: -i * 0.17 + "s",
+              height: 30 + Math.abs(Math.sin(i * 1.4)) * 65 + "%",
+            }}
+          />
+        ))}
       </div>
-      <div>
+      <div className="toggles">
         <b />
-        <Check size={22} />
+        <Check />
       </div>
-      <div>
+      <div className="spectrum">
         <i />
       </div>
     </div>
@@ -96,7 +111,7 @@ const resources = [
     name: "Motion",
     cn: "动效库",
     path: "motion-studio/",
-    Art: MotionArt,
+    Art: MotionPreview,
     zh: "拖动时间轴，逐帧调整动效的节奏。",
     en: "Scrub the timeline to fine-tune the timing of a tap.",
   },
@@ -129,9 +144,10 @@ const resources = [
 export function Libraries({ en }: { en: boolean }) {
   return (
     <section id="lab" aria-labelledby="library-title">
+      <div className="eyebrow">04 / LIBRARIES</div>
       <div className="line">
         <h2 id="library-title">{en ? "Moka Libraries" : "Moka 设计资源库"}</h2>
-        <span className="eyebrow">04 / LIBRARIES</span>
+        <LibraryPlayback en={en} />
       </div>
       <p className="library-intro">
         {en
@@ -140,28 +156,32 @@ export function Libraries({ en }: { en: boolean }) {
       </p>
       <div className="library-grid">
         {resources.map(({ name, cn, path, Art, zh, en: description }, i) => (
-          <a
-            key={name}
-            className="library-card lab"
-            href={"/" + path}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div
-              className={"library-art art-" + name.toLowerCase()}
-              aria-hidden="true"
-            >
-              <span>
+          <div className="library-card" key={name}>
+            <div className={"library-art art-" + name.toLowerCase()}>
+              <span aria-hidden="true">
                 0{i + 1} / {name.toUpperCase()}
               </span>
-              <Art />
+              {Art === MotionPreview ? (
+                <MotionPreview en={en} />
+              ) : (
+                <div className="library-demo" aria-hidden="true">
+                  <Art en={en} />
+                </div>
+              )}
             </div>
-            <div className="library-caption">
-              <h3>{en ? name : cn}</h3>
-              <ArrowUpRight aria-hidden="true" />
-            </div>
-            <p>{en ? description : zh}</p>
-          </a>
+            <a
+              className="lab"
+              href={"/" + path}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="library-caption">
+                <h3>{en ? name : cn}</h3>
+                <ArrowUpRight aria-hidden="true" />
+              </div>
+              <p>{en ? description : zh}</p>
+            </a>
+          </div>
         ))}
       </div>
     </section>

@@ -37,6 +37,13 @@ with sync_playwright() as w:
             if not route:
                 expect(page.locator('#library-title')).to_have_text('Moka Libraries' if lang == 'en' else 'Moka 设计资源库')
                 expect(page.locator('#lab .library-art')).to_have_count(4)
+                expect(page.locator('.library-play')).to_be_hidden()
+                scenes = page.locator('.scene-controls button')
+                expect(scenes).to_have_count(4)
+                for index in (1, 2, 3, 0):
+                    scenes.nth(index).click()
+                    expect(scenes.nth(index)).to_have_attribute('aria-pressed','true')
+                    expect(page.locator('#lab canvas')).to_be_visible()
                 expect(page.locator('nav a[href$="#lab"]')).to_have_text('Libraries' if lang == 'en' else '资源库')
                 assert page.locator('a.lab').evaluate_all('els => els.map(e => e.getAttribute("href"))') == [
                     '/motion-studio/', '/design-system/icon-library.html',
