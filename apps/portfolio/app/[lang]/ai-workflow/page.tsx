@@ -1,3 +1,4 @@
+import { SourcePreview } from "./source-preview";
 import { meta, Schema } from "../../seo";
 import { groups } from "./catalog";
 import { Explorer, Walkthrough } from "./explorer";
@@ -14,8 +15,9 @@ export default async function Workflow({ params }: Props) {
     <main className="workflow">
       <Schema lang={lang} project="ai-workflow" />
       <Walkthrough en={en} />
+      <SourcePreview en={en} />
       <section id="skills">
-        <code>02 / SKILLS</code>
+        <code>03 / SKILLS</code>
         <h2>
           {en ? "Skill directory" : "功能全览"} <sup>{count}</sup>
         </h2>
