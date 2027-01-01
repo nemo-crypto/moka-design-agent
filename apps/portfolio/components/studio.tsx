@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import {
   PenTool,
-  Braces,
   Layers,
   MousePointer2,
   Box,
   Orbit,
   Zap,
-  Terminal,
   SwatchBook,
   Star,
   Globe,
@@ -153,16 +151,16 @@ export function Identity({ en }: { en: boolean }) {
   );
 }
 const toolkit = [
-  ["Figma", PenTool, 1, 2],
-  ["React", Orbit, 3, 0],
-  ["Design tokens", SwatchBook, 1, 2],
-  ["CSS Motion", Zap, 2, 0],
-  ["TypeScript", Braces, 3, 0],
-  ["Prototyping", MousePointer2, 1, 1],
-  ["Three.js", Globe, 2, 3],
-  ["GSAP", Layers, 2, 4],
-  ["Motion", Box, 2, 4],
-  ["Codex", Terminal, 4, 2],
+  ["视觉层次", "Visual hierarchy", PenTool, 1, 1],
+  ["动效节奏", "Timing", Orbit, 2, 0],
+  ["色彩系统", "Color systems", SwatchBook, 3, 2],
+  ["状态反馈", "Feedback", Zap, 1, 1],
+  ["组件规范", "Components", Layers, 3, 2],
+  ["交互原型", "Prototyping", MousePointer2, 1, 1],
+  ["Three.js", "Three.js", Globe, 2, 3],
+  ["微交互", "Microinteractions", Box, 2, 4],
+  ["关键帧", "Keyframes", Star, 2, 4],
+  ["设计变量", "Design tokens", Hexagon, 3, 2],
 ] as const;
 export function Tools({ en }: { en: boolean }) {
   const [filter, set] = useState(0);
@@ -170,8 +168,8 @@ export function Tools({ en }: { en: boolean }) {
     <div className="kit">
       <div className="filters">
         {(en
-          ? ["All", "Design", "Motion", "Code", "AI"]
-          : ["全部", "设计", "动效", "开发", "AI"]
+          ? ["All", "Product", "Motion", "Systems"]
+          : ["全部", "产品体验", "交互动效", "设计系统"]
         ).map((label, i) => (
           <button key={i} aria-pressed={filter === i} onClick={() => set(i)}>
             {label}
@@ -180,8 +178,8 @@ export function Tools({ en }: { en: boolean }) {
       </div>
       <div className="kit-grid">
         {toolkit
-          .filter((t) => !filter || filter === t[2])
-          .map(([name, Icon, , project]) => (
+          .filter((t) => !filter || filter === t[3])
+          .map(([cn, name, Icon, , project]) => (
             <a
               key={name}
               target={project === 4 ? "_blank" : undefined}
@@ -198,7 +196,7 @@ export function Tools({ en }: { en: boolean }) {
               }
             >
               <Icon />
-              <span>{name}</span>
+              <span>{en ? name : cn}</span>
               <ArrowUpRight size={15} />
             </a>
           ))}
@@ -284,7 +282,7 @@ export function Effects({ en }: { en: boolean }) {
       if (hero.contains(target) && !e.buttons) {
         const b = hero.getBoundingClientRect(),
           x = (e.clientX - b.left) / b.width - 0.5;
-        hero.dataset.side = x < -0.17 ? "draw" : x > 0.17 ? "code" : "";
+        hero.dataset.side = x < -0.17 ? "draw" : x > 0.17 ? "color" : "";
         hero.style.setProperty("--tilt", x * 12 + "deg");
       } else if (hero.dataset.side !== undefined) {
         hero.removeAttribute("data-side");

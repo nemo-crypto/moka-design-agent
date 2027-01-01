@@ -35,7 +35,7 @@ export default async function Case({ params }: Props) {
       </div>
       <h1>{p.title}</h1>
       <span>
-        {p.type} · {p.label[en ? 1 : 0]}
+        {p.type[en ? 1 : 0]} · {p.label[en ? 1 : 0]}
       </span>
       <div className={slug}>
         <div className="cover" style={{ viewTransitionName: "case-" + slug }}>
@@ -62,9 +62,9 @@ export default async function Case({ params }: Props) {
           poster={slug === "wallet" ? "/transfer.png" : "/" + slug + ".png"}
           src={"/" + slug + ".mp4"}
         />
-        <h3>{en ? "Design decision" : "设计取舍"}</h3>
+        <h3>{en ? "Behind the design" : "设计细节"}</h3>
         <p>{p.decision[en ? 1 : 0]}</p>
-        <h3>{en ? "Try it yourself" : "试一试"}</h3>
+        <h3>{en ? "Look closer" : "交互体验"}</h3>
         <p>{copy[2]}</p>
         <a className="contact" href={`/${lang}/${p.url}`}>
           {en ? "Try the prototype" : "体验原型"} <ArrowUpRight size={18} />

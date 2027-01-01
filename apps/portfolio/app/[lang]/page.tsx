@@ -20,7 +20,7 @@ export default async function Home({ params }: Props) {
       <section className="intro">
         <div className="line eyebrow">
           <span>
-            <i /> DESIGNER & CREATIVE DEVELOPER
+            <i /> PRODUCT & MOTION DESIGNER
           </span>
           <Link href={en ? "/zh" : "/en"}>
             {en ? "中文" : "EN"} <ArrowUpRight size={14} />
@@ -30,8 +30,8 @@ export default async function Home({ params }: Props) {
           <h1>
             <span className="sr-only">
               {en
-                ? "Moka — Product Designer & Creative Developer"
-                : "Moka 产品设计与创意开发作品集"}
+                ? "Moka — Product Designer | Web3, UI & Motion Design"
+                : "Moka 设计作品集｜互联网与 Web3 产品设计、交互动效"}
             </span>
             <svg viewBox="0 0 402 104" aria-hidden="true">
               <path d="M0 100 11 17C14 -3 39 -5 46 13L61 57 76 13C83 -5 108 -3 111 17L122 100H95L89 46 71 100H51L33 46 27 100Z" />
@@ -69,15 +69,15 @@ export default async function Home({ params }: Props) {
             )}
           </svg>
           <span className="source-tag" aria-hidden="true">
-            &lt;Moka /&gt;
+            #BE9DFF
           </span>
           <span className="shine">✦</span>
         </div>
         <div className="bio">
           <p>
             {en
-              ? "Hi, I’m Moka. I design digital products and build interactive experiences."
-              : "你好，我是 Moka。专注于数字产品设计、创意开发与交互动效。"}
+              ? "Hi, I’m Moka. I design digital products and motion for the web and Web3."
+              : "你好，我是 Moka，一名专注于互联网与 Web3 的产品设计师。"}
           </p>
           <small>
             <MoveHorizontal size={17} />
@@ -140,7 +140,7 @@ export default async function Home({ params }: Props) {
               <div className="line">
                 <div>
                   <h3>{p.title}</h3>
-                  {p.type} · {en ? p.label[1] : p.label[0]}
+                  {p.type[en ? 1 : 0]} · {en ? p.label[1] : p.label[0]}
                 </div>
                 <ArrowUpRight />
               </div>
@@ -151,19 +151,19 @@ export default async function Home({ params }: Props) {
       <section id="about">
         <div className="eyebrow">02 / ABOUT</div>
         <div>
-          <h2>{en ? "Design in code." : "用代码做设计。"}</h2>
+          <h2>{en ? "Space & rhythm." : "留白，也有节奏。"}</h2>
           <p>
             {en
-              ? "I’m Moka, a product designer with a frontend engineering background. I work on Web3 interfaces, design systems and motion. I build prototypes to test the details a static screen can’t show, from a delayed response to a failed transfer."
-              : "我是 Moka，从前端工程走向产品设计。我关注 Web3 界面、设计系统和交互动效，习惯把方案做成可操作的原型，亲自试一遍网络延迟、转账失败和长文案换行时的体验。"}
+              ? "I borrow from the margins of a book and the pause before a film cuts to the next scene. Years of designing for the web and Web3 have shaped my eye for those quieter details, from the weight of a number to the way a transition comes to rest."
+              : "我的灵感常常来自书页上的留白，或是电影转场前的一瞬停顿。做了多年互联网与 Web3 产品设计，我依然会为一个数字的字重、一段动效收尾的速度反复推敲。对我来说，界面的美感就藏在这些细微的分寸里。"}
           </p>
         </div>
         <Identity en={en} />
       </section>
       <section id="tools">
         <div className="line">
-          <h2>{en ? "My toolkit" : "常用工具"}</h2>
-          <span className="eyebrow">03 / TOOLS</span>
+          <h2>{en ? "Design practice" : "设计探索"}</h2>
+          <span className="eyebrow">03 / PRACTICE</span>
         </div>
         <Tools en={en} />
       </section>

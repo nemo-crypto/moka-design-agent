@@ -38,13 +38,13 @@ export function meta(lang: string, p?: Project): Metadata {
   const title = p
     ? p.title + " | " + copy![0] + " — Moka"
     : en
-      ? "Moka — Product Designer & Creative Developer"
-      : "Moka 个人作品集｜产品设计、Web3 与创意开发";
+      ? "Moka — Product Designer | Web3, UI & Motion Design"
+      : "Moka 设计作品集｜互联网与 Web3 产品设计、交互动效";
   const description = copy
     ? copy[1]
     : en
-      ? "Explore Moka’s design work through interactive prototypes for Web3 transfers, motion editing and responsive UI components."
-      : "我是 Moka，专注产品设计与创意开发。通过动效编辑器、Web3 钱包和响应式组件库三个案例，了解我的设计思路，亲手体验交互原型。";
+      ? "Moka is a product designer with years of experience across the web and Web3. Explore a wallet concept, motion studies and the Moka UI design system."
+      : "我是 Moka，一名拥有多年互联网与 Web3 设计经验的产品设计师。从钱包界面、交互动效到 Moka UI 设计系统，看看我如何用排版、留白和动效引导视线。";
   const canonical = address(lang, p);
   const image = {
     url: shareImage,
@@ -96,6 +96,7 @@ export function Schema({
         "@type": "Person",
         ...author,
         name: "Moka",
+        jobTitle: lang === "en" ? "Product Designer" : "产品设计师",
         sameAs: [github],
         url: address(lang),
       },

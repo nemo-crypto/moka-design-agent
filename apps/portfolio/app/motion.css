@@ -60,13 +60,13 @@
   font: 500 1.4vw var(--font-geist-mono);
 }
 [data-side="draw"] .guides,
-[data-side="code"] .source-tag {
+[data-side="color"] .source-tag {
   opacity: 1;
 }
 .art path {
   transition: fill 0.35s;
 }
-[data-side="code"] h1 path + path,
+[data-side="color"] h1 path + path,
 [data-side="draw"] h1 path:first-child {
   fill: color-mix(in srgb, currentColor 16%, transparent);
   stroke: currentColor;
@@ -859,7 +859,7 @@ article h3 {
     transform: none;
   }
 }
-@media (min-width: 1025px) {
+@media (min-width: 1160px) {
   .kit-grid {
     grid-template-columns: repeat(5, 1fr);
   }
