@@ -32,7 +32,8 @@ export function Atmosphere() {
       goalY = (e.clientY / h - 0.5) * 18;
     }
     function paint(key: string, opacity: number) {
-      const [draw, start, end, alpha] = skies[key] ?? skies[""];
+      if (!skies[key]) return;
+      const [draw, start, end, alpha] = skies[key];
       const gradient = c.createLinearGradient(0, 0, w, h * 0.7);
       const color = (hue: number, opacity = 1) =>
         `hsl(${hue} 84% ${light ? 35 : 74}% / ${opacity})`;
@@ -50,8 +51,10 @@ export function Atmosphere() {
       c.restore();
     }
     function tick(now: number) {
-      if (!reduced.matches) frame = requestAnimationFrame(tick);
-      if (last && now - last < 31 && fade === 1) return;
+      if (last && now - last < 31 && fade === 1) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
       const dt = last ? Math.min(0.07, (now - last) / 1000) : 0;
       last = now;
       if (reduced.matches) {
@@ -68,6 +71,8 @@ export function Atmosphere() {
       const mix = fade * fade * (3 - 2 * fade);
       if (mix < 1) paint(old, 1 - mix);
       paint(path, mix);
+      if (!reduced.matches && (path || mix < 1))
+        frame = requestAnimationFrame(tick);
     }
     function sync() {
       cancelAnimationFrame(frame);
@@ -104,5 +109,14 @@ export function Atmosphere() {
       reduced.removeEventListener("change", sync);
     };
   }, [path]);
-  return <canvas aria-hidden="true" className="site-sky" ref={canvas} />;
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="home-light"
+        data-active={path === ""}
+      />
+      <canvas aria-hidden="true" className="site-sky" ref={canvas} />
+    </>
+  );
 }

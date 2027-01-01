@@ -8,25 +8,6 @@ const noise = (n: number) => {
   return v - Math.floor(v);
 };
 
-const galaxy: Scene = (c, w, h, t) => {
-  const size = Math.max(w, h * 0.87);
-  c.translate(w * 0.52, h * 0.39);
-  c.rotate(-0.26);
-  c.beginPath();
-  for (let i = 0; i < (w < 700 ? 510 : 1150); i++) {
-    const r = 0.13 + noise(i) * 0.58;
-    const a = i * 2.4 + t * (0.018 / r);
-    const x = r * cos(a),
-      z = r * sin(a);
-    const y = (noise(i + 1500) - 0.5) * 0.15 + z * 0.4;
-    const depth = 1.5 / (1.5 - z);
-    const radius = depth * (i % 13 === 0 ? 1.65 : 0.82);
-    c.moveTo(x * size * depth + radius, y * size * depth);
-    c.arc(x * size * depth, y * size * depth, radius, 0, tau);
-  }
-  c.fill();
-};
-
 const beams: Scene = (c, w, h, t) => {
   c.translate(w * 0.78, h * 0.2);
   c.rotate(0.48);
@@ -187,7 +168,6 @@ const terrain: Scene = (c, w, h, t) => {
 };
 // 每页单独控制图形、亮度与两端色相。
 export const skies: Record<string, [Scene, number, number, number]> = {
-  "": [galaxy, 258, 201, 0.47],
   work: [beams, 17, 328, 0.23],
   "work/wallet": [ripples, 194, 233, 0.32],
   "work/motion": [silk, 320, 265, 0.21],

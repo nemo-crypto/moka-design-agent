@@ -115,3 +115,103 @@ body::after {
     display: none;
   }
 }
+
+/* 首页聚光灯：光源在视口上方，亮度随距离衰减。 */
+body:has(main > .intro) {
+  --strength: 0;
+}
+.home-light {
+  --beam: 198 211 238;
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(1056px, 100svh);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 46% 85% at 50% 0%,
+    rgb(var(--beam) / 0.105),
+    transparent
+  );
+  mask-image: linear-gradient(black, #0009 42%, transparent 99%);
+}
+.home-light[data-active="true"] {
+  opacity: 1;
+}
+.home-light::before,
+.home-light::after {
+  content: "";
+  position: absolute;
+  inset: -4% -8%;
+  transform-origin: 50% -20%;
+  background: conic-gradient(
+    from 120deg at 50% -20%,
+    transparent 0deg,
+    rgb(var(--beam) / 0.025) 24deg,
+    transparent 28deg,
+    rgb(var(--beam) / 0.115) 33deg,
+    rgb(var(--beam) / 0.048) 39deg,
+    rgb(var(--beam) / 0.085) 45deg,
+    rgb(var(--beam) / 0.17) 51deg,
+    rgb(var(--beam) / 0.19) 60deg,
+    rgb(var(--beam) / 0.17) 69deg,
+    rgb(var(--beam) / 0.085) 75deg,
+    rgb(var(--beam) / 0.048) 81deg,
+    rgb(var(--beam) / 0.115) 87deg,
+    transparent 92deg,
+    rgb(var(--beam) / 0.025) 96deg,
+    transparent 120deg
+  );
+}
+.home-light::after {
+  --power: 0.55;
+  opacity: var(--power);
+  scale: 1.45 1;
+}
+[data-theme="light"] .home-light {
+  --beam: 255 255 255;
+  background: radial-gradient(ellipse 53% 86% at 50% 15%, #fff, #d4dae9 90%);
+}
+[data-theme="light"] .home-light::before {
+  background-color: #a0adc428;
+  background-blend-mode: screen;
+}
+@media (max-width: 700px) {
+  .home-light {
+    height: min(100svh, 880px);
+  }
+  .home-light::before,
+  .home-light::after {
+    inset: -3% -60%;
+    scale: 0.56 1;
+  }
+  .home-light::after {
+    scale: 0.76 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-light {
+    transition: opacity 0.85s ease;
+  }
+  .home-light::before {
+    animation: spotlight-drift 9s ease-in-out infinite alternate;
+  }
+  .home-light::after {
+    animation: spotlight-drift 12s ease-in-out infinite alternate-reverse;
+  }
+  .home-light[data-active="false"]::before,
+  .home-light[data-active="false"]::after {
+    animation-play-state: paused;
+  }
+  @keyframes spotlight-drift {
+    from {
+      transform: skewX(-2deg);
+      opacity: calc(var(--power, 1) * 0.86);
+    }
+    to {
+      transform: skewX(2deg);
+      opacity: var(--power, 1);
+    }
+  }
+}
