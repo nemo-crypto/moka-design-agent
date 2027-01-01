@@ -118,8 +118,8 @@ export default async function Vibe({ params }: Props) {
               [
                 "Three.js",
                 t(
-                  "上方的金属结由 Three.js 实时绘制。我用 GLSL 控制反光和色彩，拖动时能看到光线沿曲面移动。",
-                  "I render Flux Knot in Three.js. A custom GLSL shader moves the reflections across the surface as you rotate it.",
+                  "我用 Three.js 搭建了这座风格化的故宫太和殿。拖动视角，沿着重檐看屋脊起伏，切换光照观察琉璃瓦与朱漆柱的明暗变化。",
+                  "I built this stylized model of the Forbidden City’s Hall of Supreme Harmony in Three.js. Orbit the double eaves and change the light to see it fall across glazed tiles and vermilion columns.",
                 ),
               ],
               [

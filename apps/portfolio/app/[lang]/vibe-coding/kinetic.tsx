@@ -61,13 +61,13 @@ export function Kinetic({ en }: { en: boolean }) {
         tabIndex={fallback ? -1 : 0}
         aria-label={
           en
-            ? "Metal knot. Drag or use arrow keys to rotate."
-            : "金属结，拖动或使用方向键旋转"
+            ? "Hall of Supreme Harmony. Drag or use arrow keys to rotate."
+            : "太和殿，拖动或使用方向键旋转"
         }
       />
       <div className="kinetic-title">
-        <code>02 / THREE.JS　+　GLSL</code>
-        <h2>Flux Knot</h2>
+        <code>02 / THREE.JS　·　BEIJING</code>
+        <h2>{en ? "Taihe Hall" : "故宫 · 太和殿"}</h2>
         <p>
           {fallback ? (
             en ? (
@@ -86,7 +86,7 @@ export function Kinetic({ en }: { en: boolean }) {
       {!fallback && (
         <div className="kinetic-bar">
           <div>
-            {(en ? ["Aurora", "Solar", "Ice"] : ["极光", "熔金", "冰蓝"]).map(
+            {(en ? ["Dawn", "Dusk", "Moon"] : ["晨光", "夕照", "月夜"]).map(
               (name, i) => (
                 <button
                   key={i}

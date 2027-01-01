@@ -443,7 +443,7 @@
   overflow: hidden;
   color: white;
   background:
-    radial-gradient(ellipse at 50% 78%, #372563, transparent 58%), #090915;
+    radial-gradient(ellipse at 50% 78%, #485162, transparent 68%), #0d1625;
   border: 1px solid #ffffff20;
 }
 .kinetic[data-tone="1"] {
@@ -462,7 +462,7 @@
   cursor: grab;
 }
 .kinetic canvas[data-fallback="true"] {
-  background: url(/vibe/knot.png) center / contain no-repeat;
+  background: url(/vibe/taihe.png) center / contain no-repeat;
   cursor: default;
 }
 .kinetic canvas:active {
@@ -486,7 +486,7 @@
 }
 .kinetic-title h2 {
   margin: 12px 0;
-  font-size: clamp(36px, 4vw, 72px);
+  font-size: clamp(30px, 2.9vw, 54px);
 }
 .kinetic-title p {
   display: flex;
@@ -530,7 +530,7 @@
   width: 16px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(135deg, #5dfff2, #9d54ff, #ffb5f2);
+  background: linear-gradient(135deg, #ffedb7, #eca755);
 }
 .kinetic-bar button:nth-child(2) i {
   background: linear-gradient(135deg, #ffe480, #ff3820);
