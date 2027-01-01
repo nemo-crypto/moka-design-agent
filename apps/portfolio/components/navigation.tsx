@@ -7,7 +7,7 @@ import { useLayoutEffect, useRef } from "react";
 const items = [
   ["", "首页", "Home"],
   ["work", "作品集", "Portfolio", "portfolio-link"],
-  ["design-tools", "设计工具", "Tools"],
+  ["design-tools", "工具箱", "Tools"],
   ["libraries", "资源库", "Libraries"],
   ["ai-workflow", "AI 工作流", "AI Workflow", "workflow-link"],
   ["vibe-coding", "Vibe Coding", "Vibe Coding", "vibe-link"],

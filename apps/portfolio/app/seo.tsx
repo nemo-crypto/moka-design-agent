@@ -53,7 +53,7 @@ export function meta(lang: string, p?: Project): Metadata {
           ]
         : p === "design-tools"
           ? [
-              en ? "Design Tools | Moka" : "设计工具｜Moka",
+              en ? "Design Tools | Moka" : "工具箱｜Moka",
               en
                 ? "Search Moka’s list of design tools by name or task, including prototyping, animation, 3D modeling and video editing."
                 : "按名称或用途查找设计工具，涵盖界面原型、插画、动画、三维建模、视频剪辑和 AI 创作。",

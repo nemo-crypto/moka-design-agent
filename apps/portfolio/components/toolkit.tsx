@@ -123,7 +123,7 @@ export function DesignShelf({ en }: { en: boolean }) {
       <div className="tool-hero">
         <div>
           <div className="eyebrow">MOKA　/　TOOLKIT</div>
-          <h1>{en ? "Design tools" : "设计工具"}</h1>
+          <h1>{en ? "Design tools" : "工具箱"}</h1>
           <div className="shelf-search">
             <Search size={17} aria-hidden="true" />
             <input
