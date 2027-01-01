@@ -263,3 +263,50 @@
     transition: none;
   }
 }
+
+/* 入场用独立变换属性，轮播仍由 transform 控制。 */
+@keyframes deck-land {
+  from { opacity: 0; scale: .84; translate: 0 5cqw; rotate: -2deg; }
+  68% { scale: 1.012; }
+}
+@keyframes deck-spread {
+  from { translate: calc(var(--dir) * -19%) 0; opacity: 0; }
+}
+@keyframes phone-rise {
+  from { translate: var(--offset) 24%; rotate: var(--angle); opacity: 0; }
+}
+@keyframes wave-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .highlights[data-intro="true"] {
+    & .clip[data-offset="0"] {
+      animation: deck-land .78s var(--entry-ease) backwards;
+    }
+    & .clip:is([data-offset="-1"], [data-offset="1"]) {
+      animation: deck-spread .72s var(--entry-ease) .14s backwards;
+    }
+    & .clip[data-offset="0"] .clip-copy > * {
+      animation: page-lift .56s var(--entry-ease) .16s backwards;
+    }
+    & .clip[data-offset="0"] .clip-copy strong { animation-delay: .23s; }
+    & .clip[data-offset="0"] .clip-copy span { animation-delay: .3s; }
+    & .clip[data-offset="0"] .clip-lines {
+      animation: wave-draw 1s var(--entry-ease) .18s backwards;
+    }
+    & .clip[data-offset="0"] .clip-phones img {
+      --angle: 10deg;
+      --offset: 22%;
+      animation: phone-rise .78s var(--entry-ease) .18s backwards;
+    }
+    & .clip[data-offset="0"] .clip-phones img + img {
+      --angle: -10deg;
+      --offset: -22%;
+      animation-delay: .27s;
+    }
+    & .clip-stage button, & .clip-controls {
+      animation: page-lift .5s var(--entry-ease) .32s backwards;
+    }
+  }
+}

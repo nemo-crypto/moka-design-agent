@@ -125,15 +125,18 @@ const clips = [
 const src = (key: string) =>
   (key.startsWith("/") ? key : "/consumer/bgw-" + key) + ".png";
 export function Highlights({ en }: { en: boolean }) {
-  const [current, set] = useState(0),
+  const [current, setCurrent] = useState(0),
+    [intro, setIntro] = useState(true),
     [reduced, reduce] = useState(true),
     [visible, show] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const running = visible && !reduced;
-  const move = (by: number) =>
-    set((i) => (i + by + clips.length) % clips.length);
+  const move = (by: number) => {
+    setIntro(false);
+    setCurrent((i) => (i + by + clips.length) % clips.length);
+  };
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => reduce(media.matches);
@@ -176,6 +179,7 @@ export function Highlights({ en }: { en: boolean }) {
       role="region"
       aria-label={en ? "Project highlights" : "作品片段"}
       data-running={running}
+      data-intro={intro}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
           e.preventDefault();
@@ -293,7 +297,7 @@ export function Highlights({ en }: { en: boolean }) {
             key={english}
             aria-label={en ? english : zh}
             aria-pressed={i === current}
-            onClick={() => set(i)}
+            onClick={() => move(i - current)}
           >
             <i />
           </button>

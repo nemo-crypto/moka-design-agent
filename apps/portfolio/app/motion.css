@@ -884,3 +884,50 @@ footer a,
     width: 100%;
   }
 }
+
+/* 首屏随页面挂载入场，保留导航、固定目录和锚点的原始坐标。 */
+@keyframes page-lift {
+  from {
+    opacity: 0;
+    translate: 0 clamp(12px, 2vw, 30px);
+  }
+}
+@keyframes page-focus {
+  from {
+    opacity: 0;
+    scale: .955;
+    translate: 0 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --entry-ease: cubic-bezier(.18, .82, .22, 1);
+  }
+  body > header {
+    animation: page-lift .46s var(--entry-ease) backwards;
+  }
+  .intro > .line,
+  .case > .line,
+  .case-copy,
+  .directory .tool-hero > :first-child,
+  .directory #lab > .eyebrow,
+  .directory .library-head,
+  .workflow .flow-hero > :first-child,
+  .vibe .vc-hero > :first-child {
+    animation: page-lift .56s var(--entry-ease) backwards;
+  }
+  .case-intro > .cover,
+  .directory .tool-hero > :nth-child(2),
+  .directory .library-grid,
+  .workflow .flow-hero > :nth-child(2),
+  .vibe .vc-lab {
+    animation: page-focus .7s var(--entry-ease) .09s backwards;
+    transform-origin: center 24%;
+  }
+  .directory .design-shelf > .line,
+  .directory .shelf-filters,
+  .workflow .flow-rail,
+  .vibe .vc-features {
+    animation: page-lift .52s var(--entry-ease) .16s backwards;
+  }
+}
