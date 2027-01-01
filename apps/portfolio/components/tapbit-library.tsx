@@ -26,7 +26,6 @@ const categories = [
   ["数据展示", "Display"],
 ];
 type Entry = (typeof library)[number];
-const count = library.reduce((total, item) => total + item.boards.length, 0);
 const path = (key: string) => "/tapbit/" + key + ".png";
 
 function ThemePreview({ en }: { en: boolean }) {
@@ -154,12 +153,6 @@ export function TapbitLibrary({ en }: { en: boolean }) {
               "I built Tapbit’s component library and light and dark themes. Semantic colors for text, icons, surfaces and borders carry through to buttons, forms and tables. Web and H5 share naming conventions with separate sizing, spacing and interaction states.",
             )}
           </p>
-          <div className="tb-stats">
-            <b>{library.length}</b>
-            {t("个分类页", "library pages")}
-            <b>{count}</b>
-            {t("张设计稿", "artboards")}
-          </div>
         </div>
         <ThemePreview en={en} />
       </div>

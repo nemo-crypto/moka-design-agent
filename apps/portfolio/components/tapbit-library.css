@@ -36,9 +36,8 @@
   font-size: 16px;
   line-height: 1.85;
   color: var(--dim);
-  margin: 15px 0 26px;
+  margin: 15px 0 0;
 }
-.tb-stats,
 .tb-flex,
 .tb-filters,
 .tb-toolbar label,
@@ -51,18 +50,6 @@
 }
 .tb-flex {
   justify-content: space-between;
-}
-.tb-stats {
-  font-size: 14px;
-  color: var(--dim);
-}
-.tb-stats b {
-  font-size: 26px;
-  color: var(--tone);
-  letter-spacing: -0.04em;
-}
-.tb-stats b + b {
-  margin-left: 12px;
 }
 .tb-demo {
   --base: #fff;
@@ -322,10 +309,6 @@ body:has(#tapbit dialog[open]) {
   .tb-toolbar input {
     flex: 1;
     min-width: 0;
-  }
-  .tb-stats {
-    font-size: 12px;
-    gap: 6px;
   }
   .tb-head {
     padding: 8px;
