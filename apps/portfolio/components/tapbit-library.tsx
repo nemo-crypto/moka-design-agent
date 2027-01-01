@@ -28,6 +28,18 @@ const categories = [
 type Entry = (typeof library)[number];
 const path = (key: string) => "/tapbit/" + key + ".png";
 
+const spotScreens = [
+  ["overview", "交易全景", "Trading overview", 1440, 1052],
+  ["book", "订单簿", "Order book", 288, 600],
+  ["sell", "限价卖出", "Limit sell", 288, 658],
+  ["orders", "当前委托", "Open orders", 1134, 388],
+  ["history", "历史订单", "Order history", 1134, 388],
+  ["trades", "成交记录", "Trade history", 1134, 388],
+  ["assets", "现货资产", "Spot assets", 1134, 388],
+  ["empty", "暂无委托", "No orders", 1134, 388],
+  ["guest", "未登录", "Signed out", 1134, 388],
+] as const;
+
 function ThemePreview({ en }: { en: boolean }) {
   const [dark, setDark] = useState(true);
   const [size, setSize] = useState(50);
@@ -97,6 +109,18 @@ function ThemePreview({ en }: { en: boolean }) {
 
 export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
   const t = (zh: string, english: string) => (en ? english : zh);
+  const [panel, setPanel] = useState(3);
+  const spot: Entry = {
+    zh: "现货交易页改版",
+    en: "Spot trading redesign",
+    group: 0,
+    boards: spotScreens.map(([id, zh, english, width, height]) => ({
+      key: "spot/" + id,
+      label: t(zh, english),
+      width,
+      height,
+    })),
+  };
   const [filter, setFilter] = useState(0);
   const [query, setQuery] = useState("");
   const [item, setItem] = useState<Entry>(library[0]);
@@ -136,16 +160,80 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
     setIndex((i + item.boards.length) % item.boards.length);
     setZoom(false);
   }
+  function openBoard(entry: Entry, i = 0) {
+    setItem(entry);
+    setIndex(i);
+    setZoom(false);
+    dialog.current?.showModal();
+  }
+  function screen(i: number) {
+    const b = spot.boards[i];
+    return (
+      <button
+        type="button"
+        className="tb-screen"
+        key={b.key}
+        onClick={() => openBoard(spot, i)}
+      >
+        <Image
+          src={path(b.key)}
+          alt={b.label}
+          width={b.width}
+          height={b.height}
+          unoptimized
+        />
+        {i < 3 && (
+          <span>
+            {b.label}
+            <ZoomIn size={15} />
+          </span>
+        )}
+      </button>
+    );
+  }
   const name = (entry: Entry) => t(entry.zh, entry.en);
   return (
     <section id="tapbit" className="consumer-study">
       <div className="consumer-meta">
-        <span>MOKA　/　0{number}　·　DESIGN SYSTEM</span>
+        <span>MOKA　/　0{number}　·　SPOT / UI SYSTEM</span>
         <span>WEB　/　H5</span>
+      </div>
+      <h2>Tapbit</h2>
+      <div className="tb-spot" id="tapbit-spot">
+        <h3>{name(spot)}</h3>
+        <p className="consumer-note">
+          {t(
+            "K 线、订单簿和下单区从左到右排列。交易者可以对照盘口填写限价和数量，再在下方核对委托、成交记录与可用余额。",
+            "The chart, order book and order ticket sit side by side. Traders can check market depth while entering a limit price and quantity, then review orders, fills and balances below.",
+          )}
+        </p>
+        <div className="tb-screens">{[0, 1, 2].map(screen)}</div>
+        <div
+          className="tb-filters"
+          role="group"
+          aria-label={t("订单与资产", "Orders and assets")}
+        >
+          {spot.boards.slice(3).map((b, i) => (
+            <button
+              type="button"
+              key={b.key}
+              aria-pressed={panel === i + 3}
+              onClick={() => setPanel(i + 3)}
+            >
+              {b.label}
+            </button>
+          ))}
+        </div>
+        {screen(panel)}
+        <small className="tb-caption">
+          {t(
+            "价格、数量和日期均为设计稿示例。",
+            "Prices, amounts and dates are sample data.",
+          )}
+        </small>
       </div>
       <div className="tb-intro">
         <div>
-          <h2>Tapbit</h2>
           <h3>{t("组件库与主题搭建", "Component library & themes")}</h3>
           <p>
             {t(
@@ -182,16 +270,7 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
       </div>
       <div className="tb-gallery">
         {visible.map((entry) => (
-          <button
-            key={entry.en}
-            type="button"
-            onClick={() => {
-              setItem(entry);
-              setIndex(0);
-              setZoom(false);
-              dialog.current?.showModal();
-            }}
-          >
+          <button key={entry.en} type="button" onClick={() => openBoard(entry)}>
             <span className="tb-cover">
               <Image
                 src={"/tapbit/" + entry.boards[0].key + ".webp"}

@@ -315,3 +315,80 @@ body:has(#tapbit dialog[open]) {
     gap: 5px;
   }
 }
+.tb-spot {
+  margin-top: 30px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+.tb-screens {
+  display: grid;
+  grid-template-columns: 3fr 1.05fr 1.05fr;
+  align-items: start;
+  gap: clamp(10px, 1.25vw, 22px);
+  margin: 24px 0 30px;
+}
+#tapbit .tb-screen {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  cursor: zoom-in;
+}
+.tb-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  outline: 1px solid var(--line);
+  background: #151515;
+}
+.tb-screens img {
+  height: auto;
+  aspect-ratio: 288/600;
+  object-fit: contain;
+  object-position: top;
+}
+.tb-screens button:first-child img {
+  aspect-ratio: 1440/1052;
+}
+.tb-screen:hover img,
+.tb-screen:focus-visible img {
+  outline-color: var(--tone);
+}
+.tb-screen span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.tb-spot .tb-filters {
+  margin-bottom: 16px;
+}
+@media (max-width: 760px) {
+  .tb-screens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+  .tb-screens button:first-child {
+    grid-column: 1/-1;
+  }
+  #tapbit .tb-spot .tb-filters button {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+}
+
+.tb-caption {
+  display: block;
+  margin-top: 12px;
+  color: var(--dim);
+  font-size: 13px;
+}
+#tapbit .consumer-meta span:last-child {
+  white-space: nowrap;
+}
+#tapbit .tb-stage:has(img[src^="/tapbit/spot/"]) {
+  background: #151515;
+}
