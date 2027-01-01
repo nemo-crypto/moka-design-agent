@@ -14,6 +14,7 @@ import {
   ZoomOut,
   Check,
 } from "lucide-react";
+import { flows } from "./tapbit-flows";
 import library from "./tapbit-library.json";
 import "./tapbit-library.css";
 
@@ -269,6 +270,19 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
       </div>
     );
   }
+  function flowGallery(kind: keyof typeof flows) {
+    return flows[kind].map(({ zh, en: english, screens }) => {
+      const entry = tradingEntry(zh, english, screens);
+      return (
+        <div key={english} className="tb-flow">
+          <h4>{t(zh, english)}</h4>
+          <div className="tb-flow-grid" data-columns={screens.length}>
+            {entry.boards.map((_, i) => screen(entry, i))}
+          </div>
+        </div>
+      );
+    });
+  }
   const name = (entry: Entry) => t(entry.zh, entry.en);
   return (
     <section id="tapbit" className="consumer-study">
@@ -305,6 +319,7 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
           ))}
         </div>
         {screen(spot, panel, false)}
+        {flowGallery("spot")}
         <small className="tb-caption">
           {t(
             "价格、数量和日期均为设计稿示例。",
@@ -321,6 +336,7 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
           )}
         </p>
         {gallery(futures)}
+        {flowGallery("futures")}
       </div>
       <div className="tb-spot" id="tapbit-copy">
         <h3>{t("跟单交易改版", "Copy trading redesign")}</h3>
@@ -351,6 +367,7 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
           </button>
         </div>
         {gallery(copy)}
+        {flowGallery(following ? "follower" : "trader")}
         <small className="tb-caption">
           {t(
             "图中账户、收益与日期均为设计稿示例。",

@@ -434,3 +434,60 @@ body:has(#tapbit dialog[open]) {
     font-size: 13px;
   }
 }
+.tb-flow {
+  margin: 32px 0 24px;
+}
+.tb-flow h4 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+.tb-flow h4::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+.tb-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 16px;
+}
+.tb-flow-grid[data-columns="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tb-flow-grid img {
+  object-fit: contain;
+  background: #191919;
+}
+#tapbit .tb-flow-grid .tb-screen {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+.tb-flow-grid .tb-screen img {
+  height: 100%;
+  min-height: 0;
+}
+@media (max-width: 760px) {
+  .tb-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .tb-flow-grid[data-columns="3"] {
+    grid-template-columns: 1fr;
+  }
+  .tb-flow-grid .tb-screen span {
+    font-size: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .tb-flow-grid[data-columns="4"] .tb-screen span {
+    min-height: 2.8em;
+    line-height: 1.4;
+  }
+  .tb-flow-grid .tb-screen svg {
+    flex-shrink: 0;
+  }
+}
