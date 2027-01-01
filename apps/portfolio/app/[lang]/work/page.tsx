@@ -64,10 +64,6 @@ export default async function Portfolio({ params }: Props) {
   return (
     <main className="portfolio-index">
       <Schema lang={lang} project="work" />
-      <div className="line eyebrow">
-        <Link href={"/" + lang}>← MOKA</Link>
-        <Link href={en ? "/zh/work" : "/en/work"}>{en ? "中文" : "EN"} ↗</Link>
-      </div>
       <div className="portfolio-hero">
         <div>
           <div className="eyebrow">MOKA　/　DESIGN PORTFOLIO</div>

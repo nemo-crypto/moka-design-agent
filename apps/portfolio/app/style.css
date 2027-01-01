@@ -547,3 +547,14 @@ body:has(.workflow) .workflow-link {
 body:has(.portfolio-index, .case) .portfolio-link {
   color: var(--accent);
 }
+
+header .language {
+  min-width: 36px;
+  min-height: 44px;
+  justify-content: center;
+  font: 600 14px var(--font-geist-mono);
+}
+@media(max-width: 380px) {
+  header .logo { width: 68px; }
+  header .theme { width: 36px; }
+}

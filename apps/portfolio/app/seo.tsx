@@ -50,7 +50,7 @@ export function meta(lang: string, p?: Project): Metadata {
               en ? "AI Design Workflow" : "AI 设计工作流",
               en
                 ? "Explore Moka’s Codex workflow for research, prototypes, visual systems, motion, Figma delivery and UI review."
-                : "从需求梳理、交互原型、视觉系统到动效、Figma 交付与 UI 验收，浏览 Moka 的 AI 设计工作流、技能目录与在线工具。",
+                : "从需求梳理、交互原型、视觉系统到动效、Figma 交付与 UI 验收，浏览 Moka 的 AI 设计工作流、技能目录与专项指南。",
             ]
           : p?.[en ? "en" : "cn"];
   const title =

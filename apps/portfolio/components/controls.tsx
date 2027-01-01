@@ -1,6 +1,20 @@
 "use client";
 import { Sun, Moon, RotateCcw } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+export function Language({ en }: { en: boolean }) {
+  const path = usePathname();
+  const locale = en ? "zh" : "en";
+  return (
+    <Link className="language" href={path.replace(/^\/(zh|en)\b/, "/" + locale)}
+      lang={locale} aria-label={en ? "切换到中文" : "Switch to English"}>
+      {en ? "中文" : "EN"}
+    </Link>
+  );
+}
+
 export function Theme({ en }: { en: boolean }) {
   return (
     <button

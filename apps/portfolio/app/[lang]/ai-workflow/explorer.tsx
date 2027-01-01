@@ -1,6 +1,7 @@
 "use client";
-import { useState } from "react";
-import { ArrowUpRight, Copy, Search, Check } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Pause, Play, Copy, Search, Check } from "lucide-react";
+import { Storyboard } from "./storyboard";
 import { groups } from "./catalog";
 
 const steps = [
@@ -57,62 +58,130 @@ export function Walkthrough({ en }: { en: boolean }) {
   const prompt = en
     ? "$moka-design Design a wallet transfer review using mock data. Deliver an offline HTML prototype in light and dark themes. Include rejection, delayed confirmation and status lookup. Check address wrapping and keyboard focus at 320, 390 and 1440 px. List verified and open items."
     : "$moka-design 设计钱包转账确认页，使用模拟数据，交付可离线运行的明暗主题 HTML 原型。覆盖拒签、确认延迟和原单查询。在 320、390、1440px 下检查地址换行与键盘焦点。列出已验证项和待确认项。";
+  const [playing, play] = useState(false);
+  const [visible, show] = useState(false);
+  const duration = 8000;
+  const remaining = useRef(duration);
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => play(!motion.matches);
+    sync();
+    motion.addEventListener("change", sync);
+    const observer = new IntersectionObserver(([entry]) =>
+      show(entry.isIntersecting),
+    );
+    observer.observe(stage.current!);
+    return () => {
+      motion.removeEventListener("change", sync);
+      observer.disconnect();
+    };
+  }, []);
+  useEffect(() => {
+    remaining.current = duration;
+  }, [index]);
+  useEffect(() => {
+    if (!playing || !visible) return;
+    const start = performance.now();
+    const timer = window.setTimeout(
+      () => set((i) => (i + 1) % steps.length),
+      remaining.current,
+    );
+    return () => {
+      clearTimeout(timer);
+      remaining.current = Math.max(
+        0,
+        remaining.current - (performance.now() - start),
+      );
+    };
+  }, [playing, visible, index]);
   return (
-    <>
-      <div className="flow-steps">
-        {steps.map((s, i) => (
-          <button key={s[0]} aria-pressed={index === i} onClick={() => set(i)}>
-            <small>0{i + 1}</small>
-            {s[en ? 1 : 0]}
-          </button>
-        ))}
-      </div>
-      <div className="flow-example">
-        <div aria-live="polite">
-          <code>$moka-{step[6]}</code>
-          <h3>{step[en ? 3 : 2]}</h3>
-          <p>{step[en ? 5 : 4]}</p>
-          <a href="/examples/wallet/" target="_blank" rel="noopener noreferrer">
-            {en ? "Try the wallet prototype" : "体验钱包原型"}{" "}
-            <ArrowUpRight size={17} />
-          </a>
-        </div>
+    <div className="demo" ref={stage} data-running={playing && visible}>
+      <div className="flow-hero">
         <div>
-          <div className="line">
-            <b>{en ? "Full brief for Codex" : "完整示例指令"}</b>
+          <code>01 / MOKA DESIGN AGENT</code>
+          <h1>{en ? "AI Design Workflow" : "AI 设计工作流"}</h1>
+          <p>
+            {en
+              ? "Follow one wallet transfer from the first brief to a final UI review. Five design decisions, each paired with a Codex skill."
+              : "一次钱包转账，从一句需求到交付验收。我用五个设计决策，演示 AI 如何参与每一步。"}
+          </p>
+          <div className="flow-example" key={index}>
+            <code>$moka-{step[6]}</code>
+            <h3>{step[en ? 3 : 2]}</h3>
+            <p>{step[en ? 5 : 4]}</p>
+          </div>
+        </div>
+        <Storyboard index={index} en={en} />
+      </div>
+      <div className="flow-rail">
+        <button
+          className="play-flow"
+          aria-label={
+            playing ? (en ? "Pause" : "暂停演示") : en ? "Play" : "播放演示"
+          }
+          onClick={() => play(!playing)}
+        >
+          {playing ? (
+            <Pause size={17} fill="currentColor" />
+          ) : (
+            <Play size={17} fill="currentColor" />
+          )}
+        </button>
+        <div className="flow-steps">
+          {steps.map((s, i) => (
             <button
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(prompt);
-                  notify("ok");
-                } catch {
-                  notify("fail");
-                }
+              key={s[0]}
+              aria-pressed={index === i}
+              onClick={() => {
+                play(false);
+                set(i);
               }}
             >
-              {status === "ok" ? <Check size={16} /> : <Copy size={16} />}
-              {status === "ok"
-                ? en
-                  ? "Copied"
-                  : "已复制"
-                : en
-                  ? "Copy"
-                  : "复制指令"}
+              <small>0{i + 1}</small>
+              {s[en ? 1 : 0]}
+              {index === i && (
+                <i style={{ animationDuration: duration + "ms" }} />
+              )}
             </button>
-          </div>
-          <p>{prompt}</p>
-          <small role="status">
-            {status === "fail"
-              ? en
-                ? "Select the text above to copy it."
-                : "请手动选中上方文字复制。"
-              : en
-                ? "Paste into Codex with the repository open."
-                : "在 Codex 打开仓库根目录后粘贴使用。"}
-          </small>
+          ))}
         </div>
       </div>
-    </>
+      <div className="flow-prompt">
+        <div className="line">
+          <b>{en ? "Full brief for Codex" : "完整示例指令"}</b>
+          <button
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(prompt);
+                notify("ok");
+              } catch {
+                notify("fail");
+              }
+            }}
+          >
+            {status === "ok" ? <Check size={16} /> : <Copy size={16} />}
+            {status === "ok"
+              ? en
+                ? "Copied"
+                : "已复制"
+              : en
+                ? "Copy"
+                : "复制指令"}
+          </button>
+        </div>
+        <p>{prompt}</p>
+        <small role="status">
+          {status === "fail"
+            ? en
+              ? "Select the text above to copy it."
+              : "请手动选中上方文字复制。"
+            : en
+              ? "Paste into Codex with the repository open."
+              : "在 Codex 打开仓库根目录后粘贴使用。"}
+        </small>
+      </div>
+    </div>
   );
 }
 
@@ -182,21 +251,11 @@ export function Explorer({ en }: { en: boolean }) {
       )}
       <div className="flow-list">
         {matches.map((item) => (
-          <a
-            key={item.key}
-            href={
-              "https://github.com/nemo-crypto/moka-design-agent/blob/main/skills/moka-" +
-              item.key +
-              "/SKILL.md"
-            }
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <div key={item.key}>
             <b>{en ? item.en : item.zh}</b>
             <span>{en ? item.desc : item.result}</span>
             <code>$moka-{item.key}</code>
-            <ArrowUpRight size={16} />
-          </a>
+          </div>
         ))}
       </div>
     </>

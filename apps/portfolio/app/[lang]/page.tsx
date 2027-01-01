@@ -23,9 +23,6 @@ export default async function Home({ params }: Props) {
           <span>
             <i /> PRODUCT & MOTION DESIGNER
           </span>
-          <Link href={en ? "/zh" : "/en"}>
-            {en ? "中文" : "EN"} <ArrowUpRight size={14} />
-          </Link>
         </div>
         <div className="art">
           <h1>

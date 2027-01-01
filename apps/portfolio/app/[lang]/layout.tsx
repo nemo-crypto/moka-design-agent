@@ -3,7 +3,7 @@ import { GeistMono } from "geist/font/mono";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { notFound } from "next/navigation";
-import { Theme } from "../../components/controls";
+import { Language, Theme } from "../../components/controls";
 import { Contact } from "../../components/contact";
 import "../style.css";
 import "../motion.css";
@@ -52,6 +52,7 @@ export default async function Layout({
             </Link>
           </nav>
           <div className="tools">
+            <Language en={en} />
             <Theme en={en} />
             <Contact en={en} />
           </div>

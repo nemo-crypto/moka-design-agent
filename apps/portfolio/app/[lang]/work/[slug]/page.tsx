@@ -29,9 +29,6 @@ export default async function Case({ params }: Props) {
         <Link href={"/" + lang + "/work"}>
           ← {en ? "All work" : "全部作品"}
         </Link>
-        <Link href={(en ? "/zh" : "/en") + "/work/" + slug}>
-          {en ? "中文" : "EN"}
-        </Link>
       </div>
       <article className={slug}>
         <div className="case-intro">
