@@ -71,7 +71,7 @@ export default async function Home({ params }: Props) {
           <p>
             {en
               ? "Hi, I’m Moka. I design digital products and motion for the web and Web3."
-              : "你好，我是 Moka，一名专注于互联网与 Web3 的产品设计师。"}
+              : "您好，我是 Moka，从事互联网与 Web3 产品设计。请多指教。"}
           </p>
           <small>
             <MoveHorizontal size={17} />
