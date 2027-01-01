@@ -65,8 +65,13 @@ function analyze(key){
     for(const [state,label] of labels){
       const nodes=buckets[i].get(state)||[]
       const pointer=state==='hover'&&i!==0
-      const hint=!loaded?'未导入':nodes.length?nodes.length+' 个':pointer?'按设备复核':'未采集'
+      const reason=sources.get(platform)?.exceptions.get(JSON.stringify([key,state]))
+      const hint=reason?'不适用':!loaded?'未导入':nodes.length?nodes.length+' 个':pointer?'按设备复核':'未采集'
       states[state]={count:nodes.length,hint}
+      if(reason){
+        states[state].reason=reason
+        continue
+      }
       const prefix=platform+' · '+label
       if(loaded&&!nodes.length&&!pointer&&seen.has(state))
         issues.push([3,prefix+' · 其他平台已有记录，请补采或确认是否适用。'+actions[state]])
@@ -89,19 +94,65 @@ function analyze(key){
     coverage.push({platform,loaded,states})
   }
   for(const [state,label] of labels){
-    if(!seen.has(state))issues.push([3,label+' · 所有已导入平台均无此状态，请核对适用范围。'+actions[state]])
+    if(!seen.has(state)&&coverage.some(c=>c.loaded&&!c.states[state].reason))issues.push([3,label+' · 所有已导入平台均无此状态，请核对适用范围。'+actions[state]])
   }
   return {identity:JSON.parse(key),coverage,issues:issues.sort((a,b)=>a[0]-b[0])}
 }
-function render(){
+function renderScope(key,coverage,focusPlatform,focusState){
+  const select=$('missing')
+  let excluded=0
+  for(const {platform,states} of coverage){
+    if(!Object.values(states).some(s=>s.count))continue
+    for(const [state,label] of labels){
+      const {count,reason}=states[state]
+      if(count)continue
+      const title=platform+' · '+label
+      if(!reason){
+        select.add(new Option(title,JSON.stringify([platform,state])))
+        continue
+      }
+      excluded++
+      const li=el('li',title+' · '+reason+' ')
+      const undo=el('button','撤销')
+      undo.className='undo'
+      undo.setAttribute('aria-label','撤销 '+title)
+      undo.onclick=()=>{
+        sources.get(platform).exceptions.delete(JSON.stringify([key,state]))
+        render()
+        select.value=JSON.stringify([platform,state])
+        select.focus()
+      }
+      li.append(undo)
+      $('exceptions').append(li)
+      if(platform===focusPlatform&&state===focusState)undo.focus()
+    }
+  }
+  $('scope').hidden=!select.length
+  if(!select.length&&!excluded)$('exceptions').append(el('li','当前组件没有可排除的缺失状态。'))
+  return excluded
+}
+$('scope').onsubmit=event=>{
+  event.preventDefault()
+  const reason=$('reason').value.trim()
+  if(!reason||!$('missing').value)return
+  const [platform,state]=JSON.parse($('missing').value)
+  sources.get(platform).exceptions.set(JSON.stringify([$('component').value,state]),reason)
+  render(platform,state)
+}
+$('missing').onchange=()=>{$('reason').value=''}
+function render(focusPlatform,focusState){
+  $('exceptions').replaceChildren()
+  $('missing').replaceChildren()
+  $('reason').value=''
   $('cards').replaceChildren()
   $('issues').replaceChildren()
   report=null
   if(!$('component').value)return
   const {coverage,issues,identity}=analyze($('component').value)
+  const excluded=renderScope($('component').value,coverage,focusPlatform,focusState)
   const skipped=Array.from(sources.values()).reduce((sum,data)=>sum+data.skipped,0)
   report={format:'moka-states-1',identity,coverage,issues,skipped,synthetic:[...sources.values()].some(v=>v.demo)}
-  $('resultText').textContent=(report.synthetic?'含合成样例 · ':'')+identity.join(' / ')+' · '+issues.length+' 条复核建议 · 忽略 '+skipped+' 个控件'
+  $('resultText').textContent=(report.synthetic?'含合成样例 · ':'')+identity.join(' / ')+' · '+issues.length+' 条复核建议 · 不适用 '+excluded+' 项 · 忽略 '+skipped+' 个控件'
   for(const item of coverage){
     const card=el('div','')
     card.className='tile'
@@ -109,7 +160,7 @@ function render(){
     for(const [key,label] of labels){
       const row=el('div',''),value=el('strong',item.states[key].hint)
       row.className='line'
-      if(!item.states[key].count)value.className='warn'
+      if(!item.states[key].count&&!item.states[key].reason)value.className='warn'
       row.append(el('span',label),value)
       card.append(row)
     }
@@ -123,7 +174,7 @@ async function load(input,name){
   const files=Array.from(input.files)
   input.value=''
   if(!files.length)return
-  const controls=document.querySelectorAll('#files input,#reset,#demo,#save')
+  const controls=document.querySelectorAll('#files input,#reset,#demo,#save,#scope button,#component,.undo')
   controls.forEach(c=>c.disabled=true)
   try{
     if(files.length>24||files.reduce((n,f)=>n+f.size,0)>4000000)throw Error('每端最多 24 份，共 4 MB')
@@ -135,7 +186,7 @@ async function load(input,name){
       data.skipped+=skipped
     }
     if([...sources.values()].some(source=>source.demo))sources.clear()
-    sources.set(name,data)
+    sources.set(name,{...data,exceptions:new Map()})
     $('message').textContent=name+' 已导入。节点编号前缀为文件顺序。'
   }catch(error){
     $('message').textContent=name+' 未更新，保留原记录。'+(error instanceof SyntaxError?'JSON 格式错误':error.message)
@@ -156,7 +207,7 @@ for(const [name] of platforms){
   fields.push(note)
   $('files').append(label)
 }
-$('component').onchange=render
+$('component').onchange=()=>render()
 $('reset').onclick=()=>{sources.clear();$('message').textContent='';refresh()}
 $('demo').onclick=()=>{
   if(sources.size&&!confirm('用合成样例替换当前数据？'))return
@@ -164,7 +215,7 @@ $('demo').onclick=()=>{
     const nodes=[...labels.keys()].filter(state=>!(state==='hover'&&platform!=='Web')&&!(state==='error'&&platform==='H5'))
       .map((state,i)=>({id:'demo-'+i,component:'Button',role:'button',variant:'primary',state,width:144,
         height:platform==='Android'&&state==='default'?40:48,contentWidth:platform==='iOS'&&state==='loading'?160:144}))
-    sources.set(platform,{nodes,skipped:0,count:1,demo:true})
+    sources.set(platform,{exceptions:new Map(),nodes,skipped:0,count:1,demo:true})
   }
   $('message').textContent='已载入合成样例。导入实际数据前请清空。'
   refresh()

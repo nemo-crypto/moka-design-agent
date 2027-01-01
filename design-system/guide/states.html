@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="guide.css">
 <script defer src="inspection.js?v=3"></script>
-<script defer src="states.js?v=2"></script>
+<script defer src="states.js?v=3"></script>
 <style>
 #controls{border:0;margin:0;padding:0;min-width:0}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem;margin:1rem 0}
@@ -18,7 +18,11 @@
 .warn,.line .warn{color:var(--warning)}
 #issues li{margin-bottom:.75rem}
 #resultText{font-variant-numeric:tabular-nums;margin-top:1rem}
-#matrix select{max-width:100%}
+#matrix select,#reason{min-width:0;max-width:100%}
+#exceptions li{overflow-wrap:anywhere;margin-block:.75rem}
+#scope{margin-block:1rem}
+#scope[hidden]{display:none}
+@media print{#scope,.undo{display:none}}
 #exercise{margin:2rem 0}
 #exercise .bar{margin-block:.75rem}
 @media print{header,#files,#exercise,.bar{display:none}.tile{break-inside:avoid}}
@@ -40,6 +44,14 @@
 <select id="component" aria-label="选择组件和变体"></select>
 <p id="resultText" aria-live="polite"></p>
 <div class="grid4" id="cards"></div>
+<h2>不适用记录</h2>
+<p>仅可排除该端已有组件的缺失状态。理由随当前组件导出，替换该端数据或刷新页面后清除。请勿填写敏感信息。</p>
+<form id="scope" class="bar">
+<select id="missing" aria-label="选择缺失状态"></select>
+<input id="reason" aria-label="不适用理由" placeholder="填写不适用理由" required maxlength="160" pattern=".*\S.*">
+<button class="primary" id="exclude">标为不适用</button>
+</form>
+<ul id="exceptions"></ul>
 <h2>建议处理顺序</h2>
 <p>先核对溢出与触控区，再核对同规格样式和跨端缺项。未采集项需要补充证据或记录不适用原因。</p>
 <ol id="issues"></ol>

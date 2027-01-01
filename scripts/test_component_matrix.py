@@ -48,11 +48,41 @@ with sync_playwright() as pw:
     page.click('#demo')
     demo = download()
     assert demo['synthetic'] and [i[0] for i in demo['issues']] == [1, 1, 3]
+    expect(page.locator('#missing option')).to_have_count(4)
+    page.select_option('#missing', label='H5 · 异常')
+    page.fill('#reason', '   ')
+    page.click('#exclude')
+    assert download() == demo
+    page.fill('#reason', '由页面统一处理 <img src=x>')
+    page.click('#exclude')
+    expect(page.get_by_role('button', name='撤销 H5 · 异常')).to_be_focused()
+    excluded = download()
+    assert [i[0] for i in excluded['issues']] == [1, 1]
+    assert excluded['coverage'][1]['states']['error']['count'] == 0
+    expect(page.locator('#exceptions img')).to_have_count(0)
+    page.get_by_role('button', name='撤销 H5 · 异常').click()
+    expect(page.locator('#missing')).to_be_focused()
+    assert download() == demo
+    for _ in range(4):
+        page.fill('#reason', '合成样例排除理由'*20)
+        page.click('#exclude')
+    expect(page.locator('#scope')).to_be_hidden()
+    expect(page.locator('#resultText')).to_contain_text('不适用 4 项')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.get_by_role('button', name='撤销 H5 · 异常').click()
+    expect(page.locator('#scope')).to_be_visible()
     upload('Web', button, dict(button, color='rgb(255, 255, 255)'), dict(button, state='hover'))
     first = download()
     assert not first['synthetic'] and len(first['issues']) == 4
     assert first['coverage'][0]['states']['default']['count'] == 2
     assert not any(row['loaded'] for row in first['coverage'][1:])
+    expect(page.locator('#missing option')).to_have_count(4)
+    page.select_option('#missing', label='Web · 加载')
+    page.fill('#reason', '同步操作')
+    page.press('#reason', 'Enter')
+    assert len(download()['issues']) == 3
+    upload('Web', button, dict(button, color='rgb(255, 255, 255)'), dict(button, state='hover'))
+    assert download() == first
     upload('Android', button, dict(button, color='#000'), dict(button, state='error', height=48),
            dict(button, variant='outline', id='<img src=x onerror=bad()>'))
     report = download()
@@ -60,10 +90,17 @@ with sync_playwright() as pw:
     assert '#000' in report['issues'][2][1] and '#fff' in report['issues'][2][1]
     assert any('只提交一次' in text for _, text in report['issues'])
     assert report['coverage'][3]['states']['hover']['hint'] == '按设备复核'
+    page.select_option('#missing', label='Android · 悬浮')
+    page.fill('#reason', '仅触摸设备')
+    page.click('#exclude')
+    report = download()
+    assert report['coverage'][3]['states']['hover']['reason'] == '仅触摸设备'
     upload('Android', button, dict(button, state='invalid'))
     expect(page.locator('#message')).to_contain_text('未更新')
     assert download() == report
     page.select_option('#component', index=1)
+    expect(page.locator('#exceptions button')).to_have_count(0)
+    assert all('Web' not in title for title in page.locator('#missing option').all_text_contents())
     expect(page.locator('#issues')).to_contain_text('<img')
     expect(page.locator('#issues img')).to_have_count(0)
     for width in (320, 375, 768, 1440):
