@@ -1,32 +1,123 @@
-.company-work h2 {
+.employers h2 {
   font-size: clamp(34px, 4vw, 72px);
   margin: 16px 0 32px;
 }
-.company-work img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16/9;
-  border-radius: 14px;
-  display: block;
+.employers ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--line);
 }
-.company-covers,
+.employers li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 56px 0 40px;
+  font-size: clamp(18px, 1.6vw, 28px);
+  letter-spacing: -0.035em;
+}
+.employers li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 58px);
+  width: calc(100% - 116px);
+  top: 96px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line) 24% 76%,
+    transparent
+  );
+}
+.employer-icon {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  isolation: isolate;
+  transform: rotate(-6deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.25, 1.4);
+}
+.employers li:nth-child(even) .employer-icon {
+  transform: rotate(6deg);
+}
+.employer-icon::before {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--brand), transparent);
+  opacity: 0.16;
+  transition: opacity 0.4s;
+}
+.employer-icon span {
+  overflow: hidden;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+  box-shadow: 0 10px 20px #0002;
+  background: var(--brand);
+}
+.employer-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 横版标识只展示左侧吉祥物 */
+.employer-icon span:has(img[src$="hualala.jpg"]) {
+  background: white;
+}
+.employer-icon img[src$="hualala.jpg"] {
+  clip-path: inset(0 69.5% 0 0);
+  transform: translate(10%, -2%) scale(2.65);
+  transform-origin: left center;
+}
+@media (hover: hover) {
+  .employers ol li:hover .employer-icon {
+    transform: translateY(-8px) scale(1.12);
+  }
+  .employers li:hover .employer-icon::before {
+    opacity: 0.32;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .employers ol li .employer-icon,
+  .employers ol li:hover .employer-icon {
+    transform: none;
+  }
+}
+@media (max-width: 740px) {
+  .employers ol {
+    grid-template-columns: 1fr;
+    padding: 12px 0;
+  }
+  .employers li {
+    flex-direction: row;
+    padding: 18px;
+    gap: 24px;
+    font-size: 22px;
+  }
+  .employer-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .employers li:not(:last-child)::after {
+    top: calc(100% - 12px);
+    left: 42px;
+    width: 1px;
+    height: 24px;
+    background: var(--line);
+  }
+}
 .case-sheets {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
-}
-.company-work a {
-  display: block;
-}
-.company-work strong {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: clamp(18px, 1.6vw, 28px);
-  letter-spacing: -0.03em;
-}
-.company-covers strong {
-  margin-top: 14px;
 }
 #jd {
   --tone: #b31e32;
@@ -38,23 +129,10 @@
   color: var(--tone);
 }
 @media (max-width: 800px) {
-  .case-sheets,
-  .company-covers {
-    grid-template-columns: 1fr;
-  }
   .case-sheets {
+    grid-template-columns: 1fr;
     gap: 14px;
   }
-}
-.consumer-feature {
-  padding: 22px 0;
-  margin-bottom: 28px;
-  border-block: 1px solid var(--line);
-  color: var(--accent);
-}
-.company-covers img {
-  object-fit: cover;
-  object-position: top;
 }
 #buyer {
   --hue: #f44165;

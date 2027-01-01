@@ -24,8 +24,8 @@ export function ConsumerWork({ en }: { en: boolean }) {
       name: "Oripa",
       type: "WEB / DIGITAL COLLECTIBLES",
       note: t(
-        "首页、卡池列表、公开详情和海报来自英文站。其余为本地原型，不同卡池的数量、余额和结果为独立示例。",
-        "Home, directory, public details and posters are from the English site. Other screens are local prototypes with separate sample pools and balances.",
+        "首页、卡池列表、公开详情、钱包弹窗和海报来自英文站。钱包请求由测试环境模拟。其余为本地原型，不同卡池的数量、余额和结果为独立示例。",
+        "Home, directory, public details, wallet dialogs and posters are from the English site. Wallet requests are simulated. Other screens are local prototypes with separate sample pools and balances.",
       ),
       groups: [
         {
@@ -40,7 +40,42 @@ export function ConsumerWork({ en }: { en: boolean }) {
             : ["英文首页", "卡池列表", "公开详情"],
         },
         {
-          title: t("连接钱包与补款", "Connect and fund"),
+          id: "oripa-wallet",
+          title: t("PC · 连接钱包", "Desktop · Connect a wallet"),
+          text: t(
+            "点击右上角的 Connect，选择 Browser Wallet。页面提示用户去浏览器扩展确认，并说明这一步不会转出 USDC。",
+            "Choose Connect, then Browser Wallet. The dialog directs you to the extension for approval and explains that no USDC will move.",
+          ),
+          images: ["o-wallet-pc-choose", "o-wallet-pc-pending"],
+          labels: en
+            ? ["Choose Browser Wallet", "Awaiting extension approval"]
+            : ["选择浏览器钱包", "等待扩展确认"],
+        },
+        {
+          id: "oripa-wallet-h5",
+          mobile: true,
+          title: t("H5 · 在手机上连接钱包", "Mobile · Connect a wallet"),
+          text: t(
+            "手机上从底部弹出钱包选项。发出请求后，确认提示出现在弹窗顶部。如果在钱包里取消，可以直接重新选择钱包。",
+            "Wallet options open in a bottom sheet. The approval prompt appears at the top. If you cancel in the wallet, you can pick a wallet again without leaving the page.",
+          ),
+          images: [
+            "o-wallet-h5-start",
+            "o-wallet-h5-choose",
+            "o-wallet-h5-pending",
+            "o-wallet-h5-reject",
+          ],
+          labels: en
+            ? [
+                "Connect on the homepage",
+                "Choose a wallet",
+                "Awaiting approval",
+                "Cancelled request and retry",
+              ]
+            : ["首页连接入口", "选择钱包", "等待钱包确认", "取消后重新选择"],
+        },
+        {
+          title: t("余额不足与补款", "Low balance and deposit"),
           text: t(
             "原型中十包需要 250 USDC，钱包只有 240。页面提示余额不足，补款后保留十包的选择。",
             "In the prototype ten packs cost 250 USDC. A balance of 240 triggers a deposit prompt without losing the selected quantity.",

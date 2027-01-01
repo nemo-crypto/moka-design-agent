@@ -1,7 +1,5 @@
 import { JdBoard } from "./jd-board";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import "./company-work.css";
 
 const galleries = [
@@ -66,54 +64,36 @@ export function CompanyWork({
   preview?: boolean;
 }) {
   const i = en ? 1 : 0;
-  const work = en ? "/en/work" : "/zh/work";
   if (preview) {
+    const companies = [
+      ["Yoyo Market", "yoyo.png", "#e0fb00"],
+      ["Tapbit", "tapbit.png", "#ffbd29"],
+      ["Bitget", "bitget.png", "#00d9ed"],
+      [en ? "JD.com" : "京东", "jd.ico", "#ff3030"],
+      [en ? "Hualala" : "哗啦啦", "hualala.jpg", "#ff751e"],
+    ];
     return (
-      <section className="company-work" id="company-work">
-        <div className="eyebrow">02 / PROJECTS</div>
-        <h2>{en ? "Projects" : "项目"}</h2>
-        <Link className="consumer-feature" href={work + "#oripa"}>
-          <strong>
-            {en
-              ? "Consumer products · Oripa, Unravel & Yoyo Market"
-              : "海外 C 端 · Oripa、Unravel 与 Yoyo Market"}{" "}
-            <ArrowUpRight />
-          </strong>
-        </Link>
-        <Link className="consumer-feature" href={work + "#tennyo"}>
-          <strong>
-            {en
-              ? "Tennyo · Wallet connection, staking and withdrawal"
-              : "Tennyo · 钱包连接、质押与提取"}{" "}
-            <ArrowUpRight />
-          </strong>
-        </Link>
-        <div className="company-covers">
-          <Link href={work + "#jd"}>
-            <Image
-              src="/client-work/jd-15.jpg"
-              width={1920}
-              height={1080}
-              alt=""
-            />
-            <strong>
-              {en ? "JD · Enterprise procurement" : "京东 · 政企采购"}{" "}
-              <ArrowUpRight />
-            </strong>
-          </Link>
-          <Link href={work + "#pearl"}>
-            <Image
-              src="/consumer/pearl-home.png"
-              width={1440}
-              height={920}
-              alt=""
-            />
-            <strong>
-              {en ? "Pearl · Network dashboard" : "Pearl · 网络数据看板"}{" "}
-              <ArrowUpRight />
-            </strong>
-          </Link>
-        </div>
+      <section className="employers" id="company-work">
+        <div className="eyebrow">02 / EXPERIENCE</div>
+        <h2>{en ? "Where I’ve worked" : "任职经历"}</h2>
+        <ol>
+          {companies.map(([name, logo, color]) => (
+            <li key={name} style={{ "--brand": color } as React.CSSProperties}>
+              <div className="employer-icon" aria-hidden="true">
+                <span>
+                  <Image
+                    src={"/employers/" + logo}
+                    width={80}
+                    height={80}
+                    alt=""
+                    unoptimized
+                  />
+                </span>
+              </div>
+              <strong>{name}</strong>
+            </li>
+          ))}
+        </ol>
       </section>
     );
   }
