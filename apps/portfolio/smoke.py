@@ -85,11 +85,14 @@ with sync_playwright() as w:
         expect(page.locator('.portfolio-hero,.orbit-print')).to_have_count(0)
         clips = page.locator('.highlights')
         expect(clips).to_have_attribute('data-running','false')
-        expect(clips.locator('.clip-controls button')).to_have_count(14)
-        for i in range(14):
+        expect(clips.locator('.clip-controls button')).to_have_count(20)
+        targets=set()
+        for i in range(20):
             link=clips.locator('.clip-link').get_attribute('href')
+            targets.add(link)
             expect(page.locator(link)).to_have_count(1)
             clips.locator('.clip-next').click()
+        assert {'#case-yoyo-group','#case-yoyo-order','#case-oripa','#case-reveal','#case-pearl-pools','#case-pearl-margin'} <= targets
         expect(clips.locator('.clip-link')).to_have_attribute('href','#case-bgw-active')
         expect(page.locator(".consumer-study")).to_have_count(9)
         order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'bitget-wallet', 'tapbit', 'jd', 'wuba-data']

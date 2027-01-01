@@ -13,6 +13,15 @@ const clips = [
     "",
     "#f9cf7d",
   ],
+  [
+    "case-yoyo-group",
+    "世界杯预测",
+    "World Cup picks",
+    "/consumer/yoyo-group",
+    "/consumer/yoyo-market",
+    "#d7fb48",
+    "Yoyo Market",
+  ],
   ["case-bgw-swap", "跨链兑换", "Cross-chain swap", "quote", "swap", "#a59aff"],
   [
     "tapbit-spot",
@@ -21,6 +30,15 @@ const clips = [
     "/tapbit/spot/overview",
     "",
     "#86e3af",
+  ],
+  [
+    "case-oripa",
+    "链游卡池",
+    "Card pools",
+    "/consumer/oripa",
+    "",
+    "#be89ff",
+    "Oripa",
   ],
   ["case-bgw-home", "资产与行情", "Markets", "market", "home", "#78baff"],
   [
@@ -31,6 +49,15 @@ const clips = [
     "",
     "#72e5ba",
   ],
+  [
+    "case-pearl-pools",
+    "矿池与挖矿",
+    "Mining pools",
+    "/consumer/pearl-mining",
+    "",
+    "#72dafa",
+    "Pearl",
+  ],
   ["case-bgw-earn", "稳定币理财", "Earn", "product", "earn", "#8ce9c0"],
   [
     "tapbit-futures",
@@ -39,6 +66,15 @@ const clips = [
     "/tapbit/futures/chart",
     "/tapbit/futures/ticket",
     "#f9909e",
+  ],
+  [
+    "case-yoyo-order",
+    "预测下单",
+    "Prediction orders",
+    "/consumer/yoyo-order",
+    "/consumer/yoyo-limit",
+    "#bcf773",
+    "Yoyo Market",
   ],
   ["case-bgw-limit", "限价委托", "Limit orders", "open", "limit", "#bca8ff"],
   [
@@ -49,6 +85,15 @@ const clips = [
     "/tapbit/spot/limit-sell",
     "#ffab72",
   ],
+  [
+    "case-reveal",
+    "链上开包",
+    "Pack reveal",
+    "/consumer/reveal",
+    "",
+    "#ff83ba",
+    "Oripa",
+  ],
   ["case-bgw-fund", "钱包充值", "Deposits", "fundcoin", "fund", "#74e8e2"],
   [
     "tapbit-futures",
@@ -57,6 +102,15 @@ const clips = [
     "/tapbit/futures/light",
     "",
     "#9fcaff",
+  ],
+  [
+    "case-pearl-margin",
+    "显卡收益",
+    "GPU earnings",
+    "/consumer/pearl-gpu",
+    "",
+    "#7caaff",
+    "Pearl",
   ],
   ["case-bgw-auth", "支付管理", "Payments", "paid", "auth", "#88cbff"],
   [
@@ -158,7 +212,7 @@ export function Highlights({ en }: { en: boolean }) {
           }
         }}
       >
-        {clips.map(([target, zh, english, first, second, color], i) => {
+        {clips.map(([target, zh, english, first, second, color, brand], i) => {
           const half = clips.length / 2;
           const offset =
             ((i - current + clips.length + half) % clips.length) - half;
@@ -173,7 +227,8 @@ export function Highlights({ en }: { en: boolean }) {
             >
               <div className="clip-copy">
                 <small>
-                  {target.startsWith("tapbit") ? "Tapbit" : "Bitget Wallet"}
+                  {brand ??
+                    (target.startsWith("tapbit") ? "Tapbit" : "Bitget Wallet")}
                 </small>
                 <strong>{en ? english : zh}</strong>
                 <span>

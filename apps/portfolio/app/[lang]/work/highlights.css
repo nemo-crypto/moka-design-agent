@@ -245,6 +245,13 @@
   .clip-controls {
     margin-top: 7px;
   }
+  .clip-controls button {
+    min-width: 0;
+    width: min(4.7cqw, 24px);
+  }
+  .clip-controls button[aria-pressed="true"] {
+    width: 9cqw;
+  }
   .clip-controls i {
     width: 5px;
     height: 5px;

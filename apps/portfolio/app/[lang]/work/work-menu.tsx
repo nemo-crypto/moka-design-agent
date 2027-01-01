@@ -10,6 +10,7 @@ export function WorkMenu({ en }: { en: boolean }) {
   const [active, setActive] = useState("");
   const [project, setProject] = useState("");
   const [expanded, setExpanded] = useState("");
+  const [accordion, setAccordion] = useState(false);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -82,7 +83,7 @@ export function WorkMenu({ en }: { en: boolean }) {
     document.addEventListener("keydown", escape);
     root.current
       ?.querySelector('[aria-current="location"]')
-      ?.scrollIntoView({ block: "nearest", behavior: "instant" });
+      ?.scrollIntoView({ block: "center", behavior: "instant" });
     return () => {
       document.removeEventListener("pointerdown", close);
       document.removeEventListener("focusin", close);
@@ -98,16 +99,23 @@ export function WorkMenu({ en }: { en: boolean }) {
         aria-expanded={open}
         aria-controls="work-tree"
         onClick={() => {
-          setExpanded(project);
+          if (!open) {
+            setAccordion(false);
+            setExpanded(project);
+          }
           setOpen(!open);
         }}
       >
-        {open ? <X size={20} /> : <ListTree size={20} />}
+        <span className="index-icon" aria-hidden="true">
+          <ListTree size={20} />
+          <X size={20} />
+        </span>
         <span>{en ? "Index" : "目录"}</span>
       </button>
       <nav
         id="work-tree"
-        hidden={!open}
+        data-accordion={accordion || undefined}
+        inert={!open}
         aria-label={label}
         onClick={(e) => {
           if ((e.target as Element).closest("a")) setOpen(false);
@@ -131,23 +139,34 @@ export function WorkMenu({ en }: { en: boolean }) {
                 aria-expanded={expanded === id}
                 aria-label={title}
                 aria-controls={"sub-" + id}
-                onClick={() => setExpanded(expanded === id ? "" : id)}
+                onClick={() => {
+                  setAccordion(true);
+                  setExpanded(expanded === id ? "" : id);
+                }}
               >
                 <ChevronDown size={16} />
               </button>
             </div>
-            <ol id={"sub-" + id} hidden={expanded !== id}>
-              {children.map((child) => (
-                <li key={child.id}>
-                  <a
-                    href={"#" + child.id}
-                    aria-current={active === child.id ? "location" : undefined}
-                  >
-                    {child.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
+            <section
+              className="index-children"
+              id={"sub-" + id}
+              inert={expanded !== id}
+            >
+              <ol>
+                {children.map((child) => (
+                  <li key={child.id}>
+                    <a
+                      href={"#" + child.id}
+                      aria-current={
+                        active === child.id ? "location" : undefined
+                      }
+                    >
+                      {child.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
           </div>
         ))}
       </nav>
