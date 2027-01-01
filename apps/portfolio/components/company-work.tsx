@@ -52,6 +52,9 @@ export function CompanyWork({ en, preview = false }: { en: boolean; preview?: bo
         <Link className="consumer-feature" href={work + "#oripa"}>
           <strong>{en ? "Consumer products · Oripa, Unravel & Yoyo Market" : "海外 C 端 · Oripa、Unravel 与 Yoyo Market"} <ArrowUpRight /></strong>
         </Link>
+        <Link className="consumer-feature" href={work + "#pearl"}>
+          <strong>{en ? "Pearl · Network dashboard and GPU calculator" : "Pearl · 网络数据看板与显卡收益计算器"} <ArrowUpRight /></strong>
+        </Link>
         <div className="company-covers">
           <Link href={work + "#jd"}>
             <Image src="/client-work/jd-15.jpg" width={1920} height={1080} alt="" />

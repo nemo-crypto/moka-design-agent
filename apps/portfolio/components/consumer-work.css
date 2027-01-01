@@ -38,6 +38,13 @@
 [data-theme="dark"] .consumer-work #prediction {
   --tone: #ffda28;
 }
+.consumer-work #pearl {
+  --tone: #08685c;
+}
+[data-theme="dark"] .consumer-work #pearl {
+  --tone: #80e4ce;
+}
+.consumer-work #pearl h2,
 .consumer-work #prediction h2 {
   color: var(--tone);
 }
@@ -93,7 +100,7 @@
   height: auto;
   border-radius: 6.15% / 2.84%;
 }
-#oripa .consumer-images img {
+:is(#oripa, #pearl) .consumer-images img {
   border-radius: 12px;
 }
 .consumer-images span {
@@ -134,10 +141,10 @@
     flex: 0 0 min(80%, 270px);
     scroll-snap-align: start;
   }
-  #oripa .consumer-images {
+  :is(#oripa, #pearl) .consumer-images {
     flex-direction: column;
   }
-  #oripa .consumer-images > * {
+  :is(#oripa, #pearl) .consumer-images > * {
     flex: auto;
   }
   .consumer-images span {

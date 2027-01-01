@@ -6,6 +6,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
   const projects = [
     {
       id: "oripa",
+      site: "https://oripa.xyz/",
       name: "Oripa",
       type: "WEB / DIGITAL COLLECTIBLES",
       note: t(
@@ -356,6 +357,72 @@ export function ConsumerWork({ en }: { en: boolean }) {
         },
       ],
     },
+    {
+      id: "pearl",
+      name: "Pearl",
+      site: "https://pearl.eco/",
+      type: "WEB / NETWORK DASHBOARD",
+      note: t(
+        "Yoyo Market · Pearl 网络数据看板。以一位矿工的使用过程为例，先看全网算力和矿池分布，再按自己的电价比较显卡。截图来自英文官网，数据以截图时为准。",
+        "Yoyo Market · Pearl Network Dashboard. Follow a miner from network trends and pool shares to a GPU comparison at their local electricity rate. Figures reflect the live site at capture time.",
+      ),
+      groups: [
+        {
+          title: t("对照算力与币价", "Compare hashrate and price"),
+          text: t(
+            "首页把全网算力和 PEARL 价格并排放置。两张图都能切换到近 30 天、90 天或全部历史，方便对照同一时期的走势。",
+            "The dashboard pairs network hashrate with the PEARL price. Each chart offers 30 days, 90 days or the full history.",
+          ),
+          images: ["pearl-home"],
+          labels: [t("网络概览", "Network overview")],
+        },
+        {
+          title: t("查看算力变化", "Explore network activity"),
+          text: t(
+            "进入算力页，先看当前算力和等效显卡数量，再对照下方的算力曲线与每日新增发行量。",
+            "The hashrate page puts the current rate and GPU equivalent above charts for hashrate and daily issuance.",
+          ),
+          images: ["pearl-hashrate"],
+          labels: [t("算力与每日发行量", "Hashrate and issuance")],
+        },
+        {
+          title: t("比较矿池份额", "Compare mining pools"),
+          text: t(
+            "每行对应一个矿池。沿着同一行可以查看算力份额、出块数和账户数，再向下比较其他矿池。",
+            "Each row pairs a pool’s hashrate share with its block and account counts. Scan down a column to compare pools.",
+          ),
+          images: ["pearl-pools"],
+          labels: [t("矿池分布", "Pool distribution")],
+        },
+        {
+          title: t("输入当地电价", "Set the electricity rate"),
+          text: t(
+            "拖动滑块设置每度电的价格。横条图列出不同型号显卡的盈亏平衡币价，可以直接与当前价格比较。",
+            "Move the electricity slider to the local rate. The bars show the break-even PEARL price for each GPU against the current price.",
+          ),
+          images: ["pearl-mining"],
+          labels: [t("显卡收益计算器", "GPU calculator")],
+        },
+        {
+          title: t("拆开看每天的收支", "Break down daily costs"),
+          text: t(
+            "左图比较各型号每天扣除电费后的余额，右图分别列出收入和电费，方便找到差距的来源。",
+            "Compare daily cash margins on the left, then check revenue and the power bill on the right to see what drives the difference.",
+          ),
+          images: ["pearl-margin"],
+          labels: [t("每日收入与电费", "Daily revenue and power costs")],
+        },
+        {
+          title: t("查看单卡在不同条件下的表现", "Test a single GPU"),
+          text: t(
+            "选定一张显卡后，热力图展示币价和全网算力同时变化时的估算结果。右侧曲线单独展示电价的影响。",
+            "For the selected GPU, the heatmap varies price and network hashrate together. The chart alongside isolates the effect of electricity rates.",
+          ),
+          images: ["pearl-gpu"],
+          labels: [t("单卡压力测试", "GPU stress test")],
+        },
+      ],
+    },
   ];
   return (
     <div className="consumer-work">
@@ -372,12 +439,8 @@ export function ConsumerWork({ en }: { en: boolean }) {
             <span>
               MOKA　/　0{index + 1}　·　{p.type}
             </span>
-            {index === 0 && (
-              <a
-                href="https://oripa.xyz/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+            {p.site && (
+              <a href={p.site} target="_blank" rel="noopener noreferrer">
                 {t("访问英文站", "Live site")} ↗
               </a>
             )}
@@ -408,12 +471,13 @@ export function ConsumerWork({ en }: { en: boolean }) {
               <div className="consumer-images">
                 {g.images.map((img, n) => {
                   const src = "/consumer/" + img + ".png";
+                  const desktop = p.id === "oripa" || p.id === "pearl";
                   const screenshot = (
                     <Image
                       src={src}
                       alt={g.labels[n]}
-                      width={index ? 390 : 1440}
-                      height={index ? 844 : 920}
+                      width={desktop ? 1440 : 390}
+                      height={desktop ? 920 : 844}
                       unoptimized
                     />
                   );

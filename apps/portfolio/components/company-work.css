@@ -28,3 +28,5 @@
 }
 
 .consumer-feature{padding:22px 0;margin-bottom:28px;border-block:1px solid var(--line);color:var(--accent)}
+
+.consumer-feature + .consumer-feature{margin-top:-28px;border-top:0}
