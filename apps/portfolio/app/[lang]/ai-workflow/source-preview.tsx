@@ -9,41 +9,41 @@ const folders = [
   {
     name: "skills",
     top: 333,
-    zh: "拆解设计任务",
-    en: "Define the task",
+    zh: "技能说明",
+    en: "Skill descriptions",
     text: [
-      "从需求分析到界面验收，每项技能都写明需要哪些资料、如何判断、交付什么。",
-      "Each skill sets out its inputs, design decisions and expected deliverables.",
+      "每份技能说明都列出了要准备的资料、操作步骤和结果。",
+      "Each skill lists what you need, what to do and what you’ll get.",
     ],
   },
   {
     name: "workflows",
     top: 413,
-    zh: "串联设计步骤",
-    en: "Connect the steps",
+    zh: "项目流程",
+    en: "Workflows",
     text: [
-      "把单项技能串成完整流程，比如从钱包转账原型到跨端验收。",
-      "Guides connect individual skills, from a wallet prototype to a cross-device review.",
+      "这里记录了一个项目里会用到哪些技能，以及使用顺序。",
+      "These guides show which skills a project uses and in what order.",
     ],
   },
   {
     name: "design-system",
     top: 169,
-    zh: "统一视觉语言",
-    en: "Set the visual language",
+    zh: "设计系统",
+    en: "Design system",
     text: [
-      "用同一套颜色、字体、图标和组件，保持不同页面的视觉一致性。",
-      "Shared colors, type, icons and components keep screens consistent.",
+      "页面共用的配色、字体、图标和组件都在这里。",
+      "This folder contains the shared colors, fonts, icons and components.",
     ],
   },
   {
     name: "examples",
     top: 210,
-    zh: "验证交互",
-    en: "Test the interaction",
+    zh: "示例项目",
+    en: "Examples",
     text: [
-      "用模拟数据走一遍钱包原型，检查转账确认和异常反馈是否清楚。",
-      "Walk through the wallet prototype with mock data to check confirmations and error feedback.",
+      "钱包原型用的是模拟数据，可以试转账，也可以测试出错的情况。",
+      "The wallet prototype uses sample data so you can test transfers and errors.",
     ],
   },
 ] as const;
@@ -72,8 +72,8 @@ export function SourcePreview({ en }: { en: boolean }) {
         <h2 id="repo-title">{title}</h2>
         <p>
           {en
-            ? "I keep my design methods, guides and prototypes together in Moka Design Agent."
-            : "我把设计方法、交付规范和交互原型整理在 Moka Design Agent 里。"}
+            ? "Moka Design Agent is on GitHub. These are the four main folders."
+            : "Moka Design Agent 的源码在 GitHub 上。下面是常用的四个目录。"}
         </p>
         <div
           className="repo-folders"

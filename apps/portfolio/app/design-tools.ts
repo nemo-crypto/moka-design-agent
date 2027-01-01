@@ -7,13 +7,13 @@ export const designTools: Group[] = [
     zh: "界面与原型",
     en: "UI & UX",
     tools: [
-      ["Fi", "Figma", "界面与组件协作", "Interface design", "www.figma.com/"],
+      ["Fi", "Figma", "协作设计界面和组件", "Interface design", "www.figma.com/"],
       ["Sk", "Sketch", "矢量界面设计", "UI design", "www.sketch.com/"],
       [
         "Pi",
         "Principle",
-        "交互动效原型",
-        "Interaction studies",
+        "制作动效原型",
+        "Animated prototypes",
         "principleformac.com/",
       ],
       [

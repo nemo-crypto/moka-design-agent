@@ -16,85 +16,85 @@ const steps = [
   [
     "明确需求",
     "Brief",
-    "转账前，用户要核对什么？",
-    "What should people check before sending?",
+    "转账前要核对的信息",
+    "Transfer details",
     [
-      "把「转一笔钱」拆成四个问题。转给谁、走哪条网络、转多少、费用是多少？",
-      "先锁定收款地址和网络。流程图只显示地址首尾，确认页再展示完整地址。",
-      "把转账金额和手续费分开列出，再算出总支出，避免用户把费用看成到账金额。",
+      "确认页需要显示收款人、网络、金额和手续费。",
+      "流程图里只显示地址的开头和结尾。实际确认时，收款地址会完整显示。",
+      "转账金额和手续费分两行列出。两项相加就是总支出。",
     ],
     [
-      "Turn a transfer into four questions. Who receives it, on which network, for how much and at what cost?",
-      "Pair the recipient with the network. Abbreviate the address here and show it in full at review.",
-      "Separate the amount from the fee, then show the total so it cannot be mistaken for the amount received.",
+      "Show the recipient, network, amount and fee.",
+      "The diagram shortens the address. The review screen shows it in full.",
+      "Show the amount and fee separately, then add them up for the total.",
     ],
     "product-analysis",
   ],
   [
     "设计流程",
     "Flow",
-    "钱发出去了吗？",
-    "Did the transfer go through?",
+    "拒绝签名和等待确认",
+    "Declined or pending?",
     [
-      "签名请求交给钱包后，界面要能区分用户拒绝与网络仍在处理这两种情况。",
-      "用户拒绝签名后保留已填信息，允许返回修改，或核对后重新签名。",
-      "结果还没返回时，保留原单编号，提供查询进度入口，避免用户重复提交。",
+      "拒绝签名意味着这笔转账还没发出。已经提交的交易则需要等网络确认。",
+      "拒绝签名后，之前填的内容会保留，可以修改后再签名。",
+      "等待期间可以凭交易编号查进度，不用重新提交。",
     ],
     [
-      "After requesting a signature, distinguish a rejected request from a transfer awaiting confirmation.",
-      "Keep the entered details after rejection so the sender can edit them or sign again after review.",
-      "While the outcome is unknown, keep the reference and offer a status check to prevent duplicate submissions.",
+      "A declined signature means nothing was sent. A submitted transfer still needs network confirmation.",
+      "If you decline, your entries stay in place. You can edit them before signing again.",
+      "Use the transaction ID to check progress instead of sending again.",
     ],
     "user-flow",
   ],
   [
     "制作原型",
     "Prototype",
-    "先看清金额，再看细节。",
-    "Make the amount easy to scan.",
+    "转账确认页的布局",
+    "Review screen layout",
     [
-      "先排版再填数据。把金额放在视觉中心，收款信息和费用依次向下排列。",
-      "填入模拟金额和长地址，检查窄屏下能否逐字核对，也能看清总支出。",
-      "把强调色留给确认按钮。让用户扫完金额和收款信息，再自然地看到下一步。",
+      "转账金额放在顶部，下面是收款信息和费用。",
+      "用一条长地址测试手机布局。地址换行后，每个字符和总金额都要看得清。",
+      "确认按钮用强调色，和上面的交易明细区分开。",
     ],
     [
-      "Start with hierarchy. Give the amount the most space and arrange recipient details and fees below.",
-      "Use a long address and mock amounts to check that every character and the total remain visible.",
-      "Reserve the accent for the action so the eye moves from the amount and recipient to confirmation.",
+      "Put the amount at the top, above the recipient and fees.",
+      "Test a long address on a phone. Every character and the total should remain visible.",
+      "Use the accent color for the confirm button so it stands apart from the details.",
     ],
     "interaction-design",
   ],
   [
-    "打磨动效",
+    "设计反馈",
     "Motion",
-    "等候时，界面如何回应？",
-    "How does waiting feel?",
+    "提交后的三种状态",
+    "After you tap Send",
     [
-      "点击确认后，按钮立即切换为「提交中」。锁定重复操作，避免同一笔转账发出两次。",
-      "网络尚未返回结果。用旋转图标和「等待确认」说明进度，关闭动画时仍保留文字。",
-      "演示收到模拟回执后，按钮切换为「已到账」。用对勾、颜色和文字共同传达结果。",
+      "点一次确认，按钮就显示「提交中」，暂时不能再点。",
+      "网络还没确认时，页面显示「等待确认」。即使关掉动画，这行字也会保留。",
+      "收到模拟回执后，按钮显示对勾和「已到账」。",
     ],
     [
-      "Acknowledge the tap immediately, block a second submission and make room for status feedback.",
-      "Pair the spinner with a pending label. The message stays readable even when motion is disabled.",
-      "Once the simulated receipt arrives, a checkmark, a color change and a label communicate success.",
+      "The button reads “Submitting” and ignores further taps.",
+      "While the network confirms the transfer, the status stays visible even with animations off.",
+      "When the simulated receipt arrives, the button shows a checkmark and “Received.”",
     ],
     "motion-feedback",
   ],
   [
     "验收交付",
     "Review",
-    "交付前，再走一遍。",
-    "Walk through every outcome.",
+    "交付前的检查",
+    "Before handoff",
     [
-      "在窄屏上检查金额、长地址与按钮。文字换行后，主要操作仍需完整可见。",
-      "用键盘依次走过可操作控件，确认焦点清晰可见，回车只提交一次。",
-      "对照桌面版与移动版，核对金额和状态是否一致。交付截图、问题记录和未验证项。",
+      "在手机上检查长地址换行后有没有挡住金额或按钮。",
+      "用 Tab 键逐项切换，检查焦点是否清楚。按一次回车，只能提交一次。",
+      "对照手机和电脑上的金额与状态，保存截图，记下问题和没测过的情况。",
     ],
     [
-      "Check the amount, address and action on a narrow screen. Keep the button visible as text wraps.",
-      "Tab through the controls. Check that focus is visible and Enter submits only once.",
-      "Compare amounts and states across desktop and mobile. Hand off screenshots, findings and untested cases.",
+      "Check that a long address wraps without covering the amount or button on a phone.",
+      "Tab through the controls. Focus should be visible and Enter should submit only once.",
+      "Compare the amounts and statuses on mobile and desktop. Save screenshots and note any issues or gaps in testing.",
     ],
     "ui-audit",
   ],
@@ -164,8 +164,8 @@ export function Walkthrough({ en }: { en: boolean }) {
           <h1>{en ? "AI design workflow" : "AI 设计工作流"}</h1>
           <p>
             {en
-              ? "See how I use AI to design a wallet transfer, from the first sketch to the final review."
-              : "以钱包转账为例，看我如何用 AI 梳理需求、推敲交互，再把设计细节落实到交付。"}
+              ? "This simulated wallet transfer shows where I use AI in the design process. Each step includes the skills and examples I use."
+              : "以钱包转账为例。这五步里用到的 AI 技能和检查方法，列在演示下方。"}
           </p>
           <div className="flow-example">
             <code>$moka-{step[6]}</code>
@@ -229,14 +229,14 @@ export function Walkthrough({ en }: { en: boolean }) {
         <div className="stage-output" key={step[6]}>
           <div className="output-label">
             <SymbolIcon size={21} />
-            {en ? "Deliverable" : "阶段交付物"}　/　0{index + 1}
+            {en ? "Deliverable" : "这一步的产出"}　/　0{index + 1}
           </div>
           <h3>{stageInfo.output[lang]}</h3>
           <p>{stageInfo.note[lang]}</p>
         </div>
         <div className="stage-checks" key={index}>
           <h3>
-            {step[lang]} · {en ? "Guides" : "专项指南"}{" "}
+            {step[lang]} · {en ? "Guides" : "相关指南"}{" "}
             <sup>{stageInfo.guides.length}</sup>
           </h3>
           {stageInfo.guides.map(([zh, title, tip, hint], i) => (

@@ -151,7 +151,7 @@ export function DesignShelf({ en }: { en: boolean }) {
         <ToolArt />
       </div>
       <div className="line">
-        <h2 id="shelf-title">{en ? "Tool directory" : "工具目录"}</h2>
+        <h2 id="shelf-title">{en ? "Browse by use" : "按用途找工具"}</h2>
         <span aria-live="polite" className="eyebrow">
           {items.length} /{" "}
           {designTools.reduce((sum, g) => sum + g.tools.length, 0)}
@@ -180,7 +180,7 @@ export function DesignShelf({ en }: { en: boolean }) {
       </div>
       {!items.length && (
         <div className="shelf-empty">
-          {en ? "No matching tools" : "没有匹配的工具"}
+          {en ? "No matches. Try another search." : "没找到相关工具，试试其他关键词。"}
           <button
             onClick={() => {
               choose(-1);

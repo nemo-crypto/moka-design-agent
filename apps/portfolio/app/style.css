@@ -316,9 +316,6 @@ h3 {
   text-wrap: balance;
   font-size: clamp(30px, 4.35vw, 84px);
 }
-#about h2 span {
-  color: var(--accent);
-}
 #about p {
   margin: 0;
   color: var(--dim);

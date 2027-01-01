@@ -46,7 +46,7 @@ export default async function Case({ params }: Props) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {en ? "Try the prototype" : "体验原型"} <ArrowUpRight size={18} />
+              {en ? "Try the prototype" : "打开原型"} <ArrowUpRight size={18} />
             </a>
           </div>
           <div className="cover" style={{ viewTransitionName: "case-" + slug }}>
@@ -75,11 +75,11 @@ export default async function Case({ params }: Props) {
             </ul>
           </div>
           <div>
-            <h3>{en ? "Behind the design" : "设计细节"}</h3>
+            <h3>{en ? "Design notes" : "设计细节"}</h3>
             <p>{p.decision[en ? 1 : 0]}</p>
           </div>
           <div>
-            <h3>{en ? "Look closer" : "交互体验"}</h3>
+            <h3>{en ? "In the demo" : "试用说明"}</h3>
             <p>{copy[2]}</p>
           </div>
         </div>

@@ -15,8 +15,8 @@ export const practice = [
     zh: "Web3 产品体验",
     en: "Web3 product design",
     detail: {
-      zh: "梳理转账、签名与链上确认，让用户随时知道资金状态和下一步操作。",
-      en: "Making transfers, signatures and pending confirmations easier to follow.",
+      zh: "钱包转账、签名和交易进度查询。",
+      en: "Wallet transfers, signature requests and transaction status.",
     },
   },
   {
@@ -24,8 +24,8 @@ export const practice = [
     zh: "交互动效",
     en: "Motion design",
     detail: {
-      zh: "从按钮响应到到账提示，推敲动效的先后顺序与停顿。",
-      en: "Refining timing and pauses, from the first tap to a confirmation.",
+      zh: "按钮反馈、加载过程和到账提示。",
+      en: "Button feedback, loading states and deposit confirmations.",
     },
   },
   {
@@ -33,8 +33,8 @@ export const practice = [
     zh: "设计系统",
     en: "Design systems",
     detail: {
-      zh: "将色彩、排版和交互规则整理为能在不同页面复用的组件。",
-      en: "Turning color, typography and interaction patterns into reusable components.",
+      zh: "组件库、设计规范和多语言适配。",
+      en: "Component libraries, design guidelines and multilingual layouts.",
     },
   },
 ];

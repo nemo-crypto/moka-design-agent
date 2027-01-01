@@ -48,15 +48,15 @@ export function meta(lang: string, p?: Project): Metadata {
         ? [
             en ? "Design Libraries | Moka" : "设计资源库｜Moka",
             en
-              ? "Preview Moka’s motion, icon, type and UI component libraries."
-              : "探索 Moka 自建的动效、图标、字体和组件库，在线预览并试用设计资源。",
+              ? "Moka’s libraries for motion, SVG icons, typography and UI components. Preview animations and compare typefaces in your browser."
+              : "Moka 的动效库、图标库、字体库和组件库。可在线预览动画、复制 SVG、比较字体和查看组件状态。",
           ]
         : p === "design-tools"
           ? [
               en ? "Design Tools | Moka" : "设计工具｜Moka",
               en
-                ? "Browse and search Moka’s toolkit for UI, motion, 3D, video editing and AI design."
-                : "按用途查找界面原型、动效、三维、视频剪辑和 AI 创作工具，探索 Moka 的设计实践。",
+                ? "Search Moka’s list of design tools by name or task, including prototyping, animation, 3D modeling and video editing."
+                : "按名称或用途查找设计工具，涵盖界面原型、插画、动画、三维建模、视频剪辑和 AI 创作。",
             ]
           : p === "vibe-coding"
             ? [
@@ -64,22 +64,22 @@ export function meta(lang: string, p?: Project): Metadata {
                   ? "Vibe Coding | Moka"
                   : "Vibe Coding · AI 辅助设计与前端交付｜Moka",
                 en
-                  ? "See how Moka built this bilingual Next.js portfolio with AI, from responsive UI and SEO to motion handoff for React and Nuxt.js. Download the demo source."
-                  : "看 Moka 如何借助 AI 完成个人站设计、Next.js 开发、SEO、国际化与多端适配，体验动效 Demo，了解面向 Next.js 与 Nuxt.js 的源码交付。",
+                  ? "How Moka built this Next.js portfolio. Try Harbor City in 3D or claim a sample Orbit Pass. Both demos include source code."
+                  : "这个 Next.js 作品集的开发记录。港湾城和数字通行证都可以在线试玩，也可以下载源码。",
               ]
             : p === "work"
               ? [
                   en ? "Portfolio | Moka" : "作品集｜Moka",
                   en
-                    ? "Explore Moka’s product design portfolio, from Web3 wallet interactions and motion studies to the Moka UI design system."
-                    : "浏览 Moka 的产品设计作品与设计经历，查看 Web3 钱包、交互动效与设计系统案例，体验可操作的原型。",
+                    ? "Three projects by Moka. A Web3 wallet prototype, an animation editor and the Moka UI component library."
+                    : "Moka 的三个设计项目，分别是钱包转账原型 Moka Wallet、动效编辑器 Motion Studio 和组件库 Moka UI。",
                 ]
               : p === "ai-workflow"
                 ? [
                     en ? "AI Design Workflow" : "AI 设计工作流",
                     en
-                      ? "Explore Moka’s Codex workflow for research, prototypes, visual systems, motion, Figma delivery and UI review."
-                      : "从需求梳理、交互原型、视觉系统到动效、Figma 交付与 UI 验收，浏览 Moka 的 AI 设计工作流、技能目录与专项指南。",
+                      ? "A simulated wallet transfer shows how Moka uses AI to plan, prototype and review a design. Includes Codex skills and project guides."
+                      : "用一笔模拟转账演示钱包的设计过程，附有 Codex 技能说明、操作指南和工作流源码。",
                   ]
                 : p?.[en ? "en" : "cn"];
   const title =
@@ -95,8 +95,8 @@ export function meta(lang: string, p?: Project): Metadata {
   const description = copy
     ? copy[1]
     : en
-      ? "Moka is a product designer with years of experience across the web and Web3. Explore a wallet concept, motion studies and the Moka UI design system."
-      : "我是 Moka，一名拥有多年互联网与 Web3 设计经验的产品设计师。从钱包界面、交互动效到 Moka UI 设计系统，看看我如何用排版、留白和动效引导视线。";
+      ? "Moka designs web and Web3 products. This portfolio includes a wallet prototype, an animation editor and a UI component library."
+      : "我是 Moka，做互联网和 Web3 产品设计。这里收录了我的钱包原型、动效编辑器、组件库和一些交互实验。";
   const canonical = address(lang, p);
   const image = {
     url: shareImage,

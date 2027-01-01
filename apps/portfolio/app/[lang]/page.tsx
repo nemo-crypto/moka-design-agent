@@ -70,7 +70,7 @@ export default async function Home({ params }: Props) {
         <div className="bio">
           <p>
             {en
-              ? "Hi, I’m Moka. I design digital products and motion for the web and Web3."
+              ? "Hi, I’m Moka. I design interfaces and interactions for web and Web3 products."
               : "您好，我是 Moka，从事互联网与 Web3 产品设计。请多指教。"}
           </p>
           <Link href={`/${lang}/work`}>
@@ -79,15 +79,12 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
       <section id="about">
-        <div className="eyebrow">01 / ABOUT</div>
-        <h2>
-          {en ? "Clear and intuitive" : "看得清，用得顺"}
-          <span>{en ? "." : "。"}</span>
-        </h2>
+        <div className="eyebrow">01 / MOKA</div>
+        <h2>{en ? "About me" : "关于我"}</h2>
         <p>
           {en
-            ? "I like to take a design from the canvas to my phone. For a simple card, I’ll adjust the layout until the key details stand out, then tune how it glides and settles under my thumb."
-            : "设计一张卡片时，我会调整字号和间距，让重点一眼可见。然后拿起手机，用拇指滑几次，试试松手后卡片停得是否自然。"}
+            ? "I spend most of my time designing interfaces. When a mockup can’t quite show how something should feel, I code a small prototype and try it on my phone."
+            : "我平时画界面，也写一点代码。有些交互，光看设计稿很难说清楚，我就做个原型，放到手机上试试。"}
         </p>
         <Identity en={en} />
       </section>

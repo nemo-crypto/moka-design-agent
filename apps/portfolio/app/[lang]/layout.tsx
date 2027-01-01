@@ -89,7 +89,7 @@ export default async function Layout({
               </div>
             </div>
             <div className="footer-links">
-              <b>{en ? "Explore" : "探索作品"}</b>
+              <b>{en ? "Explore" : "站内导航"}</b>
               <Link href={home + "/work"}>{en ? "Portfolio" : "作品集"}</Link>
               <Link href={home + "/ai-workflow"}>
                 {en ? "AI Workflow" : "AI 工作流"}
@@ -114,7 +114,7 @@ export default async function Layout({
           <div className="line">
             <span>© Moka Studio</span>
             <span>
-              {en ? "Designed and built by Moka" : "由 Moka 设计与开发"}
+              {en ? "Designed and built by Moka" : "设计与开发 · Moka"}
             </span>
           </div>
         </footer>

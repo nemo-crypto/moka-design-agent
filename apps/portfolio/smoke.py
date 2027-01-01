@@ -318,7 +318,7 @@ with sync_playwright() as w:
     expect(shelf.locator('a[target="_blank"][href^="https://"]')).to_have_count(50)
     shelf.get_by_role('button', name='精选').click()
     page.locator('header .logo').click()
-    expect(page.locator('#about h2')).to_have_text('看得清，用得顺。')
+    expect(page.locator('#about h2')).to_have_text('关于我')
     page.locator('.theme').click()
     expect(page.locator('html')).to_have_attribute('data-theme','light')
     slider = page.locator('.planet [role=slider]')

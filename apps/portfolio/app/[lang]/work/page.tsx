@@ -19,7 +19,8 @@ export default async function Portfolio({ params }: Props) {
   const language = lang === "en" ? "en" : "zh",
     en = language === "en",
     i = en ? 1 : 0;
-  const rows = experience.length
+  const hasExperience = experience.length > 0;
+  const rows = hasExperience
     ? experience.map((item) => ({
         period: item.period,
         title: item.company[language],
@@ -124,13 +125,12 @@ export default async function Portfolio({ params }: Props) {
       </section>
       <section id="experience">
         <div>
-          <div className="eyebrow">MOKA / EXPERIENCE</div>
-          <h2>{en ? "Experience" : "设计经历"}</h2>
-          <p>
-            {en
-              ? "Years of designing for the web and Web3 have taught me to look closely at the moments when people hesitate."
-              : "多年的互联网与 Web3 设计经历，让我格外关注用户在操作中犹豫的那一刻。"}
-          </p>
+          <div className="eyebrow">MOKA / {hasExperience ? "EXPERIENCE" : "PRACTICE"}</div>
+          <h2>
+            {hasExperience
+              ? (en ? "Experience" : "设计经历")
+              : (en ? "What I work on" : "设计方向")}
+          </h2>
         </div>
         <ol>
           {rows.map(({ period, title, role, detail, slug }) => {
