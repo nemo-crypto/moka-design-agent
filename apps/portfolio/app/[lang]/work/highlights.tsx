@@ -252,6 +252,7 @@ export function Highlights({ en }: { en: boolean }) {
                 {Array.from({ length: 18 }, (_, n) => (
                   <path
                     key={n}
+                    pathLength={1}
                     d={`M-10 ${110 + 6 * n} Q125 ${20 - 4 * n} 260 ${118 + 4 * n} T620 ${45 + n * 6}`}
                   />
                 ))}
@@ -263,6 +264,7 @@ export function Highlights({ en }: { en: boolean }) {
                     src={src(key)}
                     alt=""
                     draggable={false}
+                    fetchPriority={intro && offset === 0 ? "high" : "auto"}
                     decoding="async"
                   />
                 ))}

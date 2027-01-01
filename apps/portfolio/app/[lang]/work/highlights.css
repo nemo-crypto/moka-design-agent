@@ -266,8 +266,14 @@
 
 /* 入场用独立变换属性，轮播仍由 transform 控制。 */
 @keyframes deck-land {
-  from { opacity: 0; scale: .84; translate: 0 5cqw; rotate: -2deg; }
-  68% { scale: 1.012; }
+  from {
+    opacity: 0;
+    transform: perspective(100cqw) translateY(7cqw) rotateX(24deg) rotateY(-9deg) scale(.78);
+  }
+  68% {
+    transform: perspective(100cqw) translateY(-.4cqw) rotateX(-2deg) rotateY(1deg) scale(1.008);
+  }
+  to { transform: perspective(100cqw); }
 }
 @keyframes deck-spread {
   from { translate: calc(var(--dir) * -19%) 0; opacity: 0; }
@@ -276,34 +282,52 @@
   from { translate: var(--offset) 24%; rotate: var(--angle); opacity: 0; }
 }
 @keyframes wave-draw {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
+  from { stroke-dashoffset: 1; }
+  52% { stroke-width: 2; stroke: white; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes deck-light {
+  from { transform: translateX(-105%) skewX(-24deg); }
+  to { transform: translateX(105%) skewX(-24deg); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .highlights[data-intro="true"] {
     & .clip[data-offset="0"] {
-      animation: deck-land .78s var(--entry-ease) backwards;
+      animation: deck-land .96s var(--entry-ease) backwards;
     }
     & .clip:is([data-offset="-1"], [data-offset="1"]) {
-      animation: deck-spread .72s var(--entry-ease) .14s backwards;
+      animation: deck-spread .86s var(--entry-ease) .21s backwards;
     }
     & .clip[data-offset="0"] .clip-copy > * {
       animation: page-lift .56s var(--entry-ease) .16s backwards;
     }
     & .clip[data-offset="0"] .clip-copy strong { animation-delay: .23s; }
     & .clip[data-offset="0"] .clip-copy span { animation-delay: .3s; }
-    & .clip[data-offset="0"] .clip-lines {
-      animation: wave-draw 1s var(--entry-ease) .18s backwards;
+    & .clip[data-offset="0"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 28%, #fff2 47%, transparent 54%);
+      animation: deck-light 1.15s ease-in-out .1s both;
+    }
+    & .clip[data-offset="0"] .clip-lines path {
+      stroke-dasharray: 1;
+      animation: wave-draw 1.15s var(--entry-ease) .18s backwards;
+    }
+    & .clip[data-offset="0"] .clip-lines path:nth-child(3n) {
+      animation-delay: .27s;
     }
     & .clip[data-offset="0"] .clip-phones img {
       --angle: 10deg;
       --offset: 22%;
-      animation: phone-rise .78s var(--entry-ease) .18s backwards;
+      animation: phone-rise .94s var(--entry-ease) .21s backwards;
     }
     & .clip[data-offset="0"] .clip-phones img + img {
       --angle: -10deg;
       --offset: -22%;
-      animation-delay: .27s;
+      animation-delay: .34s;
     }
     & .clip-stage button, & .clip-controls {
       animation: page-lift .5s var(--entry-ease) .32s backwards;
