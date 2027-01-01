@@ -39,13 +39,14 @@ function captureLayout(root){
       }
     }
     if(style.backgroundImage!=='none'||blended(el))node.complexBackground=true
-    if(el.clientHeight&&el.scrollHeight>el.clientHeight)
-      node.contentHeight=rect.height+el.scrollHeight-el.clientHeight
+    // 保留已测的零溢出基线，单行输入框的内部横向滚动不作裁切判断。
+    if(el.clientHeight&&(['button','text'].includes(role)||el.scrollHeight>el.clientHeight))
+      node.contentHeight=rect.height+Math.max(0,el.scrollHeight-el.clientHeight)
     for(const [key,value] of Object.entries({fontSize:style.fontSize,fontWeight:style.fontWeight,
       radius:style.borderRadius,lineHeight:style.lineHeight})){
       node[key]=/^-?\d+(\.\d+)?(px)?$/.test(value)?parseFloat(value):value
     }
-    if(role==='text'&&el.clientWidth)
+    if(['button','text'].includes(role)&&el.clientWidth)
       node.contentWidth=rect.width+Math.max(0,el.scrollWidth-el.clientWidth)
     nodes.push(node)
   }

@@ -36,7 +36,26 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
     assert button['component'] == 'Button' and button['implementation'] == 'SaveControl'
     assert password['component'] == 'PasswordInput'
     assert faded['complexBackground'] and gradient['complexBackground']
+    page.set_content('''<main style="height:200px"><button data-moka-id="save" data-moka-role="button"
+        style="white-space:nowrap;width:100px;height:44px;font:16px monospace">1234567</button></main>''')
+    page.add_script_tag(path=root / 'scripts/capture-layout.js')
+    normal = page.evaluate("captureLayout(document.querySelector('main'))")
+    page.evaluate("document.querySelector('button').style.fontSize='32px'")
+    enlarged = page.evaluate("captureLayout(document.querySelector('main'))")
     page.goto(url + '#lint')
+    compare = '([a,b])=>pageReview.compare(a,b)'
+    assert any('横向溢出' in r for r in page.evaluate(compare, [normal, enlarged]))
+    assert not page.evaluate(compare, [enlarged, enlarged])
+    del normal['nodes'][0]['contentWidth']
+    assert not page.evaluate(compare, [normal, enlarged])
+    good = page.evaluate('componentSample(false)')
+    bad = page.evaluate('componentSample(true)')
+    changes = page.evaluate(compare, [good, bad])
+    assert len(changes) == 3 and all(any(key in r for r in changes)
+                                     for key in ('文字对比度', '纵向溢出', '同规格多实现')), changes
+    assert not page.evaluate(compare, [good, dict(bad, width=375)])
+    good['nodes'][1]['complexBackground'] = True
+    assert not any('文字对比度' in r for r in page.evaluate(compare, [good, bad]))
     assert analyze([faded, gradient])['stats']['skipped'] == 2
     page.click('#reuseBad')
     advice = page.locator('#pageAdvice')
@@ -76,6 +95,8 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
     board['nodes'][0]['implementation'] = '<img src=x onerror=bad()>'
     page.set_input_files('#Bboard', dict(name='board.json', mimeType='application/json',
                                         buffer=json.dumps(board).encode()))
+    page.set_input_files('#Aboard', dict(name='before.json', mimeType='application/json',
+                                        buffer=json.dumps(page.evaluate('componentSample(false)')).encode()))
     page.fill('#context', '合成验证')
     page.click('#run')
     expect(page.locator('#result')).to_contain_text('2 个实现标识')
@@ -84,6 +105,7 @@ with TemporaryDirectory() as directory, sync_playwright() as pw:
     file = Path(directory) / 'output.html'
     event.value.save_as(file)
     html = file.read_text()
+    assert '新增风险 · 3 项' in html
     assert '内容超高' in html and '&lt;img' in html and '<img src=x' not in html
     assert not errors, errors
     browser.close()

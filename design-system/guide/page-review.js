@@ -12,7 +12,7 @@ const pageReview=(()=>{
     })
     return .2126*r+.7152*g+.0722*b
   }
-  function analyze(board){
+  function analyze(board,measure=()=>{}){
     const groups=new Map(),issues=[]
     const label=v=>typeof v==='string'&&v.trim()&&v.length<=100
     const stats={measured:0,skipped:0,marked:0,unmarked:0}
@@ -32,8 +32,14 @@ const pageReview=(()=>{
           const ratio=(Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)
           const large=node.fontSize>=24||(node.fontSize>=18.67&&node.fontWeight>=700)
           const minimum=large?3:4.5
+          measure([id,role,'文字对比度'],ratio<minimum,ratio.toFixed(2)+' ∶ 1（参考 '+minimum+'）')
           if(ratio<minimum)add([id],'文字对比度 '+ratio.toFixed(2)+' ∶ 1',
             '核对文字与底色 Token，参考 '+minimum+' ∶ 1。请确认是否为禁用态或纯图形控件。')
+        }
+        for(const [key,size,title] of [['contentWidth','width','横向溢出'],['contentHeight','height','纵向溢出']]){
+          if(!Number.isFinite(node[key]))continue
+          const excess=Math.max(0,node[key]-node[size])
+          measure([id,role,title],excess>0,excess+' px')
         }
         if(Number.isFinite(node.contentHeight)&&node.contentHeight>node.height){
           add([id],'内容超高 '+(node.contentHeight-node.height)+' px','核对行高、换行和容器最小高度，确认滚动或省略是否符合预期。')
@@ -51,11 +57,15 @@ const pageReview=(()=>{
       groups.get(key).push(node)
     }
     for(const nodes of groups.values()){
-      const {component,variant,state}=nodes[0]
+      const {component,variant,state,role}=nodes[0]
       const link=catalog.has(component)?component:null
       const custom=nodes.filter(n=>n.origin==='custom')
       const name=[component,variant,state].filter(Boolean).join(' / ')
       const implementations=new Set(nodes.map(n=>n.implementation).filter(Boolean))
+      if(variant&&state&&nodes.length>1&&nodes.every(n=>n.implementation&&['custom','library'].includes(n.origin))){
+        measure([name,component,variant,state,role,nodes.map(n=>n.id).sort(),'同规格多实现'],
+          implementations.size>1,implementations.size+' 个实现')
+      }
       if(variant&&state&&implementations.size>1&&custom.length){
         add(nodes.map(n=>n.id),name+' · '+implementations.size+' 个实现标识',
           [...implementations].slice(0,5).join('、')+'。对照属性、事件和键盘行为，确认职责相同后再合并。',link)
@@ -98,5 +108,17 @@ const pageReview=(()=>{
     }
     if(issues.length>100)host.append(element('p','仅展示前 100 条建议，请拆分画板后复核。'))
   }
-  return {analyze,render}
+  function compare(a,b){
+    if(!a?.nodes||!b?.nodes||a.checkedFrames!==undefined||b.checkedFrames!==undefined||
+       a.width!==b.width||a.height!==b.height)return []
+    const baseline=new Map(),warnings=[]
+    analyze(a,(key,failed,value)=>baseline.set(JSON.stringify(key),{failed,value}))
+    analyze(b,(key,failed,value)=>{
+      const prior=baseline.get(JSON.stringify(key))
+      if(failed&&prior&&!prior.failed)
+        warnings.push(key[0]+' · '+key.at(-1)+' · '+prior.value+' → '+value)
+    })
+    return warnings
+  }
+  return {analyze,render,compare}
 })()

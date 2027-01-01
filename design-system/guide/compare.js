@@ -92,6 +92,8 @@
     const {width:w,height:h}=a
     const c=canvas(w,h),ctx=c.getContext('2d')
     let count=0,left=w,top=h,right=0,bottom=0
+    const tile=64,columns=Math.ceil(w/tile)
+    const counts=new Uint32Array(columns*Math.ceil(h/tile))
     // 分片比较，避免同时保留三份完整像素数组。
     for(let y=0;y<h;y+=128){
       const rows=Math.min(h-y,128)
@@ -103,12 +105,20 @@
         const x=i%w,line=y+Math.floor(i/w)
         left=Math.min(x,left);top=Math.min(line,top)
         right=Math.max(x,right);bottom=Math.max(line,bottom)
+        counts[Math.floor(line/tile)*columns+Math.floor(x/tile)]++
         count++
         second.data.set([224,30,80,255],i*4)
       }
       ctx.putImageData(second,0,y)
     }
-    return {c,count,bounds:count?[left,top,right,bottom].join(', '):'无'}
+    const hotspots=[]
+    counts.forEach((pixels,i)=>{
+      if(!pixels)return
+      const x=i%columns*tile,y=Math.floor(i/columns)*tile
+      hotspots.push({x,y,pixels,width:Math.min(tile,w-x),height:Math.min(tile,h-y)})
+    })
+    hotspots.sort((a,b)=>b.pixels-a.pixels)
+    return {c,count,hotspots:hotspots.slice(0,3),bounds:count?[left,top,right,bottom].join(', '):'无'}
   }
   function picture(c,title){
     const group=element('div','')
@@ -146,6 +156,9 @@
       const eligible=r=>r.rows.filter(x=>x.state!=='na').map(x=>x.name).join('/')
       const compatible=a.review.rows.length===b.review.rows.length&&eligible(a.review)===eligible(b.review)
       const delta=b.review.score-a.review.score
+      if(compatible&&a.review.score!==null&&b.review.score!==null&&delta<0){
+        scores.append(element('p','评分下降，请逐项核对变更维度与评审证据。'))
+      }
       scores.append(element('strong',!compatible?'维度或适用范围不同，不计算分差':
         [a.review.score,b.review.score].includes(null)?'存在未计分版本，不计算分差':
         '同范围分差 '+(delta>0?'+':'')+delta+' 分'))
@@ -167,6 +180,13 @@
       result.append(advice)
     }
     if(a.raw&&b.raw){
+      const warnings=pageReview.compare(a.raw,b.raw)
+      if(warnings.length){
+        const group=section('新增风险 · '+warnings.length+' 项')
+        group.append(element('p','仅列出两版都有测量依据且从正常变为异常的项目。请核对主题、文字倍率和组件用途。'))
+        for(const warning of warnings.slice(0,100))group.append(element('p',warning))
+        if(warnings.length>100)group.append(element('p','仅列出前 100 项。'))
+      }
       const diffSection=section('节点偏差 · A 基准 → B 实现')
       for(const change of implementationDiff(a.raw,b.raw))diffSection.append(element('p',change))
     }
@@ -181,9 +201,14 @@
     if(!a.shot||!b.shot)images.append(element('p','缺少配对截图，未比较像素。'))
     else if(a.shot.width!==b.shot.width||a.shot.height!==b.shot.height)images.append(element('p','截图尺寸不同，未拉伸比较。请核对视口和像素倍率。'))
     else{
-      const {c,count,bounds}=diff(a.shot,b.shot)
+      const {c,count,bounds,hotspots}=diff(a.shot,b.shot)
       images.append(element('p','变化 '+count+' 像素 · '+(100*count/c.width/c.height).toFixed(3)+'% · 左上至右下坐标 '+bounds))
-      if(count)images.append(picture(c,'变化区域（红色）'))
+      if(count){
+        images.append(picture(c,'变化区域（红色）'),element('h3','差异最多的网格 · 按变化像素数排序'))
+        for(const {x,y,pixels,width,height} of hotspots){
+          images.append(element('p','左上角 ('+x+', '+y+') · '+width+' × '+height+' · '+pixels+' 个变化像素'))
+        }
+      }
     }
     result.append(element('p','按解码后的 RGBA 逐像素比较。差异可能来自字体、动态内容或数据变化。分数由人工评审记录复算，未验证证据真实性。真机、读屏、触觉与接口行为需另行复核。本报告不作发布批准。'))
   }

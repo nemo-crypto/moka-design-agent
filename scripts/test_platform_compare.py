@@ -89,6 +89,14 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     upload('#Bshot',a)
     check('变化 1 像素')
     assert not p.locator('#result script').count()
+    a = Image.new('RGB',(70,68))
+    upload('#Ashot',a)
+    for xy in [(0,0),(69,67),(68,67)]:
+        a.putpixel(xy,(255,255,255))
+    upload('#Bshot',a)
+    check('左上角 (64, 64) · 6 × 4 · 2 个变化像素')
+    report = p.locator('#result').inner_text()
+    assert report.index('左上角 (64, 64)') < report.index('左上角 (0, 0)')
     upload('#Bshot',Image.new('RGB',(21,20)))
     check('截图尺寸不同')
     p.click('#clearInputs')
@@ -104,9 +112,13 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     upload('#Breview',record)
     check('同范围分差 0 分')
     expect(p.locator('#result')).to_contain_text('100 分')
+    rows[0]['state']='1'
+    upload('#Breview',record)
+    check('评分下降')
     rows[0]['state']='na'
     upload('#Breview',record)
     check('适用范围不同')
+    expect(p.locator('#result')).not_to_contain_text('评分下降')
     rows[0].update(state='2',note='')
     upload('#Breview',record)
     check('存在未计分版本')
