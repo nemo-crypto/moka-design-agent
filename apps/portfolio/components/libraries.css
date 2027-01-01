@@ -116,13 +116,6 @@
 .art-motion canvas {
   position: absolute;
   width: 100%;
-  animation: scene-in 0.45s ease-out;
-}
-@keyframes scene-in {
-  from {
-    opacity: 0.25;
-    scale: 0.86;
-  }
 }
 .scene-controls {
   position: absolute;
@@ -212,7 +205,7 @@
     0 0.45cqw #ffef8a,
     0 0.9cqw #ff5c48,
     0 1.35cqw #f53479;
-  animation: type-swap 10.5s infinite both;
+  animation: type-swap 10.5s ease-in-out infinite both;
 }
 .type-sheet div:nth-child(2) {
   animation-delay: -7s;
@@ -234,18 +227,18 @@
 }
 @keyframes type-swap {
   0%,
-  26% {
+  24.333% {
     opacity: 1;
     transform: translateY(0) skew(0);
   }
-  33%,
-  92% {
+  33.333%,
+  90% {
     opacity: 0;
-    transform: translateY(-3cqw) skew(-10deg);
+    transform: translateY(-2cqw) skew(-4deg);
   }
-  93% {
+  91% {
     opacity: 0;
-    transform: translateY(4cqw) skew(10deg);
+    transform: translateY(2cqw) skew(4deg);
   }
   100% {
     opacity: 1;
@@ -385,9 +378,6 @@
   70% {
     left: 12%;
   }
-}
-#lab:has(.library-play[aria-pressed="true"]) canvas {
-  animation: none;
 }
 .library-art:not([data-visible]) *,
 .library-art:not([data-visible]) *:after,

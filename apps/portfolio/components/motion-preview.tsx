@@ -140,53 +140,107 @@ export function LibraryPlayback({ en }: { en: boolean }) {
 export function MotionPreview({ en }: { en: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [scene, select] = useState(0);
-  const clock = useRef(0);
+  const changeScene = useRef<(index: number) => void>(() => {});
   useEffect(() => {
-    const el = canvas.current!,
-      c = el.getContext("2d");
-    if (!c) return;
-    const host = el.closest(".library-art")!,
-      root = host.closest("section")!;
+    const el = canvas.current!;
+    const output = el.getContext("2d");
+    if (!output) return;
+    const host = el.closest(".library-art")!;
+    const pause = host.closest("section")!.querySelector(".library-play")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let last = 0,
-      frame = 0;
-    const render = () => {
-      c.clearRect(0, 0, 600, 264);
-      draw(c, scene, clock.current / 1000);
-    };
-    function tick(now: number) {
-      if (!last || now - last >= 1000 / 65) {
-        clock.current += last ? Math.min(64, now - last) : 0;
-        last = now;
-        if (clock.current >= 4200) {
-          clock.current = 0;
-          select((scene + 1) % scenes.length);
-          return;
+    const layer = document.createElement("canvas");
+    layer.width = el.width;
+    layer.height = el.height;
+    const buffer = layer.getContext("2d");
+    if (!buffer) return;
+    const period = 4200;
+    let current = 0,
+      elapsed = 0,
+      frame = 0,
+      last = 0;
+    let previous:
+      | {
+          index: number;
+          time: number;
+          duration: number;
+          snapshot?: HTMLCanvasElement;
         }
-        render();
+      | undefined;
+    const playing = () =>
+      !document.hidden &&
+      host.hasAttribute("data-visible") &&
+      !reduce.matches &&
+      pause.getAttribute("aria-pressed") !== "true";
+
+    // 整幕绘完再混合，保留扭结的遮挡和星尘的叠加亮度。
+    const paint = (index: number, time: number) => {
+      buffer.clearRect(0, 0, 600, 264);
+      draw(buffer, index, time / 1000);
+      return layer;
+    };
+    const render = () => {
+      output.clearRect(0, 0, 600, 264);
+      if (!previous || elapsed >= previous.duration) {
+        previous = undefined;
+        draw(output, current, elapsed / 1000);
+        return;
       }
+      const t = elapsed / previous.duration;
+      const mix = t * t * (3 - 2 * t);
+      output.save();
+      output.globalAlpha = 1 - mix;
+      output.drawImage(
+        previous.snapshot ?? paint(previous.index, previous.time + elapsed),
+        0,
+        0,
+        600,
+        264,
+      );
+      output.globalCompositeOperation = "lighter";
+      output.globalAlpha = mix;
+      output.drawImage(paint(current, elapsed), 0, 0, 600, 264);
+      output.restore();
+    };
+    function switchTo(index: number, duration: number) {
+      if (index === current) return;
+      // 快速连点时直接接续屏幕上已经混合的帧。
+      const snapshot =
+        previous && duration
+          ? (el.cloneNode(false) as HTMLCanvasElement)
+          : undefined;
+      snapshot?.getContext("2d")?.drawImage(el, 0, 0);
+      previous = duration
+        ? { index: current, time: elapsed, duration, snapshot }
+        : undefined;
+      current = index;
+      elapsed = 0;
+      select(index);
+      if (!duration) render();
+    }
+    changeScene.current = (index) => switchTo(index, playing() ? 620 : 0);
+    function tick(now: number) {
+      elapsed += last ? Math.min(64, now - last) : 0;
+      last = now;
+      if (elapsed >= period) switchTo((current + 1) % scenes.length, 900);
+      render();
       frame = requestAnimationFrame(tick);
     }
     function sync() {
       cancelAnimationFrame(frame);
       last = 0;
-      if (
-        !document.hidden &&
-        !reduce.matches &&
-        host.hasAttribute("data-visible") &&
-        !root.querySelector('.library-play[aria-pressed="true"]')
-      )
-        frame = requestAnimationFrame(tick);
+      if (playing()) frame = requestAnimationFrame(tick);
+      else if (reduce.matches && previous) {
+        previous = undefined;
+        render();
+      }
     }
-    c.setTransform(2, 0, 0, 2, 0, 0);
+    output.setTransform(2, 0, 0, 2, 0, 0);
+    buffer.setTransform(2, 0, 0, 2, 0, 0);
     render();
     sync();
     const observer = new MutationObserver(sync);
-    observer.observe(root, {
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["aria-pressed", "data-visible"],
-    });
+    observer.observe(host, { attributeFilter: ["data-visible"] });
+    observer.observe(pause, { attributeFilter: ["aria-pressed"] });
     document.addEventListener("visibilitychange", sync);
     reduce.addEventListener("change", sync);
     return () => {
@@ -195,16 +249,10 @@ export function MotionPreview({ en }: { en: boolean }) {
       document.removeEventListener("visibilitychange", sync);
       reduce.removeEventListener("change", sync);
     };
-  }, [scene]);
+  }, []);
   return (
     <>
-      <canvas
-        ref={canvas}
-        aria-hidden="true"
-        width={1200}
-        height={528}
-        key={scene}
-      />
+      <canvas ref={canvas} aria-hidden="true" width={1200} height={528} />
       <div
         className="scene-controls"
         role="group"
@@ -217,10 +265,7 @@ export function MotionPreview({ en }: { en: boolean }) {
             aria-label={
               en ? name : ["霓虹绳结", "星尘旋涡", "彩珠波浪", "流光曲线"][i]
             }
-            onClick={() => {
-              clock.current = 0;
-              select(i);
-            }}
+            onClick={() => changeScene.current(i)}
           />
         ))}
       </div>
