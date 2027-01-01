@@ -80,25 +80,12 @@ export default async function Home({ params }: Props) {
       </section>
       <section id="about">
         <div className="eyebrow">01 / ABOUT</div>
-        <div>
-          <h2>{en ? "That second of hesitation." : "我在意那一秒的犹豫。"}</h2>
-          <p>
-            {en
-              ? "When I try a prototype, I pay attention to the moments when I’m tempted to tap twice. Did the transfer go through? Should I wait?"
-              : "试用自己做的原型时，我会留意那些忍不住想再点一次的时刻。刚才那笔转账发出去了吗？还要再等等吗？"}
-          </p>
-          <p>
-            {en ? "In " : "在 "}
-            <Link href={`/${lang}/work/wallet`}>Moka Wallet</Link>
-            {en
-              ? ", the send button becomes a way to check progress. In "
-              : " 里，我让发送按钮在转账提交后变成查看进度的入口。在 "}
-            <Link href={`/${lang}/work/motion`}>Motion Studio</Link>
-            {en
-              ? ", I replay the confirmation at half speed to see how much time to leave between the checkmark and the message."
-              : " 里，我把到账动画调到半速，反复看对勾落定后，隔多久出现文字，读起来最自然。"}
-          </p>
-        </div>
+        <h2>{en ? "I write a little code, too" : "我也写一点代码"}<span>{en ? "." : "。"}</span></h2>
+        <p>
+          {en
+            ? "I like turning my designs into working prototypes. When I lift my finger, should the page stop or glide a little further? I get a feel for the timing by trying both."
+            : "画完界面，我喜欢做个原型试试手感。松手时，画面该立刻停住，还是再滑一小段？两种都试过，心里才有数。"}
+        </p>
         <Identity en={en} />
       </section>
     </main>
