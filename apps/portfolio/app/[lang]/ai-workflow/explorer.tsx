@@ -1,8 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import {
-  Pause,
-  Play,
   Plus,
   Layers,
   GitBranch,
@@ -107,21 +105,23 @@ export function Walkthrough({ en }: { en: boolean }) {
   const index = Math.floor(frame / 3);
   const beat = frame % 3;
   const selectFrame = (next: number) => {
-    play(false);
+    if (Math.floor(next / 3) !== index) setReading(false);
     seek(next);
   };
   const step = steps[index];
   const stageInfo = stages[step[6]];
   const SymbolIcon = symbols[index];
   const lang = en ? 1 : 0;
-  const [playing, play] = useState(false);
+  const [motionEnabled, setMotionEnabled] = useState(false);
+  const [reading, setReading] = useState(false);
+  const playing = motionEnabled && !reading;
   const [visible, show] = useState(false);
   const duration = 4200;
   const remaining = useRef(duration);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => play(!motion.matches);
+    const sync = () => setMotionEnabled(!motion.matches);
     sync();
     motion.addEventListener("change", sync);
     let inView = false;
@@ -160,8 +160,8 @@ export function Walkthrough({ en }: { en: boolean }) {
     <div className="demo" data-running={playing && visible}>
       <div className="flow-hero">
         <div>
-          <code>02 / WALKTHROUGH</code>
-          <h2>{en ? "Wallet transfer" : "钱包转账设计"}</h2>
+          <code>01 / WALKTHROUGH</code>
+          <h1>{en ? "AI design workflow" : "AI 设计工作流"}</h1>
           <p>
             {en
               ? "See how I use AI to design a wallet transfer, from the first sketch to the final review."
@@ -188,19 +188,6 @@ export function Walkthrough({ en }: { en: boolean }) {
         />
       </div>
       <div className="flow-rail">
-        <button
-          className="play-flow"
-          aria-label={
-            playing ? (en ? "Pause" : "暂停演示") : en ? "Play" : "播放演示"
-          }
-          onClick={() => play(!playing)}
-        >
-          {playing ? (
-            <Pause size={17} fill="currentColor" />
-          ) : (
-            <Play size={17} fill="currentColor" />
-          )}
-        </button>
         <div
           className="flow-steps"
           role="group"
@@ -238,12 +225,7 @@ export function Walkthrough({ en }: { en: boolean }) {
           ))}
         </div>
       </div>
-      <div
-        id="guides"
-        className="stage-notes"
-        onFocus={() => play(false)}
-        onPointerDown={() => play(false)}
-      >
+      <div id="guides" className="stage-notes">
         <div className="stage-output" key={step[6]}>
           <div className="output-label">
             <SymbolIcon size={21} />
@@ -261,7 +243,11 @@ export function Walkthrough({ en }: { en: boolean }) {
             <details
               key={zh}
               onToggle={(event) => {
-                if (event.currentTarget.open) play(false);
+                setReading(
+                  !!event.currentTarget.parentElement?.querySelector(
+                    "details[open]",
+                  ),
+                );
               }}
             >
               <summary>
@@ -328,10 +314,15 @@ export function Explorer({ en }: { en: boolean }) {
       // 箭头占 8px，尖端与实际球面保留 8px。
       const gap = 16;
       const spaceBelow = innerHeight - rect.bottom;
-      const needed = height + gap + 8;
+      const tilt = bounds.width < 480 ? 1.5 : 3;
+      const needed =
+        height + gap + 8 + Math.ceil(width * Math.sin((tilt * Math.PI) / 180));
       const below =
         (rect.top - bounds.top < needed && spaceBelow >= needed) ||
         (rect.top < needed && spaceBelow > rect.top);
+      // 靠边时向池内倾斜，旋转支点固定在箭头尖端。
+      const direction = (x < bounds.width / 2 ? 1 : -1) * (below ? -1 : 1);
+      card.style.setProperty("--tilt", direction * tilt + "deg");
       card.dataset.side = below ? "bottom" : "top";
       card.style.left = left + "px";
       card.style.top =
@@ -341,7 +332,7 @@ export function Explorer({ en }: { en: boolean }) {
       card.style.setProperty("--tip", x - left + "px");
       card.style.setProperty(
         "--origin",
-        "var(--tip) " + (below ? "top" : "bottom"),
+        "var(--tip) " + (below ? "-8px" : "calc(100% + 8px)"),
       );
       card.style.setProperty("--rise", below ? "-8px" : "8px");
       card.style.visibility = "visible";

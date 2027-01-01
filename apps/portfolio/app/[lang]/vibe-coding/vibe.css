@@ -567,12 +567,39 @@
   grid-template-columns: 30% 1fr;
   margin-top: 44px;
 }
+.motion-groups {
+  display: grid;
+  gap: 36px;
+  min-width: 0;
+}
+.motion-groups h4 {
+  color: var(--accent);
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+.motion-groups a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+}
+.motion-groups svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+.motion-groups a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.motion-groups a:is(:hover, :focus-visible) svg {
+  transform: translate(2px, -2px);
+}
 .motion-stack dl {
   margin: 0;
 }
 .motion-stack dl div {
   display: grid;
-  grid-template-columns: 24% 1fr;
+  grid-template-columns: minmax(188px, 28%) 1fr;
+  gap: 18px;
   align-items: baseline;
   padding: 18px 0;
   border-bottom: 1px solid var(--line);

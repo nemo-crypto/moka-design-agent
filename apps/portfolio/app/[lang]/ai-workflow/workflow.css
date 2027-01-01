@@ -22,7 +22,7 @@
   gap: 3vw;
   padding: 3vw 0;
 }
-.workflow .flow-hero h2 {
+.workflow .flow-hero h1 {
   font-size: clamp(52px, 5.8vw, 106px);
   line-height: 1.1;
   letter-spacing: -0.06em;
@@ -142,27 +142,8 @@
     transform: translateY(8px);
   }
 }
-.flow-rail,
 .flow-steps {
   display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.play-flow {
-  background: var(--ink);
-  color: var(--bg);
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  justify-content: center;
-  flex: none;
-}
-.play-flow:hover {
-  background: var(--accent);
-  color: var(--bg);
-}
-.flow-steps {
-  flex: 1;
   gap: 6px;
 }
 .flow-steps button {
@@ -839,7 +820,7 @@
     margin: 0;
     gap: 24px;
   }
-  .workflow .flow-hero h2 {
+  .workflow .flow-hero h1 {
     font-size: clamp(36px, 10vw, 62px);
     margin: 14px 0;
   }
@@ -849,7 +830,7 @@
   .flow-hero > div:first-child {
     display: contents;
   }
-  .workflow .flow-hero :is(h2, p) {
+  .workflow .flow-hero :is(h1, p) {
     margin: 0;
   }
   .flow-example {
@@ -867,19 +848,12 @@
     width: min(100%, 420px);
     border-radius: 20px;
   }
-  .flow-rail {
-    gap: 6px;
-  }
   .flow-steps {
     gap: 3px;
   }
   .flow-steps button {
     font-size: clamp(12px, 3.2vw, 14px);
     letter-spacing: -0.04em;
-  }
-  .play-flow {
-    width: 34px;
-    height: 34px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1124,14 +1098,6 @@
   }
 }
 
-.workflow #skills {
-  border: 0;
-  padding-top: clamp(12px, 2.5vw, 44px);
-}
-.workflow .demo {
-  border-top: 1px solid var(--line);
-  padding-top: clamp(32px, 4vw, 72px);
-}
 .skill-pool {
   container-type: inline-size;
   position: relative;
@@ -1307,6 +1273,7 @@
     inset 0 1px 1px #fff3;
   font-size: 18px;
   transform-origin: var(--origin);
+  rotate: var(--tilt);
   animation: orb-open 0.34s cubic-bezier(0.18, 0.85, 0.22, 1.12) both;
 }
 .orb-detail::after {
@@ -1315,10 +1282,11 @@
   left: var(--tip);
   width: 11px;
   height: 11px;
-  background: #15132b;
+  background: #0c0b1d;
   border: solid hsl(var(--h) 94% 77% / 0.62);
   border-width: 1px 0 0 1px;
   top: 100%;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
   transform: translate(-50%, -50%) rotate(225deg);
 }
 .orb-detail[data-side="bottom"]::after {
@@ -1350,7 +1318,7 @@
 @keyframes orb-open {
   from {
     opacity: 0;
-    transform: translateY(var(--rise)) scale(0.78);
+    transform: translateY(var(--rise)) rotate(var(--tilt)) scale(0.83);
   }
   to {
     opacity: 1;

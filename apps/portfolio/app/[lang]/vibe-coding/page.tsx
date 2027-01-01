@@ -1,6 +1,6 @@
 import { Kinetic } from "./kinetic";
 import { readFile } from "node:fs/promises";
-import { Download, ArrowDown } from "lucide-react";
+import { Download, ArrowDown, ArrowUpRight } from "lucide-react";
 import { meta, Schema } from "../../seo";
 import { PreviewSite } from "./preview";
 import "./vibe.css";
@@ -132,50 +132,172 @@ export default async function Vibe({ params }: Props) {
         </div>
         <div className="motion-stack">
           <h3>{t("动效工具箱", "Motion toolkit")}</h3>
-          <dl>
-            {[
-              [
-                "Three.js",
-                t(
-                  "我用 Three.js 搭了一座滨水小城。切到俯视看五座桥怎样连起两岸，再放大到街角，看看车流、树影和入夜后亮起的窗户。",
-                  "I built this waterfront city in Three.js. Look down to trace five bridges across the river, then zoom in to follow the traffic and watch the windows light up at night.",
-                ),
-              ],
-              [
-                "GSAP",
-                t(
-                  "适合编排连续转场，让文字、图形和镜头跟随同一条时间轴。",
-                  "Coordinate type, shapes and camera moves on one timeline.",
-                ),
-              ],
-              [
-                "Motion",
-                t(
-                  "适合界面微交互，用弹簧和布局过渡表现拖拽、展开与回弹。",
-                  "Use springs and layout transitions for dragging, expanding and settling.",
-                ),
-              ],
-              [
-                "Rive",
-                t(
-                  "用状态机把角色或图标的动作与悬停、点击和任务进度关联起来。",
-                  "Connect character and icon states to hover, taps and progress.",
-                ),
-              ],
-              [
-                "Lottie",
-                t(
-                  "把 After Effects 里的矢量动画交给前端，在网页和应用中复用。",
-                  "Deliver vector animation from After Effects for reuse on the web and in apps.",
-                ),
-              ],
-            ].map(([name, desc]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{desc}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="motion-groups">
+            <div>
+              <h4>{t("三维与图形", "3D & graphics")}</h4>
+              <dl>
+                {[
+                  [
+                    "Three.js",
+                    "https://threejs.org/",
+                    t(
+                      "港湾城用它搭建街区、投射树影，并在俯视和街角近景间切换。",
+                      "Build city blocks, cast shadows and move from a map view to a street corner in Harbor City.",
+                    ),
+                  ],
+                  [
+                    "React Three Fiber",
+                    "https://r3f.docs.pmnd.rs/",
+                    t(
+                      "把相机、灯光和模型写成 React 组件，让配色选择器直接控制商品预览。",
+                      "Compose a camera, lighting and model in React, then drive a product preview from a color picker.",
+                    ),
+                  ],
+                  [
+                    "PixiJS",
+                    "https://pixijs.com/",
+                    t(
+                      "把大量二维精灵放在同一画布上，适合粒子尾迹、飘落的纸屑和互动地图。",
+                      "Render 2D sprites for particle trails, confetti or interactive maps.",
+                    ),
+                  ],
+                ].map(([name, url, desc]) => (
+                  <div key={name}>
+                    <dt>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {name}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    </dt>
+                    <dd>{desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <h4>{t("滚动与转场", "Scroll & transitions")}</h4>
+              <dl>
+                {[
+                  [
+                    "GSAP",
+                    "https://gsap.com/",
+                    t(
+                      "把标题、插画和镜头排进同一条时间轴，单独微调每一拍的重叠时长。",
+                      "Sequence type, artwork and camera moves, then tune the overlap between beats.",
+                    ),
+                  ],
+                  [
+                    "ScrollTrigger",
+                    "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+                    t(
+                      "让滚动进度控制动画，固定产品画面，随章节推进逐层拆解结构。",
+                      "Pin a product in place and scrub through an exploded view as the reader scrolls.",
+                    ),
+                  ],
+                  [
+                    "Flip",
+                    "https://gsap.com/docs/v3/Plugins/Flip/",
+                    t(
+                      "记录布局切换前后的位置，让作品缩略图从网格连续放大到详情页。",
+                      "Animate between two layouts so a thumbnail expands smoothly into a detail view.",
+                    ),
+                  ],
+                ].map(([name, url, desc]) => (
+                  <div key={name}>
+                    <dt>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {name}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    </dt>
+                    <dd>{desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <h4>{t("界面与手势", "UI & gestures")}</h4>
+              <dl>
+                {[
+                  [
+                    "Motion",
+                    "https://motion.dev/",
+                    t(
+                      "用弹簧控制抽屉拖动后的回弹，让列表在项目移除后自然补位。",
+                      "Use springs for drawer gestures and layout animations to close gaps in a list.",
+                    ),
+                  ],
+                  [
+                    "React Spring",
+                    "https://www.react-spring.dev/",
+                    t(
+                      "调节质量、张力和摩擦力，让卡片在拖动中途改变方向时仍能平滑跟手。",
+                      "Tune mass, tension and friction so a card follows abrupt changes in drag direction.",
+                    ),
+                  ],
+                  [
+                    "use-gesture",
+                    "https://use-gesture.netlify.app/",
+                    t(
+                      "识别拖动、双指缩放和旋转，把手势数据交给动画库控制画廊或画布。",
+                      "Read drag, pinch and rotation gestures to drive a gallery or canvas animation.",
+                    ),
+                  ],
+                ].map(([name, url, desc]) => (
+                  <div key={name}>
+                    <dt>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {name}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    </dt>
+                    <dd>{desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <h4>{t("图标与动画交付", "Icons & delivery")}</h4>
+              <dl>
+                {[
+                  [
+                    "Rive",
+                    "https://rive.app/",
+                    t(
+                      "用状态机串起等待、成功和失败，让角色表情随提交结果变化。",
+                      "Connect idle, success and error states so a character reacts to form results.",
+                    ),
+                  ],
+                  [
+                    "Lottie",
+                    "https://airbnb.io/lottie/",
+                    t(
+                      "把 After Effects 里的矢量动效交给前端，在网页与应用中复用。",
+                      "Hand off vector animation from After Effects for playback on the web and in apps.",
+                    ),
+                  ],
+                  [
+                    "Bodymovin",
+                    "https://github.com/airbnb/lottie-web",
+                    t(
+                      "在 After Effects 中用插件导出 Lottie JSON，再对照原稿检查遮罩和循环衔接。",
+                      "Export Lottie JSON from After Effects, then compare masks and loop seams with the original.",
+                    ),
+                  ],
+                ].map(([name, url, desc]) => (
+                  <div key={name}>
+                    <dt>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {name}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    </dt>
+                    <dd>{desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
         </div>
       </section>
       <section id="pass-demo">
