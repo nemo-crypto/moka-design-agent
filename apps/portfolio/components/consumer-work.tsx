@@ -363,63 +363,129 @@ export function ConsumerWork({ en }: { en: boolean }) {
       site: "https://pearl.eco/",
       type: "WEB / NETWORK DASHBOARD",
       note: t(
-        "Yoyo Market · Pearl 网络数据看板。以一位矿工的使用过程为例，先看全网算力和矿池分布，再按自己的电价比较显卡。截图来自英文官网，数据以截图时为准。",
-        "Yoyo Market · Pearl Network Dashboard. Follow a miner from network trends and pool shares to a GPU comparison at their local electricity rate. Figures reflect the live site at capture time.",
+        "Yoyo Market · Pearl 网络数据看板。截图来自英文站，图中数据为当时的快照。",
+        "Yoyo Market · Pearl Network Dashboard. Figures reflect the English site at capture time.",
       ),
       groups: [
         {
-          title: t("对照算力与币价", "Compare hashrate and price"),
+          title: t("全网算力与币价", "Network trends"),
           text: t(
-            "首页把全网算力和 PEARL 价格并排放置。两张图都能切换到近 30 天、90 天或全部历史，方便对照同一时期的走势。",
-            "The dashboard pairs network hashrate with the PEARL price. Each chart offers 30 days, 90 days or the full history.",
+            "在首页对照币价与算力，再到算力页查看等效显卡数量和每日发行量。",
+            "Compare price and hashrate, then check the GPU equivalent and daily issuance.",
           ),
-          images: ["pearl-home"],
-          labels: [t("网络概览", "Network overview")],
+          images: ["pearl-home", "pearl-hashrate"],
+          labels: [
+            t("网络概览", "Overview"),
+            t("算力与发行量", "Hashrate and issuance"),
+          ],
         },
         {
-          title: t("查看算力变化", "Explore network activity"),
+          title: t("矿池分布与用电成本", "Pools and power costs"),
           text: t(
-            "进入算力页，先看当前算力和等效显卡数量，再对照下方的算力曲线与每日新增发行量。",
-            "The hashrate page puts the current rate and GPU equivalent above charts for hashrate and daily issuance.",
+            "按算力份额和出块数比较矿池。切到计算器，输入当地电价，查看各型号显卡的盈亏平衡点。",
+            "Compare pools by hashrate share and blocks found. Set the local electricity rate to see where each GPU breaks even.",
           ),
-          images: ["pearl-hashrate"],
-          labels: [t("算力与每日发行量", "Hashrate and issuance")],
+          images: ["pearl-pools", "pearl-mining"],
+          labels: [
+            t("矿池分布", "Pool distribution"),
+            t("显卡计算器", "GPU calculator"),
+          ],
         },
         {
-          title: t("比较矿池份额", "Compare mining pools"),
+          title: t("单卡收支与压力测试", "GPU costs and stress test"),
           text: t(
-            "每行对应一个矿池。沿着同一行可以查看算力份额、出块数和账户数，再向下比较其他矿池。",
-            "Each row pairs a pool’s hashrate share with its block and account counts. Scan down a column to compare pools.",
+            "先看每天的收入和电费，再选一张显卡，查看币价、算力或电价变化对估算结果的影响。",
+            "Compare daily revenue and power costs. Select one GPU to test changes in price, hashrate and electricity rates.",
           ),
-          images: ["pearl-pools"],
-          labels: [t("矿池分布", "Pool distribution")],
+          images: ["pearl-margin", "pearl-gpu"],
+          labels: [
+            t("每日收支", "Daily costs"),
+            t("单卡压力测试", "GPU stress test"),
+          ],
+        },
+      ],
+    },
+    {
+      id: "tennyo",
+      name: "Tennyo",
+      site: "https://tennyo-staking-web.vercel.app/#deposit",
+      type: "WEB / PRL STAKING",
+      note: t(
+        "Yoyo Market · PRL 质押。前两张图来自测试网站，后续用本地模拟账户演示存入和提取，不涉及真实资产或签名。",
+        "Yoyo Market · PRL staking. The first two screens show the testnet site. The rest use a local simulation with no real funds or signatures.",
+      ),
+      groups: [
+        {
+          title: t("连接钱包", "Connect a wallet"),
+          text: t(
+            "连接前列出两个网络各自的用途。浏览器没有检测到钱包时，弹窗提供 WalletConnect 入口，可改用手机钱包扫码。",
+            "The landing page explains the role of each network. If no extension is detected, WalletConnect offers a mobile pairing option.",
+          ),
+          images: ["tn-home", "tn-wallet"],
+          labels: [
+            t("测试网入口", "Testnet entry"),
+            t("选择连接方式", "Wallet options"),
+          ],
         },
         {
-          title: t("输入当地电价", "Set the electricity rate"),
+          title: t("存入 PRL", "Deposit PRL"),
           text: t(
-            "拖动滑块设置每度电的价格。横条图列出不同型号显卡的盈亏平衡币价，可以直接与当前价格比较。",
-            "Move the electricity slider to the local rate. The bars show the break-even PEARL price for each GPU against the current price.",
+            "模拟钱包里有 20,000 PRL。输入 10,000 PRL 后，确认框再次列出金额、起算日和 365 天的参考日期。",
+            "Enter 10,000 PRL from a simulated balance of 20,000. The review shows the amount, start date and 365-day reference date.",
           ),
-          images: ["pearl-mining"],
-          labels: [t("显卡收益计算器", "GPU calculator")],
+          images: ["tn-amount", "tn-review"],
+          labels: [
+            t("填写金额", "Enter amount"),
+            t("核对存入信息", "Review deposit"),
+          ],
         },
         {
-          title: t("拆开看每天的收支", "Break down daily costs"),
+          title: t("本金与可提额度", "Principal and allowance"),
           text: t(
-            "左图比较各型号每天扣除电费后的余额，右图分别列出收入和电费，方便找到差距的来源。",
-            "Compare daily cash margins on the left, then check revenue and the power bill on the right to see what drives the difference.",
+            "存入成功后，本金已记入账户，提取额度还没累积。选择提取 1,000 PRL，页面会显示还缺多少 sPRL。",
+            "The deposit is recorded before any allowance accrues. Entering 1,000 PRL for withdrawal reveals the sPRL shortfall.",
           ),
-          images: ["pearl-margin"],
-          labels: [t("每日收入与电费", "Daily revenue and power costs")],
+          images: ["tn-position", "tn-gap"],
+          labels: [
+            t("存入记录", "Deposit record"),
+            t("额度不足", "Insufficient allowance"),
+          ],
         },
         {
-          title: t("查看单卡在不同条件下的表现", "Test a single GPU"),
+          title: t("补足提取额度", "Cover the shortfall"),
           text: t(
-            "选定一张显卡后，热力图展示币价和全网算力同时变化时的估算结果。右侧曲线单独展示电价的影响。",
-            "For the selected GPU, the heatmap varies price and network hashrate together. The chart alongside isolates the effect of electricity rates.",
+            "用户可以等待额度累积，也可以查看报价。示例中用 20 USDC 换取 1,000 sPRL，原有本金保持不变。",
+            "Wait for allowance to accrue or request a quote. In this example, 20 USDC covers 1,000 sPRL without changing principal.",
           ),
-          images: ["pearl-gpu"],
-          labels: [t("单卡压力测试", "GPU stress test")],
+          images: ["tn-quote", "tn-ready"],
+          labels: [
+            t("模拟报价", "Simulated quote"),
+            t("额度已补足", "Allowance available"),
+          ],
+        },
+        {
+          title: t("确认提取与等待结算", "Review and settlement"),
+          text: t(
+            "确认前列出将消耗的额度和剩余本金。提交后先锁定额度，结算完成前不能重复提取。",
+            "Review the allowance cost and remaining principal. The pending state locks the allowance and prevents a duplicate withdrawal.",
+          ),
+          images: ["tn-withdraw", "tn-pending"],
+          labels: [
+            t("核对提取明细", "Review withdrawal"),
+            t("等待结算", "Pending settlement"),
+          ],
+        },
+        {
+          title: t("核对余额与记录", "Reconcile the balance"),
+          text: t(
+            "结算完成后，质押本金降至 9,000 PRL，钱包余额增至 11,000 PRL。展开活动记录，可以逐笔核对存入、补足额度和提取。",
+            "After settlement, 9,000 PRL remains staked and the wallet holds 11,000 PRL. Activity shows the deposit, allowance purchase and withdrawal.",
+          ),
+          images: ["tn-complete", "tn-activity"],
+          labels: [
+            t("剩余本金", "Remaining principal"),
+            t("账户流水", "Account activity"),
+          ],
         },
       ],
     },
@@ -441,7 +507,10 @@ export function ConsumerWork({ en }: { en: boolean }) {
             </span>
             {p.site && (
               <a href={p.site} target="_blank" rel="noopener noreferrer">
-                {t("访问英文站", "Live site")} ↗
+                {p.id === "tennyo"
+                  ? t("访问测试网", "Testnet")
+                  : t("访问英文站", "Live site")}{" "}
+                ↗
               </a>
             )}
           </div>
@@ -471,10 +540,12 @@ export function ConsumerWork({ en }: { en: boolean }) {
               <div className="consumer-images">
                 {g.images.map((img, n) => {
                   const src = "/consumer/" + img + ".png";
-                  const desktop = p.id === "oripa" || p.id === "pearl";
+                  const desktop =
+                    p.id === "oripa" || p.id === "pearl" || p.id === "tennyo";
                   const screenshot = (
                     <Image
                       src={src}
+                      id={p.id === "pearl" && n > 0 ? "case-" + img : undefined}
                       alt={g.labels[n]}
                       width={desktop ? 1440 : 390}
                       height={desktop ? 920 : 844}

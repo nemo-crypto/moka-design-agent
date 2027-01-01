@@ -44,6 +44,18 @@
 [data-theme="dark"] .consumer-work #pearl {
   --tone: #80e4ce;
 }
+.consumer-work #tennyo {
+  --tone: #5247ad;
+}
+[data-theme="dark"] .consumer-work #tennyo {
+  --tone: #b5afff;
+}
+@media (min-width: 721px) {
+  :is(#tennyo, #pearl) .case-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.consumer-work #tennyo h2,
 .consumer-work #pearl h2,
 .consumer-work #prediction h2 {
   color: var(--tone);
@@ -100,7 +112,7 @@
   height: auto;
   border-radius: 6.15% / 2.84%;
 }
-:is(#oripa, #pearl) .consumer-images img {
+:is(#oripa, #pearl, #tennyo) .consumer-images img {
   border-radius: 12px;
 }
 .consumer-images span {
@@ -141,10 +153,10 @@
     flex: 0 0 min(80%, 270px);
     scroll-snap-align: start;
   }
-  :is(#oripa, #pearl) .consumer-images {
+  :is(#oripa, #pearl, #tennyo) .consumer-images {
     flex-direction: column;
   }
-  :is(#oripa, #pearl) .consumer-images > * {
+  :is(#oripa, #pearl, #tennyo) .consumer-images > * {
     flex: auto;
   }
   .consumer-images span {
