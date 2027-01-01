@@ -115,14 +115,6 @@
 :is(#oripa, #pearl, #tennyo) .consumer-images:not(.mobile-shots) img {
   border-radius: 12px;
 }
-.consumer-images span {
-  display: block;
-  font-size: 14px;
-  margin-top: 10px;
-}
-.consumer-images a:hover span {
-  color: var(--tone);
-}
 #prediction .consumer-images {
   max-width: 900px;
   margin-inline: auto;
@@ -158,9 +150,6 @@
   }
   :is(#oripa, #pearl, #tennyo) .consumer-images:not(.mobile-shots) > * {
     flex: auto;
-  }
-  .consumer-images span {
-    font-size: 12px;
   }
 }
 .case-index {

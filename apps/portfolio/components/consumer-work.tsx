@@ -601,28 +601,21 @@ export function ConsumerWork({ en }: { en: boolean }) {
                   const desktop =
                     !g.mobile &&
                     (p.id === "oripa" || p.id === "pearl" || p.id === "tennyo");
-                  const screenshot = (
-                    <Image
-                      src={src}
-                      id={
-                        !g.mobile && p.id === "pearl" && n > 0
-                          ? "case-" + img
-                          : undefined
-                      }
-                      alt={g.labels[n]}
-                      width={desktop ? 1440 : 390}
-                      height={desktop ? 920 : 844}
-                      unoptimized
-                    />
-                  );
-                  if (p.id === "prediction") {
-                    return <div key={img}>{screenshot}</div>;
-                  }
                   return (
-                    <a key={img} href={src} target="_blank" rel="noopener">
-                      {screenshot}
-                      <span>{g.labels[n]} ↗</span>
-                    </a>
+                    <div key={img}>
+                      <Image
+                        src={src}
+                        id={
+                          !g.mobile && p.id === "pearl" && n > 0
+                            ? "case-" + img
+                            : undefined
+                        }
+                        alt={g.labels[n]}
+                        width={desktop ? 1440 : 390}
+                        height={desktop ? 920 : 844}
+                        unoptimized
+                      />
+                    </div>
                   );
                 })}
               </div>

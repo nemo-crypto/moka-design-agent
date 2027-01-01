@@ -83,10 +83,7 @@ export function CompanyWork({ en, preview = false }: { en: boolean; preview?: bo
               <div className="case-sheets">
                 {pages.map((caption, index) => {
                   const src = `/client-work/jd-${start + index}.jpg`;
-                  return <a key={src} href={src} target="_blank" rel="noopener">
-                    <Image src={src} alt={caption[i]} width={1920} height={1080} />
-                    <span>{index + 1} / {pages.length}　{caption[i]} ↗</span>
-                  </a>;
+                  return <Image key={src} src={src} alt={caption[i]} width={1920} height={1080} />;
                 })}
               </div>
             </details>
