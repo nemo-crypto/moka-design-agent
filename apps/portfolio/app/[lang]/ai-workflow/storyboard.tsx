@@ -83,6 +83,7 @@ function BranchLines({ beat }: { beat: number }) {
             <path d={upper} />
             <path d={lower} />
             <path className="signal" pathLength="100" d={upper} />
+            <polyline points={`${x - 5},208 ${x},213 ${x + 5},208`} />
             <path className="signal continuation" pathLength="100" d={lower} />
           </g>
         );
@@ -197,6 +198,7 @@ export function Storyboard({
   const confirmed = index === 3 && beat === 2;
   const pending = index === 3 && beat === 1;
   const fields = [UserRound, Globe, Wallet, Coins];
+  const reading = (i: number) => index === 0 && beat === 1 + Math.floor(i / 2);
   return (
     <div className="board" ref={boardRef} data-phase={index} data-beat={beat}>
       <div className="phase-light" />
@@ -209,13 +211,13 @@ export function Storyboard({
             {fields.map((_, i) => {
               const d = `M103 150 C210 150 175 ${45 + i * 70} 247 ${45 + i * 70}`;
               return (
-                <g key={i}>
+                <g key={i} className={reading(i) ? "reading" : ""}>
                   <path d={d} />
                   <path
                     d={d}
                     pathLength="100"
                     className="signal"
-                    style={{ animationDelay: i * -0.43 + "s" }}
+                    style={{ animationDelay: (i % 2) * 160 + "ms" }}
                   />
                 </g>
               );
@@ -225,13 +227,13 @@ export function Storyboard({
           <b className="intent">{en ? "Send" : "转账"}</b>
           {fields.map((Icon, i) => (
             <span
-              className={
-                (beat === 1 && i < 2) || (beat === 2 && i > 1) ? "lit" : ""
-              }
+              className={reading(i) ? "lit" : ""}
               key={i}
               style={{
                 top: (18 + i * 70) / 3 + "%",
-                transitionDelay: i * 65 + "ms",
+                transitionDelay: reading(i)
+                  ? 360 + (i % 2) * 160 + "ms"
+                  : "0ms",
               }}
             >
               <Icon />
@@ -241,7 +243,7 @@ export function Storyboard({
           ))}
         </div>
         <div className="branch">
-          <BranchLines beat={beat} />
+          <BranchLines beat={index === 1 ? beat : 0} />
           <strong>
             <Fingerprint />
             {en ? "Sign" : "请求签名"}

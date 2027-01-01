@@ -321,11 +321,27 @@
   stroke-linecap: round;
   stroke-dasharray: 10 90;
   filter: drop-shadow(0 0 4px #9cfaff);
-  animation: flow-dash 2s ease-in-out infinite;
+  opacity: 0;
+}
+.scene > div > svg:not(.lucide) :is(.reading, .selected-path) .signal {
+  animation: flow-dash 0.62s ease-in-out both;
+}
+.scene > div > svg:not(.lucide) .selected-path .continuation {
+  animation-delay: 0.84s;
+  animation-duration: 0.36s;
 }
 @keyframes flow-dash {
+  from {
+    stroke-dashoffset: 10;
+    opacity: 0;
+  }
+  12%,
+  84% {
+    opacity: 1;
+  }
   to {
     stroke-dashoffset: -100;
+    opacity: 0;
   }
 }
 .scene :is(strong, span) {
@@ -412,6 +428,23 @@
   transition:
     opacity 0.45s,
     transform 0.6s;
+  transition-delay: inherit;
+}
+.brief span::after {
+  content: "";
+  position: absolute;
+  right: 2.2cqw;
+  width: 9cqw;
+  height: 1.1cqw;
+  border-radius: 1cqw;
+  background: #cfc1ff38;
+  opacity: 0;
+  transition: opacity 0.25s;
+  transition-delay: inherit;
+}
+[data-beat="0"] .brief span::after,
+[data-beat="1"] .brief span:nth-of-type(n + 3)::after {
+  opacity: 1;
 }
 .brief span b {
   transition: color 0.5s;
@@ -441,6 +474,12 @@
   top: 9%;
 }
 .scene .branch span {
+  display: grid;
+  grid-template-columns: 4.6cqw 1fr;
+  padding-inline: 3.4cqw;
+  gap: 1.5cqw;
+  font-size: 3.05cqw;
+  text-align: left;
   left: 6%;
   top: 46%;
 }
@@ -464,6 +503,22 @@
 [data-beat="1"] .scene .branch span:nth-of-type(odd),
 [data-beat="2"] .scene .branch span:nth-of-type(even) {
   box-shadow: 0 0 4cqw #a9f7ff66;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-beat="1"] [data-scene="1"] .branch span:nth-of-type(odd),
+  [data-beat="2"] [data-scene="1"] .branch span:nth-of-type(even) {
+    transition-delay: var(--arrival, 0.44s);
+  }
+  .branch span:nth-last-child(-n + 2) {
+    --arrival: 1.04s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brief span::after,
+  .brief span em,
+  .scene .branch polyline {
+    transition: none;
+  }
 }
 
 .scene .flow-wallet {
@@ -801,7 +856,7 @@
   font-weight: 650;
 }
 .demo[data-running="false"]
-  :is(.flow-steps i, .signal, .brief strong g, .brief strong path, .waiting i) {
+  :is(.flow-steps i, .brief strong g, .brief strong path, .waiting i) {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -998,17 +1053,19 @@
     stroke 0.5s,
     opacity 0.45s;
 }
-.scene .branch .signal {
-  opacity: 0;
+.scene .branch polyline {
+  stroke: #978abf;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke 0.35s;
+}
+.scene .branch .selected-path polyline {
+  stroke: #a1ffe5;
+  transition-delay: 0.9s;
 }
 .scene .branch .selected-path path:not(.signal) {
   stroke: #b6edff;
-}
-.scene .branch .selected-path .signal {
-  opacity: 1;
-}
-.scene .branch .continuation {
-  animation-delay: 1.1s !important;
 }
 .flow-wallet span em {
   display: flex;
