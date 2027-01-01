@@ -114,3 +114,7 @@ themeSelector 应唯一且可见，优先选择页面根节点的主题属性。
 在抓图前检查规则 ID、选择器预期类型和场景完整性，给出可定位错误。
 
 列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/ui-audit`。
+
+## 配对节点证据
+
+在已标记的受控测试页按[采集与对比说明](../../workflows/quality-guide.md)配置 boardRoot。核对 boardStatus 和文件摘要，缺少节点时单列未测项。配置遮盖时只保留遮盖后的截图。

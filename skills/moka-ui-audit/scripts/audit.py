@@ -68,6 +68,27 @@ def combined_masks(case, size):
     return boxes
 
 
+def capture_board(page, case, url, target):
+    """仅在显式启用的无掩码场景保存标记节点，不影响截图对比。"""
+    if case.get('mask') or case.get('designMasks'):
+        return '已配置遮盖，跳过节点导出'
+    try:
+        root = page.locator(case['boardRoot'])
+        if root.count() != 1 or not root.is_visible():
+            return '节点根元素缺失、重复或不可见'
+        script = (ROOT / 'scripts/capture-layout.js').read_text()
+        board = root.evaluate('(el) => {' + script + '\nreturn captureLayout(el)}')
+        if route(page.url) != route(url):
+            return '采集时路由改变，跳过节点导出'
+        payload = json.dumps(board, ensure_ascii=False, allow_nan=False).encode()
+        if len(payload) > 2_000_000:
+            return '节点数据超过 2 MB，请缩小采集范围'
+        target.write_bytes(payload)
+        return f"board.json · {len(board['nodes'])} 个标记节点"
+    except (Error, OSError, ValueError):
+        return '未导出节点，请检查选择器、标记和输出目录'
+
+
 def take(page, case, url, target):
     response=page.goto(url, wait_until='domcontentloaded',timeout=25000)
     if not response or response.status>=400 or route(page.url)!=route(url):
@@ -140,6 +161,8 @@ def take(page, case, url, target):
     img=redact(raw,areas)
     case['captureSize']=img.size
     img.save(target)
+    if case.get('boardRoot'):
+        case['boardStatus']=capture_board(page,case,url,target.with_name('board.json'))
     return ''
 
 
@@ -248,6 +271,8 @@ def flag_theme_duplicates(cases,output):
 
 def preflight(cases):
     for case in cases:
+        if 'boardRoot' in case and (not isinstance(case['boardRoot'],str) or not case['boardRoot'].strip()):
+            raise ValueError('boardRoot 需要非空选择器')
         seen={}
         for n,rule in enumerate(case.get('checks',[]),1):
             label=f"{case['id']} 规则 {n}"
@@ -292,7 +317,7 @@ def audit(args):
         data['engine']=args.browser
         data['browser']=args.browser+' '+browser.version
         for i,case in enumerate(data['cases']):
-            for field in ('maskRatio','baseline','evidenceHashes','blocked','pixels','extra','issues','maskedBoxes','pageHeight','overflowX','captureSize'):
+            for field in ('boardStatus','maskRatio','baseline','evidenceHashes','blocked','pixels','extra','issues','maskedBoxes','pageHeight','overflowX','captureSize'):
                 case.pop(field,None)
             folder=output/str(i+1)
             folder.mkdir()

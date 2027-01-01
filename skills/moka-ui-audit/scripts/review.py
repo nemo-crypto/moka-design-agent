@@ -122,7 +122,7 @@ FILES = ('design.png','actual.png','diff.png')
 
 
 def evidence(folder):
-    return {name:hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in FILES if (folder/name).is_file()}
+    return {name:hashlib.sha256((folder/name).read_bytes()).hexdigest() for name in (*FILES,'board.json') if (folder/name).is_file()}
 
 
 def valid_images(folder,case):

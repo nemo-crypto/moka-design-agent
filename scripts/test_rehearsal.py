@@ -55,16 +55,17 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     expect(p.locator('#playMotion')).to_be_disabled()
     fits()
     visit('simulate')
-    expect(p.locator('#journeys button')).to_have_count(6)
+    expect(p.locator('#journeys button')).to_have_count(9)
     for i,button in enumerate(p.locator('#journeys button').all()):
         button.click()
         p.click('#forward')
         p.click('#interrupt')
         expect(p.locator('#forward')).to_be_focused()
         p.click('#forward')
-        if i==5:
+        if i in (5,6):
             expect(p.locator('#phase')).to_contain_text('1 / 3')
             p.click('#forward')
+        expect(p.locator('#phase')).to_contain_text('2 / 3')
         p.click('#forward')
         expect(p.locator('#phase')).to_contain_text('3 / 3')
     p.locator('#accessChecks input').first.check()
@@ -84,4 +85,4 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     fits()
     assert not errors,errors
     browser.close()
-print('PASS recommendations, collection, timeline, six paths, preview and price replay')
+print('PASS recommendations, collection, timeline, nine paths, preview and price replay')

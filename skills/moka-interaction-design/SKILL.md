@@ -83,3 +83,5 @@ python3 scripts/states.py check login.csv --action sign-in --groups login toast 
 列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/interaction-design`。
 
 按[联合验收说明](../../workflows/joint-review.md)执行。选择加载、空态与中断恢复，按请求顺序记录重试和旧响应到达后的界面变化。
+
+用[中断演练](../../design-system/guide/index.html#simulate)核对报价失效、跨链延迟及还款同步。区分重新确认和查询原记录，演练结果与真实回执分开记录。

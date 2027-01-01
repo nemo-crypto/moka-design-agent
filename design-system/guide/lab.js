@@ -136,6 +136,12 @@ const axisInputs=visualAxes.map(([name,...levels],index)=>{
   $('visualAxes').append(row)
   return row
 })
+function visualSnapshot(){
+  return axisInputs.map((row,i)=>{
+    const selected=row.querySelector(':checked')
+    return {name:visualAxes[i][0],level:selected?Number(selected.value):null}
+  })
+}
 function showVisualScore(){
   const values=axisInputs.map(row=>row.querySelector(':checked')?.value)
   const pending=values.filter(value=>value===undefined).length

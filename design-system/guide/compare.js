@@ -51,7 +51,11 @@
       if(!row||typeof row.note!=='string'||typeof row.state!=='string'||!Object.hasOwn(states,row.state))throw Error('无效维度或状态 · '+name)
       return {name,state:row.state,note:row.note}
     })
-    return {subject:data.subject,rows,...assess(rows,data.includeStyle)}
+    const visual=data.visual
+    if(visual!==undefined&&(!data.includeStyle||!Array.isArray(visual)||visual.length!==visualAxes.length||
+        visual.some((v,i)=>v?.name!==visualAxes[i][0]||![null,0,1,2].includes(v.level))))
+      throw Error('视觉参考分项与当前量表不匹配')
+    return {subject:data.subject,rows,visual,...assess(rows,data.includeStyle)}
   }
   function canvas(w,h){
     if(!w||!h||w*h>12000000||Math.max(w,h)>16384)throw Error('图片尺寸超限，请按画板切分')
@@ -155,6 +159,15 @@
     if(a.review&&b.review){
       const eligible=r=>r.rows.filter(x=>x.state!=='na').map(x=>x.name).join('/')
       const compatible=a.review.rows.length===b.review.rows.length&&eligible(a.review)===eligible(b.review)
+      if(compatible&&a.review.visual&&b.review.visual&&a.review.rows.at(-1).state!=='na'){
+        const changes=section('视觉参考变化 · 不计入正式分差')
+        a.review.visual.forEach(({name,level},i)=>{
+          const next=b.review.visual[i].level
+          const message=level===null||next===null?'缺少观察，不比较':
+            level+' → '+next+(next<level?' · 优先复核':'')
+          changes.append(element('p',name+' · '+message))
+        })
+      }
       const delta=b.review.score-a.review.score
       if(compatible&&a.review.score!==null&&b.review.score!==null&&delta<0){
         scores.append(element('p','评分下降，请逐项核对变更维度与评审证据。'))
@@ -166,6 +179,10 @@
     for(const [side,record] of [['A',a.review],['B',b.review]]){
       if(!record)continue
       const details=section(side+' · 维度与依据')
+      record.visual?.forEach(({name,level},i)=>{
+        const note=level===null?'未观察':level+' · '+visualAxes[i][level+1]
+        details.append(element('p','视觉参考 · '+name+' · '+note))
+      })
       for(const row of record.rows)details.append(element('p',row.name+' / '+states[row.state]+' · '+(row.note.trim()||'缺少证据')))
     }
     if(a.raw&&b.raw)showRecheck(section,a.raw,b.raw,previous)

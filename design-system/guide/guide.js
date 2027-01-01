@@ -50,7 +50,14 @@ function recommend(){
   intro.append(element('h2',result.mode+'  /  $'+result.skill),element('span',result.reason))
   if(result.unknown.length)intro.append(element('p','未收录的技能，已忽略 '+result.unknown.join('、')))
   if(result.supporting.length)intro.append(element('p','可选协作 · '+result.supporting.join(' → ')))
-  for(const name of [result.skill,...result.supporting]){
+  const plan=[result.skill,...result.supporting]
+  const progress=element('output','')
+  const verified=new Set()
+  function update(){
+    progress.textContent='人工自检 '+verified.size+' / '+plan.length+' · 仅当前推荐有效'
+  }
+  update()
+  for(const name of plan){
     const details=element('details','')
     details.open=name===result.skill
     details.append(element('summary',details.open?'本次交付要求':'协作 · '+name))
@@ -59,8 +66,18 @@ function recommend(){
       line.append(element('strong',['输入','产物','验收'][i]+'　'),value)
       details.append(line)
     })
+    const label=element('label',''),check=element('input','')
+    check.type='checkbox'
+    check.onchange=()=>{
+      if(check.checked)verified.add(name)
+      else verified.delete(name)
+      update()
+    }
+    label.append(check,'已按 '+name+' 的验收要求复核产物')
+    details.append(label)
     intro.append(details)
   }
+  intro.append(progress)
   intro.style.overflowWrap='anywhere'
   const grid=element('div','')
   grid.className='grid'
@@ -131,6 +148,7 @@ $('fields').oninput=summary
 summary()
 $('download').onclick=()=>{
   const data=summary()
+  if(data.includeStyle)data.visual=visualSnapshot()
   if(!data.subject){$('subject').required=true;$('subject').reportValidity();$('subject').focus();return}
   const link=document.createElement('a')
   link.download='moka-review.json'

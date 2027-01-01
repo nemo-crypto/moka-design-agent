@@ -18,7 +18,7 @@ main{background:white;width:min(380px,92%);padding:28px;border-radius:20px}b{col
 label{display:block;padding:14px;border:1px solid #8795b8;border-radius:8px;margin:16px 0}
 button{display:block;background:#284de0;color:white;border:none;width:100%;height:48px;font-size:16px;border-radius:10px}
 @media(prefers-color-scheme:dark){body{background:#101830;color:#f1f7ff}main{background:#1e2a46}b{color:#acc4ff}}
-</style><main><b>✳　MOKA STUDIO</b><h1>欢迎回来</h1><p>登录后继续设计</p><label>电子邮箱</label><label>密码</label><button>登录</button></main></html>"""
+</style><main><b>✳　MOKA STUDIO</b><h1>欢迎回来</h1><p>登录后继续设计</p><label>电子邮箱</label><label>密码</label><button data-moka-id="submit" data-moka-role="button">登录</button></main></html>"""
 actual=design.replace('height:48px;font-size:16px','height:40px;margin-bottom:8px;font-size:13px;transform:translateX(8px)')
 
 
@@ -64,9 +64,17 @@ with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(('127.0.0.1',0),S
             page.screenshot(path=str(manifest.parent/(c['id']+'.png')))
             page.close()
         b.close()
+    config['cases'][0]['boardRoot']='main'
+    config['cases'][1]['boardRoot']='label'
     manifest.write_text(json.dumps(config))
     result=run('--pdf')
+    board=json.loads((result/'1/board.json').read_text())
+    assert board['nodes'][0]['id']=='submit' and board['nodes'][0]['height']==40
+    assert '登录' not in str(board) and not (result/'2/board.json').exists()
+    assert 'board.json' in (result/'report.html').read_text()
     data=json.loads((result/'audit.json').read_text())
+    assert 'board.json' in data['cases'][0]['evidenceHashes']
+    assert '重复' in data['cases'][1]['boardStatus']
     assert 'never-print-this' not in (result/'report.html').read_text()
     for c in data['cases']:
         assert not c['blocked'] and c['pixels']>0,c
@@ -103,6 +111,9 @@ with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(('127.0.0.1',0),S
         subprocess.run([sys.executable,str(tool),'--render',str(result),'--pdf'],check=True)
         shutil.copytree(result,demo)
         print(demo,flush=True)
+    (result/'1/board.json').write_text('{}')
+    subprocess.run([sys.executable,str(tool),'--render',str(result)],check=True)
+    assert '证据缺失或不一致' in (result/'report.html').read_text()
     for i,c in enumerate(config['cases'][:3]):
         path=manifest.parent/(c['id']+'.png')
         if i==0: path.unlink()
@@ -121,7 +132,7 @@ with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(('127.0.0.1',0),S
     cases=config['cases']
     for c in cases:
         c.update(size=[390,600],wait=50,theme='light')
-    cases[0].update(fullPage=True,mask=['button'])
+    cases[0].update(fullPage=True,mask=['button'],boardRoot='main')
     cases[1].update(scrollY=500,mask=['button'])
     cases[2].update(mask=['.missing'])
     cases.append(dict(id='same-dark',theme='dark',size=[390,600],scrollY=500,mask=['button']))
@@ -141,6 +152,7 @@ with tempfile.TemporaryDirectory() as tmp, ThreadingHTTPServer(('127.0.0.1',0),S
             assert im.height==height
             assert im.getpixel((box[0]+8,box[1]+8))==(136,136,136)
     assert all(checks[i]['blocked'] for i in range(2,6))
+    assert '遮盖' in checks[0]['boardStatus'] and not (result/'1/board.json').exists()
     assert checks[1]['themeWarning'] and checks[6]['themeWarning']
     assert '主题存疑 2 场景' in (result/'report.html').read_text()
     assert not (result/'5/design.png').exists()

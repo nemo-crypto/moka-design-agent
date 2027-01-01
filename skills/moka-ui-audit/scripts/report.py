@@ -113,6 +113,8 @@ def render(output,pdf):
             meta+=f" · 截图高 {c['captureSize'][1]}px / 页面高 {c.get('pageHeight','—')}px"
         if c.get('overflowX'):
             meta+=f" · 横向溢出 {c['overflowX']}px"
+        if c.get('boardRoot') and not c.get('hideEvidence'):
+            meta+=' · '+c.get('boardStatus','未采集节点')
         def pictures(box=None):
             return '' if c.get('hideEvidence') else pair(folder,box)
         pages.append(f'<section id="v{n}"><div class="mast"><a href="#top">Moka / 界面走查</a><span>{n:02}　/　{len(cases):02}</span></div><h2>{title} <em>{size} · {e(mode)}</em></h2><p class="meta">{e(meta)}　{e(status)}</p>'+pictures())
