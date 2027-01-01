@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ShotGroup } from "./shot-group";
 import "./consumer-work.css";
 
 export function ConsumerWork({ en }: { en: boolean }) {
@@ -309,10 +309,13 @@ export function ConsumerWork({ en }: { en: boolean }) {
     {
       id: "prediction",
       name: "Yoyo Market",
-      type: t("预测市场 / 移动端", "PREDICTION MARKET / MOBILE"),
+      type: t(
+        "预测市场 / Moka UI 改版",
+        "PREDICTION MARKET / MOKA UI REDESIGN",
+      ),
       note: t(
-        "基于 Yoyo Market 前端源码在本地运行截图。以世界杯冠军预测为例，演示从入金、下单到结算分享的过程。账户、行情、赛果与资金记录均为模拟数据，各场景独立演示。",
-        "Captured from a local build of Yoyo Market. A World Cup example follows deposits, orders and settlement through to sharing. Accounts, prices, outcomes and transfers are simulated in separate scenarios.",
+        "沿用 Yoyo Market 的业务流程，用 Moka UI 重新设计移动端界面。以世界杯冠军预测为例，从入金、下单到持仓和结算分享。以下为改版设计稿，账户、行情与赛果均为模拟数据。",
+        "A mobile redesign using Moka UI and the original Yoyo Market flows. This World Cup example follows a deposit through an order, open positions and settlement. These design previews use simulated data.",
       ),
       groups: [
         {
@@ -675,34 +678,16 @@ export function ConsumerWork({ en }: { en: boolean }) {
                 </h3>
                 <p>{g.text}</p>
               </div>
-              <div
-                className={
-                  g.mobile ? "consumer-images mobile-shots" : "consumer-images"
+              <ShotGroup
+                en={en}
+                project={p.id}
+                mobile={!!g.mobile}
+                desktop={
+                  !g.mobile && ["oripa", "pearl", "tennyo"].includes(p.id)
                 }
-              >
-                {g.images.map((img, n) => {
-                  const src = "/consumer/" + img + ".png";
-                  const desktop =
-                    !g.mobile &&
-                    (p.id === "oripa" || p.id === "pearl" || p.id === "tennyo");
-                  return (
-                    <div key={img}>
-                      <Image
-                        src={src}
-                        id={
-                          !g.mobile && p.id === "pearl" && n > 0
-                            ? "case-" + img
-                            : undefined
-                        }
-                        alt={g.labels[n]}
-                        width={desktop ? 1440 : 390}
-                        height={desktop ? 920 : 844}
-                        unoptimized
-                      />
-                    </div>
-                  );
-                })}
-              </div>
+                images={g.images}
+                labels={g.labels}
+              />
             </div>
           ))}
         </section>
