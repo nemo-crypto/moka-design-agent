@@ -441,19 +441,22 @@ article h3 {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
-.filters {
+.filters,
+.shelf-filters {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
   margin: 32px 0 22px;
 }
-.filters button {
+.filters button,
+.shelf-filters button {
   padding: 9px 18px;
   border: 1px solid var(--line);
   border-radius: 99px;
   font-size: 14px;
 }
-.filters button[aria-pressed="true"] {
+.filters button[aria-pressed="true"],
+.shelf-filters button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
 }
@@ -659,7 +662,8 @@ article h3 {
   .lab small {
     margin-inline-start: 0;
   }
-  .filters button {
+  .filters button,
+  .shelf-filters button {
     padding: 8px 11px;
   }
   .kit-grid a {
@@ -774,10 +778,12 @@ article h3 {
   header {
     column-gap: 5px;
   }
-  .filters {
+  .filters,
+  .shelf-filters {
     gap: 4px;
   }
-  .filters button {
+  .filters button,
+  .shelf-filters button {
     padding: 9px 8px;
     font-size: 12px;
   }
@@ -862,5 +868,81 @@ article h3 {
 @media (min-width: 1160px) {
   .kit-grid {
     grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.kit > .design-shelf {
+  margin: clamp(40px, 5vw, 80px) 0 0;
+  padding: 30px 0 0;
+  border-top: 1px solid var(--line);
+}
+.shelf-filters {
+  margin: 20px 0;
+}
+.shelf-filters button {
+  padding: 9px 13px;
+}
+.shelf-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+.shelf-grid a {
+  padding: 19px 14px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.shelf-grid a:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.shelf-grid b {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 11px;
+  color: #17121f;
+  letter-spacing: -0.055em;
+  font-size: 18px;
+  transition: transform 0.25s;
+}
+.shelf-grid a:hover b {
+  transform: translateY(-2px) rotate(-6deg);
+}
+.shelf-grid span {
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+.shelf-grid small {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+  margin-top: 4px;
+  letter-spacing: 0;
+}
+@media (max-width: 768px) {
+  .shelf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shelf-grid a {
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+    padding: 14px 10px;
+  }
+  .shelf-grid span {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .shelf-filters button {
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-grid a:hover b {
+    transform: none;
   }
 }

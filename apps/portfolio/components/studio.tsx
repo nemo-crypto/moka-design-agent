@@ -1,5 +1,6 @@
 "use client";
 
+import { designTools } from "../app/design-tools";
 import { useEffect, useRef, useState } from "react";
 import {
   PenTool,
@@ -201,9 +202,87 @@ export function Tools({ en }: { en: boolean }) {
             </a>
           ))}
       </div>
+      <DesignShelf en={en} />
     </div>
   );
 }
+
+function DesignShelf({ en }: { en: boolean }) {
+  const [category, choose] = useState(-1);
+  const labels = [
+    en ? "Featured" : "精选",
+    ...designTools.map((group) => (en ? group.en : group.zh)),
+    en ? "All tools" : "全部工具",
+  ];
+  const all = category === designTools.length;
+  const items = designTools.flatMap(({ tools }, i) => {
+    const visible =
+      category === -1 ? tools.slice(0, 1) : all || category === i ? tools : [];
+    return visible.map((tool) => ({ tool, i }));
+  });
+  return (
+    <section className="design-shelf" aria-labelledby="shelf-title">
+      <div className="line">
+        <h3 id="shelf-title">{en ? "Design tools" : "设计工具"}</h3>
+        <span aria-live="polite" className="eyebrow">
+          {items.length} /{" "}
+          {designTools.reduce((sum, g) => sum + g.tools.length, 0)}
+        </span>
+      </div>
+      <div
+        className="shelf-filters"
+        role="group"
+        aria-label={en ? "Filter design tools" : "按用途筛选设计工具"}
+      >
+        {labels.map((label, i) => (
+          <button
+            key={label}
+            aria-pressed={category === i - 1}
+            onClick={() => choose(i - 1)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="kit-grid shelf-grid">
+        {items.map(({ tool: [mark, name, zh, english, domain], i }) => (
+          <a
+            key={name}
+            href={"https://" + domain}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <b
+              aria-hidden="true"
+              style={{
+                backgroundColor: [
+                  "#c3b1fa",
+                  "#9fd5ff",
+                  "#bcbaff",
+                  "#ffbd8e",
+                  "#e1b4ff",
+                  "#ffcada",
+                  "#a0e4d4",
+                  "#b5caff",
+                  "#ffe196",
+                  "#cce4a6",
+                ][i],
+              }}
+            >
+              {mark}
+            </b>
+            <span>
+              {name}
+              <small>{en ? english : zh}</small>
+            </span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function LabSample({ index }: { index: number }) {
   return (
     <div className={"sample sample" + index} aria-hidden="true">
