@@ -81,13 +81,13 @@ export default async function Home({ params }: Props) {
       <section id="about">
         <div className="eyebrow">01 / ABOUT</div>
         <h2>
-          {en ? "Design in code" : "画界面，也写交互"}
+          {en ? "Clear and intuitive" : "看得清，用得顺"}
           <span>{en ? "." : "。"}</span>
         </h2>
         <p>
           {en
-            ? "I use design tools to work out what you see first, then code a prototype to feel how it responds to a tap or a drag."
-            : "我先用排版理清信息的主次，再用代码试手感。按钮按下去，多久给出反馈？拖动时，画面跟不跟手？"}
+            ? "I like to take a design from the canvas to my phone. For a simple card, I’ll adjust the layout until the key details stand out, then tune how it glides and settles under my thumb."
+            : "设计一张卡片时，我会调整字号和间距，让重点一眼可见。然后拿起手机，用拇指滑几次，试试松手后卡片停得是否自然。"}
         </p>
         <Identity en={en} />
       </section>
