@@ -1,11 +1,9 @@
 import { Effects } from "../../../components/studio";
-import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, LayoutGrid, List, Clapperboard } from "lucide-react";
 import { projects } from "../../data";
 import { meta, Schema } from "../../seo";
 import { Preview, Reel } from "../../../components/reel";
-import { experience, practice } from "./experience";
 import "./portfolio.css";
 import { Highlights } from "./highlights";
 
@@ -16,25 +14,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Portfolio({ params }: Props) {
   const { lang } = await params;
-  const language = lang === "en" ? "en" : "zh",
-    en = language === "en",
-    i = en ? 1 : 0;
-  const hasExperience = experience.length > 0;
-  const rows = hasExperience
-    ? experience.map((item) => ({
-        period: item.period,
-        title: item.company[language],
-        role: item.role[language],
-        detail: item.summary[language],
-        slug: item.projectSlug,
-      }))
-    : practice.map((item, index) => ({
-        period: "0" + (index + 1),
-        title: item[language],
-        role: "",
-        detail: item.detail[language],
-        slug: item.slug,
-      }));
+  const en = lang === "en", i = en ? 1 : 0;
   return (
     <main className="portfolio-index">
       <Schema lang={lang} project="work" />
@@ -122,37 +102,6 @@ export default async function Portfolio({ params }: Props) {
             </a>
           ))}
         </div>
-      </section>
-      <section id="experience">
-        <div>
-          <div className="eyebrow">MOKA / {hasExperience ? "EXPERIENCE" : "PRACTICE"}</div>
-          <h2>
-            {hasExperience
-              ? (en ? "Experience" : "设计经历")
-              : (en ? "What I work on" : "设计方向")}
-          </h2>
-        </div>
-        <ol>
-          {rows.map(({ period, title, role, detail, slug }) => {
-            const project = projects.find((p) => p.slug === slug);
-            return (
-              <li key={period + title}>
-                <small>{period}</small>
-                <div>
-                  <h3>{title}</h3>
-                  {role && <strong>{role}</strong>}
-                  <p>{detail}</p>
-                  {project && (
-                    <Link href={`/${lang}/work/${project.slug}`}>
-                      {project.title}
-                      <ArrowUpRight size={15} />
-                    </Link>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
       </section>
     </main>
   );

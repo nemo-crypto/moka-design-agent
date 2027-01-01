@@ -1,9 +1,6 @@
 .portfolio-index {
   padding-top: 32px;
 }
-#experience li small {
-  color: var(--accent);
-}
 .portfolio-index p {
   color: var(--dim);
   line-height: 1.8;
@@ -185,50 +182,10 @@
 .portfolio-projects:has([value="list"]:checked) .portfolio-cover {
   border-radius: 8px;
 }
-#experience {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 8vw;
-}
-#experience h2 {
-  margin: 18px 0;
-}
-#experience ol {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-#experience li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 24px;
-  padding: 26px 0;
-  border-top: 1px solid var(--line);
-}
-#experience li:first-child {
-  padding-top: 0;
-  border: none;
-}
-#experience li small {
-  align-self: start;
-  margin-top: 9px;
-}
-#experience h3 {
-  font-size: clamp(22px, 2vw, 36px);
-}
-#experience p {
-  margin: 10px 0 14px;
-}
-#experience a {
-  font-size: 14px;
-}
 @media (max-width: 880px) {
   .portfolio-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 18px;
-  }
-  #experience {
-    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 640px) {
@@ -247,9 +204,5 @@
   }
   .portfolio-projects:has([value="list"]:checked) .portfolio-text small {
     font-size: 10px;
-  }
-  #experience li {
-    grid-template-columns: 1fr;
-    gap: 8px;
   }
 }

@@ -80,7 +80,7 @@ with sync_playwright() as w:
             clips.locator('.clip-next').click()
         expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
         expect(page.locator('.portfolio-item')).to_have_count(3)
-        expect(page.locator('#experience')).to_be_visible()
+        expect(page.locator('#experience')).to_have_count(0)
         for layout in ('list', 'grid'):
             page.locator(f'.view-switch input[value="{layout}"]').check()
             expect(page.locator('.portfolio-cards')).to_have_css('display', 'block' if layout == 'list' else 'grid')
@@ -270,6 +270,9 @@ with sync_playwright() as w:
     expect(reel).to_be_hidden()
     expect(page.locator('.portfolio-cards')).to_be_visible()
     page.goto(origin+'/zh')
+    expect(page.locator('#about #experience li')).to_have_count(3)
+    for slug in ('wallet', 'motion', 'system'):
+        expect(page.locator(f'#about a[href="/zh/work/{slug}"]')).to_be_visible()
     compare = page.locator('.compare input')
     compare.press('ArrowRight')
     expect(compare).to_have_value('51')

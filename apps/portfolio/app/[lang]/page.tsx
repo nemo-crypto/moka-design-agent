@@ -1,3 +1,5 @@
+import { experience, practice } from "./experience";
+import { projects } from "../data";
 import { Identity, Effects } from "../../components/studio";
 import { meta, Schema } from "../seo";
 import Link from "next/link";
@@ -8,8 +10,25 @@ export async function generateMetadata({ params }: Props) {
   return meta((await params).lang);
 }
 export default async function Home({ params }: Props) {
-  const { lang } = await params,
-    en = lang === "en";
+  const { lang } = await params;
+  const language = lang === "en" ? "en" : "zh",
+    en = language === "en";
+  const hasExperience = experience.length > 0;
+  const rows = hasExperience
+    ? experience.map((item) => ({
+        period: item.period,
+        title: item.company[language],
+        role: item.role[language],
+        detail: item.summary[language],
+        slug: item.projectSlug,
+      }))
+    : practice.map((item, index) => ({
+        period: "0" + (index + 1),
+        title: item[language],
+        role: "",
+        detail: item.detail[language],
+        slug: item.slug,
+      }));
   return (
     <main>
       <Schema lang={lang} />
@@ -78,15 +97,45 @@ export default async function Home({ params }: Props) {
           </Link>
         </div>
       </section>
-      <section id="about">
-        <div className="eyebrow">01 / MOKA</div>
-        <h2>{en ? "About me" : "关于我"}</h2>
-        <p>
-          {en
-            ? "I spend most of my time designing interfaces. When a mockup can’t quite show how something should feel, I code a small prototype and try it on my phone."
-            : "我平时画界面，也写一点代码。有些交互，光看设计稿很难说清楚，我就做个原型，放到手机上试试。"}
-        </p>
-        <Identity en={en} />
+      <section id="about" aria-labelledby="about-title">
+        <div>
+          <div className="eyebrow">01 / MOKA</div>
+          <h2 id="about-title">{en ? "About me" : "关于我"}</h2>
+          <p>
+            {en
+              ? "I often write a little code to try out an interaction on my phone. It’s how I decide things like how far a panel should glide after I lift my finger."
+              : "做设计时，我常写点代码，把想法放到手机上试试。比如松开手指后，面板再滑多远才顺手？"}
+          </p>
+          <Identity en={en} />
+        </div>
+        <div id="experience">
+          <h3 className="eyebrow">
+            {hasExperience
+              ? (en ? "Experience" : "设计经历")
+              : (en ? "What I work on" : "设计方向")}
+          </h3>
+          <ol>
+            {rows.map(({ period, title, role, detail, slug }) => {
+              const project = projects.find((p) => p.slug === slug);
+              return (
+                <li key={period + title}>
+                  <small>{period}</small>
+                  <div>
+                    <h4>{title}</h4>
+                    {role && <strong>{role}</strong>}
+                    <p>{detail}</p>
+                    {project && (
+                      <Link href={`/${lang}/work/${project.slug}`}>
+                        {project.title}
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </section>
     </main>
   );

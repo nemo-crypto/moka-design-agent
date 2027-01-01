@@ -81,8 +81,6 @@ export function Identity({ en }: { en: boolean }) {
     <div className="identity">
       <div className="discipline">
         {heading(1, "UI Design")}
-        <div>{en ? "Interfaces · Design systems" : "界面设计 · 组件规范"}</div>
-        <small>Figma · {en ? "Prototyping" : "交互原型"}</small>
       </div>
       <div className="compare" id="globe">
         <div className="planet-art" aria-hidden="true">
@@ -131,8 +129,6 @@ export function Identity({ en }: { en: boolean }) {
       </div>
       <div className="discipline">
         {heading(-1, "Motion & 3D")}
-        <div>{en ? "UI motion · 3D scenes" : "交互动效 · 三维场景"}</div>
-        <small>Three.js · GSAP · Motion</small>
       </div>
     </div>
   );

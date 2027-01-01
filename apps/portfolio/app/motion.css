@@ -361,17 +361,10 @@ footer a,
   border-radius: 10% / 5%;
 }
 .identity {
-  grid-column: 1/-1;
   display: grid;
-  grid-template-columns: 1fr 1.26fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 16px;
   align-items: center;
-  margin-top: clamp(12px, 2vw, 36px);
-  color: var(--dim);
-  line-height: 1.85;
-}
-.discipline h3 {
-  color: var(--ink);
-  margin-bottom: 12px;
 }
 .discipline:last-child {
   text-align: right;
@@ -379,14 +372,11 @@ footer a,
 .discipline:last-child button {
   flex-direction: row-reverse;
 }
-.discipline small {
-  font: 500 clamp(11px, 0.9vw, 15px)/1.6 var(--font-geist-mono);
-  letter-spacing: -0.035em;
-  margin-top: 6px;
-}
 .discipline button svg {
   box-sizing: content-box;
-  padding: 8px;
+  padding: 4px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   border: 1px solid var(--line);
   color: var(--accent);
@@ -400,6 +390,10 @@ footer a,
   rotate: 180deg;
 }
 .compare {
+  grid-area: 1 / 1 / 2 / -1;
+  width: min(86%, clamp(240px, 22vw, 390px));
+  justify-self: center;
+  container-type: inline-size;
   position: relative;
   aspect-ratio: 1;
   isolation: isolate;
@@ -439,7 +433,7 @@ footer a,
   content: "";
   position: absolute;
   bottom: 100%;
-  height: min(15.6vw, 292px);
+  height: 41cqw;
   width: 1px;
   background: linear-gradient(transparent, var(--accent) 12%, #fff);
 }
@@ -576,31 +570,6 @@ footer a,
   .project:last-child .cover video {
     width: 86%;
     margin: 0;
-  }
-  .identity {
-    grid-template-columns: 1fr 1fr;
-    font-size: 13px;
-  }
-  .compare {
-    grid-row: 1;
-    grid-column: 1/-1;
-    width: min(82%, 340px);
-    justify-self: center;
-  }
-  .compare span::before,
-  .compare span::after {
-    height: min(30vw, 142px);
-  }
-  .discipline button svg {
-    padding: 3px;
-    width: 13px;
-    height: 13px;
-  }
-  .discipline h3 {
-    margin-bottom: 0;
-  }
-  .discipline small {
-    font-size: clamp(9px, 2.6vw, 12px);
   }
   .filters button,
   .shelf-filters button {
@@ -740,12 +709,7 @@ footer a,
 }
 .identity h3 {
   white-space: nowrap;
-  font-size: clamp(18px, 2.75vw, 50px);
-}
-@media (max-width: 768px) {
-  .identity h3 {
-    font-size: clamp(16px, 5vw, 32px);
-  }
+  font-size: clamp(14px, 1.2vw, 20px);
 }
 
 .set.outgoing {
