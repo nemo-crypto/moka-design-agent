@@ -1,3 +1,4 @@
+import { JdBoard } from "./jd-board";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -13,8 +14,8 @@ const galleries = [
       "Buyers can describe a request or upload a list. The conversation stays in view while they compare matches and prices alongside the original brief.",
     ],
     pages: [
-      ["采购痛点与需求", "Buyer needs"],
-      ["采购助手与选品入口", "Assistant and sourcing tools"],
+      ["对话采购、清单选品与比价", "Chat, sourcing and price comparison"],
+      ["从提出需求到跟进采购", "Assistant and sourcing tools"],
       ["企业购 AI 视觉体系", "Visual identity"],
       ["对话与批量选品的布局", "Responsive workspace"],
     ],
@@ -28,10 +29,10 @@ const galleries = [
       "Buyers look for products. Fulfillment teams investigate delayed orders. Search and recommendations bring both groups into one workspace. Reports lead with the issue, then show affected items and next steps.",
     ],
     pages: [
-      ["项目背景", "Context"],
-      ["用户与业务目标", "Goals"],
+      ["慧言工作台", "Huiyan workspace"],
+      ["业务目标 · 预期提升", "Target increases"],
       ["四类运营角色", "User roles"],
-      ["工具入口与发现难点", "Discoverability"],
+      ["使用障碍", "Discoverability"],
       ["搜索与推荐策略", "Search and recommendations"],
       ["工作台、对话与诊断报告", "Workspace and reports"],
       ["组件库", "Component library"],
@@ -48,11 +49,11 @@ const galleries = [
     pages: [
       ["会员体验路径", "Member journey"],
       ["调研与分析", "Research"],
-      ["会员分层", "Membership tiers"],
+      ["会员标识", "Membership tiers"],
       ["品牌应用", "Touchpoints"],
       ["权益对照", "Benefits"],
       ["分层色彩", "Tier colors"],
-      ["设计验证", "Evaluation"],
+      ["上线后的业务数据", "Reported results"],
     ],
   },
 ];
@@ -127,7 +128,7 @@ export function CompanyWork({
         <p className="consumer-note">
           {en
             ? "Buyers compare products and prices, operations teams investigate order issues, and businesses choose membership benefits."
-            : "采购员要选品比价，运营人员要排查异常订单，企业客户则要比较会员权益。下面是这三类场景的设计稿。"}
+            : "采购员要选品比价，运营人员要排查异常订单，企业客户则要比较会员权益。"}
         </p>
         <div className="case-index">
           {galleries.map(({ id, title }, index) => (
@@ -148,17 +149,11 @@ export function CompanyWork({
             </div>
             <div className="case-sheets">
               {pages.map((caption, offset) => (
-                <Image
+                <JdBoard
                   key={offset}
-                  src={`/client-work/jd-${start + offset}.jpg`}
-                  alt={caption[i]}
-                  width={1920}
-                  height={1080}
-                  sizes={
-                    pages.length % 2 && offset === pages.length - 1
-                      ? "90vw"
-                      : "(max-width: 800px) 90vw, 44vw"
-                  }
+                  page={start + offset}
+                  title={caption[i]}
+                  en={en}
                 />
               ))}
             </div>

@@ -2,8 +2,7 @@
   font-size: clamp(34px, 4vw, 72px);
   margin: 16px 0 32px;
 }
-.company-work img,
-.case-sheets img {
+.company-work img {
   width: 100%;
   height: auto;
   aspect-ratio: 16/9;
@@ -38,13 +37,6 @@
 #jd h2 {
   color: var(--tone);
 }
-.case-sheets {
-  margin-top: 24px;
-  gap: 20px;
-}
-.case-sheets img:last-child:nth-child(odd) {
-  grid-column: 1/-1;
-}
 @media (max-width: 800px) {
   .case-sheets,
   .company-covers {
@@ -63,4 +55,280 @@
 .company-covers img {
   object-fit: cover;
   object-position: top;
+}
+#buyer {
+  --hue: #f44165;
+}
+#huiyan {
+  --hue: #9375ff;
+}
+#plus {
+  --hue: #4680ed;
+}
+#jd .flow-head small {
+  color: color-mix(in srgb, var(--hue) 70%, var(--ink));
+}
+.case-sheets {
+  margin-top: 28px;
+  gap: clamp(12px, 1.6vw, 26px);
+}
+.jd-board {
+  --pad: clamp(16px, 2vw, 36px);
+  grid-column: 1/-1;
+  min-width: 0;
+  border-radius: 22px;
+  color: var(--ink);
+  padding: var(--pad);
+  background:
+    radial-gradient(
+      ellipse 86% 135% at 96% 100%,
+      color-mix(in srgb, var(--hue) 15%, transparent),
+      transparent
+    ),
+    color-mix(in srgb, var(--bg) 95%, var(--hue));
+  border: 1px solid color-mix(in srgb, var(--hue) 20%, var(--line));
+}
+.jd-board .jd-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--pad);
+}
+.jd-board h4,
+.jd-board strong {
+  margin: 0 auto 0 0;
+  line-height: 1.3;
+  font-size: clamp(17px, 1.55vw, 25px);
+  letter-spacing: -0.02em;
+}
+.jd-board button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.jd-board button:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.jd-art {
+  display: grid;
+  gap: clamp(8px, 1vw, 20px);
+  align-items: center;
+}
+.jd-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(5px, 0.75vw, 13px);
+  box-shadow: 0 10px 24px #0001;
+}
+.jd-frame img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  display: block;
+}
+[data-page="4"] .jd-art {
+  grid-template-columns: 68fr 68fr 160fr 160fr;
+}
+[data-page="5"] .jd-art {
+  grid-template-columns: repeat(7, 1fr);
+}
+[data-page="6"] .jd-art {
+  grid-template-columns: 206fr 336fr;
+}
+[data-page="6"] .jd-frame:last-child {
+  grid-area: 1/2/4/3;
+}
+[data-page="7"] .jd-art,
+[data-page="14"] .jd-art {
+  grid-template-columns: repeat(2, 1fr);
+}
+[data-page="10"] {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  align-content: center;
+  column-gap: var(--pad);
+}
+[data-page="10"] .jd-heading {
+  grid-column: 1/-1;
+}
+[data-page="10"] p {
+  align-self: center;
+  line-height: 1.65;
+  font-size: clamp(18px, 1.85vw, 32px);
+  margin: 0;
+}
+[data-page="15"] .jd-art {
+  grid-template-columns: 136fr 176fr 199fr;
+  align-items: start;
+}
+[data-page="15"] .jd-frame:nth-child(3) {
+  grid-area: 1/3/3/4;
+}
+[data-page="15"] .jd-frame:nth-child(2) {
+  align-self: center;
+}
+[data-page="19"] .jd-frame:last-child {
+  grid-column: 1/-1;
+}
+[data-page="19"] .jd-art,
+[data-page="22"] .jd-art {
+  grid-template-columns: repeat(3, 1fr);
+}
+[data-page="21"] .jd-art {
+  grid-template-columns: 240fr 197fr;
+}
+:is([data-page="19"], [data-page="20"], [data-page="21"], [data-page="22"]) {
+  grid-column: auto;
+}
+.jd-board dl {
+  display: grid;
+  margin: 0;
+  gap: clamp(14px, 2vw, 32px);
+}
+.jd-metrics,
+[data-page="12"] dl {
+  grid-template-columns: repeat(4, 1fr);
+}
+.jd-tasks {
+  grid-template-columns: repeat(3, 1fr);
+}
+.jd-board dl div {
+  border-top: 1px solid color-mix(in srgb, var(--hue) 34%, transparent);
+  padding-top: 16px;
+}
+.jd-board dd {
+  margin: 4px 0 0;
+}
+.jd-tasks small,
+.jd-metrics dd {
+  color: color-mix(in srgb, var(--hue) 67%, var(--ink));
+}
+.jd-tasks small {
+  display: block;
+  margin-bottom: 10px;
+  font: 600 13px monospace;
+}
+.jd-tasks dt {
+  margin-top: 0;
+  font-size: clamp(17px, 1.5vw, 24px);
+  font-weight: 650;
+}
+.jd-tasks dd,
+.jd-metrics dt {
+  color: var(--dim);
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+.jd-metrics dd {
+  font-size: clamp(24px, 3.7vw, 62px);
+  letter-spacing: -0.045em;
+  font-weight: 650;
+}
+.jd-board dialog {
+  border: 0;
+  border-radius: 16px;
+  width: min(96vw, 158vh);
+  max-width: 96vw;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.jd-board dialog::backdrop {
+  background: #06070beb;
+}
+.jd-board dialog .jd-heading {
+  margin: 0;
+  padding: 10px 16px;
+}
+.jd-board dialog strong {
+  font-size: 16px;
+}
+.jd-original {
+  overflow: auto;
+  max-height: calc(90dvh - 80px);
+}
+.jd-original img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: none;
+}
+.jd-original[data-zoom="true"] img {
+  width: max(155%, 1400px);
+}
+body:has(.jd-board dialog[open]) {
+  overflow: hidden;
+}
+@media (max-width: 800px) {
+  .jd-board {
+    border-radius: 16px;
+    --pad: 14px;
+  }
+  [data-page="4"] .jd-art {
+    grid-template-columns: 1fr 1fr;
+  }
+  [data-page="4"] .jd-frame:nth-child(n + 3) {
+    grid-column: 1/-1;
+  }
+  [data-page="5"] .jd-art {
+    overflow: auto;
+    scroll-snap-type: x mandatory;
+    grid-template-columns: repeat(7, 45%);
+    padding-bottom: 8px;
+  }
+  [data-page="5"] .jd-frame {
+    scroll-snap-align: start;
+  }
+  [data-page="10"] {
+    display: block;
+  }
+  [data-page="10"] p {
+    margin-bottom: 18px;
+    font-size: 16px;
+  }
+  [data-page="14"] .jd-art,
+  [data-page="21"] .jd-art,
+  .jd-tasks {
+    grid-template-columns: 1fr;
+  }
+  [data-page="12"] dl,
+  .jd-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .jd-tasks dt {
+    margin-top: 5px;
+  }
+  .jd-tasks div {
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 800px) {
+  :is(
+      [data-page="6"],
+      [data-page="7"],
+      [data-page="15"],
+      [data-page="16"],
+      [data-page="18"]
+    )
+    .jd-art {
+    overflow: auto;
+    padding-bottom: 8px;
+  }
+  [data-page="6"] .jd-art {
+    grid-template-columns: 206px 336px;
+  }
+  [data-page="7"] .jd-art {
+    grid-template-columns: 1fr;
+  }
+  [data-page="15"] .jd-art {
+    grid-template-columns: 170px 220px 249px;
+  }
+  :is([data-page="16"], [data-page="18"]) .jd-art {
+    grid-template-columns: 680px;
+  }
 }
