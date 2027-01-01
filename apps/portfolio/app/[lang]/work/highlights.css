@@ -1,0 +1,309 @@
+.highlights {
+  container-type: inline-size;
+  padding: 1vw 0 2vw;
+}
+.clip-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 2.48;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.clip,
+.clip-link {
+  position: absolute;
+  inset: 0 14%;
+  border-radius: 2cqw;
+  overflow: hidden;
+}
+.clip {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  box-shadow: 0 1.2cqw 3cqw #07021828;
+  transition:
+    transform 0.86s cubic-bezier(0.2, 0.75, 0.2, 1),
+    opacity 0.55s;
+  opacity: 1;
+  z-index: 2;
+}
+.clip[data-offset="-1"],
+.clip[data-offset="1"] {
+  z-index: 1;
+  opacity: 0.66;
+  transform: perspective(110cqw)
+    translateX(calc(var(--dir) * var(--travel, 27%))) scale(0.76)
+    rotateY(calc(var(--dir) * -17deg));
+}
+.clip[data-offset="-1"] {
+  --dir: -1;
+}
+.clip[data-offset="1"] {
+  --dir: 1;
+}
+.clip[data-offset="-2"],
+.clip[data-offset="2"] {
+  z-index: 0;
+  opacity: 0;
+  transform: scale(0.6);
+}
+.clip-link {
+  z-index: 3;
+}
+.clip-stage button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  width: 14%;
+  justify-content: center;
+}
+.clip-prev {
+  left: 0;
+}
+.clip-next {
+  right: 0;
+}
+.clip-stage button svg {
+  width: clamp(36px, 4cqw, 58px);
+  height: auto;
+  padding: 9px;
+  border-radius: 50%;
+  background: #121122bc;
+  color: white;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff38;
+  transition: scale 0.3s;
+}
+.clip-stage button:hover svg {
+  scale: 1.1;
+}
+.clip-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.4cqw auto 0;
+}
+.clip-controls button {
+  justify-content: center;
+  min-width: 32px;
+  height: 44px;
+}
+.clip-controls button:last-child {
+  margin-left: 8px;
+}
+.clip-controls i {
+  border-radius: 10px;
+  height: 6px;
+  width: 6px;
+  background: var(--dim);
+  opacity: 0.55;
+  transition: width 0.4s;
+}
+.clip-controls [aria-pressed="true"] i {
+  width: 34px;
+  opacity: 1;
+  background: var(--accent);
+}
+.clip-wallet {
+  background:
+    radial-gradient(ellipse at 24% 100%, #e7e4ff, transparent 56%),
+    linear-gradient(124deg, #8867ed, #cbbdfd 56%, #7653e5);
+}
+.clip-wallet:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#fff6 0.8px, transparent 1px) 0 0/1.4cqw 1.4cqw;
+}
+.clip-wallet video {
+  height: 88%;
+  position: absolute;
+  left: 53%;
+  border: 0.42cqw solid #211e2a;
+  border-radius: 2.8cqw;
+  rotate: 8deg;
+  box-shadow: 1cqw 2.2cqw 3cqw #21105460;
+}
+.mint-card {
+  position: absolute;
+  left: 14%;
+  width: 43%;
+  aspect-ratio: 360/224;
+  rotate: -14deg;
+  color: #10132a;
+  background: linear-gradient(
+    118deg,
+    #79efc8,
+    #c2ffe4 42%,
+    #ecffab 68%,
+    #96e2fa
+  );
+  border-radius: 1.65cqw;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0.16cqw #ffffffb3,
+    0.6cqw 2cqw 3cqw #310f8059;
+}
+.mint-card svg:first-child {
+  width: 100%;
+}
+.mint-card strong,
+.mint-card span,
+.mint-card svg + svg {
+  position: absolute;
+  left: 7%;
+}
+.mint-card strong {
+  top: 7%;
+  font-size: 3cqw;
+  letter-spacing: -0.085em;
+  font-weight: 820;
+}
+.mint-card span {
+  bottom: 10%;
+  font: 600 1.4cqw var(--font-geist-mono);
+}
+.mint-card svg + svg {
+  left: auto;
+  right: 7%;
+  top: 11%;
+  width: 2cqw;
+  height: auto;
+  rotate: 90deg;
+}
+.clip-motion {
+  background: radial-gradient(
+    ellipse at 50% 105%,
+    #dd62ff,
+    #451eb3 58%,
+    #191139
+  );
+}
+.clip-system {
+  background: linear-gradient(125deg, #7cd9ff, #d7edff 55%, #86b1fb);
+}
+.clip-motion video,
+.clip-system video {
+  position: absolute;
+  height: 86%;
+  max-width: 92%;
+  border-radius: 1cqw;
+  box-shadow: 0 2cqw 4cqw #07021852;
+}
+.clip-city {
+  background: linear-gradient(#0c1624, #293759);
+}
+.clip-city img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.clip-pass {
+  background: radial-gradient(
+    ellipse at 40% 130%,
+    #862be9,
+    #251153 60%,
+    #100c21
+  );
+}
+.pass-print {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 74%;
+  aspect-ratio: 2;
+  rotate: -8deg;
+  border-radius: 2cqw;
+  background: linear-gradient(130deg, #72f7eb, #e6ffa6, #ffc5ef);
+  color: #171339;
+  box-shadow: 0 2cqw 4cqw #10062363;
+}
+.pass-print span {
+  font-size: 5.3cqw;
+  line-height: 0.94;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+}
+.pass-print svg {
+  width: 46%;
+  color: #5522ca;
+}
+.pass-print i {
+  width: 8%;
+  height: 74%;
+  background: repeating-linear-gradient(
+    #131125 0 0.23cqw,
+    transparent 0.23cqw 0.36cqw,
+    #131125 0.36cqw 0.8cqw,
+    transparent 0.8cqw 1cqw
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clip[data-offset="0"] .mint-card {
+    animation: card-hover 4.8s ease-in-out infinite alternate;
+  }
+  .clip[data-offset="0"] .pass-print svg {
+    animation: pass-spin 12s linear infinite;
+  }
+  .clip[data-offset="0"] img {
+    animation: city-pan 8s ease-in-out infinite alternate;
+  }
+  @keyframes card-hover {
+    to {
+      translate: -3% -6%;
+      rotate: -8deg;
+    }
+  }
+  @keyframes pass-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes city-pan {
+    to {
+      scale: 1.11;
+    }
+  }
+  .highlights[data-running="false"] .clip * {
+    animation-play-state: paused;
+  }
+}
+@media (max-width: 700px) {
+  .clip-stage {
+    aspect-ratio: 1.55;
+    --travel: 19%;
+    overflow: clip;
+    overflow-clip-margin: 4vw;
+  }
+  .clip,
+  .clip-link {
+    inset: 0 7%;
+    border-radius: 4cqw;
+  }
+  .clip-stage button {
+    width: 13%;
+  }
+  .clip-wallet video {
+    height: 76%;
+    border-radius: 4cqw;
+    border-width: 0.6cqw;
+  }
+  .mint-card {
+    width: 50%;
+    left: 7%;
+  }
+  .clip-motion video,
+  .clip-system video {
+    height: auto;
+    width: 92%;
+  }
+  .pass-print {
+    width: 86%;
+  }
+  .clip-controls {
+    margin: 10px auto 18px;
+  }
+}

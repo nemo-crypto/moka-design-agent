@@ -72,6 +72,13 @@ with sync_playwright() as w:
         expect(page.locator('nav a[href$="#about"]')).to_have_count(0)
         page.locator('.portfolio-link').click()
         expect(page).to_have_url(f'{origin}/{lang}/work')
+        expect(page.locator('.portfolio-hero,.orbit-print')).to_have_count(0)
+        clips = page.locator('.highlights')
+        expect(clips).to_have_attribute('data-running','false')
+        for target in ('/work/wallet','/work/motion','/vibe-coding#motion-demo','/work/system','/vibe-coding#pass-demo'):
+            expect(clips.locator('.clip-link')).to_have_attribute('href',f'/{lang}'+target)
+            clips.locator('.clip-next').click()
+        expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
         expect(page.locator('.portfolio-item')).to_have_count(3)
         expect(page.locator('#experience')).to_be_visible()
         for layout in ('list', 'grid'):

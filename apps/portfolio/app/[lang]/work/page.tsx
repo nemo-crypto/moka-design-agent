@@ -1,44 +1,16 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
 import { projects } from "../../data";
 import { meta, Schema } from "../../seo";
 import { Preview } from "../../../components/reel";
 import { experience, practice } from "./experience";
 import "./portfolio.css";
+import { Highlights } from "./highlights";
 
 type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props) {
   return meta((await params).lang, "work");
-}
-
-function OrbitPrint() {
-  return (
-    <svg
-      className="orbit-print"
-      viewBox="-160 -138 320 276"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-    >
-      <g>
-        {Array.from({ length: 42 }, (_, i) => (
-          <ellipse
-            key={i}
-            rx="105"
-            ry="36"
-            cx="26"
-            transform={`rotate(${(i * 360) / 42}) skewY(23)`}
-          />
-        ))}
-      </g>
-      <path
-        fill="currentColor"
-        stroke="none"
-        d="M0 -29Q2 -3 29 0Q2 3 0 29Q-2 3 -29 0Q-2 -3 0 -29"
-      />
-    </svg>
-  );
 }
 
 export default async function Portfolio({ params }: Props) {
@@ -64,24 +36,8 @@ export default async function Portfolio({ params }: Props) {
   return (
     <main className="portfolio-index">
       <Schema lang={lang} project="work" />
-      <div className="portfolio-hero">
-        <div>
-          <div className="eyebrow">MOKA　/　DESIGN PORTFOLIO</div>
-          <h1>
-            {en ? "Portfolio" : "作品集"}
-            <span>.</span>
-          </h1>
-          <p>
-            {en
-              ? "I’m Moka, a product designer working across Web3, motion and design systems."
-              : "我是 Moka，专注于 Web3 产品体验、交互动效与设计系统。"}
-          </p>
-          <a href="#experience">
-            {en ? "Experience" : "设计经历"} <ArrowDown size={16} />
-          </a>
-        </div>
-        <OrbitPrint />
-      </div>
+      <h1 className="sr-only">{en ? "Portfolio" : "作品集"}</h1>
+      <Highlights en={en} />
       <section className="portfolio-projects" aria-labelledby="work-list">
         <div className="line">
           <h2 id="work-list">
