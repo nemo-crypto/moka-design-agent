@@ -256,3 +256,7 @@ ZIP 的 platforms.md 说明 React、Vue、SwiftUI、Compose、Flutter 的接入�
 ### 交互研究示例
 
 在资源库搜索 `React Bits`，再按场景或用途缩小范围。点击卡片里的「演示」可放大操作，重置后按 Esc 返回。见[逐项索引与离线用法](motion-studies.md)。
+
+## 播放流畅度
+
+在播放工具栏选择「流畅度」，按[测量说明](token-performance.md)复测并下载 JSON。

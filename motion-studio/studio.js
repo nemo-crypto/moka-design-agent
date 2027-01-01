@@ -138,11 +138,13 @@ function render(){
  $('seek').value=ms;$('clock').value=Math.round(ms)+' / '+duration+' ms'
  $('needle').style.left='calc(72px + (100% - 72px) * '+ms/duration+')'
 }
-function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='▶'}
+const playbackMeter=playbackReview()
+function stop(){playbackMeter.cancel();playing=false;cancelAnimationFrame(raf);$('play').textContent='▶'}
 function frame(now){
+ if(playbackMeter.sample(now))return
  ms+=Math.max(0,now-last)*Number($('speed').value);last=now
  if(ms>=total()){
-  if($('loop').checked){
+  if($('loop').checked||playbackMeter.active()){
    const offset=seamlessScene(s.scene)&&view!=='compare'?s.delay:0
    ms=offset+(ms-offset)%(total()-offset)
   }

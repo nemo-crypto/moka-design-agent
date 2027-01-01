@@ -89,3 +89,7 @@ Path('implementation.json').write_text(json.dumps(layout, ensure_ascii=False), e
 文字对比度只计算明确的不透明十六进制和整数 rgb 颜色对。按[配色规范](../skills/moka-color-system/SKILL.md)采用普通文字 4.5 ∶ 1、大文字 3 ∶ 1 的参考值。以 CSS px 计，24 px 起或字重至少 700 且字号至少 18.67 px 为大文字。需另查背景图、伪元素、图形按钮和禁用状态。工具不扫描未标记的代码、截图或生产页面，也无法自动识别所有叠层。
 
 回归运行 `python3 scripts/test_page_review.py`。复查时固定主题、窗口和状态，比较建议明细与实际控件行为。没有建议不等于已经完成实机验收。
+
+## 样式检查与动效测量
+
+按[复验指南](token-performance.md)定位 CSS 源码并记录播放性能，保留例外理由与未测项。

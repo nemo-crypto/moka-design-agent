@@ -25,7 +25,7 @@ def literal(data):
 def bundle(spec, *, studies=False):
     html=source('index.html').replace('<link rel="stylesheet" href="studio.css">','<style>'+source('studio.css')+'</style>')
     html=html.replace('<script defer src="../design-system/select.js"></script>','<script>'+(ROOT/'design-system/select.js').read_text()+'</script>')
-    for name in ('settings','render','tools','growth-sources','live-examples','playground','web3','studies','resources','studio'):
+    for name in ('settings','render','tools','growth-sources','live-examples','playground','web3','studies','resources','performance','studio'):
         html=html.replace(f'<script src="{name}.js"></script>', '<script>'+source(name+'.js')+'</script>')
     pages={}
     for name in ('growth','interactions'):
@@ -234,7 +234,7 @@ class Handler(BaseHTTPRequestHandler):
         head,_,name=req.path.rpartition('/')
         if head in ('','/motion-studio','/motion-library','/motion-compare','/motion-preview'):
             name=name or 'index.html'
-            if name in ['index.html','studio.css','settings.js','render.js','tools.js','studio.js',
+            if name in ['index.html','studio.css','settings.js','render.js','tools.js','performance.js','studio.js',
                          'interactions.html','section.js','growth.html','growth-sources.js','live-examples.js','playground.js','web3.js','studies.js','resources.js','growth.js','growth.css','interactions.css','interactions.js','feedback.js']:
                 return self.send((STUDIO/name).read_bytes(),name.split('.')[-1])
         self.send_error(404)

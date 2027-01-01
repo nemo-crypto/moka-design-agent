@@ -32,3 +32,7 @@ description: 验收资源、加载体验、动画流畅性和低性能设备。
 将 LCP 候选与实际稳定时间分开，按多轮样本输出中位数和异常波动。
 
 列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-performance`。
+
+## 工具复验
+
+同时记录目标刷新率、P95、最长回调间隔和估计漏帧数，单列样本不足与中断。见[样式变量与播放流畅度复验](../../workflows/token-performance.md)。
