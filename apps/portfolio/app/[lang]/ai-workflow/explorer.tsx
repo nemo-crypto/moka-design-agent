@@ -314,22 +314,17 @@ export function Explorer({ en }: { en: boolean }) {
       // 箭头占 8px，尖端与实际球面保留 8px。
       const gap = 16;
       const spaceBelow = innerHeight - rect.bottom;
-      const tilt = bounds.width < 480 ? 1.5 : 3;
-      const needed =
-        height + gap + 8 + Math.ceil(width * Math.sin((tilt * Math.PI) / 180));
+      const needed = height + gap + 8;
       const below =
         (rect.top - bounds.top < needed && spaceBelow >= needed) ||
         (rect.top < needed && spaceBelow > rect.top);
-      // 靠边时向池内倾斜，旋转支点固定在箭头尖端。
-      const direction = (x < bounds.width / 2 ? 1 : -1) * (below ? -1 : 1);
-      card.style.setProperty("--tilt", direction * tilt + "deg");
       card.dataset.side = below ? "bottom" : "top";
       card.style.left = left + "px";
       card.style.top =
         (below ? rect.bottom + gap : rect.top - height - gap) -
         bounds.top +
         "px";
-      card.style.setProperty("--tip", x - left + "px");
+      card.style.setProperty("--tip", x - left - card.clientLeft + "px");
       card.style.setProperty(
         "--origin",
         "var(--tip) " + (below ? "-8px" : "calc(100% + 8px)"),
@@ -438,6 +433,13 @@ export function Explorer({ en }: { en: boolean }) {
           role="tooltip"
           ref={detail}
         >
+          <svg className="orb-tail" aria-hidden="true" viewBox="0 0 32 12">
+            <path
+              d="M0 2 C10 2 10 10 16 10 C19 10 20 2 32 2"
+              fill="var(--surface)"
+              stroke="var(--edge)"
+            />
+          </svg>
           <b>{en ? item.en : item.zh}</b>
           <p>{en ? item.desc : item.result}</p>
           <code>$moka-{item.key}</code>

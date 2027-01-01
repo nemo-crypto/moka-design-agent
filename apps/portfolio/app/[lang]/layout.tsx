@@ -1,6 +1,7 @@
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Link from "next/link";
+import { Atmosphere } from "../../components/atmosphere";
 import { BackTop } from "../../components/back-top";
 import { contact } from "../data";
 import "../../components/footer.css";
@@ -41,6 +42,7 @@ export default async function Layout({
         />
       </head>
       <body id="top">
+        <Atmosphere />
         <header>
           <Link className="logo" aria-label="Moka" href={home} />
           <nav>

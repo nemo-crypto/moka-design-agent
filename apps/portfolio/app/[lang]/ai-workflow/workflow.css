@@ -1263,35 +1263,34 @@
   width: min(306px, 100% - 16px);
   padding: 19px 21px;
   border-radius: 20px;
+  --surface: #0c0b1d;
+  --edge: hsl(var(--h) 94% 77% / 0.62);
   background:
-    linear-gradient(135deg, hsl(var(--h) 70% 36% / 0.35), transparent 66%),
-    #0c0b1dfa;
-  border: 1px solid hsl(var(--h) 94% 77% / 0.62);
+    radial-gradient(
+      ellipse 78% 50% at 8% 50%,
+      hsl(var(--h) 75% 42% / 0.28),
+      transparent
+    ),
+    var(--surface);
+  border: 1px solid var(--edge);
   color: white;
-  box-shadow:
-    0 14px 36px #02001488,
-    inset 0 1px 1px #fff3;
+  box-shadow: 0 14px 36px #02001488;
   font-size: 18px;
   transform-origin: var(--origin);
-  rotate: var(--tilt);
   animation: orb-open 0.34s cubic-bezier(0.18, 0.85, 0.22, 1.12) both;
 }
-.orb-detail::after {
-  content: "";
+.orb-tail {
   position: absolute;
   left: var(--tip);
-  width: 11px;
-  height: 11px;
-  background: #0c0b1d;
-  border: solid hsl(var(--h) 94% 77% / 0.62);
-  border-width: 1px 0 0 1px;
-  top: 100%;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-  transform: translate(-50%, -50%) rotate(225deg);
+  width: 32px;
+  height: 12px;
+  top: calc(100% - 1.5px);
+  transform: translateX(-50%);
+  overflow: visible;
 }
-.orb-detail[data-side="bottom"]::after {
-  top: 0;
-  transform: translate(-50%, -50%) rotate(45deg);
+.orb-detail[data-side="bottom"] .orb-tail {
+  top: -10.5px;
+  transform: translateX(-50%) scaleY(-1);
 }
 .orb-detail b::before {
   content: "";
@@ -1318,7 +1317,7 @@
 @keyframes orb-open {
   from {
     opacity: 0;
-    transform: translateY(var(--rise)) rotate(var(--tilt)) scale(0.83);
+    transform: translateY(var(--rise)) scale(0.83);
   }
   to {
     opacity: 1;
