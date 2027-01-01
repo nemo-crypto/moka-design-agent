@@ -40,6 +40,51 @@ const spotScreens = [
   ["guest", "未登录", "Signed out", 1134, 388],
 ] as const;
 
+const futuresScreens = [
+  ["futures/dark", "深色交易页", "Dark trading view", 1440, 1052],
+  ["futures/light", "浅色交易页", "Light trading view", 1440, 1052],
+  ["futures/overview", "币种概览", "Market overview", 1440, 1077],
+  [
+    "futures/rules",
+    "合约规则与风险限额",
+    "Contract rules and limits",
+    1440,
+    1052,
+  ],
+  ["futures/ticket", "开仓与平仓", "Order ticket", 375, 958],
+  ["futures/chart", "K 线与行情", "Price chart", 375, 812],
+  ["futures/positions", "持仓管理", "Positions", 375, 1105],
+  ["futures/orders", "当前委托", "Open orders", 375, 1105],
+] as const;
+
+const traderScreens = [
+  ["trader/overview", "业绩与收益率", "Performance", 1024, 672],
+  ["trader/positions", "当前持仓", "Current positions", 1024, 643],
+  [
+    "trader/history",
+    "交易偏好与历史持仓",
+    "Trading preferences and history",
+    1024,
+    955,
+  ],
+  ["trader/profit", "分润与结算记录", "Profit payouts", 1024, 857],
+  ["trader/performance", "业绩概览", "Performance", 229, 1024],
+  ["trader/holdings", "持仓明细", "Position details", 375, 629],
+  ["trader/preferences", "交易偏好", "Trading preferences", 343, 586],
+  ["trader/payouts", "分润记录", "Profit history", 295, 1024],
+] as const;
+
+const followerScreens = [
+  ["follower/following", "正在跟随的交易员", "Traders followed", 1024, 605],
+  ["follower/settings", "跟单金额与风控设置", "Copy settings", 1024, 897],
+  ["follower/positions", "我的跟单", "My copy trades", 1024, 873],
+  ["follower/closed", "历史跟单", "Past copy trades", 1024, 714],
+  ["follower/traders", "跟随列表", "Following", 343, 947],
+  ["follower/limits", "跟单设置", "Copy settings", 246, 1024],
+  ["follower/portfolio", "跟单表现与持仓", "Copy performance", 196, 1024],
+  ["follower/history", "跟单历史", "Copy history", 343, 828],
+] as const;
+
 function ThemePreview({ en }: { en: boolean }) {
   const [dark, setDark] = useState(true);
   const [size, setSize] = useState(50);
@@ -121,6 +166,32 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
       height,
     })),
   };
+  const [following, setFollowing] = useState(false);
+  function tradingEntry(
+    zh: string,
+    en: string,
+    screens: readonly (readonly [string, string, string, number, number])[],
+  ): Entry {
+    return {
+      zh,
+      en,
+      group: 0,
+      boards: screens.map(([key, cn, eng, width, height]) => ({
+        key,
+        label: t(cn, eng),
+        width,
+        height,
+      })),
+    };
+  }
+  const futures = tradingEntry(
+    "合约交易页改版",
+    "Futures trading redesign",
+    futuresScreens,
+  );
+  const copy = following
+    ? tradingEntry("我的跟单", "My copy trades", followerScreens)
+    : tradingEntry("交易员带单", "Lead trader", traderScreens);
   const [filter, setFilter] = useState(0);
   const [query, setQuery] = useState("");
   const [item, setItem] = useState<Entry>(library[0]);
@@ -166,14 +237,14 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
     setZoom(false);
     dialog.current?.showModal();
   }
-  function screen(i: number) {
-    const b = spot.boards[i];
+  function screen(entry: Entry, i: number, caption = true) {
+    const b = entry.boards[i];
     return (
       <button
         type="button"
         className="tb-screen"
         key={b.key}
-        onClick={() => openBoard(spot, i)}
+        onClick={() => openBoard(entry, i)}
       >
         <Image
           src={path(b.key)}
@@ -182,7 +253,7 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
           height={b.height}
           unoptimized
         />
-        {i < 3 && (
+        {caption && (
           <span>
             {b.label}
             <ZoomIn size={15} />
@@ -191,11 +262,18 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
       </button>
     );
   }
+  function gallery(entry: Entry) {
+    return (
+      <div className="tb-trading-grid">
+        {entry.boards.map((_, i) => screen(entry, i))}
+      </div>
+    );
+  }
   const name = (entry: Entry) => t(entry.zh, entry.en);
   return (
     <section id="tapbit" className="consumer-study">
       <div className="consumer-meta">
-        <span>MOKA　/　0{number}　·　SPOT / UI SYSTEM</span>
+        <span>MOKA　/　0{number}　·　TRADING / UI</span>
         <span>WEB　/　H5</span>
       </div>
       <h2>Tapbit</h2>
@@ -207,7 +285,9 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
             "The chart, order book and order ticket sit side by side. Traders can check market depth while entering a limit price and quantity, then review orders, fills and balances below.",
           )}
         </p>
-        <div className="tb-screens">{[0, 1, 2].map(screen)}</div>
+        <div className="tb-screens">
+          {[0, 1, 2].map((i) => screen(spot, i))}
+        </div>
         <div
           className="tb-filters"
           role="group"
@@ -224,11 +304,57 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
             </button>
           ))}
         </div>
-        {screen(panel)}
+        {screen(spot, panel, false)}
         <small className="tb-caption">
           {t(
             "价格、数量和日期均为设计稿示例。",
             "Prices, amounts and dates are sample data.",
+          )}
+        </small>
+      </div>
+      <div className="tb-spot" id="tapbit-futures">
+        <h3>{name(futures)}</h3>
+        <p className="consumer-note">
+          {t(
+            "合约交易页支持明暗主题切换。桌面端把行情、盘口和开仓面板并排放置，交易者切换到合约规则时仍能看到委托。手机端将下单、K 线、持仓和委托拆成独立视图。",
+            "The desktop layout keeps the order book, ticket and open orders visible while traders review contract rules. On mobile, the ticket, chart, positions and open orders each have their own view.",
+          )}
+        </p>
+        {gallery(futures)}
+      </div>
+      <div className="tb-spot" id="tapbit-copy">
+        <h3>{t("跟单交易改版", "Copy trading redesign")}</h3>
+        <p className="consumer-note">
+          {t(
+            "交易员可以从收益曲线查看表现，再核对持仓、交易偏好和分润。跟随者可以为每位交易员设置单笔金额与跟单上限，并分别查看当前仓位和历史成交。",
+            "Lead traders can review returns, positions, trading preferences and payouts. Followers can set an amount per order and a limit for each trader, then check active and past copy trades.",
+          )}
+        </p>
+        <div
+          className="tb-filters"
+          role="group"
+          aria-label={t("跟单视角", "Copy trading role")}
+        >
+          <button
+            type="button"
+            aria-pressed={!following}
+            onClick={() => setFollowing(false)}
+          >
+            {t("交易员", "Lead trader")}
+          </button>
+          <button
+            type="button"
+            aria-pressed={following}
+            onClick={() => setFollowing(true)}
+          >
+            {t("跟随者", "Follower")}
+          </button>
+        </div>
+        {gallery(copy)}
+        <small className="tb-caption">
+          {t(
+            "图中账户、收益与日期均为设计稿示例。",
+            "Accounts, returns and dates are sample data.",
           )}
         </small>
       </div>
@@ -354,7 +480,7 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
                       Math.min(
                         1500,
                         current.width * 3,
-                        (current.width * 1000) / current.height,
+                        (current.width * 2100) / current.height,
                       ),
                     ),
                   }

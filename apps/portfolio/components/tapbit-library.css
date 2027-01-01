@@ -392,3 +392,45 @@ body:has(#tapbit dialog[open]) {
 #tapbit .tb-stage:has(img[src^="/tapbit/spot/"]) {
   background: #151515;
 }
+#tapbit-copy .tb-filters {
+  margin-top: 18px;
+}
+.tb-trading-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin-top: 20px;
+}
+.tb-trading-grid .tb-screen:nth-child(-n + 4) {
+  grid-column: span 2;
+}
+.tb-trading-grid img {
+  aspect-ratio: 375/700;
+  object-fit: cover;
+  object-position: top;
+}
+.tb-trading-grid .tb-screen:nth-child(-n + 4) img {
+  aspect-ratio: 1440/1052;
+  object-fit: contain;
+  object-position: center;
+}
+#tapbit-copy .tb-screen:nth-child(-n + 4) img {
+  aspect-ratio: 1.08;
+}
+#tapbit
+  .tb-stage:has(
+    img[src^="/tapbit/trader/"],
+    img[src^="/tapbit/follower/"],
+    img[src^="/tapbit/futures/"]
+  ) {
+  background: #151515;
+}
+@media (max-width: 760px) {
+  .tb-trading-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .tb-trading-grid .tb-screen span {
+    font-size: 13px;
+  }
+}
