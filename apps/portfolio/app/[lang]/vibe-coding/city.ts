@@ -44,11 +44,12 @@ export function city() {
     d: number,
     kind = 0,
     angle = 0,
+    pitch = 0,
   ) {
     const obj = new Object3D();
     obj.position.set(x, y, z);
     obj.scale.set(w, h, d);
-    obj.rotation.y = angle;
+    obj.rotation.set(pitch, angle, 0);
     obj.updateMatrix();
     pieces[kind].push({ obj, color });
   }
@@ -193,6 +194,160 @@ export function city() {
         0,
         a,
       );
+    }
+  }
+  // 河岸街区。朝河的一侧留出连续步道，摊位和座椅靠街布置。
+  function promenade(side: number, lane: number, z: number) {
+    const x = 3 + side * 2.25,
+      wood = 0xb7683d;
+    box(stone, x, 0.031, z, 0.9, 0.062, 2.36);
+    box(white, x + side * 0.421, 0.068, z, 0.05, 0.016, 2.36);
+    for (let j = -9; j <= 9; j++)
+      box(
+        j % 2 ? 0xe8be92 : 0xe1b386,
+        x,
+        0.065,
+        z + j * 0.119,
+        0.72,
+        0.008,
+        0.115,
+      );
+    for (const end of [-1, 1]) {
+      const edge = z + end * 1.03;
+      box(white, x, 0.102, edge, 0.53, 0.066, 0.127);
+      for (let i = -3; i <= 3; i++) {
+        box(
+          i % 2 ? 0x479657 : 0x79b353,
+          x + i * 0.069,
+          0.15,
+          edge,
+          0.098,
+          0.096,
+          0.103,
+          1,
+        );
+        box(
+          i % 2 ? gold : 0xf75e71,
+          x + i * 0.069,
+          0.195,
+          edge,
+          0.034,
+          0.03,
+          0.04,
+          1,
+        );
+      }
+      box(ink, x + side * 0.33, 0.29, edge, 0.018, 0.45, 0.018, 2);
+    }
+    // 悬链灯沿街侧下垂
+    const cableHeight = (i: number) => 0.439 + 0.076 * (i / 10) ** 2;
+    for (let i = -10; i < 10; i++) {
+      const y = cableHeight(i),
+        rise = cableHeight(i + 1) - y;
+      box(
+        ink,
+        x + side * 0.33,
+        y + rise / 2,
+        z + (i + 0.5) * 0.103,
+        0.011,
+        0.011,
+        Math.hypot(0.103, rise) + 0.002,
+        0,
+        0,
+        -Math.atan2(rise, 0.103),
+      );
+      if (i % 2)
+        box(
+          white,
+          x + side * 0.33,
+          y - 0.018,
+          z + i * 0.103,
+          0.029,
+          0.033,
+          0.029,
+          3,
+        );
+    }
+    for (const end of [-1, 1]) {
+      const at = z + end * 0.48,
+        accent = paint[(lane + 2 + (end + 1) + (side > 0 ? 1 : 0)) % 4];
+      if (end === side) {
+        for (const sign of [-1, 1]) {
+          box(wood, x, 0.227, at + sign * 0.296, 0.021, 0.316, 0.021);
+          box(wood, x, 0.357, at + sign * 0.296, 0.45, 0.019, 0.021);
+        }
+        for (let j = -5; j <= 5; j++) {
+          const stripe = j % 2 ? accent : white;
+          box(stripe, x, 0.381, at + j * 0.063, 0.48, 0.033, 0.063);
+          box(
+            stripe,
+            x - side * 0.23,
+            0.35,
+            at + j * 0.063,
+            0.02,
+            0.039,
+            0.062,
+          );
+        }
+        box(wood, x - side * 0.122, 0.127, at, 0.133, 0.116, 0.59);
+        for (let j = -1; j <= 1; j++) {
+          const row = at + j * 0.192;
+          box(0xffd590, x - side * 0.122, 0.19, row, 0.147, 0.021, 0.181);
+          for (let k = 0; k < 12; k++)
+            box(
+              [0xf94029, 0x96c442, gold][j + 1],
+              x - side * 0.122 + ((k % 3) - 1) * 0.04,
+              0.217,
+              row + (Math.floor(k / 3) - 1.5) * 0.04,
+              0.04,
+              0.04,
+              0.04,
+              1,
+            );
+        }
+      } else {
+        box(ink, x, 0.225, at, 0.016, 0.312, 0.016, 2);
+        box(white, x, 0.179, at, 0.26, 0.016, 0.26, 2);
+        box(white, x, 0.375, at, 0.56, 0.03, 0.56, 2);
+        box(accent, x, 0.402, at, 0.566, 0.032, 0.566, 2);
+        box(accent, x, 0.431, at, 0.39, 0.027, 0.39, 2);
+        box(white, x, 0.456, at, 0.096, 0.024, 0.096, 2);
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2,
+            dx = Math.cos(a),
+            dz = Math.sin(a);
+          box(
+            ink,
+            x + dx * 0.205,
+            0.098,
+            at + dz * 0.205,
+            0.027,
+            0.06,
+            0.027,
+            2,
+          );
+          box(
+            wood,
+            x + dx * 0.205,
+            0.13,
+            at + dz * 0.205,
+            0.104,
+            0.018,
+            0.104,
+            2,
+          );
+          box(
+            accent,
+            x + dx * 0.087,
+            0.208,
+            at + dz * 0.087,
+            0.029,
+            0.043,
+            0.029,
+            2,
+          );
+        }
+      }
     }
   }
   function bridge(z: number) {
@@ -470,6 +625,7 @@ export function city() {
       if (Math.abs(z % 3) > 0.46 && Math.abs(z % 3) < 2.54) tree(x, z);
     for (let lane = -2; lane < 2; lane++) {
       const mid = lane * 3 + 1.5;
+      promenade(s, lane, mid);
       for (const offset of [-0.72, 0.72]) {
         const rail = x - s * 0.297;
         box(ink, rail, 0.154, mid + offset, 0.021, 0.016, 0.89);

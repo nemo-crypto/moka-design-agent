@@ -113,11 +113,19 @@ export function Kinetic({ en }: { en: boolean }) {
               </button>
               <button
                 onClick={() => {
-                  scene?.park();
+                  scene?.visit("park");
                   setPan(true);
                 }}
               >
                 {en ? "Park" : "公园"}
+              </button>
+              <button
+                onClick={() => {
+                  scene?.visit("quay");
+                  setPan(true);
+                }}
+              >
+                {en ? "Quay" : "河岸"}
               </button>
               <button
                 aria-label={en ? "Street map" : "俯视路网"}

@@ -437,6 +437,30 @@
     transition: none;
   }
 }
+.city-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.city-source p {
+  font-size: 14px;
+  color: var(--dim);
+  margin-top: 6px;
+  line-height: 1.6;
+}
+.city-source .vc-action {
+  margin: 0;
+}
+.city-source small {
+  font: 12px monospace;
+  opacity: 0.75;
+  border-left: 1px solid currentColor;
+  padding-left: 10px;
+}
 .kinetic {
   position: relative;
   border-radius: 26px;

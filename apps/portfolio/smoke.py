@@ -1,3 +1,4 @@
+import zipfile
 """从仓库 Python 环境运行。可传本地或已部署的站点根地址。"""
 import re
 import sys
@@ -199,8 +200,14 @@ with sync_playwright() as w:
         expect(demo.locator('#solar')).to_be_checked()
         expect(demo.locator('aside svg')).to_have_css('opacity','1')
         with page.expect_download() as source:
-            page.locator('a[download]').click()
+            page.locator('#pass-demo a[download]').click()
         assert source.value.suggested_filename=='orbit-pass.html'
+        with page.expect_download() as city:
+            page.locator('#motion-demo a[download]').click()
+        assert city.value.suggested_filename=='harbor-city.zip'
+        with zipfile.ZipFile(city.value.path()) as archive:
+            assert archive.testzip() is None
+            assert 'harbor-city/app/city.ts' in archive.namelist()
     page.goto(origin)
     expect(page).to_have_url(origin+'/zh')
     expect(page.locator('vercel-live-feedback, iframe[src*="vercel.live"]')).to_have_count(0)

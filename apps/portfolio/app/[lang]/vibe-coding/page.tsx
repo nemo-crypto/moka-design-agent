@@ -111,6 +111,25 @@ export default async function Vibe({ params }: Props) {
       </PreviewSite>
       <section id="motion-demo">
         <Kinetic en={en} />
+        <div className="city-source">
+          <div>
+            <strong>Harbor City · Three.js</strong>
+            <p>
+              {t(
+                "城市建模、街景动画与镜头控制 · Next.js 项目",
+                "City geometry, street animation and camera controls · Next.js project",
+              )}
+            </p>
+          </div>
+          <a
+            className="vc-action"
+            href="/vibe/harbor-city.zip"
+            download="harbor-city.zip"
+          >
+            <Download size={18} />
+            {t("下载城市源码", "Download city source")} <small>ZIP</small>
+          </a>
+        </div>
         <div className="motion-stack">
           <h3>{t("动效工具箱", "Motion toolkit")}</h3>
           <dl>

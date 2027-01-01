@@ -71,11 +71,16 @@ export function mount(
   controls.dampingFactor = 0.14;
   controls.listenToKeyEvents(canvas);
   const center = new Vector3();
-  const parkTarget = new Vector3(-4.5, 0, 1.5),
-    parkEye = new Vector3(4.5, 24, 21.5);
+  const visitTarget = new Vector3(-4.5, 0, 1.5),
+    visitEye = new Vector3(4.5, 24, 21.5);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let visiting = false;
-  function park() {
+  function visit(place: "park" | "quay") {
+    const quay = place === "quay";
+    visitTarget.set(quay ? 0.89 : -4.5, quay ? 0.16 : 0, 1.5);
+    visitEye
+      .copy(visitTarget)
+      .add(new Vector3(quay ? 21 : 9, 24, quay ? 11 : 20));
     visiting = true;
     request();
   }
@@ -123,12 +128,12 @@ export function mount(
       const desired = Math.min(14, camera.right / 1.42, camera.top / 1.26);
       camera.zoom += (desired - camera.zoom) * k;
       camera.updateProjectionMatrix();
-      controls.target.lerp(parkTarget, k);
-      camera.position.lerp(parkEye, k);
+      controls.target.lerp(visitTarget, k);
+      camera.position.lerp(visitEye, k);
       visiting =
         k < 1 &&
         (Math.abs(desired - camera.zoom) > 0.002 ||
-          camera.position.distanceTo(parkEye) > 0.01);
+          camera.position.distanceTo(visitEye) > 0.01);
     }
     controls.autoRotate =
       !visiting &&
@@ -178,7 +183,7 @@ export function mount(
   document.addEventListener("visibilitychange", request, opts);
   return {
     view,
-    park,
+    visit,
     zoom,
     update(index: number, pan: boolean, stop: boolean) {
       tone = index;

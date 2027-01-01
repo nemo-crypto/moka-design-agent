@@ -16,7 +16,7 @@ export function streetLife(
   round: BufferGeometry,
   material: MeshStandardMaterial,
 ) {
-  const people = new InstancedMesh(cube, material, 1200);
+  const people = new InstancedMesh(cube, material, 1500);
   const spray = new InstancedMesh(
     round,
     new MeshStandardMaterial({ color: 0x91edff, emissive: 0x42899f }),
@@ -183,6 +183,14 @@ export function streetLife(
         Math.atan2((i % 2 ? -1 : 1) * 0.09 * Math.sin(a), Math.cos(a)),
         t,
       );
+    }
+    // 每段河岸的两位顾客相对而坐。
+    for (let i = 0; i < 8; i++) {
+      const side = i % 2 ? 1 : -1,
+        x = 3 + side * 2.25,
+        z = Math.floor(i / 2) * 3 - 4.5 - side * 0.48;
+      walker(60 + i, x - 0.205, 0.097, z, Math.PI / 2, t, true);
+      walker(70 + i, x + 0.205, 0.097, z, -Math.PI / 2, t, true);
     }
     people.count = index;
     people.instanceMatrix.needsUpdate = true;
