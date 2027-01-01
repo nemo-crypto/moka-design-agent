@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token 与动效验收 · Moka</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="guide.css">
+<style>
+#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem;margin-block:2rem}
+#summary strong{display:block;font-size:2rem;color:var(--accent)}
+.panel{background:var(--surface);padding:1rem;border:1px solid var(--line);border-radius:var(--control);margin-bottom:1rem;min-width:0}
+#summary .panel{margin:0}
+#filters,#counts{margin-block:1rem}
+progress{accent-color:var(--accent);max-width:100%}
+.run{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:center;gap:.5rem;padding-block:1rem;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.warn{color:var(--error)}
+@media print{header,.bar,#status,#intro{display:none}html{color-scheme:light}.run,#list .panel{break-inside:avoid}}
+</style>
+<script src="review.js" defer></script>
+<header><div class="wrap bar"><a href="index.html#compare"><b>✳ Moka</b>　设计指南</a><a href="../../motion-studio/index.html">动效工作台 ↗</a></div></header>
+<main class="wrap">
+<h1>Token 与动效验收</h1>
+<p id="intro">选择一份 token_audit.py 导出的 JSON 或多份流畅度记录。新样式清单替换旧清单，动效记录累加。文件仅在本页处理，刷新后清空。</p>
+<div class="bar">
+<input id="files" type="file" accept=".json" multiple aria-label="导入验收记录">
+<button id="print" class="primary" disabled>打印当前报告</button>
+<button id="clear">清空</button>
+</div>
+<p role="status" id="status"></p>
+<div id="summary"></div>
+<section id="frames" hidden>
+<h2>播放历史</h2>
+<p>按记录条件分组，条形显示 P95 相对单帧预算的占比，满格为两倍预算。差值按最早与最新有效记录计算。请另行核对设备、浏览器和作品版本。</p>
+<div id="history"></div>
+</section>
+<section id="tokens" hidden>
+<h2>样式复核</h2>
+<p>先检查引用与语法，再核对字面量的语义和局部例外。打印前请检查源文件路径。</p>
+<div class="bar" id="filters"><select aria-label="分类" id="rule"></select><input type="search" id="query" placeholder="文件、属性或值" aria-label="搜索样式"></div>
+<p id="counts" aria-live="polite"></p>
+<div id="list"></div>
+</section>
+</main>
+</html>

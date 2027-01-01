@@ -36,3 +36,5 @@ description: 验收资源、加载体验、动画流畅性和低性能设备。
 ## 工具复验
 
 同时记录目标刷新率、P95、最长回调间隔和估计漏帧数，单列样本不足与中断。见[样式变量与播放流畅度复验](../../workflows/token-performance.md)。
+
+在[验收页](../../design-system/guide/review.html)导入多次测量，核对设备与版本后对比同组 P95，单列中断记录。
