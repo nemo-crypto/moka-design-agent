@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { github, projects } from "./data";
 
-type Project = (typeof projects)[number];
+type Project = (typeof projects)[number] | "ai-workflow";
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const url = new URL(
   process.env.SITE_URL ||
@@ -23,7 +23,10 @@ export const indexable =
 export const languages = ["zh", "en"];
 export const locale = (lang: string) => (lang === "en" ? "en" : "zh-CN");
 export const address = (lang: string, p?: Project) =>
-  origin + "/" + lang + (p ? "/work/" + p.slug : "");
+  origin +
+  "/" +
+  lang +
+  (p === "ai-workflow" ? "/ai-workflow" : p ? "/work/" + p.slug : "");
 export function alternates(p?: Project) {
   return {
     "zh-CN": address("zh", p),
@@ -34,12 +37,23 @@ export function alternates(p?: Project) {
 const shareImage = origin + "/share/moka-orbit.jpg";
 export function meta(lang: string, p?: Project): Metadata {
   const en = lang === "en",
-    copy = p?.[en ? "en" : "cn"];
-  const title = p
-    ? p.title + " | " + copy![0] + " — Moka"
-    : en
-      ? "Moka — Product Designer | Web3, UI & Motion Design"
-      : "Moka 设计作品集｜互联网与 Web3 产品设计、交互动效";
+    copy =
+      p === "ai-workflow"
+        ? [
+            en ? "AI Design Workflow" : "AI 设计工作流",
+            en
+              ? "Explore Moka’s Codex workflow for research, prototypes, visual systems, motion, Figma delivery and UI review."
+              : "从需求梳理、交互原型、视觉系统到动效、Figma 交付与 UI 验收，浏览 Moka 的 AI 设计工作流、技能目录与在线工具。",
+          ]
+        : p?.[en ? "en" : "cn"];
+  const title =
+    p === "ai-workflow"
+      ? copy![0] + " | Moka Design Agent"
+      : p
+        ? p.title + " | " + copy![0] + " — Moka"
+        : en
+          ? "Moka — Product Designer | Web3, UI & Motion Design"
+          : "Moka 设计作品集｜互联网与 Web3 产品设计、交互动效";
   const description = copy
     ? copy[1]
     : en
@@ -115,24 +129,33 @@ export function Schema({
         },
         isPartOf: site,
         author,
-        mainEntity: p
-          ? {
-              "@type": "CreativeWork",
-              name: p.title,
-              author,
-              description,
-              image: origin + "/" + p.slug + ".png",
-              url: page,
-            }
-          : {
-              "@type": "ItemList",
-              itemListElement: projects.map((x, i) => ({
-                "@type": "ListItem",
-                position: i + 1,
-                name: x.title,
-                url: address(lang, x),
-              })),
-            },
+        mainEntity:
+          p === "ai-workflow"
+            ? {
+                "@type": "CreativeWork",
+                name: "Moka Design Agent",
+                author,
+                url: github + "/moka-design-agent",
+                description,
+              }
+            : p
+              ? {
+                  "@type": "CreativeWork",
+                  name: p.title,
+                  author,
+                  description,
+                  image: origin + "/" + p.slug + ".png",
+                  url: page,
+                }
+              : {
+                  "@type": "ItemList",
+                  itemListElement: projects.map((x, i) => ({
+                    "@type": "ListItem",
+                    position: i + 1,
+                    name: x.title,
+                    url: address(lang, x),
+                  })),
+                },
       },
     ],
   };

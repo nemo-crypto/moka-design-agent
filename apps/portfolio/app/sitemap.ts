@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { projects } from "./data";
 import { address, alternates, languages } from "./seo";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [undefined, ...projects].flatMap((p) =>
+  return [undefined, ...projects, "ai-workflow" as const].flatMap((p) =>
     languages.map((lang) => ({
       url: address(lang, p),
       alternates: { languages: alternates(p) },

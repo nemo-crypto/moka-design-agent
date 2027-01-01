@@ -47,6 +47,9 @@ export default async function Layout({
                   : ["作品", "关于我", "设计工具", "资源库"][i]}
               </Link>
             ))}
+            <Link className="workflow-link" href={home + "/ai-workflow"}>
+              {en ? "AI Workflow" : "AI 工作流"}
+            </Link>
           </nav>
           <div className="tools">
             <Theme en={en} />

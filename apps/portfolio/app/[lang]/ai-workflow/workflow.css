@@ -1,0 +1,250 @@
+.workflow {
+  padding-top: 32px;
+  overflow-wrap: anywhere;
+}
+.workflow code {
+  font: 550 13px var(--font-geist-mono);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.workflow p,
+.flow-tools span,
+.flow-list span,
+.flow-example small {
+  color: var(--dim);
+  line-height: 1.8;
+}
+.workflow p {
+  max-width: 46em;
+  text-wrap: pretty;
+}
+.workflow .flow-hero {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: 3vw;
+  padding: 4vw 0 6vw;
+}
+.workflow h1 {
+  font-size: clamp(52px, 6.2vw, 106px);
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  margin: 22px 0;
+  text-wrap: balance;
+}
+.flow-hero p {
+  font-size: clamp(17px, 1.4vw, 22px);
+}
+.flow-art {
+  width: 100%;
+  background: radial-gradient(ellipse closest-side, #965cff30, transparent);
+}
+.flow-art > g {
+  animation: stack 5s ease-in-out infinite alternate;
+}
+.flow-art > g:nth-child(3) {
+  animation-delay: -1s;
+}
+.flow-art > g:last-child {
+  animation-delay: -2s;
+}
+@keyframes stack {
+  from {
+    translate: 0 -7px;
+  }
+  to {
+    translate: 0 10px;
+  }
+}
+.flow-links,
+.flow-search,
+.flow-steps,
+.flow-list a,
+.flow-tools b {
+  display: flex;
+  align-items: center;
+}
+.flow-links {
+  gap: 24px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.workflow h2 {
+  font-size: clamp(30px, 3.9vw, 64px);
+  margin: 16px 0;
+}
+.flow-steps {
+  margin: 32px 0 18px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flow-steps button,
+.flow-tools a,
+.flow-example,
+.flow-search {
+  background: color-mix(in srgb, var(--ink) 4%, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.flow-steps button {
+  padding: 17px;
+  flex: 1;
+  white-space: nowrap;
+}
+.flow-steps small {
+  font: 13px var(--font-geist-mono);
+}
+.flow-steps button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+.flow-example {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  padding: clamp(18px, 3vw, 48px);
+}
+.flow-example h3 {
+  margin: 16px 0;
+  line-height: 1.2;
+}
+.flow-example > div + div {
+  background: var(--bg);
+  padding: 22px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.flow-example a,
+.flow-example button,
+.flow-repo,
+.workflow p button {
+  color: var(--accent);
+}
+.flow-example button {
+  min-height: 36px;
+}
+.flow-example small {
+  font-size: 13px;
+}
+.flow-search {
+  padding: 0 18px;
+  gap: 12px;
+  margin-top: 34px;
+  color: var(--dim);
+}
+.flow-search input {
+  background: transparent;
+  min-width: 0;
+  flex: 1;
+  color: var(--ink);
+  font: inherit;
+  border: none;
+  outline: none;
+  height: 54px;
+}
+.flow-search:focus-within {
+  border-color: var(--accent);
+}
+.flow-search span {
+  font-size: 13px;
+}
+.flow-list a {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.3fr auto;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.flow-list a:hover,
+.flow-tools a:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.flow-list span,
+.flow-tools span {
+  font-size: 15px;
+}
+.flow-list code {
+  letter-spacing: 0;
+}
+.flow-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+.flow-tools a {
+  display: grid;
+  align-content: start;
+  padding: 22px;
+}
+.flow-tools b {
+  justify-content: space-between;
+  font-size: 18px;
+}
+@media (max-width: 960px) {
+  .flow-list a {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .flow-list svg {
+    grid-area: 1/2;
+  }
+  .flow-list span,
+  .flow-list code {
+    grid-column: 1/-1;
+  }
+  .flow-steps button {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .workflow .flow-hero,
+  .flow-example {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .workflow .flow-hero {
+    padding: 50px 0 24px;
+  }
+  .workflow h1 {
+    font-size: clamp(38px, 11vw, 66px);
+  }
+  .flow-art {
+    width: min(85%, 380px);
+    justify-self: center;
+  }
+  .flow-links {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .flow-search {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .flow-steps button {
+    justify-content: center;
+  }
+  .flow-example > div + div {
+    padding: 14px;
+  }
+  .workflow .filters button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+}
+.workflow details {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.workflow summary {
+  cursor: pointer;
+  font-size: clamp(18px, 1.7vw, 26px);
+}
+.workflow summary::marker {
+  color: var(--accent);
+}
+.workflow details a {
+  margin: 18px 24px 0 0;
+  font-size: 15px;
+}
