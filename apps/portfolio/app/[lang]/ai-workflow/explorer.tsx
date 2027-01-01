@@ -24,8 +24,16 @@ const steps = [
     "Brief",
     "转账前，用户要核对什么？",
     "What should people check before sending?",
-    "先列出收款地址、网络、金额和手续费。把拒签、确认延迟、重复点击写进验收标准。",
-    "List the recipient, network, amount and fee. Define what happens on rejection, a delay or a second tap.",
+    [
+      "把「转一笔钱」拆成四个问题。转给谁、走哪条网络、转多少、费用是多少？",
+      "先锁定收款地址和网络。流程图只显示地址首尾，确认页再展示完整地址。",
+      "把转账金额和手续费分开列出，再算出总支出，避免用户把费用看成到账金额。",
+    ],
+    [
+      "Turn a transfer into four questions. Who receives it, on which network, for how much and at what cost?",
+      "Pair the recipient with the network. Abbreviate the address here and show it in full at review.",
+      "Separate the amount from the fee, then show the total so it cannot be mistaken for the amount received.",
+    ],
     "product-analysis",
   ],
   [
@@ -33,8 +41,16 @@ const steps = [
     "Flow",
     "钱发出去了吗？",
     "Did the transfer go through?",
-    "把拒签和等待确认分开。拒签可以重试，结果未知时保留原单编号，引导用户查询进度。",
-    "Let people retry a rejected signature. For a pending transfer, keep the original reference and offer a status check.",
+    [
+      "签名请求交给钱包后，界面要能区分用户拒绝与网络仍在处理这两种情况。",
+      "用户拒绝签名后保留已填信息，允许返回修改，或核对后重新签名。",
+      "结果还没返回时，保留原单编号，提供查询进度入口，避免用户重复提交。",
+    ],
+    [
+      "After requesting a signature, distinguish a rejected request from a transfer awaiting confirmation.",
+      "Keep the entered details after rejection so the sender can edit them or sign again after review.",
+      "While the outcome is unknown, keep the reference and offer a status check to prevent duplicate submissions.",
+    ],
     "user-flow",
   ],
   [
@@ -42,8 +58,16 @@ const steps = [
     "Prototype",
     "先看清金额，再看细节。",
     "Make the amount easy to scan.",
-    "用字号和留白区分本金与总支出。用模拟数据做一版可点击的明暗主题原型，让长地址完整换行。",
-    "Use type and space to separate the amount from the total. Build a light and dark prototype with mock data and full address wrapping.",
+    [
+      "先排版再填数据。把金额放在视觉中心，收款信息和费用依次向下排列。",
+      "填入模拟金额和长地址，检查窄屏下能否逐字核对，也能看清总支出。",
+      "把强调色留给确认按钮。让用户扫完金额和收款信息，再自然地看到下一步。",
+    ],
+    [
+      "Start with hierarchy. Give the amount the most space and arrange recipient details and fees below.",
+      "Use a long address and mock amounts to check that every character and the total remain visible.",
+      "Reserve the accent for the action so the eye moves from the amount and recipient to confirmation.",
+    ],
     "interaction-design",
   ],
   [
@@ -51,8 +75,16 @@ const steps = [
     "Motion",
     "等候时，界面如何回应？",
     "How does waiting feel?",
-    "让按钮随提交状态切换，等待时给出进度提示。只有确认到账后才显示成功反馈，并提供静态替代。",
-    "Show progress while waiting. Reserve the success cue for a confirmed result and provide a reduced-motion alternative.",
+    [
+      "按下按钮后立即给出反馈，锁定重复操作，为等待状态留出位置。",
+      "网络尚未返回结果。用旋转图标和「等待确认」说明进度，关闭动画时仍保留文字。",
+      "演示收到模拟回执后，按钮切换为「已到账」。用对勾、颜色和文字共同传达结果。",
+    ],
+    [
+      "Acknowledge the tap immediately, block a second submission and make room for status feedback.",
+      "Pair the spinner with a pending label. The message stays readable even when motion is disabled.",
+      "Once the simulated receipt arrives, a checkmark, a color change and a label communicate success.",
+    ],
     "motion-feedback",
   ],
   [
@@ -60,14 +92,28 @@ const steps = [
     "Review",
     "交付前，再走一遍。",
     "Walk through every outcome.",
-    "用键盘走完流程，在手机、平板和桌面检查地址、金额与焦点。交付截图、问题清单和未验证项。",
-    "Test the keyboard path and check focus, addresses and amounts on mobile, tablet and desktop. Deliver screenshots, issues and untested cases.",
+    [
+      "在窄屏上检查金额、长地址与按钮。文字换行后，主要操作仍需完整可见。",
+      "用键盘依次走过可操作控件，确认焦点清晰可见，回车只提交一次。",
+      "对照桌面版与移动版，核对金额和状态是否一致。交付截图、问题记录和未验证项。",
+    ],
+    [
+      "Check the amount, address and action on a narrow screen. Keep the button visible as text wraps.",
+      "Tab through the controls. Check that focus is visible and Enter submits only once.",
+      "Compare amounts and states across desktop and mobile. Hand off screenshots, findings and untested cases.",
+    ],
     "ui-audit",
   ],
 ] as const;
 const symbols = [Layers, GitBranch, PanelsTopLeft, Orbit, ClipboardCheck];
 export function Walkthrough({ en }: { en: boolean }) {
-  const [index, set] = useState(0);
+  const [frame, seek] = useState(0);
+  const index = Math.floor(frame / 3);
+  const beat = frame % 3;
+  const selectFrame = (next: number) => {
+    play(false);
+    seek(next);
+  };
   const step = steps[index];
   const stageInfo = stages[step[6]];
   const SymbolIcon = symbols[index];
@@ -78,7 +124,7 @@ export function Walkthrough({ en }: { en: boolean }) {
     : "$moka-design 设计钱包转账确认页，使用模拟数据，交付可离线运行的明暗主题 HTML 原型。覆盖拒签、确认延迟和原单查询。在 320、390、1440px 下检查地址换行与键盘焦点。列出已验证项和待确认项。";
   const [playing, play] = useState(false);
   const [visible, show] = useState(false);
-  const duration = 10000;
+  const duration = 3300;
   const remaining = useRef(duration);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -102,12 +148,12 @@ export function Walkthrough({ en }: { en: boolean }) {
   }, []);
   useEffect(() => {
     remaining.current = duration;
-  }, [index]);
+  }, [frame]);
   useEffect(() => {
     if (!playing || !visible) return;
     const start = performance.now();
     const timer = window.setTimeout(
-      () => set((i) => (i + 1) % steps.length),
+      () => seek((i) => (i + 1) % (steps.length * 3)),
       remaining.current,
     );
     return () => {
@@ -117,7 +163,7 @@ export function Walkthrough({ en }: { en: boolean }) {
         remaining.current - (performance.now() - start),
       );
     };
-  }, [playing, visible, index]);
+  }, [playing, visible, frame]);
   return (
     <div className="demo" data-running={playing && visible}>
       <div className="flow-hero">
@@ -132,10 +178,16 @@ export function Walkthrough({ en }: { en: boolean }) {
           <div className="flow-example" key={index}>
             <code>$moka-{step[6]}</code>
             <h2>{step[en ? 3 : 2]}</h2>
-            <p>{step[en ? 5 : 4]}</p>
+            <p key={beat}>{step[en ? 5 : 4][beat]}</p>
           </div>
         </div>
-        <Storyboard index={index} en={en} boardRef={stage} />
+        <Storyboard
+          beat={beat}
+          choose={selectFrame}
+          index={index}
+          en={en}
+          boardRef={stage}
+        />
       </div>
       <div className="flow-rail">
         <button
@@ -161,10 +213,7 @@ export function Walkthrough({ en }: { en: boolean }) {
               key={s[0]}
               aria-pressed={index === i}
               aria-controls="guides"
-              onClick={() => {
-                play(false);
-                set(i);
-              }}
+              onClick={() => selectFrame(i * 3)}
             >
               <small>0{i + 1}</small>
               <span className="step-name">{s[en ? 1 : 0]}</span>
@@ -176,7 +225,16 @@ export function Walkthrough({ en }: { en: boolean }) {
                 }
               </span>
               {index === i && (
-                <i style={{ animationDuration: duration + "ms" }} />
+                <i
+                  key={beat}
+                  style={
+                    {
+                      animationDuration: duration + "ms",
+                      "--start": beat / 3,
+                      "--end": (beat + 1) / 3,
+                    } as React.CSSProperties
+                  }
+                />
               )}
             </button>
           ))}

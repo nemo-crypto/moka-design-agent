@@ -83,6 +83,14 @@ with sync_playwright() as w:
         titles = set()
         for i, count in enumerate((4,4,5,4,5)):
             page.locator('.flow-steps button').nth(i).click()
+            captions = set()
+            for beat in range(3):
+                page.locator('.cue-strip button').nth(beat).click()
+                expect(page.locator('.board')).to_have_attribute('data-beat', str(beat))
+                scene = ['.brief', '.branch', '.flow-wallet', '.flow-wallet', '.review'][i]
+                expect(page.locator('.scene ' + scene)).to_have_css('opacity', '1')
+                captions.add(page.locator('.flow-example p').inner_text())
+            assert len(captions) == 3
             guides = page.locator('.demo #guides details')
             expect(guides).to_have_count(count)
             titles.update(page.locator('#guides summary').evaluate_all('els => els.map(el => el.textContent.slice(2))'))
