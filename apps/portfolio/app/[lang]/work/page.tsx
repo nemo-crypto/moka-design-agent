@@ -1,3 +1,4 @@
+import { CompanyWork } from "../../../components/company-work";
 import { Effects } from "../../../components/studio";
 import Image from "next/image";
 import { ArrowUpRight, LayoutGrid, List, Clapperboard } from "lucide-react";
@@ -103,6 +104,7 @@ export default async function Portfolio({ params }: Props) {
           ))}
         </div>
       </section>
+      <CompanyWork en={en} />
     </main>
   );
 }

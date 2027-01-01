@@ -1,3 +1,4 @@
+import { CompanyWork } from "../../components/company-work";
 import { experience, practice } from "./experience";
 import { projects } from "../data";
 import { Identity, Effects } from "../../components/studio";
@@ -137,6 +138,7 @@ export default async function Home({ params }: Props) {
           </ol>
         </div>
       </section>
+      <CompanyWork en={en} preview />
     </main>
   );
 }
