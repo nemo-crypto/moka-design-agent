@@ -1,3 +1,4 @@
+import { WalletCardDemo } from "./wallet-card-demo";
 import { ShotGroup } from "./shot-group";
 import "./consumer-work.css";
 
@@ -637,8 +638,8 @@ export function ConsumerWork({ en }: { en: boolean }) {
         "MULTICHAIN WALLET / MOBILE CONCEPT",
       ),
       note: t(
-        "跨链兑换时，源链已确认，钱包余额却还没变。围绕这段等待，我把一笔交易拆成三个能查到的状态。以下为参考官方公开流程重绘的概念稿，账户与交易均为模拟数据。",
-        "A source-chain confirmation can arrive before the wallet balance changes. I broke that wait into three visible stages. This independent concept uses simulated accounts and transactions, based on public product flows.",
+        "钱包余额、理财持仓和 U 卡余额分别记录。每笔交易都能看到钱从哪里扣、扣了多少、什么时候到账。以下为参考官方公开流程重绘的概念稿，账户、费用和收益均为模拟数据，功能因地区而异。",
+        "Wallet funds, Earn holdings and card balances are tracked separately. Each flow shows the debit, fees and settlement. Independent concepts based on public flows, with simulated accounts, fees and yields. Availability varies by region.",
       ),
       groups: [
         {
@@ -730,6 +731,141 @@ export function ConsumerWork({ en }: { en: boolean }) {
               ]
             : ["选择资产", "网络不匹配", "修正地址", "确认转账", "转账回执"],
         },
+        {
+          title: t("充值到钱包", "Wallet deposits"),
+          text: t(
+            "选好 USDC 后再选网络。收款页把 Base 和地址放在一起，到账页保留网络确认和入账时间。",
+            "Select USDC and its network. The address stays beside the network, and the receipt distinguishes confirmation from credit.",
+          ),
+          images: [
+            "bgw-fund",
+            "bgw-fundcoin",
+            "bgw-fundnet",
+            "bgw-address",
+            "bgw-deposit",
+          ],
+          labels: en
+            ? [
+                "Funding methods",
+                "Token",
+                "Network",
+                "Address",
+                "Deposit receipt",
+              ]
+            : ["充值方式", "选择币种", "收款网络", "收款地址", "充值到账"],
+        },
+        {
+          title: t("卖币提现到银行卡", "Cash out to a bank card"),
+          text: t(
+            "卖出 200 USDC，先看扣费后能收到多少。服务商确认后返回钱包提交，银行处理期间可以回查进度。",
+            "Check the net proceeds on a 200 USDC sale, confirm with the provider and return to the wallet to submit and track the payout.",
+          ),
+          images: [
+            "bgw-cash",
+            "bgw-payout",
+            "bgw-cashreview",
+            "bgw-cashwait",
+            "bgw-cashdone",
+          ],
+          labels: en
+            ? [
+                "Sell amount",
+                "Payout method",
+                "Review",
+                "Processing",
+                "Paid out",
+              ]
+            : ["卖出金额", "收款方式", "提现确认", "银行处理中", "提现到账"],
+        },
+        {
+          title: t("稳定币理财申购", "Stablecoin Earn"),
+          text: t(
+            "产品详情先说明收益来源和风险。输入申购金额后，预估收益和剩余可用余额同时更新。",
+            "Review the yield source and risks, then compare estimated daily earnings with the available balance after subscribing.",
+          ),
+          images: [
+            "bgw-earn",
+            "bgw-product",
+            "bgw-subscribe",
+            "bgw-earnreview",
+            "bgw-earned",
+          ],
+          labels: en
+            ? ["Earn", "Product details", "Amount", "Review", "Subscribed"]
+            : ["理财首页", "产品详情", "输入金额", "确认申购", "申购成功"],
+        },
+        {
+          title: t("查收益与赎回", "Earnings and redemption"),
+          text: t(
+            "从持仓查看每天的收益。全部赎回时，协议本息与平台加成分两笔到账，回执逐笔核对。",
+            "Review daily earnings. The redemption receipt separates principal and protocol yield from the platform bonus.",
+          ),
+          images: [
+            "bgw-holdings",
+            "bgw-income",
+            "bgw-redeem",
+            "bgw-redeemreview",
+            "bgw-redeemed",
+          ],
+          labels: en
+            ? [
+                "Holdings",
+                "Daily earnings",
+                "Redeem all",
+                "Review",
+                "Settlement",
+              ]
+            : ["持仓概览", "收益明细", "全部赎回", "确认赎回", "赎回到账"],
+        },
+        {
+          title: t("U 卡申请与首次充值", "Card application and funding"),
+          text: t(
+            "身份审核通过后，用钱包里的 USDC 充值。确认页分开列出支付金额、服务费和实际增加的美元卡余额。",
+            "After identity review, fund the card with USDC. The review separates the wallet debit, fee and USD credit.",
+          ),
+          images: [
+            "bgw-apply",
+            "bgw-kyc",
+            "bgw-topup",
+            "bgw-topreview",
+            "bgw-active",
+          ],
+          labels: en
+            ? [
+                "Apply",
+                "Identity review",
+                "Top up",
+                "Review fees",
+                "Active card",
+              ]
+            : ["申请开卡", "身份审核", "首次充值", "充值确认", "卡片激活"],
+        },
+        {
+          title: t(
+            "支付验证、账单与冻结",
+            "Payment verification and card controls",
+          ),
+          text: t(
+            "支付前先核对商户和金额，支付后在账单里看扣款。遇到陌生交易，可以从设置冻结卡片，保留余额。",
+            "Check the merchant and amount before approving. Review the charge on the statement or freeze the card without losing the balance.",
+          ),
+          images: [
+            "bgw-auth",
+            "bgw-paid",
+            "bgw-bill",
+            "bgw-freeze",
+            "bgw-frozen",
+          ],
+          labels: en
+            ? [
+                "Verify",
+                "Payment result",
+                "Statement",
+                "Confirm freeze",
+                "Frozen card",
+              ]
+            : ["支付验证", "支付成功", "卡片账单", "冻结确认", "已冻结"],
+        },
       ],
     },
   ];
@@ -781,6 +917,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
                 </h3>
                 <p>{g.text}</p>
               </div>
+              {g.images[0] === "bgw-apply" && <WalletCardDemo en={en} />}
               <ShotGroup
                 en={en}
                 project={p.id}

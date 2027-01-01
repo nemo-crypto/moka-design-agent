@@ -88,9 +88,20 @@ with sync_playwright() as w:
             clips.locator('.clip-next').click()
         expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
         expect(page.locator(".consumer-study")).to_have_count(7)
-        expect(page.locator(".consumer-images img")).to_have_count(156)
-        expect(page.locator("#bitget-wallet .case-shot")).to_have_count(20)
-        expect(page.locator("#bitget-wallet .flow-group")).to_have_count(4)
+        expect(page.locator(".consumer-images img")).to_have_count(186)
+        expect(page.locator("#bitget-wallet .case-shot")).to_have_count(50)
+        expect(page.locator("#bitget-wallet .flow-group")).to_have_count(10)
+        demo = page.locator("#bitget-wallet .wallet-demo")
+        for index, state in [
+            (0, "review"), (0, "fund"), (0, "active"), (0, "verify"),
+            (1, "active"), (0, "verify"), (0, "paid"), (0, "freeze"),
+            (1, "paid"), (0, "freeze"), (0, "frozen"), (0, "paid"), (1, "apply"),
+        ]:
+            demo.locator("button").nth(index).click()
+            expect(demo).to_have_attribute("data-step", state)
+            if state in ("active", "verify", "paid", "freeze", "frozen"):
+                balance = "$99.00" if state in ("active", "verify") else "$75.00"
+                expect(demo.locator(".wallet-plastic b")).to_have_text(balance)
         expect(page.locator(".mobile-shots img")).to_have_count(12)
         expect(page.locator("#oripa-wallet img")).to_have_count(2)
         expect(page.locator("#oripa-wallet-h5 img")).to_have_count(4)
