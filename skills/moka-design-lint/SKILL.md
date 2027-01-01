@@ -36,3 +36,5 @@ description: 批量检查 Figma 节点或交付清单的布局和命名。
 为旋转与嵌套裁剪建立反例，列出被跳过规则，避免默认为正常。
 
 列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-lint`。
+
+使用[排版压力测试](../../design-system/guide/stress.html)。按画板报告中的可用宽度和内容宽度定位溢出，分别复验按钮高度、输入光标与金额完整性。

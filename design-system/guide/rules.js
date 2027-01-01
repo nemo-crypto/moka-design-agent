@@ -14,6 +14,7 @@ const cases = [
   ['品牌','文字逐字揭示','文字|文案加载|字效','lab17','标题允许短暂揭示，正文保持可读。','不要让关键提示等待特效结束。','切换文案，再检查静态终帧。'],
   ['品牌','品牌标志演绎','品牌|logo|标志','lab27','保留识别轮廓，明确停留帧。','不要让启动流程等待片头。','比较描边和折叠，检查小尺寸辨识度。'],
   ['品牌','按钮磁吸反馈','磁吸|悬停|按钮动效','lab22','仅移动视觉层，点击命中区保持稳定。','触屏没有悬停。','用触摸和键盘完成同一动作。'],
+  ['页面','排版压力测试','排版压力|多语言|长译文|长文案|文案扩展|阿拉伯语|德语|rtl|极小余额|超大金额|金额精度|负数金额','stress.html','用完整金额和扩展文案检查窄屏布局。','不要截掉符号或单位。','选择卡片宽度，批量比较固定单行与弹性换行。'],
   ['页面','登录与验证','登录|验证码|注册|忘记密码','../../examples/login/index.html','提示与输入列对齐，优先定位首错。','长译文不能覆盖下一个字段。','在窄屏输入错误值，确认修正路径可达。'],
   ['页面','资产钱包','钱包|资产|转账','../../examples/wallet/index.html','先显示资产归属，再安排金额与操作。','未知余额不能显示成零。','切换主题和窗口宽度，观察信息层级。'],
   ['反馈','金额输入与校验','金额输入|小数|精度|表单校验','../index.html#components','在输入框下说明整数与小数位数限制。','避免错误提示和焦点框重叠。','输入 0 或三位小数，验证后修正并重置。'],
@@ -67,6 +68,8 @@ function route(input){
   const full=/从零|跨页面|整套|全流程|完整产品|多页/.test(text)
   const motion=!suppress&&/lottie|rive动画|动画|动效|滚动效果|弹跳|转场|磁吸|翻牌|堆叠/.test(text)
   const fold=/折叠|半折|双屏|铰链|iphone(?:duo|dou)|foldable/.test(text)
+  const localeStress=/排版压力|文案扩展|长文案换行|阿拉伯语排版|德语长文案|多语言压力|长译文溢出/.test(text)
+  const amountStress=/超大金额|极小余额|负数金额/.test(text)
   const rules=[
     [/验收报告|修改前后评分|a\/b对比/.test(text),'design-review','对齐前后范围，复核差异与证据，导出验收记录'],
     [!audit&&/超宽屏|多窗口|平板|大屏适配/.test(text),'responsive-design','验证多窗口切换、阅读宽度与断点重排'],
@@ -81,7 +84,7 @@ function route(input){
     [fold&&audit,'design-review','按折叠前后状态、遮挡与输入连续性复核，模拟结果单列'],
     [/无障碍|读屏|屏幕阅读器|wcag|voiceover|talkback|a11y/.test(text),'accessibility','检查语义、焦点顺序和替代操作'],
     [/性能预算|首屏性能|掉帧|绘制耗时|加载性能|布局偏移/.test(text),'design-performance','记录设备、基线和实际测量结果'],
-    [audit,'design-review','围绕核心任务评审设计'],
+    [audit&&!localeStress&&!amountStress,'design-review','围绕核心任务评审设计'],
     [/用户访谈|可用性测试|用户研究|研究计划|用户调研/.test(text),'ux-research','明确研究问题、样本和证据限制'],
     [/竞品|竞对|竞争分析/.test(text),'competitor-analysis','在相同任务与设备下比较关键差异'],
     [/需求分析|产品分析|需求拆解|验收条件|验收标准|需求边界|prd/.test(text),'product-analysis','明确用户目标、边界与验收条件'],
@@ -112,6 +115,8 @@ function route(input){
     [motion,'motion-design','确定触发、时序和减弱动态效果'],
     [/图标|icon设计|icon规范/.test(text),'icon-design','校准图标网格、笔画与小尺寸可读性'],
     [/组件设计|组件变体|组件规范|组件封装|设计组件|设计.*组件/.test(text),'component-design','列明变体、属性和交互状态'],
+    [!motion&&localeStress,'localization-design','按语言、长度与字号分开测试'],
+    [!motion&&amountStress,'typography','保留金额符号与精度，核对窄屏换行'],
     [/文案|错误提示语|微文案|空状态提示语/.test(text)&&!/多语言|国际化|长译文/.test(text),'content-design','按当前状态说明原因与下一步操作'],
     [/字号|行高|字重|小数位|金额精度/.test(text),'typography','检查排版、对齐与精度'],
     [/配色|颜色|色值/.test(text),'color-system','复用主题变量并检查对比度'],

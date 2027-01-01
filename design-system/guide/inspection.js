@@ -89,7 +89,11 @@ function checkIntent(board,add){
     }
     if(n.contentWidth!==undefined){
       if(!Number.isFinite(n.contentWidth)||n.contentWidth<0)throw Error('内容宽度无效')
-      if(n.contentWidth>n.width)add(n.id,'内容宽度超出 '+(n.contentWidth-n.width),'验证长文案、换行与数字完整性。')
+      if(n.contentWidth>n.width){
+        const fix=n.role==='button'?'允许操作名换行并随内容撑高，复核点击区和相邻控件。':
+          n.role==='input'?'核对输入时的光标滚动和失焦后的完整值。':'允许长词换行，金额需保留符号与单位，必要时提供完整值入口。'
+        add(n.id,'内容宽度超出 '+(n.contentWidth-n.width),'可用 '+n.width+'，内容 '+n.contentWidth+'。'+fix)
+      }
     }
   }
 }

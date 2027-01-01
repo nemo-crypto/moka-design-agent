@@ -29,6 +29,15 @@ for source in sorted((root / 'skills').glob('*/SKILL.md')):
     link = root / '.agents/skills' / name
     assert link.is_symlink() and not link.readlink().is_absolute(), link
     assert link.resolve(strict=True) == source.parent, link
+    # 仅核对同一技能内的完整说明段，跳过代码、表格和可复用的小标题。
+    prose = re.sub(r'(?ms)^```.*?^```[^\n]*', '', source.read_text())
+    seen = set()
+    for paragraph in re.split(r'\n\s*\n', prose):
+        key = ' '.join(paragraph.split())
+        if len(key) < 32 or key.startswith(('#', '|', '---')):
+            continue
+        assert key not in seen, (source, '重复说明段', key[:32])
+        seen.add(key)
     header = re.match(r'^---\n(.*?)\n---\n', source.read_text(), re.S)
     assert header, source
     meta = read_mapping(header[1], source)

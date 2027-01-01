@@ -64,6 +64,18 @@ for row in samples.strip().splitlines():
 assert set(expected.values()) == skills, set(expected.values()) ^ skills
 
 expected.update({
+    '从零设计整套钱包，支持超大金额': 'moka-design',
+    'Figma 转代码，适配德语长文案': 'moka-figma-to-code',
+    '复验历史报告里的长译文溢出': 'moka-design-retest',
+    '检查超大金额截图': 'moka-visual-regression',
+    '检查多语言压力测试': 'moka-localization-design',
+    '阿拉伯语排版': 'moka-localization-design',
+    '德语长文案': 'moka-localization-design',
+    '文案扩展 50%': 'moka-localization-design',
+    '超大金额排版': 'moka-typography',
+    '极小余额精度': 'moka-typography',
+    '负数金额显示': 'moka-typography',
+    '超大金额滚动动画': 'moka-motion-data',
     '不要动画只改字号': 'moka-typography',
     '将 Figma 转代码，跳过 $moka-component-design': 'moka-figma-to-code',
     '不要 $moka-motion-design，$moka-color-system': 'moka-color-system',
@@ -92,6 +104,8 @@ results = json.loads(subprocess.check_output(
 assert len(results) == len(expected)
 for (prompt, primary), result in zip(expected.items(), results):
     assert result['skill'] == primary, (prompt, primary, result['skill'])
+    if prompt in ('文案扩展 50%', '极小余额精度', '德语长文案'):
+        assert any(item['href'] == 'stress.html' for item in result['examples']), result
     extra = result['supporting']
     assert set(extra) <= skills and len(extra) == len(set(extra)) and primary not in extra
     if result['suppressMotion']:
