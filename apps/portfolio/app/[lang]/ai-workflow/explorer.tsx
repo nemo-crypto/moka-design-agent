@@ -1,7 +1,21 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import { Pause, Play, Copy, Search, Check } from "lucide-react";
+import {
+  Pause,
+  Play,
+  Copy,
+  Search,
+  Check,
+  Plus,
+  ChevronDown,
+  Layers,
+  GitBranch,
+  PanelsTopLeft,
+  Orbit,
+  ClipboardCheck,
+} from "lucide-react";
 import { Storyboard } from "./storyboard";
+import { stages } from "./guides";
 import { groups } from "./catalog";
 
 const steps = [
@@ -50,17 +64,21 @@ const steps = [
     "Test the keyboard path and check focus, addresses and amounts on mobile, tablet and desktop. Deliver screenshots, issues and untested cases.",
     "ui-audit",
   ],
-];
+] as const;
+const symbols = [Layers, GitBranch, PanelsTopLeft, Orbit, ClipboardCheck];
 export function Walkthrough({ en }: { en: boolean }) {
   const [index, set] = useState(0);
   const step = steps[index];
+  const stageInfo = stages[step[6]];
+  const SymbolIcon = symbols[index];
+  const lang = en ? 1 : 0;
   const [status, notify] = useState("");
   const prompt = en
     ? "$moka-design Design a wallet transfer review using mock data. Deliver an offline HTML prototype in light and dark themes. Include rejection, delayed confirmation and status lookup. Check address wrapping and keyboard focus at 320, 390 and 1440 px. List verified and open items."
     : "$moka-design 设计钱包转账确认页，使用模拟数据，交付可离线运行的明暗主题 HTML 原型。覆盖拒签、确认延迟和原单查询。在 320、390、1440px 下检查地址换行与键盘焦点。列出已验证项和待确认项。";
   const [playing, play] = useState(false);
   const [visible, show] = useState(false);
-  const duration = 8000;
+  const duration = 10000;
   const remaining = useRef(duration);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -68,13 +86,18 @@ export function Walkthrough({ en }: { en: boolean }) {
     const sync = () => play(!motion.matches);
     sync();
     motion.addEventListener("change", sync);
-    const observer = new IntersectionObserver(([entry]) =>
-      show(entry.isIntersecting),
-    );
+    let inView = false;
+    const update = () => show(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    });
+    document.addEventListener("visibilitychange", update);
     observer.observe(stage.current!);
     return () => {
       motion.removeEventListener("change", sync);
       observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
     };
   }, []);
   useEffect(() => {
@@ -96,23 +119,23 @@ export function Walkthrough({ en }: { en: boolean }) {
     };
   }, [playing, visible, index]);
   return (
-    <div className="demo" ref={stage} data-running={playing && visible}>
+    <div className="demo" data-running={playing && visible}>
       <div className="flow-hero">
         <div>
           <code>01 / MOKA DESIGN AGENT</code>
           <h1>{en ? "AI Design Workflow" : "AI 设计工作流"}</h1>
           <p>
             {en
-              ? "Follow one wallet transfer from the first brief to a final UI review. Five design decisions, each paired with a Codex skill."
-              : "一次钱包转账，从一句需求到交付验收。我用五个设计决策，演示 AI 如何参与每一步。"}
+              ? "See how I use AI to design a wallet transfer, from the first sketch to the final review."
+              : "以钱包转账为例，看我如何用 AI 梳理需求、推敲交互，再把设计细节落实到交付。"}
           </p>
           <div className="flow-example" key={index}>
             <code>$moka-{step[6]}</code>
-            <h3>{step[en ? 3 : 2]}</h3>
+            <h2>{step[en ? 3 : 2]}</h2>
             <p>{step[en ? 5 : 4]}</p>
           </div>
         </div>
-        <Storyboard index={index} en={en} />
+        <Storyboard index={index} en={en} boardRef={stage} />
       </div>
       <div className="flow-rail">
         <button
@@ -128,18 +151,30 @@ export function Walkthrough({ en }: { en: boolean }) {
             <Play size={17} fill="currentColor" />
           )}
         </button>
-        <div className="flow-steps">
+        <div
+          className="flow-steps"
+          role="group"
+          aria-label={en ? "Design stages" : "设计阶段"}
+        >
           {steps.map((s, i) => (
             <button
               key={s[0]}
               aria-pressed={index === i}
+              aria-controls="guides"
               onClick={() => {
                 play(false);
                 set(i);
               }}
             >
               <small>0{i + 1}</small>
-              {s[en ? 1 : 0]}
+              <span className="step-name">{s[en ? 1 : 0]}</span>
+              <span className="step-short">
+                {
+                  (en
+                    ? ["Brief", "Flow", "Model", "Motion", "QA"]
+                    : ["需求", "流程", "原型", "动效", "验收"])[i]
+                }
+              </span>
               {index === i && (
                 <i style={{ animationDuration: duration + "ms" }} />
               )}
@@ -147,35 +182,75 @@ export function Walkthrough({ en }: { en: boolean }) {
           ))}
         </div>
       </div>
-      <div className="flow-prompt">
-        <div className="line">
-          <b>{en ? "Full brief for Codex" : "完整示例指令"}</b>
-          <button
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(prompt);
-                notify("ok");
-              } catch {
-                notify("fail");
-              }
-            }}
-          >
-            {status === "ok" ? <Check size={16} /> : <Copy size={16} />}
-            {status === "ok"
-              ? en
-                ? "Copied"
-                : "已复制"
-              : en
-                ? "Copy"
-                : "复制指令"}
-          </button>
+      <div
+        id="guides"
+        className="stage-notes"
+        onFocus={() => play(false)}
+        onPointerDown={() => play(false)}
+      >
+        <div className="stage-output" key={step[6]}>
+          <div className="output-label">
+            <SymbolIcon size={21} />
+            {en ? "Deliverable" : "阶段交付物"}　/　0{index + 1}
+          </div>
+          <h3>{stageInfo.output[lang]}</h3>
+          <p>{stageInfo.note[lang]}</p>
         </div>
-        <p>{prompt}</p>
+        <div className="stage-checks" key={index}>
+          <h3>
+            {step[lang]} · {en ? "Guides" : "专项指南"}{" "}
+            <sup>{stageInfo.guides.length}</sup>
+          </h3>
+          {stageInfo.guides.map(([zh, title, tip, hint], i) => (
+            <details
+              key={zh}
+              onToggle={(event) => {
+                if (event.currentTarget.open) play(false);
+              }}
+            >
+              <summary>
+                <small>0{i + 1}</small>
+                {en ? title : zh}
+                <Plus size={18} aria-hidden="true" />
+              </summary>
+              <p>{en ? hint : tip}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+      <div className="flow-prompt">
+        <details>
+          <summary>
+            <ChevronDown size={17} />
+            {en ? "Full brief for Codex" : "完整示例指令"}
+          </summary>
+          <p>{prompt}</p>
+        </details>
+        <button
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(prompt);
+              notify("ok");
+            } catch {
+              notify("fail");
+            }
+          }}
+        >
+          {status === "ok" ? <Check size={16} /> : <Copy size={16} />}
+          {status === "ok"
+            ? en
+              ? "Copied"
+              : "已复制"
+            : en
+              ? "Copy"
+              : "复制指令"}
+        </button>
+
         <small role="status">
           {status === "fail"
             ? en
-              ? "Select the text above to copy it."
-              : "请手动选中上方文字复制。"
+              ? "Expand the brief and select the text to copy."
+              : "请展开指令，选中文字复制。"
             : en
               ? "Paste into Codex with the repository open."
               : "在 Codex 打开仓库根目录后粘贴使用。"}

@@ -14,13 +14,22 @@ import {
   Monitor,
 } from "lucide-react";
 
-export function Storyboard({ index, en }: { index: number; en: boolean }) {
+export function Storyboard({
+  index,
+  en,
+  boardRef,
+}: {
+  index: number;
+  en: boolean;
+  boardRef: React.Ref<HTMLDivElement>;
+}) {
   const labels = en
     ? ["Recipient", "Network", "Amount", "Fee"]
     : ["收款人", "转账网络", "转账金额", "手续费"];
   const fields = [UserRound, Globe, Wallet, Coins];
   return (
-    <div className="board" aria-hidden="true">
+    <div className="board" ref={boardRef} data-phase={index} aria-hidden="true">
+      <div className="phase-light" />
       <div className="board-id">MOKA　/　WALLET</div>
       <div className="board-count">0{index + 1}　/　05</div>
       <div className="scene" data-scene={index}>
