@@ -16,6 +16,17 @@
 .portfolio-index section.portfolio-projects {
   padding-top: 32px;
 }
+.portfolio-projects > .line {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.portfolio-projects #reel {
+  margin: 32px 0 0;
+}
+.portfolio-projects:not(:has([value="reel"]:checked)) #reel,
+.portfolio-projects:has([value="reel"]:checked) .portfolio-cards {
+  display: none;
+}
 .view-switch {
   display: flex;
   background: color-mix(in srgb, var(--dim) 12%, var(--bg));
@@ -71,6 +82,45 @@
 }
 .pc-wallet {
   background: linear-gradient(135deg, #bff5df, #61b59e);
+}
+.portfolio-projects:has([value="grid"]:checked) .pc-wallet {
+  background: #a7e1ca;
+  color: #124d3c;
+  container-type: inline-size;
+}
+.portfolio-projects:has([value="grid"]:checked) .pc-wallet img,
+.portfolio-projects:has([value="grid"]:checked) .pc-wallet video {
+  position: absolute;
+  width: auto;
+  height: 88%;
+  right: 10%;
+  border: 4px solid #132620;
+  border-radius: 12% / 6%;
+  rotate: 6deg;
+  box-shadow: 0 20px 32px #1e554c47;
+}
+.wallet-type {
+  position: absolute;
+  left: 8%;
+  width: 42%;
+  font-size: 15cqw;
+  line-height: 0.9;
+  font-weight: 600;
+  letter-spacing: -0.075em;
+}
+.wallet-type small {
+  display: block;
+  color: inherit;
+  font-size: 2.5cqw;
+  margin-bottom: 6cqw;
+}
+.wallet-type svg {
+  display: block;
+  width: 95%;
+  margin-top: 5cqw;
+}
+.portfolio-projects:has([value="list"]:checked) .wallet-type {
+  display: none;
 }
 .pc-system {
   background: linear-gradient(135deg, #a7bcdd, #dde9ff);

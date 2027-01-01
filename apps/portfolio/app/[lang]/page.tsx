@@ -1,11 +1,8 @@
-import { Reel, Preview } from "../../components/reel";
 import { Identity, Effects } from "../../components/studio";
 import { meta, Schema } from "../seo";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MoveHorizontal } from "lucide-react";
+import { ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { Planet } from "../../components/controls";
-import { projects } from "../data";
 type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props) {
   return meta((await params).lang);
@@ -80,73 +77,13 @@ export default async function Home({ params }: Props) {
             <MoveHorizontal size={17} />
             {en ? "Drag the planet" : "拖动星球"}
           </small>
-          <a href="#reel">
-            {en ? "Explore work" : "浏览作品"} <ArrowDown size={20} />
-          </a>
-        </div>
-      </section>
-      <Reel en={en} />
-      <section id="work">
-        <div className="line">
-          <h2>
-            {en ? "Selected work" : "精选作品"}
-            <sup>{String(projects.length).padStart(2,"0")}</sup>
-          </h2>
-          <Link className="eyebrow" href={`/${lang}/work`}>{en?"Full portfolio":"全部作品"} <ArrowUpRight size={16}/></Link>
-        </div>
-        <div className="gallery">
-          {projects.map((p) => (
-            <a
-              key={p.slug}
-              href={"/" + lang + "/work/" + p.slug}
-              className={"project " + p.slug}
-            >
-              <div
-                className="cover"
-                data-cursor={en ? "View" : "查看"}
-                style={{ viewTransitionName: "case-" + p.slug }}
-              >
-                <Image
-                  src={
-                    p.slug === "wallet"
-                      ? "/transfer.png"
-                      : "/" + p.slug + ".png"
-                  }
-                  alt={p.alt[en ? 1 : 0]}
-                  width={p.slug === "wallet" ? 390 : 1280}
-                  height={p.slug === "wallet" ? 804 : 830}
-                  unoptimized
-                />
-                {p.slug === "wallet" && (
-                  <div className="wallet-type" aria-hidden="true">
-                    <small>01 / 03</small>0.05
-                    <br />
-                    ETH
-                    <svg viewBox="0 0 136 80" fill="none" stroke="currentColor">
-                      {Array.from({ length: 11 }, (_, i) => (
-                        <path
-                          key={i}
-                          d={`M-4 ${14 + i * 4} C 42 ${-20 + i * 3},80 ${110 - i * 3},140 ${32 + i * 4}`}
-                        />
-                      ))}
-                    </svg>
-                  </div>
-                )}
-                <Preview slug={p.slug} />
-              </div>
-              <div className="line">
-                <div>
-                  <h3>{p.title}</h3>
-                  {p.type[en ? 1 : 0]} · {en ? p.label[1] : p.label[0]}
-                </div>
-                <ArrowUpRight />
-              </div>
-            </a>
-          ))}
+          <Link href={`/${lang}/work`}>
+            {en ? "Explore work" : "浏览作品"} <ArrowUpRight size={20} />
+          </Link>
         </div>
       </section>
       <section id="about">
-        <div className="eyebrow">02 / ABOUT</div>
+        <div className="eyebrow">01 / ABOUT</div>
         <div>
           <h2>{en ? "Space & rhythm." : "留白，也有节奏。"}</h2>
           <p>

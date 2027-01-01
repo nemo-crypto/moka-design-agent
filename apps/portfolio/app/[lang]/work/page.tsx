@@ -1,9 +1,10 @@
+import { Effects } from "../../../components/studio";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, LayoutGrid, List } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, List, Clapperboard } from "lucide-react";
 import { projects } from "../../data";
 import { meta, Schema } from "../../seo";
-import { Preview } from "../../../components/reel";
+import { Preview, Reel } from "../../../components/reel";
 import { experience, practice } from "./experience";
 import "./portfolio.css";
 import { Highlights } from "./highlights";
@@ -37,11 +38,12 @@ export default async function Portfolio({ params }: Props) {
     <main className="portfolio-index">
       <Schema lang={lang} project="work" />
       <h1 className="sr-only">{en ? "Portfolio" : "作品集"}</h1>
+      <Effects en={en} />
       <Highlights en={en} />
       <section className="portfolio-projects" aria-labelledby="work-list">
         <div className="line">
           <h2 id="work-list">
-            {en ? "Projects" : "项目一览"}
+            {en ? "Selected work" : "精选作品"}
             <sup>{String(projects.length).padStart(2, "0")}</sup>
           </h2>
           <div
@@ -49,23 +51,25 @@ export default async function Portfolio({ params }: Props) {
             role="radiogroup"
             aria-label={en ? "Layout" : "展示方式"}
           >
-            {[LayoutGrid, List].map((Icon, index) => (
-              <label
-                key={index}
-                title={(en ? ["Grid", "List"] : ["画廊", "列表"])[index]}
-              >
+            {[
+              { value: "grid", Icon: LayoutGrid, name: en ? "Grid" : "画廊" },
+              { value: "list", Icon: List, name: en ? "List" : "列表" },
+              { value: "reel", Icon: Clapperboard, name: en ? "Showreel" : "动态作品秀" },
+            ].map(({ value, Icon, name }) => (
+              <label key={value} title={name}>
                 <input
                   name="layout"
                   type="radio"
-                  value={index ? "list" : "grid"}
-                  defaultChecked={!index}
-                  aria-label={(en ? ["Grid", "List"] : ["画廊", "列表"])[index]}
+                  value={value}
+                  defaultChecked={value === "grid"}
+                  aria-label={name}
                 />
                 <Icon size={18} />
               </label>
             ))}
           </div>
         </div>
+        <Reel en={en} />
         <div className="portfolio-cards">
           {projects.map((p, index) => (
             <a
@@ -88,6 +92,21 @@ export default async function Portfolio({ params }: Props) {
                   height={p.slug === "wallet" ? 804 : 830}
                   unoptimized
                 />
+                {p.slug === "wallet" && (
+                  <div className="wallet-type" aria-hidden="true">
+                    <small>01 / 03</small>0.05
+                    <br />
+                    ETH
+                    <svg viewBox="0 0 136 80" fill="none" stroke="currentColor">
+                      {Array.from({ length: 11 }, (_, i) => (
+                        <path
+                          key={i}
+                          d={`M-4 ${14 + i * 4} C 42 ${-20 + i * 3},80 ${110 - i * 3},140 ${32 + i * 4}`}
+                        />
+                      ))}
+                    </svg>
+                  </div>
+                )}
                 <Preview slug={p.slug} />
               </div>
               <div className="portfolio-text">

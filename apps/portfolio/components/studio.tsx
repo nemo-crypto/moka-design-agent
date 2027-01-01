@@ -140,7 +140,7 @@ export function Effects({ en }: { en: boolean }) {
   const cursor = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = cursor.current!,
-      hero = document.querySelector<HTMLElement>(".art")!;
+      hero = document.querySelector<HTMLElement>(".art");
     const media = matchMedia(
       "(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)",
     );
@@ -150,8 +150,8 @@ export function Effects({ en }: { en: boolean }) {
       cancelAnimationFrame(frame);
       frame = 0;
       el.hidden = true;
-      hero.removeAttribute("data-side");
-      hero.style.removeProperty("--tilt");
+      hero?.removeAttribute("data-side");
+      hero?.style.removeProperty("--tilt");
       magnet?.style.removeProperty("translate");
       magnet = null;
     }
@@ -188,14 +188,14 @@ export function Effects({ en }: { en: boolean }) {
           el.textContent = action.dataset.cursor || "";
         el.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
       }
-      if (hero.contains(target) && !e.buttons) {
+      if (hero?.contains(target) && !e.buttons) {
         const b = hero.getBoundingClientRect(),
           x = (e.clientX - b.left) / b.width - 0.5;
         hero.dataset.side = x < -0.17 ? "draw" : x > 0.17 ? "color" : "";
         hero.style.setProperty("--tilt", x * 12 + "deg");
-      } else if (hero.dataset.side !== undefined) {
-        hero.removeAttribute("data-side");
-        hero.style.removeProperty("--tilt");
+      } else if (hero?.dataset.side !== undefined) {
+        hero?.removeAttribute("data-side");
+        hero?.style.removeProperty("--tilt");
       }
     }
     document.addEventListener("pointermove", move);
