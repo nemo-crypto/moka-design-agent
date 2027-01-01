@@ -119,7 +119,7 @@ export default async function Vibe({ params }: Props) {
                 "Three.js",
                 t(
                   "我用 Three.js 搭了一座滨水小城。切到俯视看五座桥怎样连起两岸，再放大到街角，看看车流、树影和入夜后亮起的窗户。",
- "I built this waterfront city in Three.js. Look down to trace five bridges across the river, then zoom in to follow the traffic and watch the windows light up at night.",
+                  "I built this waterfront city in Three.js. Look down to trace five bridges across the river, then zoom in to follow the traffic and watch the windows light up at night.",
                 ),
               ],
               [
@@ -165,8 +165,8 @@ export default async function Vibe({ params }: Props) {
           <h2>{t("一张会回应的票", "A pass that reacts")}</h2>
           <p>
             {t(
-              "选一款配色，滑过票面看光线流动。领取时，扫光掠过条码，票根变成核验标记。调快过渡，或打开「模拟超时」试试失败后怎么重试。",
-              "Choose a palette and glide across the pass to catch the light. Claim it to scan the barcode and reveal the checkmark. Adjust the timing or simulate a timeout to try the retry flow.",
+              "选一款配色，看飞船绕行。点击领取，轨道收拢，扫光掠过票根，核验徽章随即浮现。打开「模拟超时」，再试一次会发生什么？",
+              "Choose a palette and follow the ship around the planet. Claim the pass to scan the stub and reveal a verification badge. Simulate a timeout to try again.",
             )}
           </p>
           <a

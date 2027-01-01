@@ -195,10 +195,66 @@ export function city() {
       );
     }
   }
+  function bridge(z: number) {
+    for (const side of [-1, 1]) {
+      const edge = z + side * 0.31;
+      box(ink, 3, 0.046, edge, 2.42, 0.092, 0.045);
+      box(white, 3, 0.112, edge, 2.42, 0.024, 0.034);
+      for (let n = -10; n <= 10; n++) {
+        const x = 3 + n * 0.11;
+        box(stone, x, 0.095, edge, 0.021, 0.065, 0.02);
+        if (z !== 0) continue;
+        const top = 0.245 + 0.55 * (n / 8) ** 2;
+        if (Math.abs(n) <= 8) {
+          box(white, x, top / 2 + 0.06, edge, 0.012, top - 0.11, 0.012);
+          if (n < 8) {
+            const rise = (0.55 * (2 * n + 1)) / 64;
+            box(
+              gold,
+              x + 0.055,
+              top + rise / 2,
+              edge,
+              Math.hypot(0.11, rise) + 0.009,
+              0.028,
+              0.03,
+            );
+            const cable = pieces[0].at(-1)!.obj;
+            cable.rotation.z = Math.atan2(rise, 0.11);
+            cable.updateMatrix();
+          }
+        }
+      }
+      for (const x of [2.12, 3.88]) {
+        const h = z === 0 ? 0.89 : 0.225;
+        box(ink, x, h / 2 - 0.06, edge, 0.096, h + 0.16, 0.098);
+        box(
+          z === 0 ? 0xe65137 : stone,
+          x,
+          h / 2 + 0.025,
+          edge,
+          0.084,
+          h,
+          0.114,
+        );
+        box(white, x, h + 0.052, edge, 0.097, 0.05, 0.124, 3);
+        if (z === 0) {
+          box(0xe85137, x, 0.72, 0, 0.097, 0.079, 0.714);
+          box(0xe85137, x, 0.56, 0, 0.097, 0.046, 0.714);
+        }
+      }
+    }
+  }
   function building(x: number, z: number, tower: boolean) {
-    const h = tower ? 1.55 + random() * 2.6 : 0.38 + random() * 0.91;
+    const landmark = tower && x > -1 && z < -1.5;
+    const h = tower
+      ? 1.45 + random() * 2.1 + (landmark ? 2.1 : 0)
+      : 0.38 + random() * 0.91;
     const body = tower
-      ? 0x35648a
+      ? x < -3
+        ? 0x426082
+        : z > 0
+          ? 0x187581
+          : 0x305379
       : [0xe98c68, 0xffcc8d, 0xe2eeed, 0x84bdbb, 0xfef3d4][
           Math.floor(random() * 5)
         ];
@@ -212,19 +268,72 @@ export function city() {
         pieces[0].at(-1)!.obj.rotation.x = side * 0.43;
         pieces[0].at(-1)!.obj.updateMatrix();
       }
+      box(0xf6c693, x, h + 0.36, z, 1.015, 0.036, 0.052);
+      if (x < -6) {
+        box(0x96473e, x - 0.26, h + 0.37, z + 0.105, 0.123, 0.28, 0.115);
+        box(white, x - 0.26, h + 0.512, z + 0.105, 0.143, 0.034, 0.135);
+      }
       for (let j = 0; j < 9; j++)
         box(tile, x, h + 0.129 + j * 0.024, z, 0.92, 0.026, 0.92 - j * 0.104);
-    } else if (x > 6 && z > 0) {
+    } else if (x > 6 && z > 0 && x < 7.5) {
       box(0x80b964, x, h + 0.128, z, 0.86, 0.022, 0.86);
+      for (const s of [-1, 1]) {
+        box(white, x + s * 0.421, h + 0.191, z, 0.023, 0.108, 0.86);
+        box(white, x, h + 0.191, z + s * 0.421, 0.86, 0.108, 0.023);
+      }
       box(0x36cde9, x - 0.13, h + 0.15, z, 0.4, 0.03, 0.63);
       for (const a of [-0.22, 0, 0.22])
         box(white, x + 0.25, h + 0.165, z + a, 0.22, 0.05, 0.105);
+    } else if (tower) {
+      if (x < -3) {
+        box(0x368497, x, h + 0.16, z, 0.82, 0.081, 0.82);
+        for (const side of [-1, 1]) {
+          box(ink, x + 0.25 * side, h + 0.265, z, 0.18, 0.16, 0.65);
+          for (let j = -2; j < 3; j++)
+            box(
+              stone,
+              x + 0.25 * side,
+              h + 0.35,
+              z + j * 0.113,
+              0.14,
+              0.013,
+              0.048,
+            );
+        }
+      } else if (z > 0) {
+        box(ink, x, h + 0.16, z, 0.83, 0.09, 0.83);
+        box(0x72ccdb, x, h + 0.24, z, 0.72, 0.095, 0.72, 4);
+        box(0x285272, x, h + 0.305, z, 0.59, 0.045, 0.59, 4);
+        for (const side of [-1, 1])
+          box(white, x + 0.105 * side, h + 0.335, z, 0.043, 0.015, 0.31);
+        box(white, x, h + 0.335, z, 0.21, 0.015, 0.044);
+      } else
+        for (let j = 0; j < (landmark ? 4 : 2); j++) {
+          const width = 0.76 - j * 0.156;
+          box(ink, x, h + 0.21 + j * 0.16, z, width, 0.162, width);
+          box(
+            landmark ? gold : white,
+            x,
+            h + 0.285 + j * 0.16,
+            z,
+            width + 0.022,
+            0.018,
+            width + 0.022,
+            3,
+          );
+        }
+      for (let j = 1; j < h - 0.2; j += 0.94)
+        box(0x87bdd1, x, j, z, 0.95, 0.026, 0.95);
     } else {
       box(0x77859a, x, h + 0.125, z, 0.87, 0.02, 0.87);
       box(stone, x - 0.14, h + 0.21, z, 0.36, 0.16, 0.3);
       box(ink, x - 0.14, h + 0.3, z, 0.23, 0.024, 0.2);
+      for (let n = -2; n <= 2; n++) {
+        box(stone, x - 0.14 + n * 0.044, h + 0.317, z, 0.015, 0.012, 0.19);
+        box(0x184776, x + 0.234, h + 0.151, z + n * 0.126, 0.269, 0.022, 0.112);
+      }
     }
-    if (tower) {
+    if (tower && z < 0 && x > -3) {
       box(white, x, h + 0.45, z, 0.032, 0.8, 0.032, 2);
       box(0xff4327, x, h + 0.86, z, 0.06, 0.06, 0.06, 3);
     }
@@ -272,19 +381,37 @@ export function city() {
   }
   box(ink, 0, -0.41, 0, 18.72, 0.29, 12.72);
   box(0x18a6b9, 3, -0.2, 0, 2.38, 0.13, 12.7);
-  for (let i = 0; i < 180; i++)
-    box(
-      0x70dedd,
-      2 + random() * 2,
-      -0.131,
-      random() * 12.6 - 6.3,
-      0.045,
-      0.01,
-      random() * 0.36,
-    );
-  for (const x of [-4, 6.5])
-    box(asphalt, x, -0.14, 0, x < 0 ? 10.68 : 5.68, 0.28, 12.68);
+  const glints = Array.from({ length: 180 }, () => ({
+    x: 2 + random() * 2,
+    z: random() * 12.6,
+    length: random() * 0.24,
+  }));
+  const water = new InstancedMesh(
+    cube,
+    new MeshStandardMaterial({ color: 0x80e5df }),
+    glints.length,
+  );
+  water.frustumCulled = false;
+  root.add(water);
+  const ripple = new Object3D();
+  function current(time: number) {
+    glints.forEach(({ x, z, length }, i) => {
+      ripple.position.set(x, -0.131, ((z + time * 0.15) % 12.6) - 6.3);
+      ripple.scale.set(
+        0.018,
+        0.006,
+        0.012 + length * (0.6 + 0.4 * Math.sin(i + time * 1.6)),
+      );
+      ripple.updateMatrix();
+      water.setMatrixAt(i, ripple.matrix);
+    });
+    water.instanceMatrix.needsUpdate = true;
+  }
+  // 河面两边界分别是 1.81 和 4.19，岸墙与步道外沿齐平。
+  box(asphalt, -3.765, -0.14, 0, 11.15, 0.28, 12.68);
+  box(asphalt, 6.765, -0.14, 0, 5.15, 0.28, 12.68);
   for (let z = -6; z <= 6; z += 3) {
+    bridge(z);
     box(asphalt, 0, -0.034, z, 18.7, 0.078, 0.63);
     for (let i = -46; i <= 46; i++)
       if (i % 15) box(gold, i * 0.2, 0.011, z, 0.1, 0.009, 0.016);
@@ -341,9 +468,24 @@ export function city() {
     box(stone, x, 0.031, 0, 0.63, 0.062, 12.65);
     for (let z = -5.4; z < 6; z += 0.45)
       if (Math.abs(z % 3) > 0.46 && Math.abs(z % 3) < 2.54) tree(x, z);
+    for (let lane = -2; lane < 2; lane++) {
+      const mid = lane * 3 + 1.5;
+      for (const offset of [-0.72, 0.72]) {
+        const rail = x - s * 0.297;
+        box(ink, rail, 0.154, mid + offset, 0.021, 0.016, 0.89);
+        for (let j = -2; j <= 2; j++)
+          box(ink, rail, 0.113, mid + offset + j * 0.212, 0.018, 0.103, 0.018);
+        box(white, rail, 0.179, mid + offset, 0.045, 0.047, 0.045, 3);
+      }
+    }
     for (const z of [-4.5, 1.5]) {
       box(0xb27853, x - s * 0.56, -0.05, z, 0.75, 0.11, 0.17);
       box(white, x - s * 0.7, -0.072, z + 0.27, 0.25, 0.14, 0.52);
+      for (let n = -5; n <= 5; n++)
+        box(0xe7a268, x - s * 0.56 + n * 0.065, 0.012, z, 0.059, 0.014, 0.172);
+      box(white, x - s * 0.7, 0.093, z + 0.28, 0.222, 0.037, 0.26);
+      box(ink, x - s * 0.7, 0.17, z + 0.28, 0.015, 0.16, 0.015);
+      box(0xff5827, x - s * 0.7, 0.235, z + 0.324, 0.016, 0.054, 0.092);
       box(ink, x - s * 0.7, 0.032, z + 0.28, 0.2, 0.09, 0.22);
     }
   }
@@ -421,6 +563,7 @@ export function city() {
   });
   const animate = streetLife(root, cube, crown, solid);
   function drive(t: number) {
+    current(t);
     animate(t);
     spin(t);
     routes.forEach(({ vertical, dir, road, start }, i) => {

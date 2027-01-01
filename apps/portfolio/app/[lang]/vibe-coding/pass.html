@@ -202,19 +202,109 @@
     }
     .orbit {
       position: absolute;
-      width: 48%;
-      left: 32%;
-      top: 0;
-      filter: drop-shadow(0 0 1.6cqw var(--c));
-      transition: transform var(--time) ease;
+      width: 44%;
+      left: 34%;
+      top: 50%;
+      translate: 0 -50%;
+      overflow: visible;
+      filter: drop-shadow(0 0 1.7cqw var(--c));
     }
-    .orbit g {
-      animation: spin 26s linear infinite;
+    .flight {
+      transition:
+        transform 0.45s ease,
+        opacity 0.35s;
     }
-    @keyframes spin {
+    .ship {
+      offset-path: path("M -91 0 A 91 31 0 1 0 91 0 A 91 31 0 1 0 -91 0");
+      offset-rotate: auto;
+      offset-distance: 34%;
+      animation: fly 6.8s linear infinite;
+    }
+    @keyframes fly {
       to {
-        transform: rotate(360deg);
+        offset-distance: 134%;
       }
+    }
+    .bands {
+      animation: clouds 10s linear infinite;
+    }
+    @keyframes clouds {
+      to {
+        transform: translateX(-80px);
+      }
+    }
+    .star {
+      animation: glint 2.5s ease-in-out alternate infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .star:nth-child(2n) {
+      animation-delay: -1.65s;
+    }
+    @keyframes glint {
+      from {
+        opacity: 0.4;
+        transform: scale(0.55);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+    .meter,
+    .seal,
+    .clock {
+      opacity: 0;
+    }
+    [data-state="busy"] .flight {
+      transform: scale(0.79);
+      opacity: 0.48;
+    }
+    [data-state="busy"] .meter {
+      opacity: 1;
+      animation: charge calc(var(--time) + 450ms) ease-in-out both;
+    }
+    @keyframes charge {
+      from {
+        stroke-dashoffset: 100;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    :is([data-state="ok"], [data-state="error"]) .flight {
+      transform: scale(0.66);
+      opacity: 0.18;
+    }
+    [data-state="ok"] .seal,
+    [data-state="error"] .clock {
+      opacity: 1;
+      animation: issue var(--time) cubic-bezier(0.18, 0.88, 0.3, 1.26);
+    }
+    @keyframes issue {
+      from {
+        transform: scale(0.42) rotate(-32deg);
+        opacity: 0;
+      }
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
+    [data-state="ok"] .rays {
+      animation: burst 0.85s ease-out both;
+    }
+    @keyframes burst {
+      from {
+        transform: scale(0.5);
+      }
+      to {
+        transform: scale(1.24);
+        opacity: 0;
+      }
+    }
+    [data-state="error"] .ship {
+      animation-play-state: paused;
     }
     .scan {
       position: absolute;
@@ -237,14 +327,8 @@
     [data-state="busy"] .ticket {
       transform: scale(0.95);
     }
-    [data-state="busy"] .orbit {
-      transform: rotate(145deg) scale(0.8);
-    }
     [data-state="ok"] .ticket {
       transform: rotate(2deg);
-    }
-    [data-state="ok"] .orbit {
-      transform: rotate(280deg);
     }
     [data-state="ok"] .ticket aside:before {
       background: none;
@@ -411,19 +495,131 @@
             class="orbit"
             viewBox="-110 -110 220 220"
             fill="none"
-            stroke="url(#foil)"
-            stroke-width="1.5"
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="foil" x2=".8" y2="1">
-                <stop stop-color="var(--a)" />
-                <stop offset=".35" stop-color="var(--b)" />
-                <stop offset=".65" stop-color="#fff" />
+              <radialGradient id="world" cx=".28" cy=".2" r=".82">
+                <stop stop-color="#fff" />
+                <stop offset=".26" stop-color="var(--b)" />
+                <stop offset=".59" stop-color="var(--a)" />
+                <stop offset=".86" stop-color="var(--c)" />
+                <stop offset=".98" stop-color="#221043" />
+                <stop offset="1" stop-color="var(--a)" />
+              </radialGradient>
+              <linearGradient id="foil" x2="1" y2="1">
+                <stop stop-color="var(--b)" />
+                <stop offset=".5" stop-color="#fff" />
                 <stop offset="1" stop-color="var(--a)" />
               </linearGradient>
+              <clipPath id="surface"><circle r="61" /></clipPath>
+              <clipPath id="near">
+                <rect x="-112" y="0" width="224" height="110" />
+              </clipPath>
+              <path
+                id="spark"
+                d="M0 -7 Q1 -1 6 0 Q1 1 0 7 Q-1 1 -6 0 Q-1 -1 0 -7"
+                fill="var(--b)"
+              />
+              <path
+                id="clouds"
+                stroke="#fff"
+                opacity=".27"
+                stroke-width="4"
+                d="M-80 -33q20 -8 40 0t40 0t40 0t40 0t40 0t40 0 M-80 -26q20 -8 40 0t40 0t40 0t40 0t40 0t40 0 M-80 22q20 8 40 0t40 0t40 0t40 0t40 0t40 0 M-80 40q20 8 40 0t40 0t40 0t40 0t40 0t40 0"
+              />
+              <g id="craft">
+                <path d="M-7 -3L-24 0L-7 3" fill="var(--b)" />
+                <path
+                  d="M-8 -4L-12 -10L1 -5Q9 -5 16 0Q9 5 1 5L-12 10L-8 4Z"
+                  fill="white"
+                  stroke="var(--a)"
+                />
+                <circle cx="5" r="3" fill="#27194e" />
+              </g>
             </defs>
-            <g />
+            <use href="#spark" x="-68" y="-61" class="star" />
+            <use href="#spark" x="76" y="55" class="star" />
+            <use href="#spark" x="38" y="-80" class="star" />
+            <use href="#spark" x="-31" y="79" class="star" />
+            <g class="flight">
+              <g transform="rotate(-22)">
+                <ellipse rx="91" ry="31" stroke="var(--a)" stroke-width="2" />
+                <g class="ship"><use href="#craft" /></g>
+                <circle
+                  r="61"
+                  fill="url(#world)"
+                  stroke="url(#foil)"
+                  stroke-width="1.5"
+                />
+                <g clip-path="url(#surface)">
+                  <use href="#clouds" class="bands" />
+                </g>
+                <g clip-path="url(#near)">
+                  <ellipse
+                    rx="91"
+                    ry="31"
+                    stroke="var(--c)"
+                    stroke-width="9"
+                    opacity=".5"
+                  />
+                  <ellipse
+                    rx="91"
+                    ry="31"
+                    stroke="url(#foil)"
+                    stroke-width="3"
+                  />
+                  <ellipse rx="97" ry="36" stroke="var(--a)" stroke-width="1" />
+                  <g class="ship"><use href="#craft" /></g>
+                </g>
+              </g>
+            </g>
+            <circle
+              class="meter"
+              r="77"
+              pathLength="100"
+              stroke="var(--b)"
+              stroke-width="4"
+              stroke-dasharray="100"
+              transform="rotate(-90)"
+              stroke-linecap="round"
+            />
+            <g class="seal">
+              <circle
+                class="rays"
+                r="76"
+                stroke="var(--b)"
+                stroke-width="16"
+                stroke-dasharray="2 13"
+              />
+              <circle
+                r="66"
+                fill="#16142b"
+                stroke="url(#foil)"
+                stroke-width="3"
+              />
+              <circle
+                r="59"
+                stroke="var(--a)"
+                stroke-width="4"
+                stroke-dasharray="1 5"
+              />
+              <g transform="rotate(-24)">
+                <circle r="33" fill="url(#foil)" />
+                <ellipse rx="47" ry="12" stroke="#16142b" stroke-width="9" />
+                <ellipse rx="47" ry="12" stroke="url(#foil)" stroke-width="4" />
+                <path d="M-32 -1a32 32 0 0 1 64 0" fill="url(#foil)" />
+              </g>
+              <use href="#spark" x="30" y="-30" />
+            </g>
+            <g
+              class="clock"
+              stroke="#ffb698"
+              stroke-linecap="round"
+              stroke-width="5"
+            >
+              <circle r="49" fill="#24162d" />
+              <path d="M0 -29V0L20 11" />
+            </g>
           </svg>
           <aside>
             <svg
@@ -478,18 +674,6 @@
         };
     document.querySelector("span").textContent = en ? "Timeout" : "模拟超时";
     delay.setAttribute("aria-label", en ? "Duration" : "过渡时长");
-    const rings = document.querySelector(".orbit g");
-    for (let i = 0; i < 72; i++) {
-      const a = (i * Math.PI) / 36;
-      const ring = document.createElementNS(rings.namespaceURI, "ellipse");
-      ring.setAttribute("rx", String(31 + 11 * Math.sin(3 * a)));
-      ring.setAttribute("ry", "38");
-      ring.setAttribute(
-        "transform",
-        "rotate(" + i * 5 + ") translate(61 0) rotate(" + i * 7.5 + ")",
-      );
-      rings.append(ring);
-    }
     const stage = document.querySelector(".stage");
     stage.onpointermove = (e) => {
       const r = stage.getBoundingClientRect(),
