@@ -169,6 +169,29 @@ body:has(main > .intro) {
   opacity: var(--power);
   scale: 1.45 1;
 }
+/* 夜间收束主光，外围沿用较宽的柔光。 */
+[data-theme="dark"] .home-light {
+  --sweep: 17deg;
+  mask-image: linear-gradient(black 10%, #000c 45%, transparent 98%);
+}
+[data-theme="dark"] .home-light::before {
+  background: conic-gradient(
+    from 135deg at 50% -20%,
+    transparent,
+    rgb(var(--beam) / 0.09) 19deg,
+    transparent 24deg,
+    rgb(var(--beam) / 0.21) 31deg,
+    rgb(var(--beam) / 0.14) 34deg,
+    rgb(var(--beam) / 0.32) 41deg,
+    rgb(var(--beam) / 0.36) 45deg,
+    rgb(var(--beam) / 0.29) 50deg,
+    rgb(var(--beam) / 0.12) 56deg,
+    rgb(var(--beam) / 0.19) 59deg,
+    transparent 66deg,
+    rgb(var(--beam) / 0.07) 71deg,
+    transparent 90deg
+  );
+}
 [data-theme="light"] .home-light {
   --beam: 255 255 255;
   background: radial-gradient(ellipse 53% 86% at 50% 15%, #fff, #d4dae9 90%);
@@ -178,6 +201,13 @@ body:has(main > .intro) {
   background-blend-mode: screen;
 }
 @media (max-width: 700px) {
+  [data-theme="dark"] .home-light {
+    --sweep: 14deg;
+  }
+  [data-theme="dark"] .home-light::before,
+  [data-theme="dark"] .home-light::after {
+    inset-inline: -110%;
+  }
   .home-light {
     height: min(100svh, 880px);
   }
@@ -199,6 +229,18 @@ body:has(main > .intro) {
   }
   .home-light::after {
     animation: spotlight-drift 12s ease-in-out infinite alternate-reverse;
+  }
+  [data-theme="dark"] .home-light::before,
+  [data-theme="dark"] .home-light::after {
+    animation: spotlight-sweep 4.8s ease-in-out -2.4s infinite alternate;
+  }
+  @keyframes spotlight-sweep {
+    from {
+      transform: skewX(calc(-1 * var(--sweep)));
+    }
+    to {
+      transform: skewX(var(--sweep));
+    }
   }
   .home-light[data-active="false"]::before,
   .home-light[data-active="false"]::after {
