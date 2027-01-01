@@ -85,7 +85,7 @@ with sync_playwright() as w:
             clips.locator('.clip-next').click()
         expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
         expect(page.locator(".consumer-study")).to_have_count(3)
-        expect(page.locator(".consumer-images img")).to_have_count(72)
+        expect(page.locator(".consumer-images img")).to_have_count(92)
         expect(page.locator('#company-work details')).to_have_count(3)
         expect(page.locator('.case-sheets a')).to_have_count(18)
         expect(page.locator('.restaurant-cases > div')).to_have_count(3)

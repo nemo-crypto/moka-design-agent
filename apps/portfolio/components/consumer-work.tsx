@@ -80,6 +80,28 @@ export function ConsumerWork({ en }: { en: boolean }) {
             : ["霓虹海报", "票根海报", "排行榜"],
         },
         {
+          title: t("在卡库里找一张卡", "Filter the vault"),
+          text: t(
+            "卡库默认按锁定价值排列。切到 Hits 只看命中的卡，切到 Shipping 可以直接查找寄送中的卡。",
+            "The vault is ordered by locked value. Hits narrows the list to winning cards, while Shipping isolates cards in transit.",
+          ),
+          images: ["o-all", "o-hit", "o-in-transit"],
+          labels: en
+            ? ["All cards", "Hits", "In transit"]
+            : ["全部收藏", "命中筛选", "寄送中"],
+        },
+        {
+          title: t("把卡片换回余额", "Convert a card to balance"),
+          text: t(
+            "选择熔炼后，原卡片上显示确认金额和取消入口。确认后卡片移出列表，余额变化可以在熔炼记录中核对。",
+            "The selected card shows the amount and a cancel option. After confirmation it leaves the vault, and the credit appears in the melt history.",
+          ),
+          images: ["o-confirm", "o-done", "o-history"],
+          labels: en
+            ? ["Confirm value", "Balance update", "Melt history"]
+            : ["金额确认", "余额反馈", "熔炼记录"],
+        },
+        {
           id: "oripa-vault",
           title: t("从卡库申请寄送", "Ship from the vault"),
           text: t(
@@ -131,8 +153,8 @@ export function ConsumerWork({ en }: { en: boolean }) {
       name: "Unravel",
       type: "H5 / CARD COLLECTING",
       note: t(
-        "本地移动端设计原型与组件测试截图。体验抽、十连分享和访客回流为不同场景，均使用演示数据。",
-        "Mobile prototypes and component tests. Trial, sharing and referral screens use separate demo scenarios.",
+        "本地移动端设计原型与组件测试截图。试抽、直播预售、竞拍与分享使用不同场景的演示数据。",
+        "Mobile prototypes and component tests. Trial, presale, auction and sharing screens use separate demo scenarios.",
       ),
       groups: [
         {
@@ -178,6 +200,31 @@ export function ConsumerWork({ en }: { en: boolean }) {
           labels: en
             ? ["Daily draw", "Result", "Daily limit", "Next-day reminder"]
             : ["每日入口", "抽取结果", "今日已抽", "次日提醒"],
+        },
+        {
+          title: t("直播预售，买单包还是整盒？", "Reserve a pack or box"),
+          text: t(
+            "开播前可比较单包和整盒的点数、限量和余量。选择单包后，拼盒进度中会标出自己的位置。",
+            "Compare pack and box prices and remaining stock before the stream. Reserving one pack marks your place in the shared box.",
+          ),
+          images: ["u-presale", "u-box", "u-pack", "u-locked"],
+          labels: en
+            ? ["Countdown", "Box price", "Available packs", "Reservation"]
+            : ["开播倒计时", "整盒价格", "单包余量", "拼盒进度"],
+        },
+        {
+          title: t(
+            "直播竞拍，出价后还能看见什么？",
+            "Bidding during a live stream",
+          ),
+          text: t(
+            "出价面板只覆盖下半屏，当前拍品和倒计时仍然可见。落槌后，结算面板列出得标件数和总点数。",
+            "The bid sheet leaves the lot and timer visible. After the countdown the session summary lists items won and the total points spent.",
+          ),
+          images: ["u-open", "u-bid", "u-countdown", "u-summary"],
+          labels: en
+            ? ["Opening", "Bid sheet", "Final seconds", "Summary"]
+            : ["开拍", "出价面板", "落槌倒计时", "本场结算"],
         },
         {
           title: t("分享十连战绩", "Share a highlight"),
@@ -239,6 +286,28 @@ export function ConsumerWork({ en }: { en: boolean }) {
           labels: en
             ? ["Empty wallet", "Review top-up", "Receipt"]
             : ["钱包空状态", "确认充值", "到账回执"],
+        },
+        {
+          title: t("找到想追踪的事件", "Find an event"),
+          text: t(
+            "从科学分类或热门搜索找到 Lyra。先收藏，稍后再决定是否参与。收藏本身不扣积分。",
+            "Find Lyra by topic or trending search. Saving it to the watchlist keeps it handy without spending any credits.",
+          ),
+          images: ["prediction-19", "prediction-20", "prediction-21"],
+          labels: en
+            ? ["Topics", "Search results", "Watchlist"]
+            : ["话题与搜索", "搜索结果", "关注列表"],
+        },
+        {
+          title: t("截止前半小时提醒我", "Set a reminder"),
+          text: t(
+            "用户选择提前半小时提醒。通知里写明 18:00 UTC 截止，点开后回到同一场发射任务，仍能核对判定规则。",
+            "A reminder arrives at 17:30 UTC for an 18:00 close. Opening it returns to the same mission with the resolution criteria in view.",
+          ),
+          images: ["prediction-22", "prediction-23", "prediction-24"],
+          labels: en
+            ? ["Reminder settings", "Notifications", "Event update"]
+            : ["提醒设置", "通知中心", "回到事件"],
         },
         {
           title: t("预测 Lyra 能否如期发射", "Will Lyra launch in time?"),
@@ -315,8 +384,20 @@ export function ConsumerWork({ en }: { en: boolean }) {
           </div>
           <h2>{p.name}</h2>
           <p className="consumer-note">{p.note}</p>
+          <div className="case-index">
+            {p.groups.map((g, i) => (
+              <a key={g.title} href={"#" + (g.id ?? "case-" + g.images[0])}>
+                <small>{String(i + 1).padStart(2, "0")}</small>
+                {g.title}
+              </a>
+            ))}
+          </div>
           {p.groups.map((g, i) => (
-            <div className="flow-group" key={g.title} id={g.id}>
+            <div
+              className="flow-group"
+              key={g.title}
+              id={g.id ?? "case-" + g.images[0]}
+            >
               <div className="flow-head">
                 <h3>
                   <small>{String(i + 1).padStart(2, "0")}</small>

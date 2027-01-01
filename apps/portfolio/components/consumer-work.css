@@ -142,3 +142,38 @@
     font-size: 12px;
   }
 }
+.case-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 1px 20px;
+  margin-top: 24px;
+}
+.case-index a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.case-index small {
+  font: 600 12px monospace;
+  color: var(--tone);
+}
+.case-index a:is(:hover, :focus-visible) {
+  color: var(--tone);
+}
+.flow-group:target h3 {
+  color: var(--tone);
+}
+@media (max-width: 720px) {
+  .case-index {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x proximity;
+  }
+  .case-index a {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
