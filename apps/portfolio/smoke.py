@@ -102,6 +102,17 @@ with sync_playwright() as w:
                             return cards.every(card => box.bottom <= card.top + 1 || box.top >= card.bottom - 1)
                         })
                     }""")
+                if i == 4:
+                    assert page.locator('.scene').evaluate("""scene => {
+                        const rect = selector => scene.querySelector(selector).getBoundingClientRect()
+                        const a = rect('.flow-wallet'), b = rect('.review')
+                        const rows = [...scene.querySelectorAll('.review span')]
+                        return ['top','bottom','width'].every(k => Math.abs(a[k]-b[k]) < 1)
+                            && rows.length === 3 && rows.every(row =>
+                                [...row.children].every((cell, col) =>
+                                    Math.abs(cell.getBoundingClientRect().left -
+                                        rows[0].children[col].getBoundingClientRect().left) < 1))
+                    }""")
                 captions.add(page.locator('.flow-example p[aria-hidden="false"]').inner_text())
             assert len(captions) == 3
             guides = page.locator('.demo #guides details')

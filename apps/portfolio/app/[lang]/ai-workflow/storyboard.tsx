@@ -116,6 +116,65 @@ function Core() {
   );
 }
 
+function LightField() {
+  return (
+    <svg
+      className="light-field"
+      viewBox="0 0 600 360"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="moka-wave">
+          <stop stopColor="#8cfaff" />
+          <stop offset=".42" stopColor="#c8a7ff" />
+          <stop offset="1" stopColor="#efbfff" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#moka-wave)" strokeWidth=".85">
+        {Array.from({ length: 20 }, (_, i) => (
+          <path
+            key={i}
+            d={`M-40 ${100 + i * 7} C 160 ${410 - i * 11} 350 ${45 + i * 13} 650 ${165 - i * 7}`}
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+function Review({ en, beat }: { en: boolean; beat: number }) {
+  const labels = en
+    ? ["Mobile", "Keyboard", "Desktop"]
+    : ["移动端布局", "键盘焦点", "桌面端布局"];
+  return (
+    <div className="review">
+      <div className="review-title">
+        <ScanLine />
+        <b>{en ? "UI review" : "设计验收"}</b>
+        <small>0{beat + 1} / 03</small>
+      </div>
+      <div className="review-track">
+        <i style={{ transform: "scaleX(" + (beat + 1) / 3 + ")" }} />
+      </div>
+      {[Smartphone, Keyboard, Monitor].map((Icon, i) => (
+        <span
+          key={i}
+          className={beat >= i ? "checked" : ""}
+          data-current={beat === i}
+        >
+          <Icon />
+          <b>{labels[i]}</b>
+          <i className="review-status">
+            <Check />
+          </i>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function Storyboard({
   beat,
   choose,
@@ -140,6 +199,7 @@ export function Storyboard({
   return (
     <div className="board" ref={boardRef} data-phase={index} data-beat={beat}>
       <div className="phase-light" />
+      <LightField />
       <div className="board-id">MOKA　/　{en ? "SIMULATION" : "模拟转账"}</div>
       <div className="board-count">0{index + 1}　/　05</div>
       <div className="scene" aria-hidden="true" data-scene={index}>
@@ -203,6 +263,7 @@ export function Storyboard({
           </span>
         </div>
         <div className="flow-wallet">
+          <i className="wire-guides" />
           <strong>
             <ArrowUpRight /> {en ? "Send" : "转账确认"}
           </strong>
@@ -264,20 +325,7 @@ export function Storyboard({
             </div>
           )}
         </div>
-        <div className="review">
-          <ScanLine />
-          {[Smartphone, Keyboard, Monitor].map((Icon, i) => (
-            <span key={i} className={beat >= i ? "checked" : ""}>
-              <Icon />
-              {
-                (en
-                  ? ["Mobile", "Keyboard", "Desktop"]
-                  : ["移动端布局", "键盘焦点", "桌面端布局"])[i]
-              }
-              <Check />
-            </span>
-          ))}
-        </div>
+        <Review en={en} beat={beat} />
       </div>
       <div className="board-footer">
         <div className="transfer-note" key={index * 3 + beat}>

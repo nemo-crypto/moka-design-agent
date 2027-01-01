@@ -258,14 +258,16 @@
   border-radius: 28px;
   color: white;
   background:
-    radial-gradient(#e0d5ff2b 1px, transparent 1px) center/18px 18px,
-    radial-gradient(ellipse at 50% 100%, #6238bb, transparent 78%),
-    #17112e;
+    radial-gradient(#e0d5ff1a 1px, transparent 1px) center/19px 19px,
+    radial-gradient(ellipse at 52% 105%, #56339d, transparent 72%),
+    #100d22;
+  box-shadow: inset 0 0 0 1px #b59aff29;
+  font-variant-numeric: tabular-nums;
 }
 .board-id,
 .board-count {
   position: absolute;
-  top: 6%;
+  top: 5%;
   font: 500 2.4cqw var(--font-geist-mono);
   letter-spacing: 0.07em;
   color: #d9cbff;
@@ -277,6 +279,9 @@
   right: 6%;
 }
 .scene {
+  --wallet-height: 55cqw;
+  --review-scale: 0.75;
+  --review-height: calc(var(--wallet-height) * var(--review-scale));
   position: absolute;
   inset: 14% 4% auto;
   aspect-ratio: 46/30;
@@ -287,9 +292,9 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: translateY(-5%) scale(0.96);
+  transform: translateY(-2%) scale(0.97);
   transition:
-    opacity 0.5s,
+    opacity 0.28s,
     transform 0.65s cubic-bezier(0.22, 0.8, 0.25, 1);
 }
 [data-scene="0"] .brief,
@@ -300,6 +305,7 @@
 [data-scene="4"] .review {
   opacity: 1;
   transform: none;
+  transition-delay: 0.12s;
 }
 .scene svg.lucide {
   width: 4.6cqw;
@@ -328,7 +334,7 @@
   justify-content: center;
   gap: 2cqw;
 }
-.scene :is(.branch, .review) :is(strong, span) {
+.scene .branch :is(strong, span) {
   position: absolute;
   border-radius: 3cqw;
   background: #f5f1ff;
@@ -408,7 +414,7 @@
     transform 0.6s;
 }
 .brief span b {
-  transition: transform 0.5s;
+  transition: color 0.5s;
 }
 [data-beat="0"] .brief span em,
 [data-beat="1"] .brief span:nth-of-type(n + 3) em {
@@ -416,15 +422,13 @@
   transform: translateY(20%);
 }
 [data-beat="0"] .brief span b {
-  transform: translateX(2cqw);
+  color: #f6f4ff;
 }
 .scene .brief span.lit {
-  transform: translateX(-1.5cqw);
   border-color: #a8f2ff;
   box-shadow: 0 0 3cqw #80daff48;
 }
-.branch span,
-.review span {
+.branch span {
   transition:
     background 0.48s,
     color 0.48s,
@@ -463,14 +467,15 @@
 }
 
 .scene .flow-wallet {
-  inset: 0 20% auto;
+  inset: calc((100% - var(--wallet-height)) / 2) 20% auto;
+  height: var(--wallet-height);
   padding: 3cqw;
   border-radius: 4cqw;
   color: #231d37;
   background: #fff;
-  box-shadow: 0 2cqw 6cqw #15063052;
+  box-shadow: 0 2cqw 6cqw #10032f52;
   transition:
-    transform 0.75s ease,
+    transform 0.85s cubic-bezier(0.22, 0.8, 0.25, 1),
     opacity 0.45s,
     background 0.6s,
     color 0.6s;
@@ -503,13 +508,13 @@
   background: #7547da;
   color: white;
   border-radius: 9cqw;
-  transition: background 0.6s;
+  transition:
+    background 0.55s,
+    box-shadow 0.55s;
 }
 .board:not([data-beat="2"]) [data-scene="2"] .flow-wallet {
   background: #e8e4f6;
   color: #5a5572;
-  outline: 1px dashed white;
-  outline-offset: 1.4cqw;
 }
 .board:not([data-beat="2"]) [data-scene="2"] .flow-wallet span {
   background: #c7c1dc;
@@ -529,44 +534,104 @@
   }
 }
 [data-scene="4"] .flow-wallet {
-  transform: translateX(-35%) scale(0.75);
-}
-.scene .review span {
-  left: 55%;
-  width: 44%;
-  top: 26%;
-  font-size: 2.6cqw;
-  background: #27164d;
-  color: white;
-}
-.scene .review span:nth-of-type(2) {
-  top: 45%;
-}
-.scene .review span:last-child {
-  top: 64%;
-}
-.review span svg:last-child {
-  color: #78efbd;
-}
-.review > svg {
-  position: absolute;
-  left: 75%;
-  top: 12%;
-  color: #dcc4ff;
+  transform: translateX(-40%) scale(var(--review-scale));
 }
 
-.scene .review span:not(.checked) {
-  opacity: 0.45;
-  transform: translateX(2cqw);
+.scene .review {
+  inset: calc((100% - var(--review-height)) / 2) 3.5% auto auto;
+  width: calc(60% * var(--review-scale));
+  height: var(--review-height);
+  display: grid;
+  grid-template-rows: 1fr 2px repeat(3, 1fr);
+  padding: 1.4cqw 2cqw;
+  border-radius: 3.4cqw;
+  border: 1px solid #d4ceff38;
+  background: linear-gradient(125deg, #302a54f5, #18132df5);
+  box-shadow:
+    inset 0 1px #ffffff0e,
+    0 2.6cqw 5cqw #08031b30;
+  font-size: 2.6cqw;
 }
-.review span svg:last-child {
+.scene .review .review-title,
+.scene .review span {
+  display: grid;
+  grid-template-columns: 4.5cqw 1fr 3.8cqw;
+  align-items: center;
+  gap: 1.65cqw;
+  padding-inline: 1cqw;
+  white-space: nowrap;
+}
+.scene .review .review-title {
+  grid-template-columns: 4.5cqw 1fr auto;
+  color: #ded4ff;
+}
+.review-title small {
+  font-size: 2.05cqw;
+  color: #bcb7dd;
+}
+.review-track {
+  background: #ffffff18;
+  overflow: hidden;
+  border-radius: 2px;
+  margin: 0 1cqw;
+}
+.review-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #b798ff, #72f0d7);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.scene .review svg.lucide {
+  width: 4.2cqw;
+  height: 4.2cqw;
+  justify-self: center;
+}
+.review span {
+  color: #b3afd0;
+  transition: color 0.45s ease;
+}
+.review span.checked {
+  color: #faf9ff;
+}
+.review span[data-current="true"] > svg {
+  color: #9cf8e3;
+  filter: drop-shadow(0 0 0.85cqw #83e9e657);
+}
+.review b {
+  font-weight: 600;
+}
+.review-status {
+  width: 3.8cqw;
+  height: 3.8cqw;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffffff35;
   transition:
-    opacity 0.4s,
-    transform 0.55s cubic-bezier(0.18, 1.6, 0.3, 1);
+    background 0.35s,
+    box-shadow 0.35s;
 }
-.review span:not(.checked) svg:last-child {
-  opacity: 0;
-  transform: scale(0.2);
+.checked .review-status {
+  background: #77ebcd;
+  box-shadow: 0 0 1.6cqw #53ffd324;
+}
+.scene .review-status svg.lucide {
+  width: 2.65cqw;
+  height: 2.65cqw;
+  color: #0d413b;
+  stroke-width: 3;
+}
+.review-status path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 0.5s ease 0.12s;
+}
+.checked .review-status path {
+  stroke-dashoffset: 0;
+}
+[data-scene="4"] .review {
+  transition-delay: 0.18s;
 }
 .flow-wallet b {
   transition:
@@ -930,27 +995,9 @@
 [data-phase="3"][data-beat="2"] .transfer-note {
   color: #94ffda;
 }
-[data-scene="4"] .flow-wallet:after {
-  content: "";
-  position: absolute;
-  right: -1.2cqw;
-  top: 10%;
-  height: 18%;
-  width: 3px;
-  border-radius: 4px;
-  background: #89ffe2;
-  box-shadow: 0 0 2cqw #23d9cc;
-  transition: top 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-[data-beat="1"] [data-scene="4"] .flow-wallet:after {
-  top: 41%;
-}
-[data-beat="2"] [data-scene="4"] .flow-wallet:after {
-  top: 72%;
-}
 [data-beat="1"] [data-scene="4"] .flow-wallet span {
-  outline: 2px solid #6e36ff;
-  outline-offset: 3px;
+  background: #4524ae;
+  box-shadow: 0 0 2cqw #814aff80;
 }
 @media (prefers-reduced-motion: reduce) {
   .flow-wallet:after {
@@ -967,5 +1014,77 @@
 @media (max-width: 480px), (min-width: 761px) and (max-width: 920px) {
   .board {
     aspect-ratio: 0.94;
+  }
+}
+
+.light-field {
+  position: absolute;
+  inset: 36% auto auto -10%;
+  width: 120%;
+  height: 62%;
+  opacity: 0.2;
+  animation: field-drift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 27%, #000 63%, transparent 90%);
+}
+@keyframes field-drift {
+  from {
+    transform: translate(-3%, 0) rotate(-3deg);
+  }
+  to {
+    transform: translate(4%, -5%) rotate(5deg);
+  }
+}
+.demo[data-running="false"] .light-field {
+  animation-play-state: paused;
+}
+.wire-guides {
+  position: absolute;
+  inset: -1.4cqw;
+  border: 1px dashed #ddd0ff91;
+  border-radius: 5cqw;
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 0.45s,
+    transform 0.6s;
+}
+.wire-guides:before,
+.wire-guides:after {
+  content: "";
+  position: absolute;
+  inset: 16% -2.5cqw 22%;
+  border-block: 1px solid #ede8ff99;
+  mask-image: linear-gradient(90deg, #000 5%, transparent 5% 95%, #000 95%);
+}
+.wire-guides:after {
+  inset: -2.5cqw 11%;
+  border: 0;
+  border-inline: 1px solid #ede8ff99;
+  mask-image: linear-gradient(#000 5%, transparent 5% 95%, #000 95%);
+}
+.board:not([data-beat="2"]) [data-scene="2"] .wire-guides {
+  opacity: 1;
+  transform: none;
+}
+[data-scene="2"] .flow-wallet > div b {
+  transition-delay: 80ms;
+}
+[data-scene="2"] .flow-wallet > div:nth-of-type(3) b {
+  transition-delay: 160ms;
+}
+[data-scene="2"] .flow-wallet > div:nth-of-type(4) b {
+  transition-delay: 240ms;
+}
+.flow-wallet .received svg path {
+  stroke-dasharray: 24;
+  animation: draw-check 0.55s ease-out both;
+}
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
