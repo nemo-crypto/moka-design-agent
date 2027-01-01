@@ -161,6 +161,11 @@
       comparison.append(element('strong',side+' · '+(items?'待核实 '+items.length+' 项':'未提供画板')))
       for(const f of items||[])comparison.append(element('p',f.id+' · '+f.issue+' · '+f.fix))
     }
+    if(b.raw?.nodes&&!b.raw.checkedFrames){
+      const advice=element('div','')
+      pageReview.render(b.raw,advice,false)
+      result.append(advice)
+    }
     if(a.raw&&b.raw){
       const diffSection=section('节点偏差 · A 基准 → B 实现')
       for(const change of implementationDiff(a.raw,b.raw))diffSection.append(element('p',change))

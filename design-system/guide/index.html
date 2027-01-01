@@ -10,6 +10,9 @@
 <script defer src="skill-guide.js"></script>
 <script defer src="guide.js"></script>
 <script defer src="inspection.js"></script>
+<script defer src="../catalog/stories.js"></script>
+<script defer src="../catalog/common-examples.js"></script>
+<script defer src="page-review.js"></script>
 <script defer src="lab.js"></script>
 <script defer src="platform.js"></script>
 <script defer src="quality.js"></script>
@@ -153,9 +156,12 @@
 <h1>画板检查</h1>
 <p>导入本地 JSON，检查关键图层的边界、遮挡和触控尺寸。只读取文件，不上传。建议最小触控区 44 × 44 为本样例设置，可按项目调整。</p>
 <div class="bar"><label>节点数据 <input type="file" id="source" accept=".json,application/json"></label><label>触控边长 <input type="number" id="minimum" value="44" min="1" max="200"></label></div>
-<div class="bar"><button id="bad">载入问题样例</button><button id="good">查看修正样例</button><button id="sampleFile">下载当前数据</button></div>
+<div class="bar"><button id="bad">载入问题样例</button><button id="good">查看修正样例</button><button id="reuseBad">查看组件偏差</button><button id="reuseGood">查看组件修正</button><button id="sampleFile">下载当前数据</button></div>
 <details><summary>数据格式与检查边界</summary><p>使用下方样例或仓库 scripts/figma-lint.js 的返回对象。自定义单画板提供 width、height、nodes，各节点含 id、role、x、y、width、height。坐标相对画板左上角，统一使用逻辑单位。role 为 text、button、input、image 或 decoration。可选 hinge 表示实际不可用区域。滚动内容、旋转包围框、装饰出血及文字可读性需人工核实。</p></details>
-<h2 id="findingCount" role="status"></h2><div id="findings"></div>
+<details><summary>怎样检查组件复用与页面样式</summary>
+<p>节点可标记 component、variant、state、origin，例如 Button、primary-md、default、custom。来源可选 library、custom、unknown。用 implementation 标记实际实现，同一实现的多个实例使用相同标识。同角色、同名、同变体且同状态才比较样式。目录候选和实例数量无法证明有重复代码。</p>
+<p>仅对不透明的十六进制或 rgb 整数颜色计算文字对比度。复杂背景请标记 complexBackground 为 true。视觉建议与画板提示分开，不计入评分。</p></details>
+<h2 id="findingCount" role="status"></h2><div id="findings"></div><div id="pageAdvice"></div>
 </section>
 <section id="platform" hidden>
 <h1>同一任务，不同设备</h1>

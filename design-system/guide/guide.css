@@ -206,3 +206,6 @@ nav{gap:8px 20px}
 @media(max-width:600px){
   #jointGroups article{display:flex;padding:14px}
 }
+#pageAdvice{margin-block:24px}
+#pageAdvice article{gap:8px;margin-block:12px}
+#pageAdvice article p{margin:0}

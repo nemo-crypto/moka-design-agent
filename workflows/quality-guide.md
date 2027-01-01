@@ -61,3 +61,31 @@ Path('implementation.json').write_text(json.dumps(layout, ensure_ascii=False), e
 在[行业对照](../design-system/guide/index.html#style)里选择任务，用相同数值比较反例和调整稿。点击「带着对照进入审美评审」查看场景提示，回到实际稿件后再选择四项参考等级。每项 0、1、2 分，全部选完才显示均分。若品牌标准缺失，可保留未选。
 
 切换行业后再次进入时重置四项选择，保留正式评审内容。更换实际评审对象前先导出旧记录并重新加载，避免混用证据。四项选择只在当前页面显示。正式 JSON 沿用原来六项或七项格式，视觉与品牌的分值和证据由评审人独立记录。
+
+## 组件复用与页面视觉复核
+
+在[画板检查](../design-system/guide/index.html#lint)中依次选择「查看组件偏差」「查看组件修正」。合成样例展示 5 条建议如何降至 0 条。导入自有单画板时先按上文采集。将同一个文件放入 [A/B 验收](../design-system/guide/index.html#compare) 的 B 版也能导出离线 HTML。建议不计入人工分数或历史画板提示数。
+
+在测试页面使用稳定、脱敏的标记。例如同一组件两个实例的 data-moka-id 各不相同，data-moka-implementation 沿用相同标识。
+
+```html
+<button data-moka-id="checkout-submit" data-moka-role="button"
+        data-moka-component="Button" data-moka-variant="primary-md"
+        data-moka-state="default" data-moka-origin="custom"
+        data-moka-implementation="CheckoutButton">确认</button>
+```
+
+| 画板节点属性 | 如何记录 |
+|---|---|
+| component | 组件名，按大小写匹配公共目录。采集器能推断部分原生控件的种类，项目别名请显式映射 |
+| variant、state | 用变体区分尺寸和用途，用状态区分默认、禁用、加载等。缺少任一项时跳过同规格对比 |
+| origin | library 表示复用现有组件，custom 表示自定义，unknown 表示未确认。未标注来源不推断为自定义 |
+| implementation | 稳定的实现标识，避免使用实例 ID、绝对路径、业务数据。来自不同实现时填写不同名称 |
+| contentHeight | 实测内容所需高度，超过容器时核查换行、裁切和滚动意图 |
+| complexBackground | 渐变、叠层、滤镜或其他无法确认底色的情况设为 true，保留人工复核 |
+
+同一画板内按角色、组件、变体和状态分组。若存在自定义实例且实现标识不同，先检查实际代码和事件契约。对照[组件目录](../design-system/catalog/index.html)的功能、键盘路径与异常状态，再决定是否合并。显示的首项仅为对照值，修复时以已确认的项目规范为准。多主题画板先拆分再比较。
+
+文字对比度只计算明确的不透明十六进制和整数 rgb 颜色对。按[配色规范](../skills/moka-color-system/SKILL.md)采用普通文字 4.5 ∶ 1、大文字 3 ∶ 1 的参考值。以 CSS px 计，24 px 起或字重至少 700 且字号至少 18.67 px 为大文字。需另查背景图、伪元素、图形按钮和禁用状态。工具不扫描未标记的代码、截图或生产页面，也无法自动识别所有叠层。
+
+回归运行 `python3 scripts/test_page_review.py`。复查时固定主题、窗口和状态，比较建议明细与实际控件行为。没有建议不等于已经完成实机验收。

@@ -232,9 +232,11 @@ let data,revision=0
 function report(next){
   data=next
   $('findings').replaceChildren()
+  $('pageAdvice').replaceChildren()
   try{
     const items=inspect(data,$('minimum').valueAsNumber)
-    $('findingCount').textContent=items.length?'待核实 '+items.length+' 项':'已检查规则未发现异常，仍需核对实机与内容'
+    pageReview.render(data,$('pageAdvice'))
+    $('findingCount').textContent=items.length?'待核实 '+items.length+' 项':'基础画板检查未发现异常，仍需核对视觉建议与实机'
     for(const f of items.slice(0,100)){
       const row=element('article','')
       row.append(element('strong',f.id+' · '+f.issue),element('p',f.fix))
@@ -250,6 +252,17 @@ function load(next){
   report(next)
 }
 $('inspectPose').onclick=()=>load(measurePose())
+function componentSample(bad){
+  const button={role:'button',component:'Button',variant:'primary-md',state:'default',
+    origin:bad?'custom':'library',x:24,width:272,height:48,fontSize:16,radius:12,color:'#fff',background:'#184c38'}
+  return {width:320,height:300,nodes:[
+    {...button,id:'confirm',implementation:bad?'LocalConfirm':'SharedButton',y:24},
+    {...button,id:'continue',implementation:bad?'LocalContinue':'SharedButton',y:96,radius:bad?6:12,background:bad?'#a8b8ac':'#184c38'},
+    {id:'hint',role:'text',x:24,y:164,width:272,height:bad?20:44,contentHeight:44,fontSize:14,color:'#333',background:'#fff'}
+  ]}
+}
+$('reuseBad').onclick=()=>load(componentSample(true))
+$('reuseGood').onclick=()=>load(componentSample(false))
 $('bad').onclick=()=>load(sample(true))
 $('good').onclick=()=>load(sample(false))
 $('minimum').oninput=()=>report(data)

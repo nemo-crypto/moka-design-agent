@@ -40,21 +40,21 @@ function inspect(data,min=44){
 
 // 只使用画板显式声明的样式与布局意图。
 const styleKeys=['fontSize','fontWeight','lineHeight','radius','color','background','fontFamily']
+function opaqueRGB(value){
+  if(typeof value!=='string')return null
+  const hex=value.trim().match(/^#([\da-f]{3}|[\da-f]{6})$/i)
+  if(hex){
+    const digits=hex[1].length===3?hex[1].replace(/./g,'$&$&'):hex[1]
+    return digits.match(/../g).map(x=>parseInt(x,16))
+  }
+  const match=value.trim().match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i)
+  return match&&match.slice(1).every(v=>Number(v)<=255)?match.slice(1).map(Number):null
+}
 function sameStyle(key,a,b){
   if(a===b)return true
   if(!['color','background'].includes(key))return false
-  function rgb(value){
-    if(typeof value!=='string')return null
-    const hex=value.trim().match(/^#([\da-f]{3}|[\da-f]{6})$/i)
-    if(hex){
-      const digits=hex[1].length===3?hex[1].replace(/./g,'$&$&'):hex[1]
-      return digits.match(/../g).map(x=>parseInt(x,16)).join(',')
-    }
-    const match=value.trim().match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i)
-    return match?match.slice(1).map(Number).join(','):null
-  }
-  const left=rgb(a)
-  return left!==null&&left===rgb(b)
+  const left=opaqueRGB(a),right=opaqueRGB(b)
+  return !!left&&!!right&&left.every((v,i)=>v===right[i])
 }
 function checkIntent(board,add){
   const {nodes,tokens={}}=board
