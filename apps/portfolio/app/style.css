@@ -308,23 +308,17 @@ article p {
   line-height: 1.8;
   margin-top: 26px;
 }
-#lab > .line:first-child {
-  margin-bottom: 4vw;
-}
 .lab {
   font-size: clamp(24px, 3.2vw, 48px);
   letter-spacing: -0.04em;
   border-top: 1px solid var(--line);
   padding: 24px 0;
 }
-.lab small {
-  margin-inline-start: 16px;
-}
-.lab svg,
+.case .lab svg,
 .project svg {
   transition: transform 0.3s;
 }
-.lab:hover svg,
+.case .lab:hover svg,
 .project:hover svg {
   transform: translate(4px, -4px);
 }

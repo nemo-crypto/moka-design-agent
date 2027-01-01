@@ -15,7 +15,6 @@ import {
   Star,
   Globe,
   Hexagon,
-  Check,
   ArrowUpRight,
 } from "lucide-react";
 
@@ -343,29 +342,6 @@ function DesignShelf({ en }: { en: boolean }) {
         ))}
       </div>
     </section>
-  );
-}
-
-export function LabSample({ index }: { index: number }) {
-  return (
-    <div className={"sample sample" + index} aria-hidden="true">
-      {index === 0 ? (
-        [0, 1, 2, 3, 4].map((n) => (
-          <b key={n} style={{ animationDelay: -n * 0.18 + "s" }} />
-        ))
-      ) : index === 1 ? (
-        [Box, Star, Orbit, Globe, Hexagon, Layers].map((Icon, i) => (
-          <Icon key={i} style={{ animationDelay: i * 0.08 + "s" }} />
-        ))
-      ) : index === 2 ? (
-        "Moka"
-      ) : (
-        <>
-          <b />
-          <Check size={16} />
-        </>
-      )}
-    </div>
   );
 }
 

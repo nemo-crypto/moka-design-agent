@@ -80,9 +80,3 @@ export const projects = [
     ],
   },
 ];
-export const labs = [
-  ["Motion", "motion-studio/"],
-  ["Icons", "design-system/icon-library.html"],
-  ["Type", "design-system/font-library.html"],
-  ["Components", "design-system/catalog/"],
-];

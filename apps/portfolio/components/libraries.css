@@ -1,0 +1,250 @@
+#lab .line {
+  flex-wrap: wrap;
+}
+.library-intro {
+  max-width: 42em;
+  color: var(--dim);
+  font-size: clamp(16px, 1.38vw, 22px);
+  line-height: 1.75;
+  margin: 22px 0 clamp(32px, 4vw, 68px);
+  text-wrap: pretty;
+}
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 3.5vw, 64px) clamp(16px, 2vw, 36px);
+}
+.library-grid .library-card {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  letter-spacing: normal;
+  font-size: inherit;
+}
+.library-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  aspect-ratio: 2.25;
+  border-radius: clamp(12px, 1.3vw, 22px);
+  overflow: hidden;
+  padding-top: 3%;
+}
+.library-art > span {
+  position: absolute;
+  left: 4.4%;
+  top: 8%;
+  font: 550 clamp(10px, 1.9cqw, 15px) var(--font-geist-mono);
+  letter-spacing: 0.06em;
+}
+.library-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 19px 0 7px;
+}
+.library-caption h3 {
+  font-size: clamp(23px, 2vw, 34px);
+  color: inherit;
+}
+.library-caption svg {
+  transition: transform 0.32s;
+}
+.library-card:is(:hover, :focus-visible) .library-caption svg {
+  transform: translate(3px, -3px);
+}
+.library-card p {
+  font-size: clamp(15px, 1.15vw, 19px);
+  line-height: 1.6;
+  color: var(--dim);
+  margin: 0;
+}
+.art-motion {
+  background: #c7acff;
+  color: #2f135e;
+}
+.art-motion > svg {
+  width: 77%;
+  translate: 0 -2cqw;
+  overflow: visible;
+}
+.art-icons {
+  background: #b6e6d2;
+  color: #103e35;
+}
+.icon-sheet {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 4.5cqw 5.6cqw;
+}
+.icon-sheet svg {
+  width: 6.5cqw;
+  height: 6.5cqw;
+}
+.art-type {
+  background: #ffceb0;
+  color: #521f17;
+}
+.type-sheet {
+  display: flex;
+  align-items: baseline;
+  gap: 6cqw;
+  position: relative;
+  line-height: 1.05;
+  letter-spacing: -1.4cqw;
+  font-size: 21cqw;
+}
+.type-sheet::before,
+.type-sheet::after {
+  content: "";
+  position: absolute;
+  inset-inline: -8cqw;
+  bottom: 16%;
+  border-top: 1px dashed currentColor;
+  opacity: 0.35;
+}
+.type-sheet::after {
+  bottom: 84%;
+}
+.type-sheet em {
+  font-family: Georgia, serif;
+}
+.type-sheet strong {
+  font-weight: 760;
+}
+.art-components {
+  background: #b6caff;
+  color: #152b52;
+}
+.control-sheet {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2cqw;
+  transform: rotate(-7deg);
+  width: 46cqw;
+}
+.control-sheet div {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border-radius: 3cqw;
+  background: #fff;
+  height: 12cqw;
+  box-shadow: 0 1.4cqw 3cqw #20387320;
+}
+.control-sheet i {
+  display: block;
+  background: #445fe8;
+  width: 5.6cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.control-sheet i:nth-child(2) {
+  background: #ffab75;
+}
+.control-sheet i:nth-child(3) {
+  background: #bca4ff;
+}
+.control-sheet div:nth-child(2) {
+  background: #182c59;
+  color: white;
+}
+.control-sheet svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+.control-sheet b {
+  width: 9cqw;
+  background: #8c9fff;
+  border-radius: 9cqw;
+  padding: 0.65cqw;
+}
+.control-sheet b::after {
+  content: "";
+  display: block;
+  width: 4cqw;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: white;
+  translate: 3.7cqw;
+}
+.control-sheet div:last-child {
+  grid-column: 1/-1;
+  height: 9cqw;
+}
+.control-sheet div:last-child i {
+  width: 84%;
+  height: 1.3cqw;
+  background: #d7dffd;
+  position: relative;
+  border-radius: 8px;
+}
+.control-sheet div:last-child i:before {
+  content: "";
+  position: absolute;
+  inset: 0 36% 0 0;
+  background: #445fe8;
+  border-radius: 8px;
+}
+.control-sheet div:last-child i:after {
+  content: "";
+  position: absolute;
+  width: 4cqw;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 64%;
+  translate: -50% -50%;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0.4cqw 1cqw #25399855;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art-motion > svg,
+  .icon-sheet svg,
+  .type-sheet strong,
+  .control-sheet,
+  .control-sheet b:after {
+    transition:
+      transform 0.65s cubic-bezier(0.2, 0.8, 0.3, 1),
+      font-weight 0.65s;
+  }
+  .library-card:is(:hover, :focus-visible) .art-motion > svg {
+    transform: rotate(15deg) scale(1.06);
+  }
+  .library-card:is(:hover, :focus-visible) .icon-sheet svg {
+    transform: translateY(-0.8cqw) rotate(-12deg);
+  }
+  .library-card:is(:hover, :focus-visible) .icon-sheet svg:nth-child(even) {
+    transform: translateY(0.8cqw) rotate(12deg);
+  }
+  .library-card:is(:hover, :focus-visible) strong {
+    font-weight: 250;
+  }
+  .library-card:is(:hover, :focus-visible) .control-sheet {
+    transform: rotate(0);
+  }
+  .library-card:is(:hover, :focus-visible) .control-sheet b:after {
+    transform: translateX(-3.7cqw);
+  }
+}
+@media (max-width: 700px) {
+  .library-grid {
+    grid-template-columns: 1fr;
+  }
+  #lab .line {
+    align-items: start;
+    flex-direction: column-reverse;
+    gap: 16px;
+  }
+  #lab h2 {
+    font-size: clamp(30px, 8.6vw, 50px);
+  }
+  .library-art {
+    aspect-ratio: 2;
+  }
+  .library-caption {
+    margin-top: 14px;
+  }
+}

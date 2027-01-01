@@ -35,6 +35,9 @@ with sync_playwright() as w:
             page.keyboard.press('Escape')
             expect(trigger).to_be_focused()
             if not route:
+                expect(page.locator('#library-title')).to_have_text('Moka Libraries' if lang == 'en' else 'Moka 设计资源库')
+                expect(page.locator('#lab .library-art')).to_have_count(4)
+                expect(page.locator('nav a[href$="#lab"]')).to_have_text('Libraries' if lang == 'en' else '资源库')
                 assert page.locator('a.lab').evaluate_all('els => els.map(e => e.getAttribute("href"))') == [
                     '/motion-studio/', '/design-system/icon-library.html',
                     '/design-system/font-library.html', '/design-system/catalog/']

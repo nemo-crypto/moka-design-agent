@@ -469,87 +469,10 @@ footer a,
 .kit-grid a:hover svg:first-child {
   transform: translateY(-4px) rotate(-12deg);
 }
-#lab .lab {
-  position: relative;
-}
-.sample {
-  position: absolute;
-  right: 17%;
-  width: 20%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-.lab:is(:hover, :focus-visible) .sample {
-  opacity: 1;
-}
-.sample0 b {
-  width: 7px;
-  height: 34px;
-  border-radius: 9px;
-  background: currentColor;
-  animation: equalize 0.85s ease-in-out infinite alternate;
-}
-@keyframes equalize {
-  to {
-    scale: 1 0.22;
-  }
-}
-.sample1 svg {
-  animation: flip 1.6s infinite;
-}
-@keyframes flip {
-  35% {
-    rotate: 95deg;
-    scale: 0.75;
-  }
-}
-.sample2 {
-  animation: weight 2s infinite alternate;
-  letter-spacing: -0.06em;
-}
-@keyframes weight {
-  from {
-    font-weight: 150;
-  }
-  to {
-    font-weight: 900;
-  }
-}
-.sample3 b {
-  border-radius: 20px;
-  padding: 4px;
-  background: var(--accent);
-  width: 54px;
-}
-.sample3 b:before {
-  content: "";
-  display: block;
-  width: 22px;
-  height: 22px;
-  background: var(--bg);
-  border-radius: 50%;
-  animation: switcher 2s infinite;
-}
-@keyframes switcher {
-  40%,
-  85% {
-    translate: 24px;
-  }
-}
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   body:has(.pointer:not([hidden])) [data-cursor],
   body:has(.pointer:not([hidden])) [data-cursor] * {
     cursor: none;
-  }
-  .lab:not(:hover, :focus-visible) .sample *,
-  .lab:not(:hover, :focus-visible) .sample {
-    animation-play-state: paused;
   }
 }
 @supports (animation-timeline: view()) {
@@ -571,9 +494,6 @@ footer a,
 @media (max-width: 1024px) {
   .kit-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .sample1 svg:nth-child(n + 4) {
-    display: none;
   }
   #reel {
     height: clamp(420px, 62vw, 660px);
@@ -638,18 +558,6 @@ footer a,
   .compare span:before {
     height: 60vw;
     max-height: 300px;
-  }
-  .sample {
-    opacity: 1;
-    right: 9%;
-    scale: 0.65;
-    width: 18%;
-  }
-  .sample1 svg {
-    flex: none;
-  }
-  .lab small {
-    margin-inline-start: 0;
   }
   .filters button,
   .shelf-filters button {
@@ -782,25 +690,7 @@ footer a,
   section > .line > .eyebrow {
     white-space: nowrap;
   }
-  .sample {
-    right: 12%;
-  }
-  .sample3 b {
-    flex-shrink: 0;
-  }
 }
-@media (max-width: 370px) {
-  .lab small {
-    font-size: 9px;
-  }
-  .lab span {
-    gap: 5px;
-  }
-  .sample3 svg {
-    display: none;
-  }
-}
-
 .wire {
   clip-path: inset(0 0 0 var(--split, 50%));
 }

@@ -1,11 +1,12 @@
 import { Reel, Preview } from "../../components/reel";
-import { Identity, Tools, LabSample, Effects } from "../../components/studio";
+import { Identity, Tools, Effects } from "../../components/studio";
 import { meta, Schema } from "../seo";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { Planet } from "../../components/controls";
-import { projects, labs } from "../data";
+import { Libraries } from "../../components/libraries";
+import { projects } from "../data";
 type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props) {
   return meta((await params).lang);
@@ -167,30 +168,7 @@ export default async function Home({ params }: Props) {
         </div>
         <Tools en={en} />
       </section>
-      <section id="lab">
-        <div className="line">
-          <h2>{en ? "Design lab" : "设计实验室"}</h2>
-          <span className="eyebrow">04 / LAB</span>
-        </div>
-        {labs.map(([name, path], i) => (
-          <a
-            className="line lab"
-            href={`/${path}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            key={name}
-          >
-            <span>
-              {name}{" "}
-              {!en && (
-                <small>{["动效库", "图标库", "字体库", "组件库"][i]}</small>
-              )}
-            </span>
-            <LabSample index={i} />
-            <ArrowUpRight />
-          </a>
-        ))}
-      </section>
+      <Libraries en={en} />
     </main>
   );
 }
