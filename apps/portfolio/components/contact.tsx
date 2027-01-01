@@ -141,3 +141,39 @@ export function Contact({ en }: { en: boolean }) {
     </>
   );
 }
+
+export function CopyEmail({ en }: { en: boolean }) {
+  const [copied, setCopied] = useState<boolean | null>(null);
+  const label = en ? "Copy email address" : "复制邮箱";
+  useEffect(() => {
+    if (copied === null) return;
+    const timer = setTimeout(() => setCopied(null), 2500);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label={label}
+        title={label}
+        data-copied={copied}
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(contact.email);
+            setCopied(true);
+          } catch {
+            setCopied(false);
+          }
+        }}
+      >
+        {copied ? <Check size={17} /> : <Copy size={17} />}
+      </button>
+      <span role="status">
+        {copied === null ? "" : copied
+          ? en ? "Email copied" : "邮箱已复制"
+          : en ? "Select the address to copy it." : "请选中邮箱地址手动复制"}
+      </span>
+    </>
+  );
+}

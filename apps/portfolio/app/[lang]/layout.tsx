@@ -9,7 +9,7 @@ import "../../components/footer.css";
 import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Language, Theme } from "../../components/controls";
-import { Contact } from "../../components/contact";
+import { Contact, CopyEmail } from "../../components/contact";
 import "../style.css";
 import "../motion.css";
 import "../atmosphere.css";
@@ -76,15 +76,17 @@ export default async function Layout({
               <strong>
                 Moka Studio<span>.</span>
               </strong>
-              <p>
-                {en
-                  ? "Product design · Motion · Creative coding"
-                  : "产品设计 · 交互动效 · 创意编程"}
-              </p>
-              <a className="footer-email" href={"mailto:" + contact.email}>
-                {contact.email}
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              <div className="footer-contact">
+                <a
+                  className="footer-email"
+                  href={"mailto:" + contact.email}
+                  title={en ? "Compose email" : "写邮件"}
+                >
+                  {contact.email}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+                <CopyEmail en={en} />
+              </div>
             </div>
             <div className="footer-links">
               <b>{en ? "Explore" : "探索作品"}</b>

@@ -305,6 +305,24 @@ h3 {
   display: grid;
   grid-template-columns: 1fr 2fr;
 }
+#about h2 {
+  text-wrap: balance;
+  font-size: clamp(27px, 5vw, 96px);
+}
+#about p + p {
+  margin-top: 0.8em;
+}
+#about p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+#about p a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
 #about p,
 article p {
   color: var(--dim);

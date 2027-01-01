@@ -81,11 +81,22 @@ export default async function Home({ params }: Props) {
       <section id="about">
         <div className="eyebrow">01 / ABOUT</div>
         <div>
-          <h2>{en ? "Space & rhythm." : "留白，也有节奏。"}</h2>
+          <h2>{en ? "That second of hesitation." : "我在意那一秒的犹豫。"}</h2>
           <p>
             {en
-              ? "I borrow from the margins of a book and the pause before a film cuts to the next scene. Years of designing for the web and Web3 have shaped my eye for those quieter details, from the weight of a number to the way a transition comes to rest."
-              : "我的灵感常常来自书页上的留白，或是电影转场前的一瞬停顿。做了多年互联网与 Web3 产品设计，我依然会为一个数字的字重、一段动效收尾的速度反复推敲。对我来说，界面的美感就藏在这些细微的分寸里。"}
+              ? "When I try a prototype, I pay attention to the moments when I’m tempted to tap twice. Did the transfer go through? Should I wait?"
+              : "试用自己做的原型时，我会留意那些忍不住想再点一次的时刻。刚才那笔转账发出去了吗？还要再等等吗？"}
+          </p>
+          <p>
+            {en ? "In " : "在 "}
+            <Link href={`/${lang}/work/wallet`}>Moka Wallet</Link>
+            {en
+              ? ", the send button becomes a way to check progress. In "
+              : " 里，我让发送按钮在转账提交后变成查看进度的入口。在 "}
+            <Link href={`/${lang}/work/motion`}>Motion Studio</Link>
+            {en
+              ? ", I replay the confirmation at half speed to see how much time to leave between the checkmark and the message."
+              : " 里，我把到账动画调到半速，反复看对勾落定后，隔多久出现文字，读起来最自然。"}
           </p>
         </div>
         <Identity en={en} />
