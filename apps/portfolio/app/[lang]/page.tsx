@@ -80,11 +80,14 @@ export default async function Home({ params }: Props) {
       </section>
       <section id="about">
         <div className="eyebrow">01 / ABOUT</div>
-        <h2>{en ? "I write a little code, too" : "我也写一点代码"}<span>{en ? "." : "。"}</span></h2>
+        <h2>
+          {en ? "Design in code" : "画界面，也写交互"}
+          <span>{en ? "." : "。"}</span>
+        </h2>
         <p>
           {en
-            ? "I like turning my designs into working prototypes. When I lift my finger, should the page stop or glide a little further? I get a feel for the timing by trying both."
-            : "画完界面，我喜欢做个原型试试手感。松手时，画面该立刻停住，还是再滑一小段？两种都试过，心里才有数。"}
+            ? "I use design tools to work out what you see first, then code a prototype to feel how it responds to a tap or a drag."
+            : "我先用排版理清信息的主次，再用代码试手感。按钮按下去，多久给出反馈？拖动时，画面跟不跟手？"}
         </p>
         <Identity en={en} />
       </section>

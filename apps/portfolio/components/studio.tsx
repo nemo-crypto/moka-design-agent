@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export function Identity({ en }: { en: boolean }) {
@@ -18,6 +19,7 @@ export function Identity({ en }: { en: boolean }) {
 
   function heading(direction: number, label: string) {
     const selected = side === direction;
+    const Arrow = direction === 1 ? ArrowRight : ArrowLeft;
     return (
       <h3>
         <button
@@ -27,6 +29,7 @@ export function Identity({ en }: { en: boolean }) {
           onClick={() => split(selected ? 50 : 50 + direction * 32, true)}
         >
           {label}
+          <Arrow size={18} aria-hidden="true" />
         </button>
       </h3>
     );
@@ -76,13 +79,10 @@ export function Identity({ en }: { en: boolean }) {
   }, []);
   return (
     <div className="identity">
-      <div>
+      <div className="discipline">
         {heading(1, "UI Design")}
-        {en ? "Product design" : "产品设计"}
-        <br />
-        {en ? "Design systems" : "设计系统"}
-        <br />
-        {en ? "Interactive prototypes" : "交互原型"}
+        <div>{en ? "Product design · Design systems" : "产品设计 · 设计系统"}</div>
+        <small>Figma · Prototyping</small>
       </div>
       <div className="compare" id="globe">
         <div className="planet-art" aria-hidden="true">
@@ -111,7 +111,10 @@ export function Identity({ en }: { en: boolean }) {
             </svg>
           </div>
         </div>
-        <span aria-hidden="true">↔</span>
+        <span aria-hidden="true">
+          <ChevronLeft size={16} />
+          <ChevronRight size={16} />
+        </span>
         <input
           type="range"
           min="5"
@@ -126,12 +129,10 @@ export function Identity({ en }: { en: boolean }) {
           }
         />
       </div>
-      <div>
-        {heading(-1, "Motion & 3D")}Three.js · WebGL
-        <br />
-        GSAP · Motion
-        <br />
-        {en ? "3D animation" : "三维交互动效"}
+      <div className="discipline">
+        {heading(-1, "Motion & 3D")}
+        <div>{en ? "Motion design · Interactive 3D" : "交互动效 · 三维体验"}</div>
+        <small>Three.js · GSAP · Motion</small>
       </div>
     </div>
   );
