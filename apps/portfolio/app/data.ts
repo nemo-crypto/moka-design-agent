@@ -3,6 +3,7 @@ export const github = "https://github.com/nemo-crypto";
 export const projects = [
   {
     slug: "motion",
+    palette: ["#1B1C21", "#846DE2", "#BE9DFF", "#5AA89B"],
     label: ["个人项目", "Personal project"],
     decision: [
       "我把时间线放在预览下方，方便在同一帧来回推敲。调到半速，图标落定和文字浮现之间的那一点时间差，就变得清晰可见。",
@@ -28,6 +29,7 @@ export const projects = [
   },
   {
     slug: "wallet",
+    palette: ["#182D27", "#165C45", "#CCD6CE", "#F3F3ED"],
     label: ["概念原型", "Concept"],
     decision: [
       "等待确认时，按钮变成查询进度的入口，交易编号留在原处。熟悉的位置给了用户一个明确的下一步，也减少了重复发送的可能。",
@@ -53,6 +55,7 @@ export const projects = [
   },
   {
     slug: "system",
+    palette: ["#2E3438", "#077BC0", "#D9E3ED", "#F6F9FC"],
     label: ["个人项目", "Personal project"],
     decision: [
       "我把较长的提示移到输入框下方，给搜索词留出完整的一行。阅读方向改变时，图标和清空按钮随之换边，文字和控件之间的间距保持一致。",

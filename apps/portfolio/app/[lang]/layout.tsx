@@ -40,11 +40,11 @@ export default async function Layout({
         <header>
           <Link className="logo" aria-label="Moka" href={home} />
           <nav>
-            {["work", "about", "lab"].map((n, i) => (
+            {["work", "about", "design-tools", "lab"].map((n, i) => (
               <Link href={home + "#" + n} key={n}>
                 {en
-                  ? ["Work", "About", "Lab"][i]
-                  : ["作品", "关于我", "实验室"][i]}
+                  ? ["Work", "About", "Tools", "Lab"][i]
+                  : ["作品", "关于我", "设计工具", "实验室"][i]}
               </Link>
             ))}
           </nav>

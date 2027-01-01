@@ -3,6 +3,8 @@
 import { designTools } from "../app/design-tools";
 import { useEffect, useRef, useState } from "react";
 import {
+  Search,
+  X,
   PenTool,
   Layers,
   MousePointer2,
@@ -209,21 +211,63 @@ export function Tools({ en }: { en: boolean }) {
 
 function DesignShelf({ en }: { en: boolean }) {
   const [category, choose] = useState(-1);
+  const [query, setQuery] = useState("");
+  const search = useRef<HTMLInputElement>(null);
+  const term = query.trim().toLowerCase();
   const labels = [
     en ? "Featured" : "精选",
     ...designTools.map((group) => (en ? group.en : group.zh)),
     en ? "All tools" : "全部工具",
   ];
   const all = category === designTools.length;
-  const items = designTools.flatMap(({ tools }, i) => {
-    const visible =
-      category === -1 ? tools.slice(0, 1) : all || category === i ? tools : [];
-    return visible.map((tool) => ({ tool, i }));
+  const items = designTools.flatMap(({ tools, zh, en: english }, i) => {
+    if (category >= 0 && !all && category !== i) return [];
+    const visible = category === -1 && !term ? tools.slice(0, 1) : tools;
+    return visible
+      .filter(
+        ([mark, name, cn, description]) =>
+          !term ||
+          [mark, name, cn, description, zh, english].some((value) =>
+            value.toLowerCase().includes(term),
+          ),
+      )
+      .map((tool) => ({ tool, i }));
   });
+  function clear() {
+    setQuery("");
+    search.current?.focus();
+  }
   return (
-    <section className="design-shelf" aria-labelledby="shelf-title">
+    <section
+      id="design-tools"
+      className="design-shelf"
+      aria-labelledby="shelf-title"
+    >
       <div className="line">
         <h3 id="shelf-title">{en ? "Design tools" : "设计工具"}</h3>
+        <div className="shelf-search">
+          <Search size={17} aria-hidden="true" />
+          <input
+            type="text"
+            ref={search}
+            role="searchbox"
+            value={query}
+            aria-label={en ? "Search design tools" : "搜索设计工具"}
+            placeholder={en ? "Search by tool or task" : "搜索工具或用途"}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && !e.nativeEvent.isComposing) clear();
+            }}
+          />
+          {query && (
+            <button
+              aria-label={en ? "Clear search" : "清空搜索"}
+              onClick={clear}
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
         <span aria-live="polite" className="eyebrow">
           {items.length} /{" "}
           {designTools.reduce((sum, g) => sum + g.tools.length, 0)}
@@ -237,13 +281,32 @@ function DesignShelf({ en }: { en: boolean }) {
         {labels.map((label, i) => (
           <button
             key={label}
-            aria-pressed={category === i - 1}
-            onClick={() => choose(i - 1)}
+            aria-pressed={
+              (term && category === -1 ? designTools.length : category) ===
+              i - 1
+            }
+            onClick={() => {
+              choose(i - 1);
+              if (i === 0) setQuery("");
+            }}
           >
             {label}
           </button>
         ))}
       </div>
+      {!items.length && (
+        <div className="shelf-empty">
+          {en ? "No matching tools" : "没有匹配的工具"}
+          <button
+            onClick={() => {
+              choose(-1);
+              clear();
+            }}
+          >
+            {en ? "Reset filters" : "重置筛选"}
+          </button>
+        </div>
+      )}
       <div className="kit-grid shelf-grid">
         {items.map(({ tool: [mark, name, zh, english, domain], i }) => (
           <a
