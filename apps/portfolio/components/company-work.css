@@ -26,3 +26,5 @@
  .company-work summary img{width:26%;border-radius:6px}
  .company-work summary strong{font-size:16px}
 }
+
+.consumer-feature{padding:22px 0;margin-bottom:28px;border-block:1px solid var(--line);color:var(--accent)}

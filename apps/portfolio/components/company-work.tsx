@@ -48,6 +48,10 @@ export function CompanyWork({ en, preview = false }: { en: boolean; preview?: bo
       <div className="eyebrow">{preview ? "02 / " : ""}CLIENT WORK</div>
       <h2>{en ? "Product work" : "商业项目"}</h2>
       {preview ? (
+        <>
+        <Link className="consumer-feature" href={work + "#oripa"}>
+          <strong>{en ? "Consumer products · Oripa, Unravel & Yoyo Market" : "海外 C 端 · Oripa、Unravel 与 Yoyo Market"} <ArrowUpRight /></strong>
+        </Link>
         <div className="company-covers">
           <Link href={work + "#jd"}>
             <Image src="/client-work/jd-15.jpg" width={1920} height={1080} alt="" />
@@ -61,6 +65,7 @@ export function CompanyWork({ en, preview = false }: { en: boolean; preview?: bo
             <strong>{en ? "Hualala · Restaurant tools" : "哗啦啦 · 餐饮 SaaS"} <ArrowUpRight /></strong>
           </Link>
         </div>
+        </>
       ) : (
         <>
           <h3 id="jd">{en ? "JD · Enterprise procurement" : "京东 · 政企采购"}</h3>

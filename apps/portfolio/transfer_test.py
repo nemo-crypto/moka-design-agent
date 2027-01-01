@@ -18,7 +18,7 @@ with sync_playwright() as w:
         for width in [320, 390, 1440]:
             page.set_viewport_size(dict(width=width,height=920))
             page.goto(f'{origin}/{lang}/work')
-            page.locator('.flow-entry').click()
+            page.locator('.flow-entry[href*=wallet]').click()
             page.wait_for_url(f'{origin}/{lang}/work/wallet#transfer')
             expect(demo).to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

@@ -1,3 +1,4 @@
+import { ConsumerWork } from "../../../components/consumer-work";
 import { CompanyWork } from "../../../components/company-work";
 import { Effects } from "../../../components/studio";
 import Image from "next/image";
@@ -21,8 +22,11 @@ export default async function Portfolio({ params }: Props) {
       <Schema lang={lang} project="work" />
       <h1 className="sr-only">{en ? "Portfolio" : "作品集"}</h1>
       <Effects en={en} />
+      <a className="flow-entry" href="#oripa">
+        {en ? "International consumer products" : "海外 C 端 · Oripa、Unravel 与预测市场"} ↓
+      </a>
       <a className="flow-entry" href={`/${lang}/work/wallet#transfer`}>
-        {en ? "Consumer UX · Try the full wallet transfer flow" : "C 端交互案例 · 体验一笔完整的钱包转账"} <ArrowUpRight size={18}/>
+        {en ? "Concept · Try the wallet transfer flow" : "个人原型 · 体验完整转账流程"} <ArrowUpRight size={18}/>
       </a>
       <Highlights en={en} />
       <section className="portfolio-projects" aria-labelledby="work-list">
@@ -107,6 +111,7 @@ export default async function Portfolio({ params }: Props) {
           ))}
         </div>
       </section>
+      <ConsumerWork en={en} />
       <CompanyWork en={en} />
     </main>
   );
