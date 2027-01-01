@@ -375,7 +375,7 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
           )}
         </small>
       </div>
-      <div className="tb-intro">
+      <div className="tb-intro" id="tapbit-system">
         <div>
           <h3>{t("组件库与主题搭建", "Component library & themes")}</h3>
           <p>

@@ -1,13 +1,3 @@
-.consumer-work nav {
-  display: flex;
-  gap: 1.5em;
-  flex-wrap: wrap;
-  margin: 64px 0 20px;
-  font-size: 15px;
-}
-.consumer-work nav a:hover {
-  color: var(--accent);
-}
 .consumer-work .consumer-study,
 #company-work .consumer-study {
   --tone: #ac1455;

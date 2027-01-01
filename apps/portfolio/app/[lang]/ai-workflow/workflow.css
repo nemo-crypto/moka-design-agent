@@ -1264,7 +1264,7 @@
   padding: 19px 21px;
   border-radius: 20px;
   --surface: #0c0b1d;
-  --edge: hsl(var(--h) 94% 77% / 0.62);
+
   background:
     radial-gradient(
       ellipse 78% 50% at 8% 50%,
@@ -1272,7 +1272,7 @@
       transparent
     ),
     var(--surface);
-  border: 1px solid var(--edge);
+  border: 0;
   color: white;
   box-shadow: 0 14px 36px #02001488;
   font-size: 18px;
@@ -1284,12 +1284,12 @@
   left: var(--tip);
   width: 32px;
   height: 12px;
-  top: calc(100% - 1.5px);
+  top: calc(100% - 3px);
   transform: translateX(-50%);
   overflow: visible;
 }
 .orb-detail[data-side="bottom"] .orb-tail {
-  top: -10.5px;
+  top: -9px;
   transform: translateX(-50%) scaleY(-1);
 }
 .orb-detail b::before {
@@ -1392,5 +1392,148 @@
   .orb-detail {
     animation: none;
     content: none;
+  }
+}
+.skill-map {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4%;
+  align-items: center;
+  margin: 32px 0;
+  padding: clamp(22px, 4vw, 64px);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 70% 20%, #7f62e91c, transparent 65%), #111116;
+  color: #faf9ff;
+  border: 1px solid #ffffff17;
+}
+.skill-map code {
+  color: #c2acff;
+}
+.map-notes h3 {
+  font-size: clamp(23px, 2vw, 36px);
+  margin: 14px 0 8px;
+  letter-spacing: -0.03em;
+}
+.skill-map p {
+  color: #bcb9ca;
+  font-size: 15px;
+}
+.map-prompt {
+  margin-top: 22px;
+  border-top: 1px solid #ffffff22;
+  padding-top: 20px;
+  min-height: 9.6em;
+}
+.map-prompt strong {
+  font-size: 15px;
+}
+.map-prompt p {
+  margin-top: 10px;
+}
+.map-graph {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 23% 33% 44%;
+  grid-template-rows: repeat(3, 1fr);
+  align-items: center;
+  container-type: inline-size;
+  aspect-ratio: 1.94;
+}
+.map-graph:before {
+  content: "";
+  position: absolute;
+  inset: -10% -5%;
+  background: radial-gradient(#ffffff26 1px, transparent 1.2px) center/16px 16px;
+  mask-image: radial-gradient(ellipse, black 5%, transparent 77%);
+  z-index: -2;
+}
+.map-source,
+.map-graph button {
+  background: #0a0a0f;
+  border: 1px solid #ffffff20;
+  box-shadow: 0 8px 20px #0002;
+}
+.map-source {
+  grid-row: 1/4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.2cqw;
+  font-size: 3cqw;
+  aspect-ratio: 1;
+  border-radius: 5cqw;
+  color: #cfbaff;
+}
+.map-source svg {
+  width: 9cqw;
+  height: 9cqw;
+}
+.map-paths {
+  position: absolute;
+  left: 22%;
+  width: 35%;
+  height: 100%;
+  z-index: -1;
+}
+.map-graph button {
+  grid-column: 3;
+  position: relative;
+  height: 77%;
+  gap: 2.4cqw;
+  padding-left: 5cqw;
+  font-size: 3.6cqw;
+  border-radius: 3cqw;
+  white-space: nowrap;
+  color: #fafaff;
+}
+.map-graph button svg {
+  color: var(--tool);
+  width: 5.8cqw;
+  height: 5.8cqw;
+}
+.map-graph button::before {
+  content: "";
+  width: 1.8cqw;
+  height: 1.8cqw;
+  left: -1cqw;
+  position: absolute;
+  background: var(--tool);
+  border-radius: 50%;
+}
+.map-graph button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--tool);
+  background: color-mix(in srgb, var(--tool) 10%, #0a0a0f);
+  box-shadow: 0 0 5cqw color-mix(in srgb, var(--tool) 13%, transparent);
+}
+.map-signal {
+  stroke-dasharray: 8 92;
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map-signal {
+    animation: tool-path 2.2s linear infinite;
+  }
+}
+@keyframes tool-path {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@media (max-width: 880px) {
+  .skill-map {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .map-graph {
+    grid-row: 1;
+    width: min(100%, 520px);
+    margin: auto;
+  }
+  .map-prompt {
+    min-height: 0;
   }
 }

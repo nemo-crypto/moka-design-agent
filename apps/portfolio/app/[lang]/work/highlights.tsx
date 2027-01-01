@@ -1,92 +1,88 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Wifi } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./highlights.css";
 
 const clips = [
-  ["Moka Wallet", "/work/wallet", "wallet", "transfer.png"],
-  ["Motion Studio", "/work/motion", "motion", "motion.png"],
-  ["Harbor City", "/vibe-coding#motion-demo", "city", "vibe/city.webp"],
-  ["Moka UI", "/work/system", "system", "system.png"],
-  ["Orbit Pass", "/vibe-coding#pass-demo", "pass", ""],
+  [
+    "tapbit-futures",
+    "合约交易",
+    "Futures",
+    "/tapbit/futures/dark",
+    "",
+    "#f9cf7d",
+  ],
+  ["case-bgw-active", "银行卡", "Wallet Card", "active", "settings", "#62e8f3"],
+  [
+    "tapbit-spot",
+    "现货交易",
+    "Spot trading",
+    "/tapbit/spot/overview",
+    "",
+    "#86e3af",
+  ],
+  ["case-bgw-swap", "跨链兑换", "Cross-chain swap", "quote", "swap", "#a59aff"],
+  [
+    "tapbit-copy",
+    "跟单交易",
+    "Copy trading",
+    "/tapbit/trader/overview",
+    "",
+    "#72e5ba",
+  ],
+  ["case-bgw-home", "资产与行情", "Markets", "market", "home", "#78baff"],
+  [
+    "tapbit-futures",
+    "合约行情",
+    "Market chart",
+    "/tapbit/futures/chart",
+    "/tapbit/futures/ticket",
+    "#f9909e",
+  ],
+  ["case-bgw-earn", "稳定币理财", "Earn", "product", "earn", "#8ce9c0"],
+  [
+    "tapbit-spot",
+    "移动端交易",
+    "Spot orders",
+    "/tapbit/spot/limit-buy",
+    "/tapbit/spot/limit-sell",
+    "#ffab72",
+  ],
+  ["case-bgw-limit", "限价委托", "Limit orders", "open", "limit", "#bca8ff"],
+  [
+    "tapbit-futures",
+    "浅色交易页",
+    "Light theme",
+    "/tapbit/futures/light",
+    "",
+    "#9fcaff",
+  ],
+  ["case-bgw-fund", "钱包充值", "Deposits", "fundcoin", "fund", "#74e8e2"],
+  [
+    "tapbit-copy",
+    "交易偏好",
+    "Trading history",
+    "/tapbit/trader/history",
+    "",
+    "#fbb776",
+  ],
+  ["case-bgw-auth", "支付管理", "Payments", "paid", "auth", "#88cbff"],
 ] as const;
-
-function Card() {
-  return (
-    <div className="mint-card">
-      <svg viewBox="0 0 360 224" fill="none">
-        {Array.from({ length: 22 }, (_, i) => (
-          <path
-            key={i}
-            d={`M${64 + i * 6} -5 C ${305 + i * 4} 84 ${112 + i * 6} 146 ${400 + i * 4} 213`}
-            stroke="#273966"
-            strokeWidth="1.3"
-          />
-        ))}
-        <rect
-          x="25"
-          y="91"
-          width="45"
-          height="35"
-          rx="7"
-          fill="#ffe9a9"
-          stroke="#ae965b"
-        />
-        <path d="M25 101H70M25 115H70M37 91V126M58 91V126" stroke="#aa8e4e" />
-        <rect
-          x="37"
-          y="100"
-          width="21"
-          height="16"
-          rx="4"
-          fill="#ffe59b"
-          stroke="#aa8e4e"
-        />
-      </svg>
-      <strong>Moka</strong>
-      <Wifi />
-      <span>••••　2048</span>
-    </div>
-  );
-}
-
-function Pass() {
-  return (
-    <div className="pass-print">
-      <span>
-        Orbit
-        <br />
-        Pass
-      </span>
-      <svg viewBox="-110 -110 220 220" fill="none" stroke="currentColor">
-        {Array.from({ length: 64 }, (_, i) => (
-          <ellipse
-            key={i}
-            rx="51"
-            ry="23"
-            cx="51"
-            transform={`rotate(${(i * 360) / 64}) rotate(47 51 0)`}
-          />
-        ))}
-      </svg>
-      <i />
-    </div>
-  );
-}
-
+const src = (key: string) =>
+  (key.startsWith("/") ? key : "/consumer/bgw-" + key) + ".png";
 export function Highlights({ en }: { en: boolean }) {
   const [current, set] = useState(0),
-    [paused, pause] = useState(true),
+    [reduced, reduce] = useState(true),
     [visible, show] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
-  const running = visible && !paused;
+  const running = visible && !reduced;
   const move = (by: number) =>
     set((i) => (i + by + clips.length) % clips.length);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => pause(media.matches);
+    const sync = () => reduce(media.matches);
     sync();
     media.addEventListener("change", sync);
     let inView = false;
@@ -114,20 +110,14 @@ export function Highlights({ en }: { en: boolean }) {
     };
   }, []);
   useEffect(() => {
-    const video = root.current?.querySelector<HTMLVideoElement>(
-      '[data-offset="0"] video',
-    );
     if (!running) return;
-    video?.play().catch(() => {});
-    const timer = setTimeout(() => move(1), 5500);
-    return () => {
-      clearTimeout(timer);
-      video?.pause();
-    };
+    const timer = setTimeout(() => move(1), 3200);
+    return () => clearTimeout(timer);
   }, [running, current]);
   return (
     <div
       ref={root}
+      id="work-top"
       className="highlights"
       role="region"
       aria-label={en ? "Project highlights" : "作品片段"}
@@ -168,43 +158,62 @@ export function Highlights({ en }: { en: boolean }) {
           }
         }}
       >
-        {clips.map(([, , id, poster], i) => {
-          const half = Math.floor(clips.length / 2);
+        {clips.map(([target, zh, english, first, second, color], i) => {
+          const half = clips.length / 2;
           const offset =
             ((i - current + clips.length + half) % clips.length) - half;
+          if (Math.abs(offset) > 2) return null;
           return (
             <div
-              className={"clip clip-" + id}
-              key={id}
+              className="clip"
+              key={first}
               data-offset={offset}
               aria-hidden={offset !== 0}
+              style={{ "--glow": color } as React.CSSProperties}
             >
-              {id === "wallet" && <Card />}
-              {id === "pass" ? (
-                <Pass />
-              ) : id === "city" ? (
-                <img src={"/" + poster} alt="" draggable={false} />
-              ) : (
-                <video
-                  muted
-                  playsInline
-                  loop
-                  preload="none"
-                  poster={"/" + poster}
-                  src={"/" + id + ".mp4"}
-                />
-              )}
+              <div className="clip-copy">
+                <small>
+                  {target.startsWith("tapbit") ? "Tapbit" : "Bitget Wallet"}
+                </small>
+                <strong>{en ? english : zh}</strong>
+                <span>
+                  {second ? "MOBILE" : "WEB"}　/　
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <svg
+                className="clip-lines"
+                viewBox="0 0 600 240"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                {Array.from({ length: 18 }, (_, n) => (
+                  <path
+                    key={n}
+                    d={`M-10 ${110 + 6 * n} Q125 ${20 - 4 * n} 260 ${118 + 4 * n} T620 ${45 + n * 6}`}
+                  />
+                ))}
+              </svg>
+              <div className={second ? "clip-phones" : "clip-web"}>
+                {[first, second].filter(Boolean).map((key) => (
+                  <img
+                    key={key}
+                    src={src(key)}
+                    alt=""
+                    draggable={false}
+                    decoding="async"
+                  />
+                ))}
+              </div>
             </div>
           );
         })}
         <a
           className="clip-link"
           draggable={false}
-          href={(en ? "/en" : "/zh") + clips[current][1]}
-          aria-label={clips[current][0]}
-          onFocus={(e) => {
-            if (e.currentTarget.matches(":focus-visible")) pause(true);
-          }}
+          href={"#" + clips[current][0]}
+          aria-label={clips[current][en ? 2 : 1]}
         />
         <button
           className="clip-prev"
@@ -222,22 +231,16 @@ export function Highlights({ en }: { en: boolean }) {
         </button>
       </div>
       <div className="clip-controls">
-        {clips.map(([name], i) => (
+        {clips.map(([, zh, english], i) => (
           <button
-            key={name}
-            aria-label={name}
+            key={english}
+            aria-label={en ? english : zh}
             aria-pressed={i === current}
             onClick={() => set(i)}
           >
             <i />
           </button>
         ))}
-        <button
-          aria-label={paused ? (en ? "Play" : "播放") : en ? "Pause" : "暂停"}
-          onClick={() => pause(!paused)}
-        >
-          {paused ? <Play size={15} /> : <Pause size={15} />}
-        </button>
       </div>
     </div>
   );

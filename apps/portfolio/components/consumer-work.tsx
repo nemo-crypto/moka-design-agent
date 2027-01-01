@@ -1087,15 +1087,6 @@ export function ConsumerWork({ en }: { en: boolean }) {
   ];
   return (
     <div className="consumer-work">
-      <nav aria-label={t("项目目录", "Project index")}>
-        {projects.map((p) => (
-          <a key={p.id} href={"#" + p.id}>
-            {p.name} ↓
-          </a>
-        ))}
-        <a href="#jd">{t("京东", "JD")} ↓</a>
-        <a href="#wuba-data">{t("58同城", "58.com")} ↓</a>
-      </nav>
       {projects.map((p, index) => !("groups" in p) ? (
         <TapbitLibrary key={p.id} en={en} number={index + 1} />
       ) : (

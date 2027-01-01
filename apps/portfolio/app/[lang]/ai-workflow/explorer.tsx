@@ -437,7 +437,7 @@ export function Explorer({ en }: { en: boolean }) {
             <path
               d="M0 2 C10 2 10 10 16 10 C19 10 20 2 32 2"
               fill="var(--surface)"
-              stroke="var(--edge)"
+              stroke="none"
             />
           </svg>
           <b>{en ? item.en : item.zh}</b>

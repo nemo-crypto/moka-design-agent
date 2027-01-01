@@ -145,7 +145,7 @@ export function CompanyWork({
             ? "I worked on the front end of the research portal, WeChat mini program and dashboard editor. The following reconstructions use simulated data."
             : "在 58 同城，我做的是前端开发。主要参与了研报平台、微信小程序和数据大屏的界面与交互实现。以下为概念复原稿，图表使用模拟数据。"}
         </p>
-        <div className="flow-group">
+        <div className="flow-group" id="wuba-reports">
           <div className="flow-head">
             <h3>
               <small>01</small>
@@ -209,7 +209,7 @@ export function CompanyWork({
             />
           </div>
         </div>
-        <div className="flow-group">
+        <div className="flow-group" id="wuba-insights">
           <div className="flow-head">
             <h3>
               <small>02</small>
@@ -263,7 +263,7 @@ export function CompanyWork({
             }
           />
         </div>
-        <div className="flow-group">
+        <div className="flow-group" id="wuba-bi">
           <div className="flow-head">
             <h3>
               <small>03</small>
