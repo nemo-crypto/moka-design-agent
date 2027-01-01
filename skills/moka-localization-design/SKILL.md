@@ -67,4 +67,4 @@ python3 scripts/matrix.py check page.csv --sizes 320 390 1440 --locales zh-CN:lt
 
 按[联合验收说明](../../workflows/joint-review.md)执行。选择长译文与双向排版。德语和阿拉伯语分组记录，分别保留原始输入、显示值与复制结果的脱敏样例。
 
-使用[排版压力测试](../../design-system/guide/stress.html)。分别改变文案长度和字号，核对 RTL 顺序。扩展文本只用于布局测试，交付前替换为正式译文。
+使用[排版压力测试](../../design-system/guide/stress.html)。分别改变文案长度和字号，核对 RTL 顺序。复现溢出记录时对齐卡片宽度，检查单行截断与换行后固定高度裁切。扩展文本只用于布局测试，交付前替换为正式译文。

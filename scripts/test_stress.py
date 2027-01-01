@@ -32,8 +32,24 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
         assert len(rows) == len({(r['lang'], r['rate'], r['amount'], r['size']) for r in rows}) == 160
         assert all(r['width'] == width for r in rows)
         assert data['counts']['bad'] > 0 and data['counts']['good'] == 0, data['counts']
+        issues = [issue for row in rows for issue in row['bad']]
+        assert {issue['axis'] for issue in issues} == {'x', 'y'}
+        assert all(issue['excess'] > 0 for issue in issues)
+        assert data['counts']['bad'] == sum(bool(row['bad']) for row in rows)
+        assert any(row['bad'] and all(i['axis'] == 'y' for i in row['bad']) for row in rows)
         print(width, data['counts'])
     page.click('#details summary')
+    page.get_by_role('button', name='复现 Deutsch · 增长 100% · 零值 · 字号 200%').click()
+    expect(page.locator('#replay')).to_be_focused()
+    expect(page.locator('#replay')).to_contain_text('批量宽度 420 px')
+    actual = page.locator('#examples .bad').evaluate('el => Math.round(el.getBoundingClientRect().width)')
+    expect(page.locator('#replay')).to_contain_text(f'当前预览 {actual} px')
+    expect(page.locator('.bad + output')).to_contain_text('操作纵向超出')
+    expect(page.locator('.good bdi')).to_have_text('0.00 USDC')
+    expect(page.locator('.good')).to_have_attribute('lang', 'de')
+    expect(page.locator('#save')).to_be_enabled()
+    page.select_option('#size', '100')
+    expect(page.locator('#replay')).to_be_hidden()
     for width in (320, 390, 768, 1440):
         page.set_viewport_size(dict(width=width, height=800))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width

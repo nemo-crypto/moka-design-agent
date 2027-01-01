@@ -13,6 +13,7 @@
 .demo bdi{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 .demo span{margin-top:1rem;padding:.55em;text-align:center;border-radius:var(--control);background:var(--accent);color:var(--on-accent)}
 .bad>*{overflow:hidden;white-space:nowrap;font-weight:600}
+.bad span{white-space:normal;overflow-wrap:anywhere;height:44px}
 .good bdi{font-size:1.35em;font-weight:700;margin-top:.25em}
 .good div{color:var(--muted)}
 .good>*{white-space:normal;overflow-wrap:anywhere}
@@ -26,7 +27,7 @@ select,label{max-width:100%}
 <header><div class="wrap bar"><a href="index.html#simulate"><b>✳ Moka</b>　设计指南</a><a href="index.html#lint">检查实际画板 ↗</a></div></header>
 <main class="wrap">
 <h1>排版压力测试</h1>
-<p>用同一笔合成金额比较固定单行和弹性换行。增长按字素数模拟，重复原文片段，仅用于检查空间。</p>
+<p>用同一笔合成金额比较固定尺寸和弹性换行。增长按字素数模拟，重复原文片段，仅用于检查空间。</p>
 <div class="bar">
 <label>语言 <select id="lang"></select></label>
 <label>文案增长 <select id="growth"></select></label>
@@ -34,8 +35,9 @@ select,label{max-width:100%}
 <label>字号 <select id="size"></select></label>
 <label>卡片宽度 <select id="width"><option>288</option><option>343</option><option>420</option></select> px</label>
 </div>
+<p id="replay" tabindex="-1" hidden></p>
 <div id="examples">
-<div class="sample"><h2>问题版 · 固定单行</h2><p>标题与金额同等强调，长操作名可能被裁切。</p><div class="demo bad"></div><output></output></div>
+<div class="sample"><h2>问题版 · 固定高度</h2><p>标题、金额限制为单行，操作区固定为 44 px，换行后可能被裁切。</p><div class="demo bad"></div><output></output></div>
 <div class="sample"><h2>修正版 · 内容撑高</h2><p>突出金额，保留符号与单位，操作区随文字换行。</p><div class="demo good"></div><output></output></div>
 </div>
 <h2>批量检查</h2>
@@ -43,7 +45,7 @@ select,label{max-width:100%}
 <div class="bar"><button id="run" class="primary" disabled>检查 160 组</button><button id="save" disabled>下载明细 JSON</button></div>
 <p role="status" id="summary"></p>
 <details id="details" hidden><summary>查看裁切记录</summary><ol id="results"></ol></details>
-<p>只检查示例内部的水平溢出。换行位置、双向阅读、金额含义和真实译文仍需人工核对。金额使用原始字符串，未做地区化转换。</p>
+<p>检查示例中标题、金额和操作区的横向与纵向溢出。换行位置、双向阅读、金额含义和真实译文仍需人工核对。金额使用原始字符串，未做地区化转换。</p>
 </main>
 <div id="probe" aria-hidden="true"></div>
 </html>

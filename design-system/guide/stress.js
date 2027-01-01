@@ -44,9 +44,25 @@ function fill(box,{lang,rate,index,size,width}){
 }
 function measure(box){
   return Array.from(box.children).flatMap((node,i)=>{
-    const excess=node.scrollWidth-node.clientWidth
-    return excess>0?[{field:fields[i],excess,fix:fixes[i]}]:[]
+    const issues=[]
+    const x=node.scrollWidth-node.clientWidth
+    const y=node.scrollHeight-node.clientHeight
+    if(x>0)issues.push({field:fields[i],axis:'x',excess:x,fix:fixes[i]})
+    if(y>0)issues.push({field:fields[i],axis:'y',excess:y,fix:'移除固定高度，检查放大后末行和底部留白'})
+    return issues
   })
+}
+function describe(issue){
+  return issue.field+(issue.axis==='x'?'横向':'纵向')+'超出 '+issue.excess+' px'
+}
+function replay(row){
+  get('lang').value=row.lang
+  get('growth').value=row.rate
+  get('size').value=row.size
+  get('value').value=amounts.findIndex(([name])=>name===row.amount)
+  get('replay').hidden=false
+  preview()
+  get('replay').focus()
 }
 function preview(){
   for(const variant of variants){
@@ -57,7 +73,11 @@ function preview(){
     const issues=measure(box)
     output.classList.toggle('warning',issues.length>0)
     output.textContent=Math.round(box.getBoundingClientRect().width)+' px · '+(issues.length?
-      issues.map(i=>i.field+'超出 '+i.excess+' px，'+i.fix).join('。'):'未发现横向裁切')
+      issues.map(i=>describe(i)+'，'+i.fix).join('。'):'未发现横向或纵向溢出')
+  }
+  if(!get('replay').hidden){
+    const actual=Math.round(document.querySelector('#examples .bad').getBoundingClientRect().width)
+    get('replay').textContent='已还原测试条件 · 批量宽度 '+get('width').value+' px · 当前预览 '+actual+' px'
   }
 }
 let report=null
@@ -67,7 +87,11 @@ function reset(){
   get('results').replaceChildren()
   get('summary').textContent=''
 }
+function labelsForRow(row){
+  return [languages[row.lang][0],'增长 '+row.rate+'%',row.amount,'字号 '+row.size+'%'].join(' · ')
+}
 function batch(){
+  get('replay').hidden=true
   reset()
   const width=+get('width').value
   const probe=get('probe'),rows=[]
@@ -92,8 +116,13 @@ function batch(){
   for(const row of rows){
     if(!row.bad.length&&!row.good.length)continue
     const li=document.createElement('li')
-    const labels=variants.map((v,i)=>(i?'修正版':'问题版')+' '+(row[v].map(x=>x.field+' +'+x.excess+' px').join('、')||'无溢出'))
-    li.textContent=[row.lang,'增长 '+row.rate+'%',row.amount,'字号 '+row.size+'%',...labels].join(' · ')
+    const labels=variants.map((v,i)=>(i?'修正版':'问题版')+' '+(row[v].map(describe).join('、')||'无溢出'))
+    li.textContent=[labelsForRow(row),...labels].join(' · ')
+    const button=document.createElement('button')
+    button.textContent='复现'
+    button.setAttribute('aria-label','复现 '+labelsForRow(row))
+    button.onclick=()=>replay(row)
+    li.append(' ',button)
     get('results').append(li)
   }
   report={format:'moka-stress-1',width,counts,rows}
@@ -111,6 +140,7 @@ get('save').onclick=()=>{
 }
 get('run').onclick=batch
 for(const select of document.querySelectorAll('select'))select.onchange=()=>{
+  get('replay').hidden=true
   if(select.id==='width')reset()
   preview()
 }
