@@ -1,0 +1,474 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    500 14px/1.4 -apple-system,
+    "PingFang SC",
+    sans-serif;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  overflow: hidden;
+  background: #03112d;
+  font-variant-numeric: tabular-nums;
+}
+main {
+  position: absolute;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+svg {
+  display: block;
+}
+text {
+  font:
+    11px Arial,
+    "PingFang SC";
+  fill: currentColor;
+  opacity: 0.65;
+}
+.row,
+header,
+nav,
+.tabs,
+.ring,
+.bar,
+.legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.phone {
+  width: 390px;
+  height: 844px;
+  background: linear-gradient(#daeaff, #f3f7fe 33%);
+  padding: 16px;
+  color: #102445;
+}
+.phone > .row:first-child {
+  margin: 0 10px;
+}
+.phone header {
+  height: 60px;
+  font-size: 16px;
+}
+.phone header button {
+  width: 84px;
+  text-align: left;
+}
+.phone em {
+  background: #ffffff77;
+  padding: 6px 8px;
+  font: 600 12px Arial;
+  border-radius: 22px;
+  border: 1px solid #14234920;
+}
+.phone h2 {
+  font-size: 23px;
+}
+.phone small {
+  font-size: 12px;
+  color: #70829a;
+}
+.phone section,
+.hero {
+  padding: 16px 18px;
+  margin-top: 14px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px #205fbe09;
+}
+.hero {
+  background: linear-gradient(117deg, #0b55f3, #3886ff 64%, #59b9ff);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.hero svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.hero strong {
+  display: block;
+  font-size: 38px;
+  margin: 3px 0;
+}
+.hero .row {
+  width: 72%;
+}
+.hero > *:not(svg) {
+  position: relative;
+}
+.phone h3 {
+  font-size: 16px;
+}
+.phone section > .row + .row {
+  margin-top: 16px;
+}
+.phone section b {
+  display: block;
+  font-size: 20px;
+}
+.phone section .row > div {
+  width: 48%;
+}
+.legend {
+  justify-content: start;
+  font-size: 12px;
+  margin: 12px 0;
+  gap: 6px;
+}
+.legend i,
+.ring i {
+  display: inline-block;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+}
+.phone nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  padding: 0 32px 20px;
+  background: white;
+  border-top: 1px solid #e2ebfa;
+  color: #8495ac;
+  font-size: 11px;
+}
+.phone nav button {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.phone nav:after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 131px;
+  width: 128px;
+  height: 4px;
+  border-radius: 10px;
+  background: black;
+}
+.s0 nav button:first-child,
+.s1 nav button:first-child,
+.s2 nav button:nth-child(2),
+.s3 nav button:nth-child(2),
+.s4 nav button:nth-child(3),
+.s5 nav button:last-child {
+  color: #1565ff;
+}
+.picker h2 {
+  display: none;
+}
+.picker p {
+  color: #1769fc;
+  margin: 26px 0;
+}
+.picker button {
+  display: block;
+  width: 100%;
+  padding: 15px 0;
+  border-bottom: 1px solid #e9f1fc;
+  color: #2576ff;
+}
+.picker section b {
+  font-size: 16px;
+  color: #0c2754;
+}
+.tabs {
+  margin-top: 16px;
+  border-radius: 12px;
+  padding: 4px;
+  background: #d8e7ff;
+}
+.tabs button {
+  width: 50%;
+  padding: 8px;
+}
+.s2 .tabs button:first-child,
+.s3 .tabs button:last-child {
+  background: white;
+  color: #1166fc;
+  border-radius: 10px;
+}
+.s3 .hero {
+  background: linear-gradient(120deg, #0b68d3, #0bb9c4);
+}
+.bar {
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 13px;
+}
+.bar div {
+  flex: 1;
+  background: #859fc626;
+  border-radius: 6px;
+}
+.bar i {
+  display: block;
+  height: 9px;
+  border-radius: 6px;
+}
+.phone section .bar b {
+  font-size: 14px;
+  width: 54px;
+  text-align: right;
+}
+.ring {
+  margin: 14px 0 0;
+}
+.ring svg {
+  transform: rotate(-90deg);
+}
+.ring > div {
+  width: 52%;
+  line-height: 2.2;
+  font-size: 13px;
+}
+.table {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 13px;
+  row-gap: 16px;
+  margin-top: 20px;
+  text-align: right;
+}
+.table span:nth-child(4n + 1) {
+  text-align: left;
+}
+.table span:nth-child(-n + 4) {
+  color: #789;
+}
+.bi {
+  width: 1600px;
+  height: 900px;
+  color: #e1f5ff;
+  padding: 0 26px 22px;
+  background:
+    radial-gradient(ellipse at 50% 0, #12418c66, transparent 56%),
+    linear-gradient(#246de30b 1px, transparent 1px),
+    linear-gradient(90deg, #246de30b 1px, transparent 1px), #040f27;
+  background-size:
+    auto,
+    30px 30px,
+    30px 30px,
+    auto;
+}
+.bi header {
+  height: 78px;
+  position: relative;
+  color: #82d6ff;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #3173be;
+  font-size: 15px;
+}
+.bi h1 {
+  margin: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  letter-spacing: 6px;
+  text-shadow: 0 0 23px #278fff;
+  color: white;
+  text-align: center;
+}
+.bi h1:before,
+.bi h1:after {
+  content: "";
+  position: absolute;
+  right: 110%;
+  top: 50%;
+  width: 140px;
+  height: 9px;
+  background: repeating-linear-gradient(
+    60deg,
+    transparent 0 6px,
+    #40cdff 7px 13px
+  );
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+.bi h1:after {
+  left: 110%;
+  transform: scaleX(-1);
+}
+.choose,
+.metrics,
+.layout {
+  display: flex;
+  gap: 16px;
+}
+.choose {
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+}
+.choose button {
+  padding: 6px 26px;
+  border-radius: 4px;
+  color: #adc8ed;
+}
+.choose button:hover,
+.choose .on,
+.choose button:last-child {
+  color: #7ef8ff;
+  background: #0c4380;
+  box-shadow: inset 0 0 0 1px #32bfff77;
+}
+.metrics > div {
+  width: 25%;
+  background: linear-gradient(110deg, #16459088, #081f4844);
+  height: 94px;
+  padding: 11px 24px;
+  border-left: 3px solid #328fff;
+  color: #a6ccff;
+  font-size: 15px;
+  position: relative;
+}
+.metrics > div:after {
+  content: "";
+  position: absolute;
+  right: 32px;
+  top: 17px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#38cfff 0 3deg, transparent 3deg 9deg);
+  mask: radial-gradient(transparent 52%, black 53%);
+  opacity: 0.7;
+}
+.metrics small {
+  display: block;
+  font-size: 15px;
+}
+.metrics strong {
+  font: 700 40px/1.24 Arial;
+  color: #72f5ff;
+  letter-spacing: 1px;
+  margin-right: 10px;
+  text-shadow: 0 0 18px #009bff66;
+}
+.layout {
+  margin-top: 16px;
+  height: 636px;
+}
+.bi aside,
+.bi .center {
+  display: grid;
+  gap: 16px;
+  grid-template-rows: 1fr 1fr;
+  flex: 1;
+}
+.bi .center {
+  flex: none;
+  width: 778px;
+  grid-template-rows: 450px 170px;
+}
+.bi section {
+  background: linear-gradient(#102e5a70, #06193299);
+  border: 1px solid #194472;
+  position: relative;
+  padding: 14px 20px;
+  overflow: hidden;
+}
+.bi section:before,
+.bi section:after {
+  position: absolute;
+  content: "";
+  width: 12px;
+  height: 12px;
+  border: 2px solid #40e1ff;
+  left: -1px;
+  top: -1px;
+  border-width: 2px 0 0 2px;
+}
+.bi section:after {
+  left: auto;
+  top: auto;
+  bottom: -1px;
+  right: -1px;
+  transform: rotate(180deg);
+}
+.bi h3 {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+.bi h3:before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 15px;
+  background: cyan;
+  margin-right: 10px;
+  box-shadow: 0 0 10px #08eaff;
+}
+.bi small {
+  font-size: 14px;
+  color: #92b6e4;
+}
+.bi .bar {
+  font-size: 15px;
+  margin-top: 19px;
+}
+.bi .bar b {
+  min-width: 51px;
+  text-align: right;
+}
+.bi .bar i {
+  height: 8px;
+  box-shadow: 0 0 9px #0080ff66;
+  mask-image: linear-gradient(90deg, #0005, black);
+}
+.bi aside:last-child section:last-child > .row + .row {
+  margin-top: 10px;
+  padding: 0 8px;
+  color: #b4d9ff;
+}
+.bi aside:last-child b {
+  color: cyan;
+}
+.bi .ring {
+  margin-top: 44px;
+}
+.bi .ring > div {
+  font-size: 15px;
+  line-height: 2.35;
+}
+.bi .center section:first-child > svg {
+  height: 393px;
+  overflow: visible;
+}
+.bi text {
+  font-size: 14px;
+}
+.bi .dash {
+  animation: flow 3s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -224;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bi .dash {
+    animation: none;
+  }
+}

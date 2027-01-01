@@ -465,10 +465,10 @@ body:has(.jd-board dialog[open]) {
   }
 }
 #company-work [id="wuba-data"] {
-  --tone: #a14a00;
+  --tone: #195ed6;
 }
 [data-theme="dark"] #company-work [id="wuba-data"] {
-  --tone: #ffa34d;
+  --tone: #70baff;
 }
 .salary-demo {
   display: grid;
@@ -524,5 +524,35 @@ body:has(.jd-board dialog[open]) {
   .salary-demo {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+}
+
+#wuba-data .insights-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--tone);
+  font-weight: 600;
+}
+#wuba-data .salary-demo {
+  margin-top: 24px;
+}
+#wuba-data .consumer-images:not(.mobile-shots) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#wuba-data .consumer-images:not(.mobile-shots) img {
+  border-radius: 0;
+}
+#wuba-data .mobile-shots .case-shot {
+  flex-basis: auto;
+}
+@media (min-width: 801px) {
+  #wuba-data .mobile-shots .case-shot {
+    flex: 1 1 0;
+  }
+}
+@media (max-width: 800px) {
+  #wuba-data .mobile-shots .case-shot {
+    flex: 0 0 min(65vw, 260px);
   }
 }

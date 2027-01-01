@@ -1,3 +1,4 @@
+import { ShotGroup } from "./shot-group";
 import { SalaryDemo } from "./salary-demo";
 import { JdBoard } from "./jd-board";
 import Image from "next/image";
@@ -170,24 +171,85 @@ export function CompanyWork({
             </h3>
             <p>
               {en
-                ? "The mini program showed workforce movements and salary changes by province. Select a province in this example to compare two months."
-                : "小程序按省份展示劳动力流动和薪资变化。下面选取薪资对比这个场景，点选省份，就能看到两个月的平均月薪和变化幅度。"}
+                ? "These concept screens compare population flows, jobs and salaries across eight cities. The province view below compares monthly pay. All figures are simulated."
+                : "这组概念稿把视角从省份细化到城市。切换城市，查看人口从哪里来、往哪里去，再对照岗位数、求职人数和平均月薪。图中数据均为模拟值。"}
             </p>
           </div>
+          <a
+            className="insights-link"
+            href="/58-insights/index.html#0"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {en ? "Try the mobile prototype · Chinese" : "体验小程序原型"} ↗
+          </a>
+          <ShotGroup
+            en={en}
+            project="wuba"
+            desktop={false}
+            mobile
+            images={[
+              "wuba-0",
+              "wuba-1",
+              "wuba-2",
+              "wuba-3",
+              "wuba-4",
+              "wuba-5",
+            ]}
+            labels={
+              en
+                ? [
+                    "Overview",
+                    "Cities",
+                    "Origins",
+                    "Destinations",
+                    "Employment",
+                    "Compare cities",
+                  ]
+                : [
+                    "城市概览",
+                    "切换城市",
+                    "人口流入",
+                    "人口流出",
+                    "就业观察",
+                    "城市对比",
+                  ]
+            }
+          />
           <SalaryDemo en={en} />
         </div>
         <div className="flow-group">
           <div className="flow-head">
             <h3>
               <small>03</small>
-              {en ? "BI dashboard editor" : "BI 大屏编辑器"}
+              {en ? "BI dashboards" : "BI 数据大屏"}
             </h3>
             <p>
               {en
-                ? "Operators could drag charts and metric cards onto a canvas, configure them and open the records behind an indicator."
-                : "运营同事可以把图表和指标卡拖到画布上，调整布局和展示参数。更新指标时，关联图表同步刷新，点击指标还能查看明细。"}
+                ? "The editor supports draggable charts, linked metrics and drill-downs. These two concept dashboards use sample data to explore migration and hiring."
+                : "编辑器支持拖放图表、指标联动和明细下钻。下面用两张概念大屏展示人口迁徙和就业供需，切换城市可对照近一年的变化。数据均为模拟值。"}
             </p>
           </div>
+          <a
+            className="insights-link"
+            href="/58-insights/index.html#6"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {en ? "Explore both dashboards · Chinese" : "体验两张交互大屏"} ↗
+          </a>
+          <ShotGroup
+            en={en}
+            project="wuba"
+            desktop
+            mobile={false}
+            images={["wuba-6", "wuba-7"]}
+            labels={
+              en
+                ? ["Population flows", "Jobs and applicants"]
+                : ["人口迁徙监测大屏", "就业供需监测大屏"]
+            }
+          />
         </div>
       </section>
     </div>
