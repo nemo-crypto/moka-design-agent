@@ -1,7 +1,7 @@
 import { Identity, Effects } from "../../components/studio";
 import { meta, Schema } from "../seo";
 import Link from "next/link";
-import { ArrowUpRight, MoveHorizontal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Planet } from "../../components/controls";
 type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -73,10 +73,6 @@ export default async function Home({ params }: Props) {
               ? "Hi, I’m Moka. I design digital products and motion for the web and Web3."
               : "您好，我是 Moka，从事互联网与 Web3 产品设计。请多指教。"}
           </p>
-          <small>
-            <MoveHorizontal size={17} />
-            {en ? "Drag the planet" : "拖动星球"}
-          </small>
           <Link href={`/${lang}/work`}>
             {en ? "Explore work" : "浏览作品"} <ArrowUpRight size={20} />
           </Link>

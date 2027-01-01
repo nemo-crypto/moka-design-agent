@@ -91,6 +91,9 @@ nav {
   gap: clamp(18px, 3vw, 54px);
   white-space: nowrap;
 }
+.bio > a {
+  grid-column: -2 / -1;
+}
 .tools,
 .bio > a {
   justify-self: end;
