@@ -811,3 +811,363 @@ save(
     ),
   "#061538",
 );
+
+// 慧言工作台与业务流程。表格和对话使用示例内容。
+const violet = "#6546df",
+  mist = "#f1efff",
+  haze = "#f6f7fd",
+  line = "#e5e6f1";
+const tools = [
+  "智能选品助手 Pro",
+  "商品映射",
+  "履约诊断",
+  "商品名称优化",
+  "识图转表",
+  "智能比价",
+];
+const symbols = [Search, ClipboardList, Truck, SquarePen, Image, Scale];
+function huiHead(w) {
+  return (
+    box(0, 0, w, 54, mist, 0) +
+    text(22, 35, "Ai", 23, violet, 800) +
+    text(54, 34, "京东政企", 17, ink, 700) +
+    text(150, 34, "｜　慧言 Agent 平台", 16, ink, 600) +
+    text(w - 134, 34, "管理后台　⌄", 15)
+  );
+}
+function home(full) {
+  const hero =
+    box(0, 50, 1200, 306, "url(#soft)", 0) +
+    box(0, 50, 1200, 306, "#786aff0c", 0) +
+    text(44, 107, "慧言智能工作台", 18, violet, 650) +
+    text(44, 171, "智能选品助手", 41, ink, 700) +
+    text(306, 171, "Pro 全新上线", 40, violet, 700) +
+    text(
+      45,
+      216,
+      "上传商品图片或采购清单，快速匹配同款与相似商品。",
+      18,
+      gray,
+    ) +
+    chip(45, 250, 136, "立即体验　›", violet, white, 44) +
+    repeat(
+      16,
+      (i) =>
+        '<ellipse cx="750" cy="202" rx="145" ry="66" fill="#9674ff08" stroke="' +
+        (i % 2 ? "#c4afff" : "#9bcaff") +
+        '" transform="rotate(' +
+        (i * 9 - 64) +
+        ' 750 202)"/>',
+    ) +
+    mid(750, 222, "Ai", 65, violet, 800) +
+    box(937, 75, 230, 252, "#ffffffba", 20) +
+    ["调用次数", "处理商品", "节省工时"]
+      .map(
+        (s, i) =>
+          text(963, 112 + i * 79, s, 15, gray) +
+          text(
+            963,
+            146 + i * 79,
+            ["12,486", "36,528", "2,168 h"][i],
+            26,
+            violet,
+            700,
+          ),
+      )
+      .join("");
+  const cards = tools
+    .map((s, i) =>
+      group(
+        36 + (i % 3) * 380,
+        479 + Math.floor(i / 3) * 233,
+        1,
+        box(0, 0, 365, 215, white, 15, line) +
+          box(14, 14, 337, 106, [mist, "#e3f6ff", "#e7edff"][i % 3], 11) +
+          repeat(3, (j) =>
+            box(
+              191 + j * 42,
+              72 - 21 * j,
+              33,
+              34 + 21 * j,
+              ["#c6bcff", "#abacff", "#9587fc"][j],
+              5,
+            ),
+          ) +
+          icon(symbols[i], 38, 41, 51, violet) +
+          text(20, 155, s, 21, ink, 650) +
+          icon(ChevronRight, 321, 137, 22, gray) +
+          text(
+            20,
+            191,
+            [
+              "以图找货，批量匹配采购清单",
+              "将客户物料编码匹配到京东 SKU",
+              "诊断订单异常与履约风险",
+              "补全规格、型号与关键属性",
+              "从图片中提取商品参数",
+              "对比商品价格与服务",
+            ][i],
+            16,
+            gray,
+          ),
+      ),
+    )
+    .join("");
+  return (
+    huiHead(1200) +
+    hero +
+    text(36, 418, "常用工具", 25, ink, 700) +
+    text(188, 418, "全部应用　　　 我的收藏", 17, gray) +
+    box(785, 380, 379, 52, white, 26, line) +
+    icon(Search, 808, 396, 20, gray) +
+    text(844, 413, "按名称或使用场景搜索", 16, gray) +
+    cards +
+    (full
+      ? text(36, 1005, "最近任务", 24, ink, 650) +
+        box(36, 1031, 1126, 162, white, 16) +
+        repeat(
+          3,
+          (i) =>
+            icon(symbols[i], 65, 1048 + 51 * i, 20, violet) +
+            text(
+              104,
+              1064 + i * 51,
+              ["办公设备采购清单", "客户物料编码匹配", "异常订单排查"][i],
+              17,
+            ) +
+            text(691, 1064 + i * 51, tools[i], 16, gray) +
+            text(
+              984,
+              1064 + i * 51,
+              ["已完成", "处理中", "已完成"][i],
+              16,
+              violet,
+            ),
+        )
+      : "")
+  );
+}
+save(10, 0, 1200, 955, home(false), haze);
+save(15, 0, 1200, 1220, home(true), haze);
+function shell(title, history) {
+  return (
+    huiHead(1440) +
+    box(0, 54, 65, 776, haze, 0) +
+    symbols
+      .map((I, i) => icon(I, 21, 88 + i * 68, 23, i === 0 ? violet : gray))
+      .join("") +
+    text(88, 94, title, 19, ink, 650) +
+    box(296, 54, 1, 776, line, 0) +
+    chip(87, 126, 185, "＋　开启新对话", mist, violet, 44) +
+    text(89, 221, "历史对话", 15, gray) +
+    history
+      .map(
+        (s, i) =>
+          box(78, 246 + 83 * i, 204, 71, i === 0 ? mist : white) +
+          text(90, 276 + i * 83, s, 16, ink, 520) +
+          text(90, 301 + i * 83, i < 2 ? "今天" : "最近 7 天", 13, gray),
+      )
+      .join("")
+  );
+}
+function prompt(mapping) {
+  const label = mapping ? "商品映射助手" : "智能选品助手 Pro";
+  const input = mapping
+    ? chip(502, 375, 308, "京东 SKU　→　客户物料", mist, violet, 46) +
+      chip(818, 375, 308, "客户物料　→　京东 SKU", haze, gray, 46) +
+      ["上传京东 SKU 文件", "上传客户物料文件"]
+        .map(
+          (s, i) =>
+            box(468 + i * 278, 473, 256, 74, haze) +
+            icon(FileSpreadsheet, 485 + i * 278, 497, 26, violet) +
+            text(528 + i * 278, 516, s, 17),
+        )
+        .join("")
+    : machine(467, 357, 78, 1) +
+      machine(557, 357, 78, 0) +
+      text(658, 404, "已上传 2 张图片", 17, gray);
+  return (
+    shell(label, [
+      "办公室设备采购",
+      "批量商品匹配",
+      "咖啡机选品",
+      "企业采购清单",
+      "会议室设备",
+    ]) +
+    mid(856, mapping ? 273 : 177, "你好，我是" + label, 36, violet, 700) +
+    mid(
+      856,
+      mapping ? 320 : 225,
+      mapping
+        ? "对比客户目录和京东商品库，批量生成编码映射表。"
+        : "支持描述需求、上传图片或导入 Excel 清单。",
+      18,
+      gray,
+    ) +
+    group(
+      0,
+      mapping ? 141 : 24,
+      1,
+      box(440, 308, 830, 204, white, 18, "#8973fb") +
+        icon(Paperclip, 470, 462, 24, gray) +
+        box(1206, 453, 42, 42, violet, 21) +
+        icon(ArrowUp, 1216, 462, 22, white),
+    ) +
+    input +
+    (mapping
+      ? ""
+      : text(440, 601, "试试以下案例", 20, ink, 650) +
+        ["按图片寻找同款", "按预算推荐商品", "批量导入清单", "对比服务与价格"]
+          .map((s, i) =>
+            group(
+              440 + (i % 2) * 422,
+              623 + 93 * Math.floor(i / 2),
+              1,
+              box(0, 0, 407, 82, [mist, "#e6f8fb", "#e6eeff", mist][i]) +
+                icon(symbols[i], 24, 24, 33, violet) +
+                text(78, 48, s, 19, ink, 600),
+            ),
+          )
+          .join(""))
+  );
+}
+save(14, 0, 1440, 830, prompt(false));
+save(15, 3, 1440, 830, prompt(true));
+function results(mode) {
+  const photo = mode === 0,
+    delivery = mode === 1;
+  const title = ["图片选品", "智能履约诊断", "商品名称优化"][mode];
+  const heads = photo
+    ? ["SKU 编码", "商品名称", "价格", "库存状态"]
+    : delivery
+      ? ["订单编号", "商品名称", "异常原因", "处理建议"]
+      : ["SKU 编码", "原商品名称", "缺失字段", "优化建议"];
+  const status = photo
+    ? "识别到 2 张图片，已匹配 6 个商品"
+    : delivery
+      ? "共检查 24 笔订单，发现 6 笔异常"
+      : "已检查 6 个商品，建议补充 6 项属性";
+  const chat =
+    box(0, 54, 442, 776, haze, 0) +
+    text(28, 98, "‹　" + title, 20, ink, 650) +
+    (photo
+      ? machine(193, 139, 92, 1) + machine(299, 139, 92, 0)
+      : box(77, 163, 328, 76, white, 11) +
+        icon(FileSpreadsheet, 95, 185, 30, violet) +
+        text(
+          142,
+          207,
+          delivery ? "采购订单明细.xlsx" : "办公电器商品清单.xlsx",
+          17,
+        )) +
+    chip(
+      75,
+      262,
+      330,
+      [
+        "帮我查找图片里的同款商品",
+        "帮我排查未按期发货的订单",
+        "请检查商品名称是否完整",
+      ][mode],
+      mist,
+      ink,
+      51,
+    ) +
+    text(27, 389, "✦　慧言助手", 19, violet, 650) +
+    text(27, 432, status, 16) +
+    text(27, 465, "可在右侧查看明细或导出结果。", 16, gray) +
+    box(25, 505, 386, 80, white, 10, line) +
+    icon(FileSpreadsheet, 47, 530, 28, violet) +
+    text(97, 551, title + "结果.xlsx", 17) +
+    box(22, 682, 395, 120, white, 14, line) +
+    text(43, 719, "继续提问…", 16, gray) +
+    icon(Paperclip, 42, 756, 22) +
+    icon(ArrowUp, 362, 751, 27, violet);
+  const rows = repeat(6, (i) => {
+    const k = i % 5;
+    const data = [
+      (delivery ? "PO-" : "JD-") + (810372 + i),
+      product(k),
+      photo
+        ? "¥" + prices[k]
+        : delivery
+          ? ["库存不足", "超时未发", "地址待核对"][i % 3]
+          : ["容量", "型号", "功率"][i % 3],
+      photo
+        ? i === 4
+          ? "缺货"
+          : "有货"
+        : delivery
+          ? ["申请调拨", "联系供应商", "确认地址"][i % 3]
+          : ["补充水箱容量", "补充商品型号", "补充额定功率"][i % 3],
+    ];
+    return group(
+      478,
+      294 + i * 85,
+      1,
+      box(0, 82, 921, 1, line) +
+        machine(186, 9, 62, k) +
+        data
+          .map((s, j) =>
+            text(
+              [17, 267, 515, 723][j],
+              46,
+              s,
+              17,
+              j === 3 ? violet : j === 2 && delivery ? red : ink,
+              j === 3 ? 550 : 400,
+            ),
+          )
+          .join(""),
+    );
+  });
+  return (
+    huiHead(1440) +
+    chat +
+    text(480, 104, title + "结果", 25, ink, 700) +
+    chip(1264, 75, 132, "导出 Excel", violet, white, 41) +
+    box(478, 142, 922, 60, mist) +
+    text(498, 179, "✦　" + status, 18, violet, 550) +
+    box(478, 229, 922, 60, haze) +
+    heads
+      .map((s, i) => text([495, 670, 993, 1201][i], 267, s, 17, ink, 600))
+      .join("") +
+    rows
+  );
+}
+save(14, 1, 1440, 830, results(0));
+save(15, 4, 1440, 830, results(2));
+save(15, 2, 1440, 830, results(1));
+save(
+  15,
+  1,
+  1440,
+  830,
+  shell("履约诊断", [
+    "订单异常排查",
+    "供应商履约分析",
+    "延迟发货统计",
+    "采购订单追踪",
+  ]) +
+    chip(927, 135, 427, "帮我排查这批采购订单的履约情况", mist, ink, 62) +
+    text(376, 272, "✦　慧言助手", 22, violet, 650) +
+    text(
+      376,
+      326,
+      "已完成 24 笔订单的检查，发现 6 笔异常，建议优先处理超时未发的订单。",
+      20,
+    ) +
+    box(376, 367, 980, 210, haze, 16) +
+    ["库存不足", "超时未发", "地址待核对"]
+      .map(
+        (s, i) =>
+          text(416 + i * 234, 429, s, 17, gray) +
+          text(416 + i * 234, 482, "2 笔", 29, ink, 650),
+      )
+      .join("") +
+    chip(1138, 442, 170, "查看诊断报告　›", violet, white, 46) +
+    box(376, 675, 980, 124, white, 14, line) +
+    text(406, 717, "继续提问…", 18, gray) +
+    icon(Paperclip, 405, 755, 24) +
+    icon(ArrowUp, 1293, 748, 28, violet),
+);
