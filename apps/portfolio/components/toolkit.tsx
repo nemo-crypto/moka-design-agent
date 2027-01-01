@@ -1,5 +1,6 @@
 "use client";
 
+import { ToolArt } from "./tool-art";
 import { designTools } from "../app/design-tools";
 import { useRef, useState } from "react";
 import {
@@ -18,6 +19,18 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
+const shades = [
+  "#c3b1fa",
+  "#9fd5ff",
+  "#bcbaff",
+  "#ffbd8e",
+  "#e1b4ff",
+  "#ffcada",
+  "#a0e4d4",
+  "#b5caff",
+  "#ffe196",
+  "#cce4a6",
+];
 const toolkit = [
   ["视觉层次", "Visual hierarchy", PenTool, 1, 1],
   ["动效节奏", "Timing", Orbit, 2, 0],
@@ -107,31 +120,38 @@ export function DesignShelf({ en }: { en: boolean }) {
       className="design-shelf"
       aria-labelledby="shelf-title"
     >
+      <div className="tool-hero">
+        <div>
+          <div className="eyebrow">MOKA　/　TOOLKIT</div>
+          <h1>{en ? "Design tools" : "设计工具"}</h1>
+          <div className="shelf-search">
+            <Search size={17} aria-hidden="true" />
+            <input
+              type="text"
+              ref={search}
+              role="searchbox"
+              value={query}
+              aria-label={en ? "Search design tools" : "搜索设计工具"}
+              placeholder={en ? "Search by tool or task" : "搜索工具或用途"}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape" && !e.nativeEvent.isComposing) clear();
+              }}
+            />
+            {query && (
+              <button
+                aria-label={en ? "Clear search" : "清空搜索"}
+                onClick={clear}
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
+        </div>
+        <ToolArt />
+      </div>
       <div className="line">
         <h2 id="shelf-title">{en ? "Tool directory" : "工具目录"}</h2>
-        <div className="shelf-search">
-          <Search size={17} aria-hidden="true" />
-          <input
-            type="text"
-            ref={search}
-            role="searchbox"
-            value={query}
-            aria-label={en ? "Search design tools" : "搜索设计工具"}
-            placeholder={en ? "Search by tool or task" : "搜索工具或用途"}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Escape" && !e.nativeEvent.isComposing) clear();
-            }}
-          />
-          {query && (
-            <button
-              aria-label={en ? "Clear search" : "清空搜索"}
-              onClick={clear}
-            >
-              <X size={16} />
-            </button>
-          )}
-        </div>
         <span aria-live="polite" className="eyebrow">
           {items.length} /{" "}
           {designTools.reduce((sum, g) => sum + g.tools.length, 0)}
@@ -172,32 +192,20 @@ export function DesignShelf({ en }: { en: boolean }) {
         </div>
       )}
       <div className="kit-grid shelf-grid">
-        {items.map(({ tool: [mark, name, zh, english, domain], i }) => (
+        {items.map(({ tool: [mark, name, zh, english, domain], i }, order) => (
           <a
             key={name}
+            style={
+              {
+                "--shade": shades[i],
+                "--order": Math.min(order, 9),
+              } as React.CSSProperties
+            }
             href={"https://" + domain}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <b
-              aria-hidden="true"
-              style={{
-                backgroundColor: [
-                  "#c3b1fa",
-                  "#9fd5ff",
-                  "#bcbaff",
-                  "#ffbd8e",
-                  "#e1b4ff",
-                  "#ffcada",
-                  "#a0e4d4",
-                  "#b5caff",
-                  "#ffe196",
-                  "#cce4a6",
-                ][i],
-              }}
-            >
-              {mark}
-            </b>
+            <b aria-hidden="true">{mark}</b>
             <span>
               {name}
               <small>{en ? english : zh}</small>

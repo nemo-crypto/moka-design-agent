@@ -1,7 +1,10 @@
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
+import { BackTop } from "../../components/back-top";
+import { contact } from "../data";
+import "../../components/footer.css";
+import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Language, Theme } from "../../components/controls";
 import { Contact } from "../../components/contact";
@@ -64,14 +67,51 @@ export default async function Layout({
           </div>
         </header>
         {children}
-        <footer>
+        <footer className="site-footer">
+          <div className="footer-grid">
+            <div>
+              <strong>
+                Moka Studio<span>.</span>
+              </strong>
+              <p>
+                {en
+                  ? "Product design · Motion · Creative coding"
+                  : "产品设计 · 交互动效 · 创意编程"}
+              </p>
+              <a className="footer-email" href={"mailto:" + contact.email}>
+                {contact.email}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="footer-links">
+              <b>{en ? "Explore" : "探索作品"}</b>
+              <Link href={home + "/work"}>{en ? "Portfolio" : "作品集"}</Link>
+              <Link href={home + "/ai-workflow"}>
+                {en ? "AI Workflow" : "AI 工作流"}
+              </Link>
+              <Link href={home + "/vibe-coding"}>Vibe Coding</Link>
+            </div>
+            <div className="footer-links">
+              <b>{en ? "Resources" : "设计资源"}</b>
+              <Link href={home + "/design-tools"}>
+                {en ? "Design tools" : "设计工具"}
+              </Link>
+              <Link href={home + "/libraries"}>
+                {en ? "Libraries" : "资源库"}
+              </Link>
+              <Link href={home + "/vibe-coding#motion-demo"}>
+                {en ? "Harbor City · 3D" : "港湾城 · 3D"}
+              </Link>
+            </div>
+          </div>
           <div className="line">
             <span>© Moka Studio</span>
-            <a href="#top">
-              {en ? "Back to top" : "返回顶部"} <ArrowUp size={16} />
-            </a>
+            <span>
+              {en ? "Designed and built by Moka" : "由 Moka 设计与开发"}
+            </span>
           </div>
         </footer>
+        <BackTop en={en} />
       </body>
     </html>
   );

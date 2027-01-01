@@ -2,8 +2,7 @@ body:has(#lab) header nav a[href$="/libraries"],
 body:has(#design-tools) header nav a[href$="/design-tools"] {
   color: var(--accent);
 }
-.directory #lab,
-.directory-intro {
+.directory #lab {
   padding-top: clamp(40px, 5vw, 88px);
   border: 0;
 }
@@ -17,7 +16,6 @@ body:has(#design-tools) header nav a[href$="/design-tools"] {
   line-height: 1.12;
   letter-spacing: -0.055em;
 }
-.directory-intro p,
 .directory #tools > p {
   max-width: 40em;
   line-height: 1.8;
@@ -30,25 +28,260 @@ body:has(#design-tools) header nav a[href$="/design-tools"] {
   font-size: clamp(28px, 2.65vw, 44px);
 }
 .directory .design-shelf {
-  padding: 32px 0 clamp(48px, 5vw, 80px);
+  border: 0;
+  padding: clamp(16px, 2vw, 36px) 0 clamp(56px, 6vw, 100px);
 }
-.directory .shelf-grid {
+.tool-hero {
+  display: grid;
+  grid-template-columns: 1fr 46%;
+  align-items: center;
+  margin-bottom: clamp(34px, 3.5vw, 68px);
+}
+.tool-hero h1 {
+  margin-bottom: clamp(22px, 2.2vw, 38px);
+}
+.tool-art {
+  width: 100%;
+  max-height: 355px;
+  filter: drop-shadow(0 18px 22px #001e2e25);
+}
+.tool-hero .shelf-search {
+  width: min(92%, 510px);
+  margin-left: 0;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  border-radius: 18px;
+  gap: 14px;
+  padding: 0 18px;
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.tool-hero .shelf-search input {
+  height: 58px;
+  font-size: 16px;
+}
+.tool-hero .shelf-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.design-shelf .line .eyebrow {
+  margin: 0;
+  color: var(--dim);
+}
+.directory .shelf-filters,
+.directory .filters {
+  gap: 8px;
+  margin: 22px 0 26px;
+}
+.directory :is(.shelf-filters, .filters) button {
+  padding: 9px 14px;
+  color: var(--dim);
+  transition:
+    background 0.28s,
+    color 0.28s,
+    border-color 0.28s;
+}
+.directory :is(.shelf-filters, .filters) button:hover {
+  color: var(--ink);
+  border-color: var(--dim);
+}
+.directory :is(.shelf-filters, .filters) button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}
+.directory .kit-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
 }
-.directory .shelf-grid a {
-  min-height: 90px;
+.directory .kit-grid a {
+  border-radius: 20px;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-.directory #tools > p {
-  margin-bottom: 26px;
+.directory .shelf-grid a {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(16px, 1.5vw, 26px);
+  gap: 22px;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      color-mix(in srgb, var(--shade) 13%, transparent),
+      transparent 85%
+    ),
+    color-mix(in srgb, var(--bg) 70%, transparent);
+  border-color: color-mix(in srgb, var(--line) 90%, var(--shade));
+  transition:
+    border-color 0.3s,
+    translate 0.36s,
+    box-shadow 0.36s;
+}
+.shelf-grid a b {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffff55, transparent 60%), var(--shade);
+  font-size: 22px;
+  box-shadow:
+    inset 0 1px 2px #fff8,
+    0 6px 18px color-mix(in srgb, var(--shade) 12%, transparent);
+}
+.shelf-grid a span {
+  font-size: clamp(17px, 1.36vw, 22px);
+}
+.shelf-grid a small {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+.directory .shelf-grid a svg:last-child {
+  display: block;
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  width: 18px;
+  height: 18px;
+  color: var(--dim);
+  transition: transform 0.35s;
+}
+.directory .shelf-grid a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  border-color: var(--shade);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--shade) 13%, transparent);
 }
 .directory .kit {
   margin-top: 0;
 }
+.directory #tools > p {
+  margin-bottom: 0;
+}
+.directory .kit-grid:not(.shelf-grid) a {
+  background: color-mix(in srgb, var(--bg) 54%, transparent);
+}
+.directory .kit-grid:not(.shelf-grid) svg:first-child {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .draw-stack {
+    animation: board-float 6s ease-in-out infinite alternate;
+  }
+  .curve-trace {
+    animation: trace 4.6s ease-in-out infinite;
+  }
+  .art-glint {
+    transform-origin: 460px 64px;
+    animation: glint 3s ease-in-out infinite alternate;
+  }
+  .art-pointer {
+    animation: pointer-drift 6s ease-in-out infinite;
+  }
+  @keyframes board-float {
+    to {
+      transform: translateY(9px);
+    }
+  }
+  @keyframes trace {
+    to {
+      stroke-dashoffset: -456;
+    }
+  }
+  @keyframes glint {
+    to {
+      transform: scale(0.64) rotate(24deg);
+    }
+  }
+  @keyframes pointer-drift {
+    50% {
+      transform: translate(32px, -33px);
+    }
+  }
+  .directory .shelf-grid a {
+    animation: tool-rise 0.42s cubic-bezier(0.22, 0.76, 0.25, 1)
+      calc(var(--order) * 28ms) both;
+  }
+  @keyframes tool-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+  .directory .shelf-grid a:is(:hover, :focus-visible) {
+    translate: 0 -4px;
+  }
+  .directory .shelf-grid a:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+@media (max-width: 1140px) {
+  .directory .kit-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 910px) {
+  .directory .kit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .directory .design-shelf {
+    padding-top: 32px;
+  }
+}
 @media (max-width: 700px) {
-  .directory .shelf-grid {
+  .tool-hero {
+    position: relative;
+    display: block;
+  }
+  .tool-art {
+    position: absolute;
+    width: 42%;
+    right: -2%;
+    top: 0;
+    max-height: 88px;
+  }
+  .tool-hero h1 {
+    font-size: clamp(28px, 6.3vw, 42px);
+    margin-bottom: 32px;
+  }
+  .tool-hero .eyebrow {
+    font-size: 10px;
+  }
+  .tool-hero .shelf-search {
+    width: 100%;
+  }
+  .tool-hero .shelf-search input {
+    height: 48px;
+  }
+  .directory .kit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
   .directory .shelf-grid a {
-    min-height: 74px;
+    padding: 14px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+  .directory .shelf-grid a b {
+    width: 39px;
+    height: 39px;
+    font-size: 18px;
+    border-radius: 12px;
+  }
+  .directory .shelf-grid a small {
+    font-size: 12px;
+  }
+  .directory :is(.shelf-filters, .filters) {
+    gap: 6px;
+    margin: 16px 0 20px;
+  }
+  .directory :is(.shelf-filters, .filters) button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  html:lang(en) .directory .kit > .kit-grid {
+    grid-template-columns: 1fr;
   }
 }
