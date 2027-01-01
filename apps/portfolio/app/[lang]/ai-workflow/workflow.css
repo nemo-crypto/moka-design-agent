@@ -22,7 +22,7 @@
   gap: 3vw;
   padding: 3vw 0;
 }
-.workflow h1 {
+.workflow .flow-hero h2 {
   font-size: clamp(52px, 5.8vw, 106px);
   line-height: 1.1;
   letter-spacing: -0.06em;
@@ -36,7 +36,7 @@
   padding: clamp(55px, 7vw, 116px) 0;
   border-top: 1px solid var(--line);
 }
-.workflow h2 {
+.workflow :is(h1, h2) {
   font-size: clamp(34px, 4vw, 62px);
   margin: 14px 0;
 }
@@ -128,7 +128,7 @@
   border-top: 1px solid var(--line);
   min-height: 215px;
 }
-.workflow .flow-example h2 {
+.workflow .flow-example h3 {
   font-size: clamp(22px, 2.1vw, 36px);
   line-height: 1.25;
   margin: 12px 0;
@@ -839,7 +839,7 @@
     margin: 0;
     gap: 24px;
   }
-  .workflow h1 {
+  .workflow .flow-hero h2 {
     font-size: clamp(36px, 10vw, 62px);
     margin: 14px 0;
   }
@@ -849,7 +849,7 @@
   .flow-hero > div:first-child {
     display: contents;
   }
-  .flow-hero :is(h1, p) {
+  .workflow .flow-hero :is(h2, p) {
     margin: 0;
   }
   .flow-example {
@@ -860,7 +860,7 @@
     padding: 10px 0;
     border: 0;
   }
-  .workflow .flow-example h2 {
+  .workflow .flow-example h3 {
     margin: 8px 0;
   }
   .board {
@@ -971,7 +971,7 @@
     opacity 0.4s 0.16s,
     transform 0.5s 0.1s;
 }
-.flow-example h2 {
+.flow-example h3 {
   animation: flow-enter 0.5s ease-out;
 }
 .demo {
@@ -1124,27 +1124,19 @@
   }
 }
 
-#skills {
-  position: relative;
+.workflow #skills {
+  border: 0;
+  padding-top: clamp(12px, 2.5vw, 44px);
 }
-.orb-pause {
-  position: absolute;
-  right: 0;
-  top: clamp(69px, 8.5vw, 142px);
-  padding: 11px 17px;
-  gap: 8px;
-  border: 1px solid var(--line);
-  border-radius: 40px;
-  font-size: 14px;
-}
-.orb-pause:hover {
-  color: var(--accent);
+.workflow .demo {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(32px, 4vw, 72px);
 }
 .skill-pool {
   container-type: inline-size;
   position: relative;
   margin: 32px auto 0;
-  max-width: 1190px;
+  width: 100%;
   aspect-ratio: 1;
   isolation: isolate;
   border-radius: 50%;
@@ -1267,9 +1259,6 @@
   background: linear-gradient(115deg, transparent 32%, #fff6, transparent 68%);
   animation: orb-flash 0.68s ease-out both;
 }
-.skill-pool[data-paused="true"] span {
-  animation-play-state: paused;
-}
 @keyframes orb-wave {
   to {
     scale: 1.45;
@@ -1319,6 +1308,22 @@
   font-size: 18px;
   transform-origin: var(--origin);
   animation: orb-open 0.34s cubic-bezier(0.18, 0.85, 0.22, 1.12) both;
+}
+.orb-detail::after {
+  content: "";
+  position: absolute;
+  left: var(--tip);
+  width: 11px;
+  height: 11px;
+  background: #15132b;
+  border: solid hsl(var(--h) 94% 77% / 0.62);
+  border-width: 1px 0 0 1px;
+  top: 100%;
+  transform: translate(-50%, -50%) rotate(225deg);
+}
+.orb-detail[data-side="bottom"]::after {
+  top: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 .orb-detail b::before {
   content: "";
@@ -1406,16 +1411,13 @@
   }
 }
 @media (max-width: 640px) {
-  .orb-pause {
-    position: static;
-    margin-top: 16px;
-  }
   .skill-pool {
     margin-top: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .skill-orb span {
+    animation: none;
     transition: none;
   }
   .skill-orb[aria-expanded="true"]::before,

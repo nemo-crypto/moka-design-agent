@@ -14,13 +14,12 @@ export default async function Workflow({ params }: Props) {
   return (
     <main className="workflow">
       <Schema lang={lang} project="ai-workflow" />
-      <Walkthrough en={en} />
-      <SourcePreview en={en} />
       <section id="skills">
-        <code>03 / SKILLS</code>
-        <h2>
-          {en ? "Skill pool" : "功能全览"} <sup>{count}</sup>
-        </h2>
+        <code>01 / SKILLS</code>
+        <h1>
+          {en ? "AI Workflow Skills" : "AI 工作流 · 功能全览"}{" "}
+          <sup>{count}</sup>
+        </h1>
         <p>
           {en
             ? "Hover or tap a bubble to see what each design skill delivers."
@@ -28,6 +27,8 @@ export default async function Workflow({ params }: Props) {
         </p>
         <Explorer en={en} />
       </section>
+      <Walkthrough en={en} />
+      <SourcePreview en={en} />
     </main>
   );
 }

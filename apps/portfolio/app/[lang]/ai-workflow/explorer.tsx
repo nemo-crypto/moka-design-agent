@@ -160,8 +160,8 @@ export function Walkthrough({ en }: { en: boolean }) {
     <div className="demo" data-running={playing && visible}>
       <div className="flow-hero">
         <div>
-          <code>01 / MOKA DESIGN AGENT</code>
-          <h1>{en ? "AI Design Workflow" : "AI 设计工作流"}</h1>
+          <code>02 / WALKTHROUGH</code>
+          <h2>{en ? "Wallet transfer" : "钱包转账设计"}</h2>
           <p>
             {en
               ? "See how I use AI to design a wallet transfer, from the first sketch to the final review."
@@ -169,7 +169,7 @@ export function Walkthrough({ en }: { en: boolean }) {
           </p>
           <div className="flow-example">
             <code>$moka-{step[6]}</code>
-            <h2 key={index}>{step[en ? 3 : 2]}</h2>
+            <h3 key={index}>{step[en ? 3 : 2]}</h3>
             <div className="flow-captions">
               {step[en ? 5 : 4].map((line, i) => (
                 <p key={line} aria-hidden={i !== beat}>
@@ -297,19 +297,11 @@ const orbits = skills.map((_, i) => {
 });
 
 export function Explorer({ en }: { en: boolean }) {
-  const [paused, setPaused] = useState(false);
   const [active, show] = useState<number | null>(null);
   const pointer = useRef("");
   const pool = useRef<HTMLDivElement>(null);
   const detail = useRef<HTMLDivElement>(null);
   const item = active === null ? null : skills[active];
-  useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const change = () => setPaused(media.matches);
-    change();
-    media.addEventListener("change", change);
-    return () => media.removeEventListener("change", change);
-  }, []);
   useEffect(() => {
     const field = pool.current!;
     function outside(e: PointerEvent) {
@@ -322,146 +314,144 @@ export function Explorer({ en }: { en: boolean }) {
     const field = pool.current!,
       card = detail.current;
     if (!card || active === null) return;
-    const button = field.querySelectorAll("button")[active];
+    const orb = field.querySelectorAll(".skill-orb span")[active];
     const position = () => {
-      const x = button.offsetLeft + button.offsetWidth / 2;
-      const y = button.offsetTop;
-      const rect = button.getBoundingClientRect();
-      const gap = Math.ceil(button.offsetHeight * 0.13) + 10;
+      const bounds = field.getBoundingClientRect();
+      const rect = orb.getBoundingClientRect();
+      const x = rect.left + rect.width / 2 - bounds.left;
+      const width = card.offsetWidth,
+        height = card.offsetHeight;
+      const left = Math.max(
+        8,
+        Math.min(x - width / 2, bounds.width - width - 8),
+      );
+      // 箭头占 8px，尖端与实际球面保留 8px。
+      const gap = 16;
+      const spaceBelow = innerHeight - rect.bottom;
+      const needed = height + gap + 8;
       const below =
-        rect.top < card.offsetHeight + gap ||
-        (y < card.offsetHeight + gap &&
-          innerHeight - rect.bottom > card.offsetHeight + gap);
-      card.style.left =
-        Math.max(
-          8,
-          Math.min(
-            x - card.offsetWidth / 2,
-            field.clientWidth - card.offsetWidth - 8,
-          ),
-        ) + "px";
+        (rect.top - bounds.top < needed && spaceBelow >= needed) ||
+        (rect.top < needed && spaceBelow > rect.top);
+      card.dataset.side = below ? "bottom" : "top";
+      card.style.left = left + "px";
       card.style.top =
-        (below ? y + button.offsetHeight + gap : y - card.offsetHeight - gap) +
+        (below ? rect.bottom + gap : rect.top - height - gap) -
+        bounds.top +
         "px";
+      card.style.setProperty("--tip", x - left + "px");
       card.style.setProperty(
         "--origin",
-        x - card.offsetLeft + "px " + (below ? "top" : "bottom"),
+        "var(--tip) " + (below ? "top" : "bottom"),
       );
-      card.style.setProperty("--rise", below ? "-14px" : "14px");
+      card.style.setProperty("--rise", below ? "-8px" : "8px");
       card.style.visibility = "visible";
+    };
+    let frame = 0;
+    const track = () => {
+      position();
+      if (orb.getAnimations().some((a) => a.playState === "running"))
+        frame = requestAnimationFrame(track);
     };
     const observer = new ResizeObserver(position);
     observer.observe(field);
     observer.observe(card);
-    position();
+    track();
     window.addEventListener("scroll", position, { passive: true });
     return () => {
+      cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("scroll", position);
     };
   }, [active]);
   return (
-    <>
-      <button className="orb-pause" onClick={() => setPaused(!paused)}>
-        {paused ? <Play size={15} /> : <Pause size={15} />}
-        {paused
-          ? en
-            ? "Resume motion"
-            : "继续漂浮"
-          : en
-            ? "Pause motion"
-            : "暂停漂浮"}
-      </button>
-      <div
-        ref={pool}
-        className="skill-pool"
-        data-paused={paused}
-        lang={en ? "en" : "zh"}
-        onPointerDown={(e) => {
-          if (e.target === e.currentTarget) show(null);
-        }}
-        onKeyDown={(e) => {
-          pointer.current = "";
-          if (e.key === "Escape") show(null);
-        }}
-      >
-        {skills.map((skill, i) => {
-          const title = "$moka-" + skill.key;
-          const orbit = orbits[i],
-            focus = active === null ? orbit : orbits[active];
-          const dx = orbit.x - focus.x,
-            dy = orbit.y - focus.y;
-          const push = Math.hypot(dx, dy) < 17 ? 0.085 : 0;
-          return (
-            <button
-              className="skill-orb"
-              key={skill.key}
-              aria-expanded={active === i}
-              aria-label={title}
-              aria-describedby={active === i ? "skill-info" : undefined}
-              onPointerDown={(e) => {
-                pointer.current = e.pointerType;
-              }}
-              onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") show(i);
-              }}
-              onPointerLeave={(e) => {
-                if (e.pointerType === "mouse") show(null);
-              }}
-              onFocus={(e) => {
-                if (
-                  pointer.current !== "touch" &&
-                  e.currentTarget.matches(":focus-visible")
-                )
-                  show(i);
-              }}
-              onBlur={() => show((n) => (n === i ? null : n))}
-              onClick={(e) => {
-                if (e.detail === 0 || pointer.current === "touch")
-                  show((n) => (n === i ? null : i));
-                else show(i);
-                pointer.current = "";
-              }}
-              style={
-                {
-                  "--h": orbit.hue,
-                  "--x": orbit.x + "%",
-                  "--y": orbit.y + "%",
-                  "--diameter": orbit.size + "%",
-                  "--dx": dx * push + "cqw",
-                  "--dy": dy * push + "cqw",
+    <div
+      ref={pool}
+      className="skill-pool"
+      lang={en ? "en" : "zh"}
+      onPointerDown={(e) => {
+        if (e.target === e.currentTarget) show(null);
+      }}
+      onKeyDown={(e) => {
+        pointer.current = "";
+        if (e.key === "Escape") show(null);
+      }}
+    >
+      {skills.map((skill, i) => {
+        const title = "$moka-" + skill.key;
+        const orbit = orbits[i],
+          focus = active === null ? orbit : orbits[active];
+        const dx = orbit.x - focus.x,
+          dy = orbit.y - focus.y;
+        const push = Math.hypot(dx, dy) < 17 ? 0.085 : 0;
+        return (
+          <button
+            className="skill-orb"
+            key={skill.key}
+            aria-expanded={active === i}
+            aria-label={title}
+            aria-describedby={active === i ? "skill-info" : undefined}
+            onPointerDown={(e) => {
+              pointer.current = e.pointerType;
+            }}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") show(i);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === "mouse") show(null);
+            }}
+            onFocus={(e) => {
+              if (
+                pointer.current !== "touch" &&
+                e.currentTarget.matches(":focus-visible")
+              )
+                show(i);
+            }}
+            onBlur={() => show((n) => (n === i ? null : n))}
+            onClick={(e) => {
+              if (e.detail === 0 || pointer.current === "touch")
+                show((n) => (n === i ? null : i));
+              else show(i);
+              pointer.current = "";
+            }}
+            style={
+              {
+                "--h": orbit.hue,
+                "--x": orbit.x + "%",
+                "--y": orbit.y + "%",
+                "--diameter": orbit.size + "%",
+                "--dx": dx * push + "cqw",
+                "--dy": dy * push + "cqw",
 
-                  "--period": 6 + (i % 5) + "s",
-                  "--delay": -i * 2.73 + "s",
-                  "--shift": i % 2 ? 1 : -1,
-                  "--sway": i === 0 ? "0%" : 2 + (i % 3) + "%",
-                } as React.CSSProperties
-              }
-            >
-              <span>
-                <strong>
-                  <small>$moka-</small>
-                  {skill.key}
-                </strong>
-              </span>
-            </button>
-          );
-        })}
-        {item && (
-          <div
-            className="orb-detail"
-            key={item.key}
-            id="skill-info"
-            style={{ "--h": orbits[active!].hue } as React.CSSProperties}
-            role="tooltip"
-            ref={detail}
+                "--period": 6 + (i % 5) + "s",
+                "--delay": -i * 2.73 + "s",
+                "--shift": i % 2 ? 1 : -1,
+                "--sway": i === 0 ? "0%" : 2 + (i % 3) + "%",
+              } as React.CSSProperties
+            }
           >
-            <b>{en ? item.en : item.zh}</b>
-            <p>{en ? item.desc : item.result}</p>
-            <code>$moka-{item.key}</code>
-          </div>
-        )}
-      </div>
-    </>
+            <span>
+              <strong>
+                <small>$moka-</small>
+                {skill.key}
+              </strong>
+            </span>
+          </button>
+        );
+      })}
+      {item && (
+        <div
+          className="orb-detail"
+          key={item.key}
+          id="skill-info"
+          style={{ "--h": orbits[active!].hue } as React.CSSProperties}
+          role="tooltip"
+          ref={detail}
+        >
+          <b>{en ? item.en : item.zh}</b>
+          <p>{en ? item.desc : item.result}</p>
+          <code>$moka-{item.key}</code>
+        </div>
+      )}
+    </div>
   );
 }

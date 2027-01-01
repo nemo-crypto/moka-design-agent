@@ -148,7 +148,9 @@ with sync_playwright() as w:
         expect(page.locator('.repo')).not_to_contain_text('Select a folder' if lang == 'en' else '选择目录')
         preview.locator('img').click()
         expect(page.locator('dialog[open]')).to_have_count(0)
-        expect(page.locator('#skills input,#skills .filters')).to_have_count(0)
+        expect(page.locator('#skills input,#skills .filters,#skills .orb-pause')).to_have_count(0)
+        expect(page.locator('.workflow > :is(#skills,.demo,.repo)').first).to_have_id('skills')
+        expect(page.locator('.workflow > :is(#skills,.demo,.repo)').last).to_have_class('repo')
         bubbles = page.locator('.skill-orb')
         expect(bubbles).to_have_count(47)
         assert bubbles.evaluate_all("""els => els.every(e => e.textContent.startsWith('$moka-')) &&

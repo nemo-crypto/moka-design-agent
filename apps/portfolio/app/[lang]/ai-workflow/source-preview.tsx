@@ -68,7 +68,7 @@ export function SourcePreview({ en }: { en: boolean }) {
   return (
     <section className="repo" aria-labelledby="repo-title">
       <div>
-        <code>02 / SOURCE</code>
+        <code>03 / SOURCE</code>
         <h2 id="repo-title">{title}</h2>
         <p>
           {en
