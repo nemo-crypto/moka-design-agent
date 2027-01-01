@@ -127,7 +127,7 @@ export function WorkMenu({ en }: { en: boolean }) {
         </a>
         {chapters.map(({ id, title, children }, i) => (
           <div key={id} className="index-item" data-current={id === project}>
-            <div>
+            <div className="index-row">
               <a
                 href={"#" + id}
                 aria-current={id === active ? "location" : undefined}
@@ -147,7 +147,7 @@ export function WorkMenu({ en }: { en: boolean }) {
                 <ChevronDown size={16} />
               </button>
             </div>
-            <section
+            <div
               className="index-children"
               id={"sub-" + id}
               inert={expanded !== id}
@@ -166,7 +166,7 @@ export function WorkMenu({ en }: { en: boolean }) {
                   </li>
                 ))}
               </ol>
-            </section>
+            </div>
           </div>
         ))}
       </nav>

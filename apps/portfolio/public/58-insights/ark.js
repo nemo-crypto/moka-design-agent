@@ -97,7 +97,7 @@ const issues = ["城市人才流动月报", "重点行业招聘观察", "八城�
 function report(pageId) {
   const screen = pageId;
   const cover =
-    '<div class="cover"><small>58 RESEARCH　 /　 04</small><h1>城市人才<br>流动月报</h1>2019 年 4 月' +
+    '<div class="cover"><small>58 RESEARCH　 /　 04</small><h1>城市人才<br>流动月报</h1>2018 年 4 月' +
     skyline() +
     "</div>";
   const cards = issues
@@ -107,7 +107,7 @@ function report(pageId) {
           skyline() +
           "</div><b>" +
           s +
-          "</b><p>2019.04　 ·　 " +
+          "</b><p>2018.04　 ·　 " +
           ["人口迁徙", "行业洞察", "就业数据"][i] +
           "</p>",
         [9, 11, 12][i],
@@ -132,7 +132,7 @@ function report(pageId) {
             .map((c) => bar(c[0], c[3], 130000, num(c[3])))
             .join("");
   const content = [
-    '<h1>研报中心</h1><div class="sub">城市与行业　 /　 2019 春季刊</div>' +
+    '<h1>研报中心</h1><div class="sub">城市与行业　 /　 2018 春季刊</div>' +
       btn(cover, 9) +
       '<h2>本月精选</h2><div class="library">' +
       cards +
@@ -214,7 +214,7 @@ function admin() {
         .map((s, i) =>
           row(
             "<b>" + s + "</b>",
-            "2019.04.2" +
+            "2018.04.2" +
               (8 - i) +
               "　　　已发布　　　　 " +
               num(15260 - i * 2764) +
@@ -231,11 +231,11 @@ function admin() {
             s +
             "<p>" +
             [
-              "城市人才流动月报 · 2019 年 4 月",
+              "城市人才流动月报 · 2018 年 4 月",
               "城市观察　 /　人口迁徙",
               "指定部门　　 人力资源部　 ×　　 市场部　 ×",
               "☑ 企业微信　　　　 ☑ 公众号　　　　 ☑ 邮件",
-              "2019 / 04 / 28　　 09 : 00",
+              "2018 / 04 / 28　　 09 : 00",
             ][i] +
             "</p>",
         )

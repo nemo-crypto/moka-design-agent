@@ -96,7 +96,7 @@ with sync_playwright() as w:
         expect(clips.locator('.clip-link')).to_have_attribute('href','#case-bgw-active')
         expect(page.locator(".consumer-study")).to_have_count(9)
         order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'bitget-wallet', 'tapbit', 'jd', 'wuba-data']
-        assert page.locator('#work-tree .index-item > div > a').evaluate_all('links => links.map(a => a.hash.slice(1))') == order
+        assert page.locator('#work-tree .index-row > a').evaluate_all('links => links.map(a => a.hash.slice(1))') == order
         assert page.locator('.consumer-study').evaluate_all('items => items.map(item => item.id)') == order
         expect(page.locator(".consumer-images img")).to_have_count(250)
         expect(page.locator('#tapbit .consumer-meta')).to_contain_text('07')
@@ -234,6 +234,8 @@ with sync_playwright() as w:
             page.set_viewport_size(dict(width=width,height=900))
             page.locator('.index-toggle').click()
             expect(page.locator('#work-tree')).to_be_visible()
+            assert page.locator('.index-children[inert]').evaluate_all('els=>els.every(el=>el.offsetHeight===0)')
+            assert page.locator('.index-children:not([inert])').evaluate_all('els=>els.every(el=>el.offsetHeight===el.firstElementChild.offsetHeight)')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width)
             page.keyboard.press('Escape')
         page.locator('.index-toggle').click()

@@ -640,8 +640,8 @@ export function ConsumerWork({ en }: { en: boolean }) {
         "MULTICHAIN WALLET / MOBILE CONCEPT",
       ),
       note: t(
-        "钱包余额、理财持仓和 U 卡余额分别记录。每笔交易都能看到钱从哪里扣、扣了多少、什么时候到账。按新版实机界面及公开流程重绘。2023 年 4 月为演示日期，非当时版本截图。账户、报价及收益均为模拟数据，功能因地区而异。",
-        "Wallet funds, Earn holdings and card balances are tracked separately. Each flow shows the debit, fees and settlement. Reconstructed from newer screens and public guides. April 2023 dates and financial data are illustrative, not historical captures. Availability varies by region.",
+        "钱包余额、理财持仓和 U 卡余额分别记录。每笔交易都能看到钱从哪里扣、扣了多少、什么时候到账。按新版实机界面及公开流程重绘。2025 年 4 月为演示日期，非当时版本截图。账户、报价及收益均为模拟数据，功能因地区而异。",
+        "Wallet funds, Earn holdings and card balances are tracked separately. Each flow shows the debit, fees and settlement. Reconstructed from newer screens and public guides. April 2025 dates and financial data are illustrative, not historical captures. Availability varies by region.",
       ),
       groups: [
         {

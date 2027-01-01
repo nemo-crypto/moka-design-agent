@@ -234,6 +234,8 @@ export function Highlights({ en }: { en: boolean }) {
                 <span>
                   {second ? "MOBILE" : "WEB"}　/　
                   {String(i + 1).padStart(2, "0")}
+                  {target.startsWith("tapbit") &&
+                    (en ? " · Sample data" : " · 示例数据")}
                 </span>
               </div>
               <svg

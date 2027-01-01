@@ -84,7 +84,7 @@
   scrollbar-width: thin;
 }
 .index-top,
-.index-item > div {
+.index-item > .index-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -96,7 +96,7 @@
   margin-bottom: 6px;
   font-size: 14px;
 }
-.index-item > div > a {
+.index-item > .index-row > a {
   flex: 1;
   padding: 10px;
   min-height: 44px;
@@ -116,11 +116,11 @@
 .index-item button[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
-.index-item > div {
+.index-item > .index-row {
   border-radius: 10px;
 }
-.index-item[data-current="true"] > div,
-.index-item > div:hover {
+.index-item[data-current="true"] > .index-row,
+.index-item > .index-row:hover {
   background: color-mix(in srgb, var(--accent) 11%, transparent);
   color: var(--accent);
 }

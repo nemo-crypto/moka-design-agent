@@ -411,7 +411,7 @@ function mobile() {
           "城市对比",
         ][screen] +
         "</h2>",
-      "<small>2019 年 4 月 · 模拟数据</small>",
+      "<small>2018 年 4 月 · 模拟数据</small>",
     ) +
     body +
     "<nav>" +
@@ -735,7 +735,7 @@ function board(screenMode = screen) {
   return (
     '<div class="bi"><header><b>58 智数　 /　 CITY INSIGHTS</b><h1>城市' +
     (flow ? "人口迁徙" : "就业供需") +
-    '监测大屏</h1><span>2019.04　·　模拟数据　 ◉</span></header><div class="choose">' +
+    '监测大屏</h1><span>2018.04　·　模拟数据　 ◉</span></header><div class="choose">' +
     cities
       .map(
         (c, i) =>

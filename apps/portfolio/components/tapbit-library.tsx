@@ -291,6 +291,12 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
         <span>WEB　/　H5</span>
       </div>
       <h2>Tapbit</h2>
+      <p className="consumer-note">
+        {t(
+          "任职期间为 2022.04 — 2024.12。原稿中的订单、跟单记录与日期选择器使用示例数据，部分日期晚于任期。",
+          "I worked at Tapbit from April 2022 to December 2024. Sample dates in orders, copy trades and date pickers extend beyond that period.",
+        )}
+      </p>
       <div className="tb-spot" id="tapbit-spot">
         <h3>{name(spot)}</h3>
         <p className="consumer-note">
@@ -337,6 +343,12 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
         </p>
         {gallery(futures)}
         {flowGallery("futures")}
+        <small className="tb-caption">
+          {t(
+            "委托时间和交易数据均为设计稿示例。",
+            "Order dates and trades are sample data.",
+          )}
+        </small>
       </div>
       <div className="tb-spot" id="tapbit-copy">
         <h3>{t("跟单交易改版", "Copy trading redesign")}</h3>
@@ -458,7 +470,9 @@ export function TapbitLibrary({ en, number }: { en: boolean; number: number }) {
         <div className="tb-flex tb-head">
           <div>
             <b>{name(item)}</b>
-            <small>{current.label}</small>
+            <small>
+              {current.label} · {t("示例数据", "Sample data")}
+            </small>
           </div>
           <button
             type="button"

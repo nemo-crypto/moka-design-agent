@@ -227,7 +227,7 @@ export function WalletCardDemo({
           spent ? "Studio Supply" : t("退款", "Refund"),
           spent ? "−24.00 USD" : "+12.00 USD",
         )}
-        <small>2023/04/18　14:32</small>
+        <small>2025/04/18　14:32</small>
         {row(
           spent ? t("充值", "Top-up") : "Studio Supply",
           spent ? "+" + money(balance) : "−12.00 USD",
@@ -655,7 +655,7 @@ export function WalletCardDemo({
               {step === "invite" &&
                 sheet(
                   t("邀请好友", "Invite friends"),
-                  <span>{t("我的邀请码", "Invite code")}　DEMO2023</span>,
+                  <span>{t("我的邀请码", "Invite code")}　DEMO2025</span>,
                 )}
               {step === "physical" &&
                 sheet(
