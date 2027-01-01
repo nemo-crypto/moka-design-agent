@@ -71,7 +71,16 @@ export function mount(
   controls.dampingFactor = 0.14;
   controls.listenToKeyEvents(canvas);
   const center = new Vector3();
+  const parkTarget = new Vector3(-4.5, 0, 1.5),
+    parkEye = new Vector3(4.5, 24, 21.5);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let visiting = false;
+  function park() {
+    visiting = true;
+    request();
+  }
   function view(map = false) {
+    visiting = false;
     controls.enableDamping = false;
     controls.autoRotate = false;
     controls.update();
@@ -85,12 +94,14 @@ export function mount(
     request();
   }
   function zoom(scale: number) {
+    visiting = false;
     camera.zoom = Math.max(0.75, Math.min(14, camera.zoom * scale));
     camera.updateProjectionMatrix();
     request();
   }
   controls.addEventListener("change", request);
   controls.addEventListener("start", () => {
+    visiting = false;
     controls.autoRotate = false;
   });
   view();
@@ -107,7 +118,20 @@ export function mount(
     if (!paused) time += dt;
     drive(time);
     canvas.toggleAttribute("data-close", camera.zoom > 1.12);
+    if (visiting) {
+      const k = reduced.matches ? 1 : 1 - Math.exp(-dt * 6);
+      const desired = Math.min(14, camera.right / 1.42, camera.top / 1.26);
+      camera.zoom += (desired - camera.zoom) * k;
+      camera.updateProjectionMatrix();
+      controls.target.lerp(parkTarget, k);
+      camera.position.lerp(parkEye, k);
+      visiting =
+        k < 1 &&
+        (Math.abs(desired - camera.zoom) > 0.002 ||
+          camera.position.distanceTo(parkEye) > 0.01);
+    }
     controls.autoRotate =
+      !visiting &&
       !paused &&
       camera.zoom < 1.2 &&
       controls.target.length() < 0.1 &&
@@ -127,7 +151,7 @@ export function mount(
     sun.intensity += (light[tone][2] - sun.intensity) * ease;
     sky.intensity += (light[tone][3] - sky.intensity) * ease;
     renderer.render(scene, camera);
-    if (!paused || now < settle) request();
+    if (visiting || !paused || now < settle) request();
   }
   const size = new ResizeObserver(() => {
     const w = canvas.clientWidth,
@@ -154,6 +178,7 @@ export function mount(
   document.addEventListener("visibilitychange", request, opts);
   return {
     view,
+    park,
     zoom,
     update(index: number, pan: boolean, stop: boolean) {
       tone = index;

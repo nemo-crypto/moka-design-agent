@@ -95,7 +95,7 @@ export function Kinetic({ en }: { en: boolean }) {
           )}
         </p>
       </div>
-      {!fallback && (
+      {scene && !fallback && (
         <>
           <div className="city-nav kinetic-bar">
             <div>
@@ -110,6 +110,14 @@ export function Kinetic({ en }: { en: boolean }) {
                 onClick={() => scene?.zoom(1 / 1.5)}
               >
                 <Minus size={18} />
+              </button>
+              <button
+                onClick={() => {
+                  scene?.park();
+                  setPan(true);
+                }}
+              >
+                {en ? "Park" : "公园"}
               </button>
               <button
                 aria-label={en ? "Street map" : "俯视路网"}

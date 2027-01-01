@@ -1,3 +1,4 @@
+import { streetLife } from "./street-life";
 import {
   BoxGeometry,
   CylinderGeometry,
@@ -25,9 +26,14 @@ export function city() {
     seed = (seed * 16807) % 2147483647;
     return seed / 2147483647;
   }
-  const pieces = [cube, crown, pole, cube].map(
-    () => [] as { obj: Object3D; color: number }[],
-  );
+  const shapes = [
+    cube,
+    crown,
+    pole,
+    cube,
+    new CylinderGeometry(0.5, 0.5, 1, 56),
+  ];
+  const pieces = shapes.map(() => [] as { obj: Object3D; color: number }[]);
   function box(
     color: number,
     x: number,
@@ -54,17 +60,140 @@ export function city() {
   const paint = [0xef654b, 0xffb542, 0x54cfbb, 0x3476a2, 0xf8e1bd];
   function tree(x: number, z: number) {
     const h = 0.26 + random() * 0.23;
-    box(0x794233, x, 0.15, z, 0.048, 0.28, 0.048, 2);
-    box(
-      [0x168977, 0x5aa854, 0x93bf52, 0xf09932][Math.floor(random() * 4)],
-      x,
-      0.24 + h * 0.35,
-      z,
-      0.3,
-      h,
-      0.3,
-      1,
-    );
+    const palette = [
+      [0x14785e, 0x42a879, 0x84cc70],
+      [0x517d39, 0x89b745, 0xc1d957],
+      [0x126362, 0x24978c, 0x6fc887],
+      [0xcd572b, 0xf78b30, 0xffc444],
+    ][Math.floor(random() * 4)];
+    box(0x74432b, x, 0.2, z, 0.045, 0.29, 0.045, 2);
+    box(0x926443, x, 0.092, z, 0.073, 0.047, 0.073, 2);
+    for (let i = 0; i < 6; i++) {
+      const a = i * 2.4 + x;
+      const r = i === 5 ? 0 : 0.089;
+      box(
+        palette[i >> 1],
+        x + r * Math.cos(a),
+        0.19 + h * (0.27 + i * 0.085),
+        z + r * Math.sin(a),
+        0.215,
+        h * 0.58,
+        0.2,
+        1,
+        a,
+      );
+    }
+  }
+  function garden(x: number, z: number) {
+    const fountain = x < 0;
+    box(0x95c961, x, 0.078, z, 2.22, 0.016, 2.22);
+    // 十字入口接环形广场，长椅朝向步道。
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 8; i++) {
+        const d = 0.0625 + i * 0.125,
+          c = i % 2 ? 0xead8b7 : 0xe6d1ae;
+        box(c, x + s * d, 0.091, z, 0.121, 0.014, 0.29);
+        box(c, x, 0.091, z + s * d, 0.29, 0.014, 0.121);
+      }
+      for (const side of [-1, 1]) {
+        const bx = x + side * 0.35,
+          bz = z + s * 0.64;
+        for (let i = -1; i <= 1; i++)
+          box(0xb85d2a, bx, 0.144, bz + i * 0.024, 0.24, 0.013, 0.021);
+        for (const dx of [-0.089, 0.089]) {
+          box(ink, bx + dx, 0.115, bz, 0.015, 0.062, 0.061);
+          box(ink, bx + dx, 0.17, bz + s * 0.035, 0.013, 0.083, 0.012);
+        }
+        for (const dy of [0.18, 0.206])
+          box(0xcb7031, bx, dy, bz + s * 0.04, 0.245, 0.02, 0.012);
+        tree(x + side * 0.86, z + s * 0.83);
+        tree(x + side * 0.91, z + s * 0.35);
+        tree(x + side * 0.36, z + s * 0.94);
+        const lx = x + side * 0.64,
+          lz = z + s * 0.34;
+        box(ink, lx, 0.212, lz, 0.014, 0.255, 0.014, 2);
+        box(ink, lx, 0.113, lz, 0.044, 0.06, 0.044, 2);
+        box(white, lx, 0.36, lz, 0.049, 0.076, 0.049, 3);
+        box(ink, lx, 0.406, lz, 0.072, 0.017, 0.072, 2);
+        box(gold, lx, 0.423, lz, 0.018, 0.022, 0.018, 2);
+        for (let j = 0; j < 15; j++) {
+          const a = 0.48 + j * 0.047;
+          const fx = x + side * (0.78 + 0.026 * Math.sin(j * 4)) * Math.cos(a),
+            fz = z + s * 0.81 * Math.sin(a);
+          box(
+            j % 2 ? 0x418c42 : 0x6fba47,
+            fx,
+            0.113,
+            fz,
+            0.101,
+            0.073,
+            0.083,
+            1,
+            j,
+          );
+          box(
+            [0xff5486, white, gold][j % 3],
+            fx,
+            0.155,
+            fz,
+            0.036,
+            0.032,
+            0.035,
+            1,
+          );
+        }
+      }
+    }
+    box(0xc69e78, x, 0.093, z, 1.24, 0.014, 1.24, 4);
+    box(0xf6dfbc, x, 0.1, z, 1.19, 0.01, 1.19, 4);
+    box(0xd4b493, x, 0.106, z, 0.925, 0.008, 0.925, 4);
+    if (!fountain) {
+      box(0x244675, x, 0.126, z, 0.79, 0.045, 0.79, 4);
+      box(gold, x, 0.16, z, 0.72, 0.024, 0.72, 4);
+      return;
+    }
+    box(white, x, 0.123, z, 0.86, 0.042, 0.86, 4);
+    box(0x719baf, x, 0.158, z, 0.8, 0.04, 0.8, 4);
+    box(white, x, 0.18, z, 0.84, 0.022, 0.84, 4);
+    box(0x20bdda, x, 0.192, z, 0.752, 0.006, 0.752, 4);
+    for (const [y, r, h, c] of [
+      [0.215, 0.2, 0.04, white],
+      [0.275, 0.091, 0.09, 0x90b9c4],
+      [0.318, 0.25, 0.022, gold],
+      [0.333, 0.27, 0.012, white],
+      [0.343, 0.24, 0.009, 0x27cbe2],
+      [0.372, 0.04, 0.052, gold],
+    ]) {
+      box(c, x, y, z, r, h, r, 4);
+    }
+    for (let j = 0; j < 16; j++) {
+      const a = (j * Math.PI) / 8;
+      box(
+        white,
+        x + 0.358 * Math.sin(a),
+        0.196,
+        z + 0.358 * Math.cos(a),
+        0.023,
+        0.004,
+        0.012,
+        3,
+        a,
+      );
+    }
+    for (let i = 0; i < 32; i++) {
+      const a = (i * Math.PI) / 16;
+      box(
+        i % 4 ? 0xe1c9a5 : gold,
+        x + 0.55 * Math.sin(a),
+        0.106,
+        z + 0.55 * Math.cos(a),
+        0.009,
+        0.003,
+        0.085,
+        0,
+        a,
+      );
+    }
   }
   function building(x: number, z: number, tower: boolean) {
     const h = tower ? 1.55 + random() * 2.6 : 0.38 + random() * 0.91;
@@ -130,6 +259,14 @@ export function city() {
         }
       }
       box(trim, x, 0.329, z + s * 0.5, 0.88, 0.048, 0.17);
+      for (let i = -4; i <= 4; i += 2)
+        box(white, x + i * 0.098, 0.33, z + s * 0.505, 0.048, 0.051, 0.172);
+      for (const i of [-1, 1]) {
+        box(white, x + i * 0.1, 0.18, z + s * 0.48, 0.012, 0.211, 0.019);
+        box(gold, x + i * 0.063, 0.162, z + s * 0.495, 0.009, 0.045, 0.009);
+        box(white, x + i * 0.29, 0.163, z + s * 0.477, 0.24, 0.018, 0.033);
+        box(white, x + i * 0.29, 0.24, z + s * 0.476, 0.008, 0.134, 0.01);
+      }
       box(ink, x, 0.175, z + s * 0.476, 0.18, 0.21, 0.028);
     }
   }
@@ -174,20 +311,26 @@ export function city() {
       const park = (x === -4.5 && z === 1.5) || (x === 7.5 && z === -1.5);
       box(stone, x, 0.036, z, 2.4, 0.072, 2.4);
       if (park) {
-        box(0x91bf5d, x, 0.078, z, 2.22, 0.016, 2.22);
-        box(stone, x, 0.093, z, 0.25, 0.018, 2.22);
-        box(stone, x, 0.093, z, 2.22, 0.018, 0.25);
-        box(white, x, 0.125, z, 0.84, 0.08, 0.84, 2);
-        box(0x24bcda, x, 0.17, z, 0.73, 0.02, 0.73, 2);
-        box(0xbaf9fc, x, 0.32, z, 0.056, 0.32, 0.056, 2);
-        for (let i = 0; i < 18; i++)
-          tree(x + Math.cos(i * 0.35) * 0.94, z + Math.sin(i * 0.35) * 0.94);
+        garden(x, z);
       } else
         for (const a of [-0.54, 0.54])
           for (const b of [-0.54, 0.54])
             building(x + a, z + b, Math.abs(z) < 2 && x < 0 && x > -6);
       for (const s of [-1, 1]) {
-        tree(x + s * 1.08, z + s * 0.73);
+        if (!park) {
+          box(stone, x + s * 1.051, 0.109, z + s * 0.76, 0.093, 0.076, 0.32);
+          for (let j = -2; j <= 2; j++)
+            box(
+              0x4fa659,
+              x + s * 1.052,
+              0.168,
+              z + s * 0.76 + j * 0.06,
+              0.09,
+              0.1,
+              0.096,
+              1,
+            );
+        }
         box(ink, x + s * 1.1, 0.235, z - s * 1.1, 0.023, 0.34, 0.023, 2);
         box(white, x + s * 1.1, 0.42, z - s * 1.1, 0.078, 0.083, 0.078, 3);
       }
@@ -245,7 +388,7 @@ export function city() {
   spin(0);
   pieces.forEach((items, k) => {
     const mesh = new InstancedMesh(
-      [cube, crown, pole, cube][k],
+      shapes[k],
       k === 3 ? lit : solid,
       items.length,
     );
@@ -257,7 +400,7 @@ export function city() {
     mesh.receiveShadow = k !== 3;
     root.add(mesh);
   });
-  const cars = new InstancedMesh(cube, solid, 120),
+  const cars = new InstancedMesh(cube, solid, 360),
     car = new Object3D();
   cars.frustumCulled = false;
   root.add(cars);
@@ -267,12 +410,18 @@ export function city() {
     const road = vertical
       ? [-9, -6, -3, 0, 6, 9][(i / 2) % 6]
       : (Math.floor(i / 2) % 5) * 3 - 6;
-    cars.setColorAt(i * 3, color.setHex(paint[i % 5]));
-    cars.setColorAt(i * 3 + 1, color.setHex(ink));
-    cars.setColorAt(i * 3 + 2, color.setHex(white));
-    return { vertical, dir, road: road + dir * 0.145, start: random() };
+    cars.setColorAt(i * 9, color.setHex(paint[i % 5]));
+    cars.setColorAt(i * 9 + 1, color.setHex(ink));
+    cars.setColorAt(i * 9 + 2, color.setHex(white));
+    cars.setColorAt(i * 9 + 3, color.setHex(paint[i % 5]));
+    cars.setColorAt(i * 9 + 4, color.setHex(0xd81e21));
+    for (let j = 5; j < 9; j++)
+      cars.setColorAt(i * 9 + j, color.setHex(0x161825));
+    return { vertical, dir, road: road + dir * 0.145, start: (i * 0.317) % 1 };
   });
+  const animate = streetLife(root, cube, crown, solid);
   function drive(t: number) {
+    animate(t);
     spin(t);
     routes.forEach(({ vertical, dir, road, start }, i) => {
       const p =
@@ -280,15 +429,39 @@ export function city() {
         (vertical ? 12.15 : 18.15) *
         dir;
       car.rotation.y = vertical ? Math.PI / 2 : 0;
-      function layer(j: number, a: number, y: number, w: number, h: number) {
-        car.position.set(vertical ? road : a, y, vertical ? a : road);
-        car.scale.set(w, h, 0.12);
+      function layer(
+        j: number,
+        a: number,
+        y: number,
+        w: number,
+        h: number,
+        depth = 0.12,
+        offset = 0,
+      ) {
+        car.position.set(
+          vertical ? road + offset : a,
+          y,
+          vertical ? a : road + offset,
+        );
+        car.scale.set(w, h, depth);
         car.updateMatrix();
-        cars.setMatrixAt(i * 3 + j, car.matrix);
+        cars.setMatrixAt(i * 9 + j, car.matrix);
       }
       layer(0, p, 0.07, 0.25, 0.086);
       layer(1, p, 0.136, 0.14, 0.054);
-      layer(2, p + 0.125 * dir, 0.078, 0.013, 0.028);
+      layer(2, p + 0.125 * dir, 0.078, 0.013, 0.022, 0.096);
+      layer(3, p, 0.159, 0.129, 0.014, 0.123);
+      layer(4, p - 0.125 * dir, 0.075, 0.011, 0.018, 0.092);
+      for (let j = 0; j < 4; j++)
+        layer(
+          5 + j,
+          p + (j < 2 ? -0.078 : 0.078),
+          0.036,
+          0.054,
+          0.052,
+          0.023,
+          j % 2 ? 0.055 : -0.055,
+        );
     });
     cars.instanceMatrix.needsUpdate = true;
   }
