@@ -26,19 +26,6 @@ const frames: Record<number, Frame[]> = {
     [11, 180, 267, 129],
     [288, 180, 267, 129],
   ],
-  10: [[226, 59, 300, 254]],
-  14: [
-    [32, 166, 234, 133],
-    [307, 166, 234, 133],
-  ],
-  15: [
-    [20, 65, 136, 138],
-    [169, 65, 176, 111],
-    [358, 65, 199, 234],
-    [20, 214, 136, 85],
-    [171, 199, 175, 100],
-  ],
-  16: [[20, 45, 537, 268]],
   18: [[0, 153, 558, 161]],
   19: [
     [13, 103, 174, 114],
@@ -55,6 +42,17 @@ const frames: Record<number, Frame[]> = {
     [186, 89, 104, 201],
     [305, 89, 104, 201],
     [448, 89, 100, 201],
+  ],
+};
+
+// 按阅读顺序排列 PDF 中独立保存的界面，保留页面可见范围。
+const originals: Record<number, number[]> = {
+  10: [87],
+  14: [164, 165],
+  15: [171, 173, 174, 172, 175],
+  16: [
+    181, 186, 188, 190, 191, 192, 183, 185, 187, 182, 189, 184, 193, 195, 196,
+    197, 194, 198, 199,
   ],
 };
 
@@ -136,7 +134,38 @@ export function JdBoard({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [zoom, setZoom] = useState(false);
-  const src = `/client-work/jd-${page}.jpg`;
+  const src = `/client-work/page-${page}.webp`;
+  const [selected, setSelected] = useState<number | null>(null);
+  const shots =
+    originals[page]?.map((id) => `/client-work/frame-${id}.webp`) ??
+    frames[page]?.map(() => src) ??
+    [];
+  const frame = selected === null ? undefined : frames[page]?.[selected];
+  const open = (index: number | null) => {
+    setSelected(index);
+    dialog.current?.showModal();
+  };
+  function picture(index: number) {
+    const crop = frames[page]?.[index];
+    return (
+      <Image
+        src={shots[index]}
+        alt=""
+        width={1920}
+        height={1080}
+        unoptimized
+        style={
+          crop
+            ? {
+                width: 55800 / crop[2] + "%",
+                left: (-100 * crop[0]) / crop[2] + "%",
+                top: (-100 * crop[1]) / crop[3] + "%",
+              }
+            : undefined
+        }
+      />
+    );
+  }
   const notes = studyNotes(page, en);
   const metric = page === 11 || page === 23;
   return (
@@ -146,7 +175,7 @@ export function JdBoard({
         <button
           type="button"
           aria-label={(en ? "View original · " : "查看原稿 · ") + title}
-          onClick={() => dialog.current?.showModal()}
+          onClick={() => open(null)}
         >
           <Maximize2 size={16} />
         </button>
@@ -166,34 +195,34 @@ export function JdBoard({
       ) : (
         notes
       )}
-      {frames[page] && (
+      {shots.length > 0 && (
         <div className="jd-art">
-          {frames[page].map(([x, y, width, height], index) => (
-            <div
-              className="jd-frame"
-              key={index}
-              style={{ aspectRatio: width / height }}
-            >
-              <Image
-                src={src}
-                alt={index === 0 ? title : ""}
-                width={1920}
-                height={1080}
-                unoptimized
-                style={{
-                  width: 55800 / width + "%",
-                  left: (-100 * x) / width + "%",
-                  top: (-100 * y) / height + "%",
-                }}
-              />
-            </div>
-          ))}
+          {shots.map((_, index) => {
+            const crop = frames[page]?.[index];
+            return (
+              <button
+                className={crop ? "jd-frame" : "jd-single"}
+                type="button"
+                aria-label={
+                  (en ? "Enlarge · " : "放大 · ") + title + " " + (index + 1)
+                }
+                key={index}
+                onClick={() => open(index)}
+                style={crop ? { aspectRatio: crop[2] / crop[3] } : undefined}
+              >
+                {picture(index)}
+              </button>
+            );
+          })}
         </div>
       )}
       <dialog
         ref={dialog}
         aria-label={title}
-        onClose={() => setZoom(false)}
+        onClose={() => {
+          setZoom(false);
+          setSelected(null);
+        }}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close();
         }}
@@ -216,8 +245,30 @@ export function JdBoard({
             <X />
           </button>
         </div>
-        <div className="jd-original" data-zoom={zoom}>
-          <Image src={src} width={1920} height={1080} alt={title} unoptimized />
+        <div className="jd-original" key={selected ?? "full"} data-zoom={zoom}>
+          <div
+            className={frame ? "jd-frame" : "jd-full"}
+            style={
+              frame
+                ? {
+                    aspectRatio: frame[2] / frame[3],
+                    maxWidth: zoom ? undefined : Math.round(frame[2] * 4.65),
+                  }
+                : undefined
+            }
+          >
+            {selected !== null ? (
+              picture(selected)
+            ) : (
+              <Image
+                src={src}
+                width={1920}
+                height={1080}
+                alt={title}
+                unoptimized
+              />
+            )}
+          </div>
         </div>
       </dialog>
     </article>
