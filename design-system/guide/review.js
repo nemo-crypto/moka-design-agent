@@ -174,3 +174,5 @@ byId('clear').onclick=()=>{
 }
 byId('print').onclick=()=>window.print()
 byId('rule').onchange=byId('query').oninput=filterIssues
+byId('status').textContent=''
+byId('files').disabled=byId('clear').disabled=false

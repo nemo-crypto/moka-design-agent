@@ -23,7 +23,13 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     raw = Path(folder) / 'actual.json'
     event.value.save_as(raw)
     record = json.loads(raw.read_text())
-    p.goto((guide / 'review.html').as_uri())
+    url = (guide / 'review.html').as_uri()
+    p.route('**/review.js*', lambda route: route.abort())
+    p.goto(url)
+    expect(p.locator('#files')).to_be_disabled()
+    p.unroute('**/review.js*')
+    p.reload()
+    expect(p.locator('#files')).to_be_enabled()
     status = p.locator('#status')
 
     def upload(*items):
