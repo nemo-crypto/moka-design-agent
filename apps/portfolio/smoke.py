@@ -89,7 +89,20 @@ with sync_playwright() as w:
                 expect(page.locator('.board')).to_have_attribute('data-beat', str(beat))
                 scene = ['.brief', '.branch', '.flow-wallet', '.flow-wallet', '.review'][i]
                 expect(page.locator('.scene ' + scene)).to_have_css('opacity', '1')
-                captions.add(page.locator('.flow-example p').inner_text())
+                assert page.locator('.board').evaluate("""board => {
+                    const box = s => board.querySelector(s).getBoundingClientRect()
+                    return box('.cue-strip').top - box('.transfer-note').bottom >= 7
+                }""")
+                if i == 1:
+                    assert page.locator('.branch').evaluate("""branch => {
+                        const cards = [...branch.querySelectorAll('strong,span')].map(el => el.getBoundingClientRect())
+                        const paths = branch.querySelectorAll(':scope > svg path')
+                        return paths.length === 9 && [...paths].every(path => {
+                            const box = path.getBoundingClientRect()
+                            return cards.every(card => box.bottom <= card.top + 1 || box.top >= card.bottom - 1)
+                        })
+                    }""")
+                captions.add(page.locator('.flow-example p[aria-hidden="false"]').inner_text())
             assert len(captions) == 3
             guides = page.locator('.demo #guides details')
             expect(guides).to_have_count(count)
@@ -99,8 +112,7 @@ with sync_playwright() as w:
             expect(page.locator('.demo')).to_have_attribute('data-running','false')
         assert len(titles) == 22
         expect(page.locator('.flow-example code')).to_have_text('$moka-ui-audit')
-        page.locator('.flow-prompt button').click()
-        assert page.evaluate('window.copied').startswith('$moka-design ')
+        expect(page.locator('.flow-prompt')).to_have_count(0)
         preview = page.locator('.repo-open')
         preview.scroll_into_view_if_needed()
         expect(preview.locator('img')).to_have_js_property('naturalWidth', 908)

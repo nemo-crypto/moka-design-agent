@@ -3,11 +3,8 @@ import { useState, useEffect, useRef } from "react";
 import {
   Pause,
   Play,
-  Copy,
   Search,
-  Check,
   Plus,
-  ChevronDown,
   Layers,
   GitBranch,
   PanelsTopLeft,
@@ -76,7 +73,7 @@ const steps = [
     "等候时，界面如何回应？",
     "How does waiting feel?",
     [
-      "按下按钮后立即给出反馈，锁定重复操作，为等待状态留出位置。",
+      "点击确认后，按钮立即切换为「提交中」。锁定重复操作，避免同一笔转账发出两次。",
       "网络尚未返回结果。用旋转图标和「等待确认」说明进度，关闭动画时仍保留文字。",
       "演示收到模拟回执后，按钮切换为「已到账」。用对勾、颜色和文字共同传达结果。",
     ],
@@ -118,13 +115,9 @@ export function Walkthrough({ en }: { en: boolean }) {
   const stageInfo = stages[step[6]];
   const SymbolIcon = symbols[index];
   const lang = en ? 1 : 0;
-  const [status, notify] = useState("");
-  const prompt = en
-    ? "$moka-design Design a wallet transfer review using mock data. Deliver an offline HTML prototype in light and dark themes. Include rejection, delayed confirmation and status lookup. Check address wrapping and keyboard focus at 320, 390 and 1440 px. List verified and open items."
-    : "$moka-design 设计钱包转账确认页，使用模拟数据，交付可离线运行的明暗主题 HTML 原型。覆盖拒签、确认延迟和原单查询。在 320、390、1440px 下检查地址换行与键盘焦点。列出已验证项和待确认项。";
   const [playing, play] = useState(false);
   const [visible, show] = useState(false);
-  const duration = 3300;
+  const duration = 4200;
   const remaining = useRef(duration);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -175,10 +168,16 @@ export function Walkthrough({ en }: { en: boolean }) {
               ? "See how I use AI to design a wallet transfer, from the first sketch to the final review."
               : "以钱包转账为例，看我如何用 AI 梳理需求、推敲交互，再把设计细节落实到交付。"}
           </p>
-          <div className="flow-example" key={index}>
+          <div className="flow-example">
             <code>$moka-{step[6]}</code>
-            <h2>{step[en ? 3 : 2]}</h2>
-            <p key={beat}>{step[en ? 5 : 4][beat]}</p>
+            <h2 key={index}>{step[en ? 3 : 2]}</h2>
+            <div className="flow-captions">
+              {step[en ? 5 : 4].map((line, i) => (
+                <p key={line} aria-hidden={i !== beat}>
+                  {line}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
         <Storyboard
@@ -275,44 +274,6 @@ export function Walkthrough({ en }: { en: boolean }) {
             </details>
           ))}
         </div>
-      </div>
-      <div className="flow-prompt">
-        <details>
-          <summary>
-            <ChevronDown size={17} />
-            {en ? "Full brief for Codex" : "完整示例指令"}
-          </summary>
-          <p>{prompt}</p>
-        </details>
-        <button
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(prompt);
-              notify("ok");
-            } catch {
-              notify("fail");
-            }
-          }}
-        >
-          {status === "ok" ? <Check size={16} /> : <Copy size={16} />}
-          {status === "ok"
-            ? en
-              ? "Copied"
-              : "已复制"
-            : en
-              ? "Copy"
-              : "复制指令"}
-        </button>
-
-        <small role="status">
-          {status === "fail"
-            ? en
-              ? "Expand the brief and select the text to copy."
-              : "请展开指令，选中文字复制。"
-            : en
-              ? "Paste into Codex with the repository open."
-              : "在 Codex 打开仓库根目录后粘贴使用。"}
-        </small>
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ import {
   Search,
   Fingerprint,
   Clock3,
+  CircleX,
   UserRound,
   Globe,
   Coins,
@@ -38,6 +39,56 @@ const cues = [
     ["Mobile", "Focus", "Desktop"],
   ],
 ];
+
+const notes = [
+  [
+    ["转账前核对 4 项信息", "Check 4 details before sending"],
+    ["Base  ·  0x71…8a42", "Base  ·  0x71…8a42"],
+    ["含手续费共 128.01 USDC", "Total incl. fee · 128.01 USDC"],
+  ],
+  [
+    ["等待钱包授权", "Awaiting wallet approval"],
+    ["未发送 · 可修改后重试", "Not sent · Edit and retry"],
+    ["已提交 · 查询记录 #MK-042", "Submitted · Track #MK-042"],
+  ],
+  [
+    ["先确定信息层级", "Set the visual hierarchy"],
+    ["长地址完整换行", "Wrap the full address"],
+    ["核对总额后再确认", "Check the total before sending"],
+  ],
+  [
+    ["防止重复提交", "Duplicate submission blocked"],
+    ["#MK-042 · 等待网络回执", "#MK-042 · Awaiting receipt"],
+    ["#MK-042 · 已到账 128 USDC", "#MK-042 · 128 USDC received"],
+  ],
+  [
+    ["01 / 03 · 窄屏换行", "01 / 03 · Text wrapping"],
+    ["02 / 03 · 键盘操作", "02 / 03 · Keyboard access"],
+    ["03 / 03 · 跨端一致性", "03 / 03 · Device consistency"],
+  ],
+];
+
+// 节点边界对应 300 高的视图，连线只占用行间空隙。
+function BranchLines({ beat }: { beat: number }) {
+  return (
+    <svg viewBox="0 0 460 300" fill="none">
+      <path d="M230 75V93" />
+      {[110.4, 349.6].map((x, i) => {
+        const side = i === 0 ? -1 : 1;
+        const upper = `M230 93 Q230 109 ${230 + 16 * side} 109 H${x - 16 * side} Q${x} 109 ${x} 125 V138`;
+        const lower = `M${x} 186V222`;
+        return (
+          <g key={x} className={beat === i + 1 ? "selected-path" : ""}>
+            <path d={upper} />
+            <path d={lower} />
+            <path className="signal" pathLength="100" d={upper} />
+            <path className="signal continuation" pathLength="100" d={lower} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
 
 function Core() {
   return (
@@ -82,6 +133,7 @@ export function Storyboard({
     ? ["Recipient", "Network", "Amount", "Fee"]
     : ["收款人", "转账网络", "转账金额", "手续费"];
   const values = ["0x71…8a42", "Base", "128 USDC", "0.01 USDC"];
+  const submitting = index === 3 && beat === 0;
   const confirmed = index === 3 && beat === 2;
   const pending = index === 3 && beat === 1;
   const fields = [UserRound, Globe, Wallet, Coins];
@@ -128,24 +180,15 @@ export function Storyboard({
           ))}
         </div>
         <div className="branch">
-          <svg viewBox="0 0 460 300" fill="none">
-            {[
-              "M230 73V96Q230 112 214 112H127Q111 112 111 128V245",
-              "M230 73V96Q230 112 246 112H333Q349 112 349 128V245",
-            ].map((d, i) => (
-              <g key={d}>
-                <path d={d} />
-                {i + 1 === beat && (
-                  <path className="signal" pathLength="100" d={d} />
-                )}
-              </g>
-            ))}
-          </svg>
+          <BranchLines beat={beat} />
           <strong>
             <Fingerprint />
             {en ? "Sign" : "请求签名"}
           </strong>
-          <span>{en ? "Rejected" : "已拒签"}</span>
+          <span>
+            <CircleX />
+            {en ? "Rejected" : "已拒签"}
+          </span>
           <span>
             <Clock3 />
             {en ? "Pending" : "等待确认"}
@@ -177,26 +220,42 @@ export function Storyboard({
               <b>{v}</b>
             </div>
           ))}
-          <span className={confirmed ? "received" : pending ? "waiting" : ""}>
-            {pending ? (
-              <>
-                <i />
-                {en ? "Confirming" : "等待确认"}
-              </>
-            ) : confirmed ? (
-              <>
-                <Check />
-                {en ? "Received" : "已到账"}
-              </>
-            ) : en ? (
-              "Confirm"
-            ) : (
-              "确认转账"
-            )}
+          <span
+            className={
+              confirmed
+                ? "received"
+                : pending
+                  ? "waiting"
+                  : submitting
+                    ? "submitting"
+                    : ""
+            }
+          >
+            <em key={index === 3 ? beat : "idle"}>
+              {pending ? (
+                <>
+                  <i />
+                  {en ? "Confirming" : "等待确认"}
+                </>
+              ) : confirmed ? (
+                <>
+                  <Check />
+                  {en ? "Received" : "已到账"}
+                </>
+              ) : submitting ? (
+                en ? (
+                  "Submitting"
+                ) : (
+                  "提交中"
+                )
+              ) : en ? (
+                "Confirm"
+              ) : (
+                "确认转账"
+              )}
+            </em>
           </span>
-          {index === 3 && beat === 0 && (
-            <MousePointer2 className="tap-pointer" fill="white" />
-          )}
+          {submitting && <MousePointer2 className="tap-pointer" fill="white" />}
           {confirmed && (
             <div className="burst">
               {Array.from({ length: 12 }, (_, i) => (
@@ -220,20 +279,25 @@ export function Storyboard({
           ))}
         </div>
       </div>
-      <div
-        className="cue-strip"
-        role="group"
-        aria-label={en ? "Scene details" : "分步演示"}
-      >
-        {cues[index][en ? 1 : 0].map((name, i) => (
-          <button
-            key={i}
-            aria-pressed={i === beat}
-            onClick={() => choose(index * 3 + i)}
-          >
-            {name}
-          </button>
-        ))}
+      <div className="board-footer">
+        <div className="transfer-note" key={index * 3 + beat}>
+          {notes[index][beat][en ? 1 : 0]}
+        </div>
+        <div
+          className="cue-strip"
+          role="group"
+          aria-label={en ? "Scene details" : "分步演示"}
+        >
+          {cues[index][en ? 1 : 0].map((name, i) => (
+            <button
+              key={i}
+              aria-pressed={i === beat}
+              onClick={() => choose(index * 3 + i)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
