@@ -4,47 +4,17 @@ import Image from "next/image";
 import { Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useRef, useState } from "react";
 
-// 按 558 × 314 的参考画布定位原稿内的界面，完整原稿仍可在弹窗中查看。
-type Frame = [number, number, number, number];
-const frames: Record<number, Frame[]> = {
-  4: [
-    [22, 133, 68, 141],
-    [100, 133, 67, 141],
-    [202, 133, 160, 143],
-    [388, 133, 160, 163],
-  ],
-  5: [11, 89, 167, 245, 323, 401, 479].map((x) => [x, 96, 71, 187]),
-  6: [
-    [9, 45, 206, 63],
-    [9, 114, 206, 62],
-    [9, 182, 206, 114],
-    [221, 45, 336, 251],
-  ],
-  7: [
-    [11, 39, 267, 130],
-    [288, 39, 267, 130],
-    [11, 180, 267, 129],
-    [288, 180, 267, 129],
-  ],
-  18: [[0, 153, 558, 161]],
-  19: [
-    [13, 103, 174, 114],
-    [195, 103, 174, 114],
-    [377, 103, 174, 114],
-    [12, 225, 540, 59],
-  ],
-  20: [[29, 80, 506, 225]],
-  21: [
-    [45, 78, 240, 235],
-    [320, 78, 197, 231],
-  ],
-  22: [
-    [186, 89, 104, 201],
-    [305, 89, 104, 201],
-    [448, 89, 100, 201],
-  ],
+// 对应 jd-art.mjs 中各组矢量复原稿的数量。
+const redraws: Record<number, number> = {
+  4: 4,
+  5: 7,
+  6: 4,
+  7: 4,
+  19: 4,
+  20: 1,
+  21: 2,
+  22: 3,
 };
-
 // 按阅读顺序排列 PDF 中独立保存的界面，保留页面可见范围。
 const originals: Record<number, number[]> = {
   10: [87],
@@ -136,34 +106,25 @@ export function JdBoard({
   const [zoom, setZoom] = useState(false);
   const src = `/client-work/page-${page}.webp`;
   const [selected, setSelected] = useState<number | null>(null);
-  const shots =
-    originals[page]?.map((id) => `/client-work/frame-${id}.webp`) ??
-    frames[page]?.map(() => src) ??
-    [];
-  const frame = selected === null ? undefined : frames[page]?.[selected];
+  const vector = Boolean(redraws[page]);
+  const shots = vector
+    ? Array.from(
+        { length: redraws[page] },
+        (_, i) => `/client-work/vector/${page}-${i}.svg`,
+      )
+    : (originals[page]?.map((id) => `/client-work/frame-${id}.webp`) ??
+      (page === 18 ? [src] : []));
+  const narrow =
+    selected !== null &&
+    (page === 5 || page === 22 || (page === 4 && selected < 2));
+  const disclosure = en ? "Vector redraw · Sample data" : "矢量重绘 · 示例数据";
   const open = (index: number | null) => {
     setSelected(index);
     dialog.current?.showModal();
   };
   function picture(index: number) {
-    const crop = frames[page]?.[index];
     return (
-      <Image
-        src={shots[index]}
-        alt=""
-        width={1920}
-        height={1080}
-        unoptimized
-        style={
-          crop
-            ? {
-                width: 55800 / crop[2] + "%",
-                left: (-100 * crop[0]) / crop[2] + "%",
-                top: (-100 * crop[1]) / crop[3] + "%",
-              }
-            : undefined
-        }
-      />
+      <Image src={shots[index]} alt="" width={1920} height={1080} unoptimized />
     );
   }
   const notes = studyNotes(page, en);
@@ -171,7 +132,10 @@ export function JdBoard({
   return (
     <article className="jd-board" data-page={page}>
       <div className="jd-heading">
-        <h4>{title}</h4>
+        <h4>
+          {title}
+          {vector && <small className="jd-caption">{disclosure}</small>}
+        </h4>
         <button
           type="button"
           aria-label={(en ? "View original · " : "查看原稿 · ") + title}
@@ -198,17 +162,15 @@ export function JdBoard({
       {shots.length > 0 && (
         <div className="jd-art">
           {shots.map((_, index) => {
-            const crop = frames[page]?.[index];
             return (
               <button
-                className={crop ? "jd-frame" : "jd-single"}
+                className="jd-single"
                 type="button"
                 aria-label={
                   (en ? "Enlarge · " : "放大 · ") + title + " " + (index + 1)
                 }
                 key={index}
                 onClick={() => open(index)}
-                style={crop ? { aspectRatio: crop[2] / crop[3] } : undefined}
               >
                 {picture(index)}
               </button>
@@ -228,7 +190,12 @@ export function JdBoard({
         }}
       >
         <div className="jd-heading">
-          <strong>{title}</strong>
+          <strong>
+            {title}
+            {vector && selected !== null && (
+              <small className="jd-caption">{disclosure}</small>
+            )}
+          </strong>
           <button
             type="button"
             aria-label={en ? "Zoom" : "缩放"}
@@ -246,17 +213,7 @@ export function JdBoard({
           </button>
         </div>
         <div className="jd-original" key={selected ?? "full"} data-zoom={zoom}>
-          <div
-            className={frame ? "jd-frame" : "jd-full"}
-            style={
-              frame
-                ? {
-                    aspectRatio: frame[2] / frame[3],
-                    maxWidth: zoom ? undefined : Math.round(frame[2] * 4.65),
-                  }
-                : undefined
-            }
-          >
+          <div className="jd-full" data-narrow={narrow}>
             {selected !== null ? (
               picture(selected)
             ) : (

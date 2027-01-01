@@ -251,28 +251,16 @@
   gap: clamp(8px, 1vw, 20px);
   align-items: center;
 }
-.jd-frame {
-  position: relative;
-  overflow: hidden;
-  border-radius: clamp(5px, 0.75vw, 13px);
-  box-shadow: 0 10px 24px #0001;
-}
-.jd-frame img {
-  position: absolute;
-  max-width: none;
-  height: auto;
-  display: block;
-}
 [data-page="4"] .jd-art {
   grid-template-columns: 68fr 68fr 160fr 160fr;
 }
 [data-page="5"] .jd-art {
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 [data-page="6"] .jd-art {
   grid-template-columns: 206fr 336fr;
 }
-[data-page="6"] .jd-frame:last-child {
+[data-page="6"] .jd-single:last-child {
   grid-area: 1/2/4/3;
 }
 [data-page="7"] .jd-art,
@@ -298,13 +286,13 @@
   grid-template-columns: 136fr 176fr 199fr;
   align-items: start;
 }
-[data-page="15"] .jd-frame:nth-child(3) {
+[data-page="15"] .jd-single:nth-child(3) {
   grid-area: 1/3/3/4;
 }
-[data-page="15"] .jd-frame:nth-child(2) {
+[data-page="15"] .jd-single:nth-child(2) {
   align-self: center;
 }
-[data-page="19"] .jd-frame:last-child {
+[data-page="19"] .jd-single:last-child {
   grid-column: 1/-1;
 }
 [data-page="19"] .jd-art,
@@ -314,7 +302,7 @@
 [data-page="21"] .jd-art {
   grid-template-columns: 240fr 197fr;
 }
-:is([data-page="19"], [data-page="20"], [data-page="21"], [data-page="22"]) {
+:is([data-page="19"], [data-page="20"]) {
   grid-column: auto;
 }
 .jd-board dl {
@@ -404,16 +392,16 @@ body:has(.jd-board dialog[open]) {
   [data-page="4"] .jd-art {
     grid-template-columns: 1fr 1fr;
   }
-  [data-page="4"] .jd-frame:nth-child(n + 3) {
+  [data-page="4"] .jd-single:nth-child(n + 3) {
     grid-column: 1/-1;
   }
   [data-page="5"] .jd-art {
     overflow: auto;
     scroll-snap-type: x mandatory;
-    grid-template-columns: repeat(7, 45%);
+    grid-template-columns: repeat(7, min(78%, 312px));
     padding-bottom: 8px;
   }
-  [data-page="5"] .jd-frame {
+  [data-page="5"] .jd-single {
     scroll-snap-align: start;
   }
   [data-page="10"] {
@@ -528,4 +516,26 @@ body:has(.jd-board dialog[open]) {
   [data-page="16"] .jd-art {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.jd-caption {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.jd-original .jd-full[data-narrow="true"] {
+  max-width: 450px;
+}
+.jd-original[data-zoom="true"] .jd-full[data-narrow="true"] {
+  max-width: 780px;
+}
+.jd-board dialog:has([data-narrow="true"]) {
+  width: min(96vw, 480px);
+}
+.jd-board dialog:has([data-zoom="true"] [data-narrow="true"]) {
+  width: min(96vw, 810px);
 }
