@@ -144,15 +144,15 @@ const resources = [
 export function Libraries({ en }: { en: boolean }) {
   return (
     <section id="lab" aria-labelledby="library-title">
-      <div className="eyebrow">04 / LIBRARIES</div>
+      <div className="eyebrow">MOKA　/　LIBRARIES</div>
       <div className="line">
-        <h2 id="library-title">{en ? "Moka Libraries" : "Moka 设计资源库"}</h2>
+        <h1 id="library-title">{en ? "Moka Libraries" : "Moka 设计资源库"}</h1>
         <LibraryPlayback en={en} />
       </div>
       <p className="library-intro">
         {en
           ? "I built these four libraries for my everyday design work. Try out a typeface, find an icon or fine-tune how a button responds to a tap."
-          : "这四个库是我为日常设计搭建的。选字体、挑图标，或是琢磨一个按钮按下去的手感，都可以从这里开始。"}
+          : "从一枚图标到一段动效，我把日常设计中反复打磨的细节，整理成了这四个可以直接试用的资源库。"}
       </p>
       <div className="library-grid">
         {resources.map(({ name, cn, path, Art, zh, en: description }, i) => (

@@ -462,7 +462,7 @@
   cursor: grab;
 }
 .kinetic canvas[data-fallback="true"] {
-  background: url(/vibe/taihe.png) center / contain no-repeat;
+  background: url(/vibe/city.webp) center / contain no-repeat;
   cursor: default;
 }
 .kinetic canvas:active {
@@ -568,7 +568,7 @@
 @media (max-width: 930px) {
   .kinetic canvas {
     height: clamp(285px, 74vw, 560px);
-    margin: 122px 0 75px;
+    margin: 176px 0 75px;
   }
   .kinetic-title h2 {
     font-size: 34px;
@@ -605,5 +605,27 @@
   }
   .kinetic-bar i {
     display: none;
+  }
+}
+.kinetic-bar.city-nav {
+  top: clamp(20px, 3vw, 54px);
+  bottom: auto;
+  left: auto;
+}
+.kinetic-title {
+  text-shadow: 0 1px 6px #070922;
+}
+@media (max-width: 930px) {
+  .kinetic-bar.city-nav {
+    top: 120px;
+    left: clamp(16px, 3vw, 54px);
+  }
+}
+@media (min-width: 931px) {
+  .kinetic-title {
+    transition: opacity 0.22s;
+  }
+  .kinetic canvas[data-close] + .kinetic-title {
+    opacity: 0;
   }
 }

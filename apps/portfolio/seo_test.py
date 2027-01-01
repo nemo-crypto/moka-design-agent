@@ -12,7 +12,7 @@ with sync_playwright() as w:
     assert "Sitemap: "+origin+"/sitemap.xml" in page.request.get(server+"/robots.txt").text()
     xml = ET.fromstring(page.request.get(server+"/sitemap.xml").body())
     urls = [n.text for n in xml.findall(".//{*}loc")]
-    assert len(set(urls)) == len(urls) == 14
+    assert len(set(urls)) == len(urls) == 18
     titles, images = set(), set()
     for url in urls:
         assert url.startswith(origin+"/")
@@ -36,9 +36,9 @@ with sync_playwright() as w:
         for key,value in [('width','1200'),('height','630'),('type','image/jpeg')]:
             assert page.locator(f'meta[property="og:image:{key}"]').get_attribute('content')==value
         images.add(img)
-    assert len(titles)==14 and images=={origin+'/share/moka-orbit.jpg'}
+    assert len(titles)==18 and images=={origin+'/share/moka-orbit.jpg'}
     for img in images:
         assert page.request.get(server+img[len(origin):]).headers['content-type'].startswith('image/jpeg')
         assert page.evaluate('''async src=>{const i=new Image();i.src=src;await i.decode();return [i.naturalWidth,i.naturalHeight]}''',server+img[len(origin):])==[1200,630]
     assert page.goto(server+'/zh/work/missing').status == 404
-    print("PASS 14 SEO pages, alternates, structured data, robots, sitemap, shared Moka cover, 404")
+    print("PASS 18 SEO pages, alternates, structured data, robots, sitemap, shared Moka cover, 404")

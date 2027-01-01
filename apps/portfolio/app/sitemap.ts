@@ -5,6 +5,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     undefined,
     "work" as const,
+    "design-tools" as const,
+    "libraries" as const,
     ...projects,
     "ai-workflow" as const,
     "vibe-coding" as const,

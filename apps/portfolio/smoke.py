@@ -35,6 +35,9 @@ with sync_playwright() as w:
             page.keyboard.press('Escape')
             expect(trigger).to_be_focused()
             if not route:
+                expect(page.locator('#lab,#tools,#design-tools')).to_have_count(0)
+                page.locator('nav a[href$="/libraries"]').click()
+                expect(page).to_have_url(f'{origin}/{lang}/libraries')
                 expect(page.locator('#library-title')).to_have_text('Moka Libraries' if lang == 'en' else 'Moka 设计资源库')
                 expect(page.locator('#lab .library-art')).to_have_count(4)
                 expect(page.locator('.library-play')).to_be_hidden()
@@ -46,7 +49,7 @@ with sync_playwright() as w:
                     expect(scenes.nth(index)).to_have_attribute('aria-pressed','true')
                     expect(page.locator('#lab canvas')).to_be_visible()
                     assert canvas.evaluate('el => el.isConnected'), '切换预览时画布被替换'
-                expect(page.locator('nav a[href$="#lab"]')).to_have_text('Libraries' if lang == 'en' else '资源库')
+                expect(page.locator('nav a[href$="/libraries"]')).to_have_text('Libraries' if lang == 'en' else '资源库')
                 assert page.locator('a.lab').evaluate_all('els => els.map(e => e.getAttribute("href"))') == [
                     '/motion-studio/', '/design-system/icon-library.html',
                     '/design-system/font-library.html', '/design-system/catalog/']
@@ -194,7 +197,7 @@ with sync_playwright() as w:
     if '--libraries' in sys.argv:
         for lang in ('en', 'zh'):
             home = f'{origin}/{lang}'
-            page.goto(home)
+            page.goto(home+'/libraries')
             for i, title in enumerate(('Motion Studio', '图标库', '字体库', '公共组件库')):
                 link = page.locator('a.lab').nth(i)
                 destination = origin + link.get_attribute('href')
@@ -206,7 +209,8 @@ with sync_playwright() as w:
                 expect(preview).to_have_title(re.compile(re.escape(title)), timeout=15000)
                 assert preview.evaluate('window.opener === null')
                 preview.close()
-                expect(page).to_have_url(home)
+                expect(page).to_have_url(home+'/libraries')
+        page.goto(origin+'/zh')
         print('PASS zh/en × 4 same-origin libraries')
     reel = page.locator('#reel')
     expect(reel).to_have_attribute('data-play', 'false')
@@ -231,14 +235,14 @@ with sync_playwright() as w:
         expect(button).to_have_attribute('aria-pressed', 'false' if value == '50' else 'true')
     expect(page.locator('#globe canvas')).to_have_count(0)
     expect(page.locator('#globe svg')).to_be_visible()
+    page.locator('nav a[href="/zh/design-tools"]').click()
     page.locator('.filters button').nth(2).click()
-    expect(page.locator('.kit-grid a[href="#globe"]')).to_contain_text('Three.js')
+    expect(page.locator('.kit-grid a[href="/zh/vibe-coding#motion-demo"]')).to_contain_text('Three.js')
     page.locator('.filters button').last.click()
     expect(page.locator('.kit > .kit-grid a')).to_have_count(3)
     shelf = page.locator('.design-shelf')
     expect(shelf.locator('a')).to_have_count(10)
-    page.locator('nav a[href="/zh#design-tools"]').click()
-    expect(shelf.locator('h3')).to_be_in_viewport()
+    expect(shelf.locator('h2')).to_be_visible()
     search = shelf.get_by_role('searchbox')
     search.fill('剪映')
     expect(shelf.locator('a')).to_have_count(1)
@@ -256,6 +260,7 @@ with sync_playwright() as w:
     shelf.get_by_role('button', name='全部工具').click()
     expect(shelf.locator('a[target="_blank"][href^="https://"]')).to_have_count(50)
     shelf.get_by_role('button', name='精选').click()
+    page.locator('header .logo').click()
     expect(page.locator('#about h2')).to_have_text('留白，也有节奏。')
     page.locator('.theme').click()
     expect(page.locator('html')).to_have_attribute('data-theme','light')
@@ -270,4 +275,4 @@ with sync_playwright() as w:
     page.get_by_text('EN',exact=True).click()
     expect(page).to_have_url(origin+'/en/work/wallet')
     assert not errors, errors
-    print('PASS 14 routes × 5 widths, language, theme, rotation and navigation')
+    print('PASS 18 routes × 5 widths, language, theme, rotation and navigation')

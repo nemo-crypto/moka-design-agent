@@ -43,10 +43,10 @@ export default async function Layout({
             <Link className="portfolio-link" href={home + "/work"}>
               {en ? "Portfolio" : "作品集"}
             </Link>
-            <Link href={home + "#design-tools"}>
+            <Link href={home + "/design-tools"}>
               {en ? "Tools" : "设计工具"}
             </Link>
-            <Link href={home + "#lab"}>{en ? "Libraries" : "资源库"}</Link>
+            <Link href={home + "/libraries"}>{en ? "Libraries" : "资源库"}</Link>
             <Link className="workflow-link" href={home + "/ai-workflow"}>
               {en ? "AI Workflow" : "AI 工作流"}
             </Link>

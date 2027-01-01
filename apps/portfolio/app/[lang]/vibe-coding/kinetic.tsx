@@ -1,12 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, Box, MoveHorizontal } from "lucide-react";
+import {
+  Pause,
+  Play,
+  Hand,
+  MoveHorizontal,
+  Plus,
+  Minus,
+  Map,
+  RotateCcw,
+} from "lucide-react";
 import type { mount } from "./sculpture";
 export function Kinetic({ en }: { en: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [scene, setScene] = useState<ReturnType<typeof mount>>();
   const [tone, setTone] = useState(0),
-    [wire, setWire] = useState(false),
+    [pan, setPan] = useState(false),
     [paused, setPaused] = useState(true);
   const [fallback, setFallback] = useState(false);
   useEffect(() => {
@@ -50,8 +59,8 @@ export function Kinetic({ en }: { en: boolean }) {
     };
   }, []);
   useEffect(() => {
-    scene?.update(tone, wire, paused);
-  }, [scene, tone, wire, paused]);
+    scene?.update(tone, pan, paused);
+  }, [scene, tone, pan, paused]);
   const toggle = paused ? (en ? "Play" : "播放") : en ? "Pause" : "暂停";
   return (
     <div className="kinetic" data-tone={tone}>
@@ -61,13 +70,13 @@ export function Kinetic({ en }: { en: boolean }) {
         tabIndex={fallback ? -1 : 0}
         aria-label={
           en
-            ? "Hall of Supreme Harmony. Drag or use arrow keys to rotate."
-            : "太和殿，拖动或使用方向键旋转"
+            ? "Harbor City. Drag to rotate, arrow keys to pan."
+            : "港湾城，拖动旋转，方向键平移"
         }
       />
       <div className="kinetic-title">
-        <code>02 / THREE.JS　·　BEIJING</code>
-        <h2>{en ? "Taihe Hall" : "故宫 · 太和殿"}</h2>
+        <code>02 / THREE.JS　·　CITY STUDY</code>
+        <h2>{en ? "Harbor City" : "港湾城"}</h2>
         <p>
           {fallback ? (
             en ? (
@@ -78,41 +87,81 @@ export function Kinetic({ en }: { en: boolean }) {
           ) : (
             <>
               <MoveHorizontal size={17} />
-              {en ? "Drag to rotate" : "拖动旋转"}
+              {en
+                ? (pan ? "Drag to pan" : "Drag to orbit") +
+                  " · Scroll or pinch to zoom"
+                : (pan ? "拖动平移" : "拖动旋转") + " · 滚轮或双指缩放"}
             </>
           )}
         </p>
       </div>
       {!fallback && (
-        <div className="kinetic-bar">
-          <div>
-            {(en ? ["Dawn", "Dusk", "Moon"] : ["晨光", "夕照", "月夜"]).map(
-              (name, i) => (
-                <button
-                  key={i}
-                  aria-pressed={tone === i}
-                  onClick={() => setTone(i)}
-                >
-                  <i />
-                  {name}
-                </button>
-              ),
-            )}
+        <>
+          <div className="city-nav kinetic-bar">
+            <div>
+              <button
+                aria-label={en ? "Zoom in" : "放大"}
+                onClick={() => scene?.zoom(1.5)}
+              >
+                <Plus size={18} />
+              </button>
+              <button
+                aria-label={en ? "Zoom out" : "缩小"}
+                onClick={() => scene?.zoom(1 / 1.5)}
+              >
+                <Minus size={18} />
+              </button>
+              <button
+                aria-label={en ? "Street map" : "俯视路网"}
+                onClick={() => {
+                  scene?.view(true);
+                  setPan(true);
+                }}
+              >
+                <Map size={18} />
+                {en ? "Map" : "俯视"}
+              </button>
+              <button
+                aria-label={en ? "Reset view" : "复位"}
+                onClick={() => {
+                  scene?.view();
+                  setPan(false);
+                }}
+              >
+                <RotateCcw size={17} />
+              </button>
+            </div>
           </div>
-          <div>
-            <button
-              aria-pressed={wire}
-              aria-label={en ? "Wireframe" : "线框"}
-              onClick={() => setWire(!wire)}
-            >
-              <Box size={18} />
-              <span>{en ? "Wireframe" : "线框"}</span>
-            </button>
-            <button aria-label={toggle} onClick={() => setPaused(!paused)}>
-              {paused ? <Play size={17} /> : <Pause size={17} />}
-            </button>
+          <div className="kinetic-bar">
+            <div>
+              {(en ? ["Dawn", "Dusk", "Moon"] : ["晨光", "夕照", "月夜"]).map(
+                (name, i) => (
+                  <button
+                    key={i}
+                    aria-pressed={tone === i}
+                    onClick={() => setTone(i)}
+                  >
+                    <i />
+                    {name}
+                  </button>
+                ),
+              )}
+            </div>
+            <div>
+              <button
+                aria-pressed={pan}
+                aria-label={en ? "Pan" : "平移"}
+                onClick={() => setPan(!pan)}
+              >
+                <Hand size={18} />
+                <span>{en ? "Pan" : "平移"}</span>
+              </button>
+              <button aria-label={toggle} onClick={() => setPaused(!paused)}>
+                {paused ? <Play size={17} /> : <Pause size={17} />}
+              </button>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </div>
   );

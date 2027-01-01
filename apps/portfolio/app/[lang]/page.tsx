@@ -1,11 +1,10 @@
 import { Reel, Preview } from "../../components/reel";
-import { Identity, Tools, Effects } from "../../components/studio";
+import { Identity, Effects } from "../../components/studio";
 import { meta, Schema } from "../seo";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { Planet } from "../../components/controls";
-import { Libraries } from "../../components/libraries";
 import { projects } from "../data";
 type Props = { params: Promise<{ lang: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -158,14 +157,6 @@ export default async function Home({ params }: Props) {
         </div>
         <Identity en={en} />
       </section>
-      <section id="tools">
-        <div className="line">
-          <h2>{en ? "Design practice" : "设计探索"}</h2>
-          <span className="eyebrow">03 / PRACTICE</span>
-        </div>
-        <Tools en={en} />
-      </section>
-      <Libraries en={en} />
     </main>
   );
 }

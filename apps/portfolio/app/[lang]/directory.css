@@ -1,0 +1,75 @@
+body:has(#lab) header nav a[href$="/libraries"],
+body:has(#design-tools) header nav a[href$="/design-tools"] {
+  color: var(--accent);
+}
+.directory #lab,
+.directory-intro {
+  padding-top: clamp(40px, 5vw, 88px);
+  border: 0;
+}
+.directory .eyebrow {
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.directory h1 {
+  font-size: clamp(38px, 5.8vw, 104px);
+  font-weight: 570;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+}
+.directory #lab .line {
+  align-items: center;
+}
+.directory-intro p,
+.directory #tools > p,
+.directory .library-intro {
+  max-width: 40em;
+  line-height: 1.8;
+  font-size: clamp(16px, 1.2vw, 20px);
+  color: var(--dim);
+  margin: 18px 0 clamp(32px, 3.5vw, 62px);
+  text-wrap: pretty;
+}
+.directory h2 {
+  font-size: clamp(28px, 2.65vw, 44px);
+}
+.directory .design-shelf {
+  padding: 32px 0 clamp(48px, 5vw, 80px);
+}
+.directory .shelf-grid {
+  gap: 14px;
+}
+.directory .shelf-grid a {
+  min-height: 90px;
+}
+.directory #tools > p {
+  margin-bottom: 26px;
+}
+.directory .kit {
+  margin-top: 0;
+}
+.directory .library-grid {
+  row-gap: clamp(40px, 4.5vw, 74px);
+}
+.directory .library-caption {
+  margin-top: 20px;
+}
+.directory .library-caption svg {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+@media (max-width: 700px) {
+  .directory #lab .line {
+    align-items: start;
+    flex-direction: column;
+  }
+  .directory .shelf-grid {
+    gap: 10px;
+  }
+  .directory .shelf-grid a {
+    min-height: 74px;
+  }
+}

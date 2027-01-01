@@ -118,8 +118,8 @@ export default async function Vibe({ params }: Props) {
               [
                 "Three.js",
                 t(
-                  "我用 Three.js 搭建了这座风格化的故宫太和殿。拖动视角，沿着重檐看屋脊起伏，切换光照观察琉璃瓦与朱漆柱的明暗变化。",
-                  "I built this stylized model of the Forbidden City’s Hall of Supreme Harmony in Three.js. Orbit the double eaves and change the light to see it fall across glazed tiles and vermilion columns.",
+                  "我用 Three.js 搭了一座滨水小城。切到俯视看五座桥怎样连起两岸，再放大到街角，看看车流、树影和入夜后亮起的窗户。",
+ "I built this waterfront city in Three.js. Look down to trace five bridges across the river, then zoom in to follow the traffic and watch the windows light up at night.",
                 ),
               ],
               [

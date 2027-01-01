@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import { github, projects } from "./data";
 
 type Project =
-  (typeof projects)[number] | "vibe-coding" | "ai-workflow" | "work";
+  | (typeof projects)[number]
+  | "design-tools"
+  | "libraries"
+  | "vibe-coding"
+  | "ai-workflow"
+  | "work";
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const url = new URL(
   process.env.SITE_URL ||
@@ -39,32 +44,46 @@ const shareImage = origin + "/share/moka-orbit.jpg";
 export function meta(lang: string, p?: Project): Metadata {
   const en = lang === "en",
     copy =
-      p === "vibe-coding"
+      p === "libraries"
         ? [
+            en ? "Design Libraries | Moka" : "设计资源库｜Moka",
             en
-              ? "Vibe Coding | Moka"
-              : "Vibe Coding · AI 辅助设计与前端交付｜Moka",
-            en
-              ? "See how Moka built this bilingual Next.js portfolio with AI, from responsive UI and SEO to motion handoff for React and Nuxt.js. Download the demo source."
-              : "看 Moka 如何借助 AI 完成个人站设计、Next.js 开发、SEO、国际化与多端适配，体验动效 Demo，了解面向 Next.js 与 Nuxt.js 的源码交付。",
+              ? "Preview Moka’s motion, icon, type and UI component libraries."
+              : "探索 Moka 自建的动效、图标、字体和组件库，在线预览并试用设计资源。",
           ]
-        : p === "work"
+        : p === "design-tools"
           ? [
-              en ? "Portfolio | Moka" : "作品集｜Moka",
+              en ? "Design Tools | Moka" : "设计工具｜Moka",
               en
-                ? "Explore Moka’s product design portfolio, from Web3 wallet interactions and motion studies to the Moka UI design system."
-                : "浏览 Moka 的产品设计作品与设计经历，查看 Web3 钱包、交互动效与设计系统案例，体验可操作的原型。",
+                ? "Browse and search Moka’s toolkit for UI, motion, 3D, video editing and AI design."
+                : "按用途查找界面原型、动效、三维、视频剪辑和 AI 创作工具，探索 Moka 的设计实践。",
             ]
-          : p === "ai-workflow"
+          : p === "vibe-coding"
             ? [
-                en ? "AI Design Workflow" : "AI 设计工作流",
                 en
-                  ? "Explore Moka’s Codex workflow for research, prototypes, visual systems, motion, Figma delivery and UI review."
-                  : "从需求梳理、交互原型、视觉系统到动效、Figma 交付与 UI 验收，浏览 Moka 的 AI 设计工作流、技能目录与专项指南。",
+                  ? "Vibe Coding | Moka"
+                  : "Vibe Coding · AI 辅助设计与前端交付｜Moka",
+                en
+                  ? "See how Moka built this bilingual Next.js portfolio with AI, from responsive UI and SEO to motion handoff for React and Nuxt.js. Download the demo source."
+                  : "看 Moka 如何借助 AI 完成个人站设计、Next.js 开发、SEO、国际化与多端适配，体验动效 Demo，了解面向 Next.js 与 Nuxt.js 的源码交付。",
               ]
-            : p?.[en ? "en" : "cn"];
+            : p === "work"
+              ? [
+                  en ? "Portfolio | Moka" : "作品集｜Moka",
+                  en
+                    ? "Explore Moka’s product design portfolio, from Web3 wallet interactions and motion studies to the Moka UI design system."
+                    : "浏览 Moka 的产品设计作品与设计经历，查看 Web3 钱包、交互动效与设计系统案例，体验可操作的原型。",
+                ]
+              : p === "ai-workflow"
+                ? [
+                    en ? "AI Design Workflow" : "AI 设计工作流",
+                    en
+                      ? "Explore Moka’s Codex workflow for research, prototypes, visual systems, motion, Figma delivery and UI review."
+                      : "从需求梳理、交互原型、视觉系统到动效、Figma 交付与 UI 验收，浏览 Moka 的 AI 设计工作流、技能目录与专项指南。",
+                  ]
+                : p?.[en ? "en" : "cn"];
   const title =
-    p === "work" || p === "vibe-coding"
+    typeof p === "string" && p !== "ai-workflow"
       ? copy![0]
       : p === "ai-workflow"
         ? copy![0] + " | Moka Design Agent"
@@ -135,7 +154,10 @@ export function Schema({
       },
       { "@type": "WebSite", ...site, name: "Moka", url: origin, author },
       {
-        "@type": p && p !== "work" ? "WebPage" : "CollectionPage",
+        "@type":
+          p && p !== "work" && p !== "libraries" && p !== "design-tools"
+            ? "WebPage"
+            : "CollectionPage",
         name: title,
         description,
         url: page,
@@ -149,40 +171,42 @@ export function Schema({
         isPartOf: site,
         author,
         mainEntity:
-          p === "vibe-coding"
-            ? {
-                "@type": "CreativeWork",
-                name: "Moka Portfolio",
-                author,
-                description,
-                url: page,
-              }
-            : p === "ai-workflow"
+          p === "libraries" || p === "design-tools"
+            ? undefined
+            : p === "vibe-coding"
               ? {
                   "@type": "CreativeWork",
-                  name: "Moka Design Agent",
+                  name: "Moka Portfolio",
                   author,
-                  url: github + "/moka-design-agent",
                   description,
+                  url: page,
                 }
-              : p && p !== "work"
+              : p === "ai-workflow"
                 ? {
                     "@type": "CreativeWork",
-                    name: p.title,
+                    name: "Moka Design Agent",
                     author,
+                    url: github + "/moka-design-agent",
                     description,
-                    image: origin + "/" + p.slug + ".png",
-                    url: page,
                   }
-                : {
-                    "@type": "ItemList",
-                    itemListElement: projects.map((x, i) => ({
-                      "@type": "ListItem",
-                      position: i + 1,
-                      name: x.title,
-                      url: address(lang, x),
-                    })),
-                  },
+                : p && p !== "work"
+                  ? {
+                      "@type": "CreativeWork",
+                      name: p.title,
+                      author,
+                      description,
+                      image: origin + "/" + p.slug + ".png",
+                      url: page,
+                    }
+                  : {
+                      "@type": "ItemList",
+                      itemListElement: projects.map((x, i) => ({
+                        "@type": "ListItem",
+                        position: i + 1,
+                        name: x.title,
+                        url: address(lang, x),
+                      })),
+                    },
       },
     ],
   };

@@ -4,13 +4,16 @@ import {
   HemisphereLight,
   InstancedMesh,
   Mesh,
-  LineSegments,
+  MOUSE,
+  TOUCH,
+  Vector3,
   OrthographicCamera,
   PCFShadowMap,
   Scene,
   WebGLRenderer,
 } from "three";
-import { palace } from "./palace";
+import { city } from "./city";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 const light = [
   [0xffecd0, 0xfffcff, 2.35, 1.85],
   [0xff9643, 0xffc2b2, 3.3, 1.24],
@@ -28,17 +31,17 @@ export function mount(
   });
   const scene = new Scene(),
     camera = new OrthographicCamera(-10, 10, 6, -6, 0.1, 100);
-  const hall = palace();
+  const { root: district, lit, drive } = city();
   const sun = new DirectionalLight(),
     sky = new HemisphereLight(0xffffff, 0x99817a);
   sun.position.set(-8, 14, 9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, {
-    left: -11,
-    right: 11,
-    top: 11,
-    bottom: -11,
+    left: -15,
+    right: 15,
+    top: 15,
+    bottom: -15,
     far: 42,
   });
   sun.shadow.normalBias = 0.025;
@@ -46,7 +49,7 @@ export function mount(
   renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
-  scene.add(hall, sun, sky);
+  scene.add(district, sun, sky);
   const sunColor = new Color(),
     skyColor = new Color();
   let tone = 0;
@@ -55,13 +58,42 @@ export function mount(
     last = 0,
     visible = false,
     paused = true,
-    drag = false,
-    x = 0,
-    y = 0,
-    yaw = 0.38,
-    pitch = 0.225,
-    spin = 0,
+    time = 0,
     settle = 0;
+  const controls = new OrbitControls(camera, canvas);
+  controls.minZoom = 0.75;
+  controls.maxZoom = 14;
+  controls.maxPolarAngle = 1.33;
+  controls.screenSpacePanning = false;
+  controls.zoomToCursor = true;
+  controls.autoRotateSpeed = 0.45;
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.14;
+  controls.listenToKeyEvents(canvas);
+  const center = new Vector3();
+  function view(map = false) {
+    controls.enableDamping = false;
+    controls.autoRotate = false;
+    controls.update();
+    controls.target.copy(center);
+    if (map) camera.position.set(0, 32, 0.001);
+    else camera.position.set(13, 21, 23);
+    camera.zoom = 1;
+    camera.updateProjectionMatrix();
+    controls.update();
+    controls.enableDamping = true;
+    request();
+  }
+  function zoom(scale: number) {
+    camera.zoom = Math.max(0.75, Math.min(14, camera.zoom * scale));
+    camera.updateProjectionMatrix();
+    request();
+  }
+  controls.addEventListener("change", request);
+  controls.addEventListener("start", () => {
+    controls.autoRotate = false;
+  });
+  view();
   function request() {
     if (visible && !frame && !document.hidden)
       frame = requestAnimationFrame(render);
@@ -72,34 +104,30 @@ export function mount(
       ease = 1 - Math.exp(-dt * 10);
     last = now;
 
-    if (!paused && !drag) spin += dt * 0.088;
-    pitch = Math.max(0.075, Math.min(0.78, pitch));
-    // 俯视时为台基的对角线留出空间。
-    const height = Math.max(
-      6.5,
-      10.5 / aspect,
-      10 * Math.sin(pitch) + 3 * Math.cos(pitch),
-    );
-    if (height !== camera.top) {
-      camera.top = height;
-      camera.bottom = -height;
-      camera.right = height * aspect;
-      camera.left = -camera.right;
-      camera.updateProjectionMatrix();
-    }
-    const a = yaw + spin;
-    camera.position.set(
-      32 * Math.sin(a) * Math.cos(pitch),
-      2.72 + 32 * Math.sin(pitch),
-      32 * Math.cos(a) * Math.cos(pitch),
-    );
-    camera.lookAt(0, 2.72, 0);
+    if (!paused) time += dt;
+    drive(time);
+    canvas.toggleAttribute("data-close", camera.zoom > 1.12);
+    controls.autoRotate =
+      !paused &&
+      camera.zoom < 1.2 &&
+      controls.target.length() < 0.1 &&
+      camera.position.y < 31;
+    controls.update(dt);
+    const target = controls.target;
+    const x = Math.max(-9.3, Math.min(9.3, target.x)),
+      z = Math.max(-6.3, Math.min(6.3, target.z));
+    camera.position.x += x - target.x;
+    camera.position.z += z - target.z;
+    camera.position.y -= target.y;
+    target.set(x, 0, z);
+    lit.emissiveIntensity +=
+      ([0.05, 0.52, 1.5][tone] - lit.emissiveIntensity) * ease;
     sun.color.lerp(sunColor, ease);
     sky.color.lerp(skyColor, ease);
     sun.intensity += (light[tone][2] - sun.intensity) * ease;
     sky.intensity += (light[tone][3] - sky.intensity) * ease;
     renderer.render(scene, camera);
-    if ((!paused && !drag) || now < settle) request();
+    if (!paused || now < settle) request();
   }
   const size = new ResizeObserver(() => {
     const w = canvas.clientWidth,
@@ -108,7 +136,11 @@ export function mount(
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     renderer.setSize(w, h, false);
     aspect = w / h;
-    camera.top = 0;
+    camera.top = Math.max(9.7, 11.8 / aspect);
+    camera.bottom = -camera.top;
+    camera.right = camera.top * aspect;
+    camera.left = -camera.right;
+    camera.updateProjectionMatrix();
     request();
   });
   size.observe(canvas);
@@ -120,84 +152,28 @@ export function mount(
   const events = new AbortController(),
     opts = { signal: events.signal };
   document.addEventListener("visibilitychange", request, opts);
-  canvas.addEventListener(
-    "pointerdown",
-    (e) => {
-      if (!e.isPrimary) return;
-      canvas.setPointerCapture(e.pointerId);
-      drag = true;
-      x = e.clientX;
-      y = e.clientY;
-    },
-    opts,
-  );
-  canvas.addEventListener(
-    "pointermove",
-    (e) => {
-      if (!drag || !e.isPrimary) return;
-      yaw += (e.clientX - x) * 0.007;
-      pitch += (e.clientY - y) * 0.007;
-      x = e.clientX;
-      y = e.clientY;
-      request();
-    },
-    opts,
-  );
-  canvas.addEventListener(
-    "lostpointercapture",
-    () => {
-      drag = false;
-      request();
-    },
-    opts,
-  );
-  canvas.addEventListener(
-    "keydown",
-    (e) => {
-      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
-        return;
-      e.preventDefault();
-      yaw += e.key === "ArrowLeft" ? -0.22 : e.key === "ArrowRight" ? 0.22 : 0;
-      pitch += e.key === "ArrowUp" ? -0.22 : e.key === "ArrowDown" ? 0.22 : 0;
-      request();
-    },
-    opts,
-  );
   return {
-    update(index: number, lines: boolean, stop: boolean) {
+    view,
+    zoom,
+    update(index: number, pan: boolean, stop: boolean) {
       tone = index;
       sunColor.set(light[index][0]);
       skyColor.set(light[index][1]);
-      hall.children.forEach((obj) => {
-        if (obj instanceof LineSegments) {
-          obj.visible = lines;
-          return;
-        }
-        if (!(obj instanceof Mesh)) return;
-        if (obj.material.vertexColors) {
-          obj.visible = !lines;
-          return;
-        }
-        if (obj.material.map) {
-          obj.visible = !lines;
-          return;
-        }
-        obj.material.wireframe = lines;
-        obj.material.color.set(lines ? 0x161f30 : 0xffffff);
-        obj.material.emissive.set(lines ? 0x347784 : 0x000000);
-      });
+      controls.mouseButtons.LEFT = pan ? MOUSE.PAN : MOUSE.ROTATE;
+      controls.mouseButtons.RIGHT = pan ? MOUSE.ROTATE : MOUSE.PAN;
+      controls.touches.ONE = pan ? TOUCH.PAN : TOUCH.ROTATE;
       paused = stop;
-
       settle = performance.now() + 720;
       request();
     },
     dispose() {
+      controls.dispose();
       observer.disconnect();
       size.disconnect();
       events.abort();
       cancelAnimationFrame(frame);
-      hall.children.forEach((obj) => {
-        if (obj instanceof Mesh || obj instanceof LineSegments) {
+      district.children.forEach((obj) => {
+        if (obj instanceof Mesh) {
           obj.geometry.dispose();
           obj.material.map?.dispose();
           obj.material.dispose();
