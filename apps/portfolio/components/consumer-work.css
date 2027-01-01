@@ -8,7 +8,8 @@
 .consumer-work nav a:hover {
   color: var(--accent);
 }
-.consumer-work .consumer-study {
+.consumer-work .consumer-study,
+#company-work .consumer-study {
   --tone: #ac1455;
   scroll-margin-top: 20px;
   background:
@@ -51,7 +52,7 @@
   --tone: #b5afff;
 }
 @media (min-width: 721px) {
-  :is(#tennyo, #pearl) .case-index {
+  :is(#tennyo, #pearl, #jd) .case-index {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

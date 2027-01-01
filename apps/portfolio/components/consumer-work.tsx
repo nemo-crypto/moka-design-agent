@@ -546,12 +546,13 @@ export function ConsumerWork({ en }: { en: boolean }) {
   ];
   return (
     <div className="consumer-work">
-      <nav aria-label={t("海外项目", "Consumer projects")}>
+      <nav aria-label={t("项目目录", "Project index")}>
         {projects.map((p) => (
           <a key={p.id} href={"#" + p.id}>
             {p.name} ↓
           </a>
         ))}
+        <a href="#jd">{t("京东", "JD")} ↓</a>
       </nav>
       {projects.map((p, index) => (
         <section key={p.id} id={p.id} className="consumer-study">
