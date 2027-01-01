@@ -64,3 +64,5 @@ python3 scripts/matrix.py check page.csv --sizes 320 390 1440 --locales zh-CN:lt
 补 ICU 分支、格式化精度与带空格插值漏报，增加不支持格式的明确提示。
 
 列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/localization-design`。
+
+按[联合验收说明](../../workflows/joint-review.md)执行。选择长译文与双向排版。德语和阿拉伯语分组记录，分别保留原始输入、显示值与复制结果的脱敏样例。

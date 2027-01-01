@@ -17,8 +17,8 @@
 <script defer src="platform.js"></script>
 <script defer src="quality.js"></script>
 <script defer src="recheck.js"></script>
-<script defer src="checks.js"></script>
-<script defer src="joint-review.js"></script>
+<script defer src="checks.js?v=2"></script>
+<script defer src="joint-review.js?v=2"></script>
 <script defer src="compare.js?v=2"></script>
 <script defer src="desk.js"></script>
 <script defer src="handoff.js"></script>
@@ -195,6 +195,9 @@
 <div class="bar"><button id="jointAdd">添加验收组合</button><button id="jointSave" disabled>保存联合记录 JSON</button><button id="jointClear" disabled>清空联合记录</button></div>
 <label>恢复联合记录<input id="jointImport" type="file" accept=".json"></label>
 <p class="hint">更换 B 版、验收范围或触控参考后，原记录仅供导出。JSON 含证据文字。联合结果随 HTML 报告导出，不计入历史评分。</p>
+<label>对照上版记录（可选）<input id="jointPrior" type="file" accept=".json" disabled></label>
+<p class="hint">先添加本次组合，再选择同一业务的上版记录。仅对照结果，不覆盖本次证据。生成 HTML 查看问题清单。</p>
+<div class="bar"><span id="priorLabel"></span><button id="priorClear" disabled>移除对照</button></div>
 <p id="jointStatus" role="status"></p>
 <strong id="jointSummary" aria-live="polite">尚未添加验收组合</strong>
 <div id="jointGroups"></div>

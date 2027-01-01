@@ -92,8 +92,50 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     for choice in page.locator('#joint-scenario option').evaluate_all('opts=>opts.map(o=>o.value)'):
         page.select_option('#joint-scenario', choice)
         page.click('#jointAdd')
-    expect(rows).to_have_count(36)
-    assert len(set(rows.locator('strong').all_text_contents())) == 36
+    expect(rows).to_have_count(48)
+    assert len(set(rows.locator('strong').all_text_contents())) == 48
+    # 当前只有真机组合。旧版模拟失败保持未复验，即使真机相应用例已通过。
+    prior = json.loads(save('#jointSave', 'before.json'))
+    prior['context'] = '合成验收 v0'
+    prior['groups'].append(record['groups'][0])
+    finance = next(g for g in prior['groups'] if g['keys'][0] == 'financial')
+    for r, state in zip(finance['records'], ['通过', '失败', '失败']):
+        r.update(state=state, note='旧版依据')
+    finance_rows = page.locator('#jointGroups details').filter(has_text='金额与交易确认').locator('article')
+    for index, state in enumerate(['失败', '失败', '通过']):
+        row = finance_rows.nth(index)
+        row.locator('select').select_option(state)
+        if index != 2:
+            row.locator('textarea').fill('本次依据')
+
+    def compare(data):
+        page.set_input_files('#jointPrior', dict(name='prior.json', mimeType='application/json',
+                                                 buffer=json.dumps(data).encode()))
+
+    compare(dict(prior, target=48))
+    expect(page.locator('#jointStatus')).to_contain_text('触控参考不同')
+    page.once('dialog', lambda dialog: dialog.accept())
+    compare(prior)
+    expect(page.locator('#priorLabel')).to_contain_text('合成验收 v0')
+    compare({})
+    expect(page.locator('#jointStatus')).to_contain_text('仍使用原对照记录')
+    page.click('#run')
+    result = page.locator('#result')
+    expect(result).to_contain_text('建议 P0 1 · 建议 P1 1 · 待核对 2 · 复测通过 0')
+    expect(result).to_contain_text('新增失败')
+    expect(result).to_contain_text('持续失败')
+    expect(result).to_contain_text('本次未覆盖该组合')
+    finance_rows.nth(2).locator('textarea').fill('新版依据')
+    expect(page.locator('#saveReport')).to_be_disabled()
+    page.click('#run')
+    report = save('#saveReport', 'compare.html')
+    assert '待核对 1 · 复测通过 1' in report and '旧版依据' in report and '新版依据' in report
+    assert '&lt;img' in report and '<img src=x' not in report
+    assert '旧版依据' not in save('#jointSave', 'after.json')
+    page.click('#priorClear')
+    expect(page.locator('#saveReport')).to_be_disabled()
+    page.click('#run')
+    expect(result).not_to_contain_text('旧版依据')
     assert not errors, errors
     browser.close()
-print('PASS 36 joint checks, devices, locale, evidence, scope, compatibility and HTML')
+print('PASS 48 joint checks, devices, locale, evidence, scope, compatibility and HTML')
