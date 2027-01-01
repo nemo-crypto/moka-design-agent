@@ -1,3 +1,4 @@
+import { SalaryDemo } from "./salary-demo";
 import { JdBoard } from "./jd-board";
 import Image from "next/image";
 import "./company-work.css";
@@ -70,7 +71,7 @@ export function CompanyWork({
       ["Tapbit", "tapbit.png", "#ffbd29"],
       ["Bitget Wallet", "bitget-wallet.png", "#00d9ed"],
       [en ? "JD.com" : "京东", "jd.ico", "#ff3030"],
-      [en ? "Hualala" : "哗啦啦", "hualala.jpg", "#ff751e"],
+      [en ? "58.com" : "58同城", "58.jpg", "#ff8014"],
     ];
     return (
       <section className="employers" id="company-work">
@@ -139,6 +140,55 @@ export function CompanyWork({
             </div>
           </div>
         ))}
+      </section>
+      <section className="consumer-study" id="wuba-data">
+        <div className="consumer-meta">MOKA　/　08　·　DATA PRODUCTS</div>
+        <h2>{en ? "58.com · Data products" : "58同城 · 数据产品"}</h2>
+        <p className="consumer-note">
+          {en
+            ? "I worked on the front end of the research portal, WeChat mini program and dashboard editor."
+            : "在 58 同城，我做的是前端开发。主要参与了研报平台、微信小程序和数据大屏的界面与交互实现。"}
+        </p>
+        <div className="flow-group">
+          <div className="flow-head">
+            <h3>
+              <small>01</small>
+              {en ? "Data Ark" : "数据方舟"}
+            </h3>
+            <p>
+              {en
+                ? "Editors could set who could read each report and schedule email delivery. Readers opened the same mobile report from WeCom, WeChat or their inbox."
+                : "编辑上传研报后，可以设置阅读范围、预约邮件发送时间。读者从企业微信、公众号或邮件进入，都能在手机上读正文、看图表。"}
+            </p>
+          </div>
+        </div>
+        <div className="flow-group">
+          <div className="flow-head">
+            <h3>
+              <small>02</small>
+              {en ? "58 Insights" : "58 智数小程序"}
+            </h3>
+            <p>
+              {en
+                ? "The mini program showed workforce movements and salary changes by province. Select a province in this example to compare two months."
+                : "小程序按省份展示劳动力流动和薪资变化。下面选取薪资对比这个场景，点选省份，就能看到两个月的平均月薪和变化幅度。"}
+            </p>
+          </div>
+          <SalaryDemo en={en} />
+        </div>
+        <div className="flow-group">
+          <div className="flow-head">
+            <h3>
+              <small>03</small>
+              {en ? "BI dashboard editor" : "BI 大屏编辑器"}
+            </h3>
+            <p>
+              {en
+                ? "Operators could drag charts and metric cards onto a canvas, configure them and open the records behind an indicator."
+                : "运营同事可以把图表和指标卡拖到画布上，调整布局和展示参数。更新指标时，关联图表同步刷新，点击指标还能查看明细。"}
+            </p>
+          </div>
+        </div>
       </section>
     </div>
   );

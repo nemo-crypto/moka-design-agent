@@ -1091,6 +1091,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
           </a>
         ))}
         <a href="#jd">{t("京东", "JD")} ↓</a>
+        <a href="#wuba-data">{t("58同城", "58.com")} ↓</a>
       </nav>
       {projects.map((p, index) => (
         <section key={p.id} id={p.id} className="consumer-study">

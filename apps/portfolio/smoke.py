@@ -30,6 +30,7 @@ with sync_playwright() as w:
             expect(card).to_contain_text('Virtuos_z')
             expect(card.locator('a')).to_have_attribute('href', 'mailto:zhoug285@gmail.com')
             if not route:
+                expect(page.locator(".employers li").last).to_contain_text("58同城" if lang == "zh" else "58.com")
                 expect(page.locator(".employers img")).to_have_count(5)
                 expect(page.locator(".employers ol")).not_to_contain_text(re.compile(r"20\d{2}|至今|Present"))
                 expect(page.locator(".employers li").nth(2)).to_contain_text("Bitget Wallet")
@@ -87,7 +88,7 @@ with sync_playwright() as w:
             expect(clips.locator('.clip-link')).to_have_attribute('href',f'/{lang}'+target)
             clips.locator('.clip-next').click()
         expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
-        expect(page.locator(".consumer-study")).to_have_count(7)
+        expect(page.locator(".consumer-study")).to_have_count(8)
         expect(page.locator(".consumer-images img")).to_have_count(232)
         expect(page.locator("#bitget-wallet .case-shot")).to_have_count(96)
         expect(page.locator("#bitget-wallet .flow-group")).to_have_count(18)
@@ -156,7 +157,9 @@ with sync_playwright() as w:
         expect(board.locator('.jd-original')).to_have_attribute('data-zoom', 'true')
         page.keyboard.press('Escape')
         expect(board.locator('dialog')).not_to_be_visible()
-        expect(page.locator('#hualala')).to_have_count(0)
+        expect(page.locator('[id="wuba-data"] .flow-group')).to_have_count(3)
+        page.locator(".salary-demo button").nth(2).click()
+        expect(page.locator(".salary-demo strong")).to_have_text("-2.0%")
         expect(page.locator('.portfolio-item')).to_have_count(3)
         expect(page.locator('#experience')).to_have_count(0)
         for layout in ('list', 'grid'):
