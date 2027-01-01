@@ -7,8 +7,7 @@
   color: var(--accent);
   letter-spacing: 0.04em;
 }
-.workflow p,
-.flow-list span {
+.workflow p {
   color: var(--dim);
   line-height: 1.8;
 }
@@ -33,28 +32,6 @@
 .flow-hero p {
   font-size: clamp(17px, 1.4vw, 22px);
 }
-.flow-search {
-  padding: 0 18px;
-  gap: 12px;
-  margin-top: 34px;
-  color: var(--dim);
-}
-.flow-search input {
-  background: transparent;
-  min-width: 0;
-  flex: 1;
-  color: var(--ink);
-  font: inherit;
-  border: none;
-  outline: none;
-  height: 54px;
-}
-.flow-search:focus-within {
-  border-color: var(--accent);
-}
-.flow-search span {
-  font-size: 13px;
-}
 .workflow section {
   padding: clamp(55px, 7vw, 116px) 0;
   border-top: 1px solid var(--line);
@@ -65,34 +42,6 @@
 }
 .workflow sup {
   vertical-align: super;
-  color: var(--accent);
-}
-.flow-search {
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: color-mix(in srgb, var(--ink) 3%, var(--bg));
-}
-.flow-list > div {
-  display: grid;
-  grid-template-columns: 1fr 2fr 1.4fr;
-  gap: 16px;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding: 18px 0;
-}
-.flow-list code {
-  justify-self: end;
-  letter-spacing: 0;
-}
-.flow-list span {
-  font-size: 15px;
-}
-.flow-list {
-  margin-bottom: 22px;
-}
-.workflow p button {
   color: var(--accent);
 }
 .stage-notes {
@@ -865,13 +814,6 @@
   }
 }
 @media (max-width: 960px) {
-  .flow-list > div {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-  .flow-list code {
-    justify-self: start;
-  }
   .flow-steps button {
     flex-direction: column;
     gap: 3px;
@@ -938,14 +880,6 @@
   .play-flow {
     width: 34px;
     height: 34px;
-  }
-  .flow-search {
-    padding: 0 10px;
-    gap: 6px;
-  }
-  .workflow .filters button {
-    font-size: 13px;
-    padding: 9px 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1187,5 +1121,182 @@
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+#skills {
+  position: relative;
+}
+.orb-pause {
+  position: absolute;
+  right: 0;
+  top: clamp(69px, 8.5vw, 142px);
+  padding: 11px 17px;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  font-size: 14px;
+}
+.orb-pause:hover {
+  color: var(--accent);
+}
+.skill-pool {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 32px 0 24px;
+  padding: clamp(10px, 2vw, 36px) 1%;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 16% 12%, #693bff30, transparent 56%),
+    radial-gradient(ellipse at 88% 75%, #05899f30, transparent 56%), #0b0b1d;
+  isolation: isolate;
+}
+.skill-orb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(100% / 10);
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  font-size: clamp(13px, 1.12cqw, 19px);
+}
+.skill-orb span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 16% 6% at 31% 12%, #ffffff99, transparent),
+    radial-gradient(
+      circle at 44% 38%,
+      hsl(var(--h) 76% 48% / 0.11) 27%,
+      hsl(var(--h) 87% 58% / 0.34) 61%,
+      hsl(var(--h) 90% 75% / 0.76) 79%
+    );
+  box-shadow:
+    inset 1px 1px 2px hsl(var(--h) 100% 92% / 0.88),
+    inset -1px -2px 4px hsl(calc(var(--h) + 36) 90% 69% / 0.9),
+    inset 0 0 16px hsl(var(--h) 100% 69% / 0.32),
+    0 6px 22px #02021a52;
+  animation: orb-drift var(--period) ease-in-out var(--delay) infinite;
+  transition:
+    scale 0.3s,
+    background-color 0.3s;
+  pointer-events: none;
+}
+.skill-orb strong {
+  overflow-wrap: anywhere;
+  max-width: 86%;
+  text-wrap: balance;
+  line-height: 1.24;
+  font-weight: 580;
+  text-align: center;
+  text-shadow: 0 1px 4px #0008;
+}
+.skill-orb[aria-expanded="true"] {
+  z-index: 1;
+}
+.skill-orb[aria-expanded="true"] span {
+  scale: 1.08;
+  background-color: hsl(var(--h) 72% 46% / 0.65);
+}
+.skill-orb[aria-expanded="true"] span,
+.skill-pool[data-paused="true"] span {
+  animation-play-state: paused;
+}
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate(
+      calc(-1 * var(--sway) * var(--shift)),
+      calc(-1 * var(--sway))
+    );
+  }
+  33% {
+    transform: translate(calc(var(--sway) * var(--shift)), 1%);
+  }
+  66% {
+    transform: translate(calc(-2% * var(--shift)), var(--sway));
+  }
+}
+.orb-detail {
+  position: absolute;
+  z-index: 3;
+  visibility: hidden;
+  pointer-events: none;
+  width: min(300px, 100% - 16px);
+  padding: 18px 20px;
+  color: #191629;
+  background: #faf9ff;
+  box-shadow: 0 12px 40px #0006;
+  border-radius: 18px;
+  font-size: 17px;
+}
+.workflow .orb-detail p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 6px 0;
+  color: #514c65;
+}
+.workflow .orb-detail code {
+  font-size: 12px;
+  color: #6039b9;
+  letter-spacing: 0;
+}
+.skill-pool:lang(en) .skill-orb {
+  font-size: clamp(12px, 1cqw, 17px);
+}
+@container (max-width:1160px) {
+  .skill-orb {
+    width: 12.5%;
+  }
+}
+@container (max-width:940px) {
+  .skill-orb {
+    width: calc(100% / 7);
+  }
+}
+@container (max-width:790px) {
+  .skill-orb {
+    width: calc(100% / 6);
+  }
+}
+@container (max-width:660px) {
+  .skill-orb {
+    width: 20%;
+  }
+}
+@container (max-width:545px) {
+  .skill-orb {
+    width: 25%;
+  }
+}
+@container (max-width:430px) {
+  .skill-orb {
+    width: calc(100% / 3);
+    font-size: 12px;
+  }
+}
+@container (max-width:359px) {
+  .skill-pool:lang(en) .skill-orb {
+    width: 50%;
+  }
+}
+@media (max-width: 640px) {
+  .orb-pause {
+    position: static;
+    margin-top: 16px;
+  }
+  .skill-pool {
+    margin-top: 18px;
+    border-radius: 20px;
   }
 }

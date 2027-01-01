@@ -19,12 +19,12 @@ export default async function Workflow({ params }: Props) {
       <section id="skills">
         <code>03 / SKILLS</code>
         <h2>
-          {en ? "Skill directory" : "功能全览"} <sup>{count}</sup>
+          {en ? "Skill pool" : "功能全览"} <sup>{count}</sup>
         </h2>
         <p>
           {en
-            ? "Open the repository in Codex. Start with $moka-design for a full brief or call a single skill for a focused task."
-            : "在 Codex 中打开项目，整段需求可交给 $moka-design，也可以只调用一项技能。"}
+            ? "Hover or tap a bubble to see what the skill delivers and how to call it in Codex."
+            : "悬停或点按气泡，查看每项设计技能的交付内容和 Codex 调用名。"}
         </p>
         <Explorer en={en} />
         <p>

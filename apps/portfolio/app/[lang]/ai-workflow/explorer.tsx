@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from "react";
 import {
   Pause,
   Play,
-  Search,
   Plus,
   Layers,
   GitBranch,
@@ -279,78 +278,151 @@ export function Walkthrough({ en }: { en: boolean }) {
   );
 }
 
+const skills = groups.flatMap((group) => group.items);
+const hues = [259, 188, 325, 216, 38, 158, 282, 12];
+
 export function Explorer({ en }: { en: boolean }) {
-  const [filter, set] = useState(-1),
-    [query, search] = useState("");
-  const matches = groups.flatMap((group, i) =>
-    filter === -1 || filter === i
-      ? group.items.filter((item) =>
-          [
-            group.zh,
-            group.en,
-            "$moka-" + item.key,
-            item.zh,
-            item.en,
-            item.result,
-            item.desc,
-          ]
-            .join(" ")
-            .toLowerCase()
-            .includes(query.trim().toLowerCase()),
-        )
-      : [],
-  );
+  const [paused, setPaused] = useState(false);
+  const [active, show] = useState<number | null>(null);
+  const pointer = useRef("");
+  const pool = useRef<HTMLDivElement>(null);
+  const detail = useRef<HTMLDivElement>(null);
+  const item = active === null ? null : skills[active];
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    const change = () => setPaused(media.matches);
+    change();
+    media.addEventListener("change", change);
+    return () => media.removeEventListener("change", change);
+  }, []);
+  useEffect(() => {
+    const field = pool.current!;
+    function outside(e: PointerEvent) {
+      if (!field.contains(e.target as Node)) show(null);
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
+  useEffect(() => {
+    const field = pool.current!,
+      card = detail.current;
+    if (!card || active === null) return;
+    const button = field.querySelectorAll("button")[active];
+    const position = () => {
+      const x = button.offsetLeft + button.offsetWidth / 2;
+      const y = button.offsetTop;
+      const rect = button.getBoundingClientRect();
+      const below =
+        rect.top < card.offsetHeight + 18 ||
+        (y < card.offsetHeight + 18 &&
+          innerHeight - rect.bottom > card.offsetHeight + 18);
+      card.style.left =
+        Math.max(
+          8,
+          Math.min(
+            x - card.offsetWidth / 2,
+            field.clientWidth - card.offsetWidth - 8,
+          ),
+        ) + "px";
+      card.style.top =
+        (below ? y + button.offsetHeight + 12 : y - card.offsetHeight - 12) +
+        "px";
+      card.style.visibility = "visible";
+    };
+    const observer = new ResizeObserver(position);
+    observer.observe(field);
+    observer.observe(card);
+    position();
+    return () => observer.disconnect();
+  }, [active]);
   return (
     <>
-      <div className="flow-search">
-        <Search size={19} />
-        <input
-          type="search"
-          aria-label={en ? "Find a skill" : "搜索技能"}
-          placeholder={
-            en ? "Search tasks, outputs or skills" : "搜索任务、交付物或技能名"
-          }
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
-        <span aria-live="polite">
-          {matches.length} {en ? "skills" : "项"}
-        </span>
-      </div>
-      <div className="filters">
-        {[en ? "All" : "全部", ...groups.map((g) => (en ? g.en : g.zh))].map(
-          (v, i) => (
+      <button className="orb-pause" onClick={() => setPaused(!paused)}>
+        {paused ? <Play size={15} /> : <Pause size={15} />}
+        {paused
+          ? en
+            ? "Resume motion"
+            : "继续漂浮"
+          : en
+            ? "Pause motion"
+            : "暂停漂浮"}
+      </button>
+      <div
+        ref={pool}
+        className="skill-pool"
+        data-paused={paused}
+        lang={en ? "en" : "zh"}
+        onPointerDown={(e) => {
+          if (e.target === e.currentTarget) show(null);
+        }}
+        onKeyDown={(e) => {
+          pointer.current = "";
+          if (e.key === "Escape") show(null);
+        }}
+      >
+        {skills.map((skill, i) => {
+          const title = en ? skill.en : skill.zh;
+          const large = i === 0 || title.length > (en ? 13 : 5);
+          return (
             <button
-              key={v}
-              aria-pressed={filter === i - 1}
-              onClick={() => set(i - 1)}
+              className="skill-orb"
+              key={skill.key}
+              aria-expanded={active === i}
+              aria-label={title}
+              aria-describedby={active === i ? "skill-info" : undefined}
+              onPointerDown={(e) => {
+                pointer.current = e.pointerType;
+              }}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") show(i);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === "mouse") show(null);
+              }}
+              onFocus={(e) => {
+                if (
+                  pointer.current !== "touch" &&
+                  e.currentTarget.matches(":focus-visible")
+                )
+                  show(i);
+              }}
+              onBlur={() => show((n) => (n === i ? null : n))}
+              onClick={(e) => {
+                if (e.detail === 0 || pointer.current === "touch")
+                  show((n) => (n === i ? null : i));
+                else show(i);
+                pointer.current = "";
+              }}
+              style={
+                {
+                  "--h": hues[i % hues.length],
+                  "--size": (large ? 95 : 68 + ((i * 17) % 26)) + "%",
+                  "--period": 6 + (i % 5) + "s",
+                  "--delay": -i * 2.73 + "s",
+                  "--shift": i % 2 ? 1 : -1,
+                  "--sway": large ? "4%" : 6 + (i % 6) + "%",
+                } as React.CSSProperties
+              }
             >
-              {v}
+              <span>
+                <strong>{title}</strong>
+              </span>
             </button>
-          ),
-        )}
-      </div>
-      {!matches.length && (
-        <p>
-          {en ? "No matches. " : "没有匹配的技能。"}
-          <button
-            onClick={() => {
-              set(-1);
-              search("");
-            }}
+          );
+        })}
+        {item && (
+          <div
+            className="orb-detail"
+            key={item.key}
+            id="skill-info"
+            role="tooltip"
+            ref={detail}
           >
-            {en ? "Reset" : "重置筛选"}
-          </button>
-        </p>
-      )}
-      <div className="flow-list">
-        {matches.map((item) => (
-          <div key={item.key}>
             <b>{en ? item.en : item.zh}</b>
-            <span>{en ? item.desc : item.result}</span>
+            <p>{en ? item.desc : item.result}</p>
             <code>$moka-{item.key}</code>
           </div>
-        ))}
+        )}
       </div>
     </>
   );
