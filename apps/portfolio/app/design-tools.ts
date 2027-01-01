@@ -7,8 +7,20 @@ export const designTools: Group[] = [
     zh: "界面与原型",
     en: "UI & UX",
     tools: [
-      ["Fi", "Figma", "协作设计界面和组件", "Interface design", "www.figma.com/"],
-      ["Sk", "Sketch", "矢量界面设计", "UI design", "www.sketch.com/"],
+      [
+        "Fi",
+        "Figma",
+        "用共享组件搭建界面，串联可点击的原型",
+        "Interface design",
+        "www.figma.com/",
+      ],
+      [
+        "Sk",
+        "Sketch",
+        "在 Mac 上绘制矢量界面与可复用符号",
+        "UI design",
+        "www.sketch.com/",
+      ],
       [
         "Pi",
         "Principle",
@@ -33,7 +45,7 @@ export const designTools: Group[] = [
       [
         "Ps",
         "Photoshop",
-        "图像精修与合成",
+        "精修产品图，合成宣传页主视觉",
         "Photo compositing",
         "www.adobe.com/products/photoshop.html",
       ],
@@ -62,7 +74,7 @@ export const designTools: Group[] = [
       [
         "Ae",
         "After Effects",
-        "动态图形与合成",
+        "用关键帧调整动效节奏与转场",
         "Motion graphics",
         "www.adobe.com/products/aftereffects.html",
       ],
@@ -97,7 +109,7 @@ export const designTools: Group[] = [
       [
         "Bl",
         "Blender",
-        "建模与三维动画",
+        "制作三维模型，布光并渲染产品动画",
         "Modeling & animation",
         "www.blender.org/",
       ],
@@ -126,7 +138,7 @@ export const designTools: Group[] = [
       [
         "Pr",
         "Premiere",
-        "多轨视频剪辑",
+        "对齐解说和画面，剪辑多轨演示视频",
         "Timeline editing",
         "www.adobe.com/products/premiere.html",
       ],
@@ -155,7 +167,7 @@ export const designTools: Group[] = [
       [
         "Mj",
         "Midjourney",
-        "风格与概念探索",
+        "探索不同风格，比较概念图的构图与配色",
         "Visual concepts",
         "www.midjourney.com/",
       ],
@@ -181,7 +193,13 @@ export const designTools: Group[] = [
     zh: "AI 视频",
     en: "AI video",
     tools: [
-      ["Ru", "Runway", "视频生成与编辑", "Video generation", "runway.com/"],
+      [
+        "Ru",
+        "Runway",
+        "用静态图探索镜头运动与视频效果",
+        "Video generation",
+        "runway.com/",
+      ],
       ["Kl", "Kling AI", "可灵 · 图生视频", "Image to video", "klingai.com/"],
       ["Pk", "Pika", "创意视频特效", "Video effects", "pika.art/"],
       [
@@ -204,7 +222,13 @@ export const designTools: Group[] = [
     zh: "网页设计",
     en: "Web design",
     tools: [
-      ["Fr", "Framer", "交互网站设计", "Interactive sites", "www.framer.com/"],
+      [
+        "Fr",
+        "Framer",
+        "制作响应式页面，预览不同屏幕的布局",
+        "Interactive sites",
+        "www.framer.com/",
+      ],
       ["Wf", "Webflow", "响应式页面搭建", "Responsive sites", "webflow.com/"],
       ["Rw", "Readymag", "创意专题排版", "Editorial sites", "readymag.com/"],
       [
@@ -230,7 +254,7 @@ export const designTools: Group[] = [
       [
         "Au",
         "Audition",
-        "声音修复与混音",
+        "清理录音底噪，平衡人声与环境音",
         "Audio restoration",
         "www.adobe.com/products/audition.html",
       ],
@@ -262,7 +286,13 @@ export const designTools: Group[] = [
     zh: "灵感与协作",
     en: "Inspiration",
     tools: [
-      ["Mi", "Milanote", "灵感板与分镜", "Moodboards", "milanote.com/"],
+      [
+        "Mi",
+        "Milanote",
+        "用图片、便签和分镜整理创意方向",
+        "Moodboards",
+        "milanote.com/",
+      ],
       ["Mr", "Miro", "协作白板", "Team whiteboards", "miro.com/"],
       ["Eg", "Eagle", "素材整理与标注", "Asset management", "eagle.cool/"],
       ["Mb", "Mobbin", "产品界面参考", "Interface patterns", "mobbin.com/"],
@@ -272,6 +302,129 @@ export const designTools: Group[] = [
         "创意作品参考",
         "Creative portfolios",
         "www.behance.net/",
+      ],
+    ],
+  },
+  {
+    zh: "用户研究",
+    en: "User research",
+    tools: [
+      [
+        "Mz",
+        "Maze",
+        "发布原型测试，观察任务完成路径",
+        "Test prototypes and review task paths",
+        "maze.co/",
+      ],
+      [
+        "Ly",
+        "Lyssna",
+        "用五秒测试检查第一印象",
+        "Check first impressions with five-second tests",
+        "www.lyssna.com/",
+      ],
+      [
+        "Ub",
+        "Useberry",
+        "通过首次点击测试验证入口位置",
+        "Test navigation with first-click studies",
+        "www.useberry.com/",
+      ],
+      [
+        "Ui",
+        "User Interviews",
+        "按目标人群招募访谈参与者",
+        "Recruit participants for interviews",
+        "www.userinterviews.com/",
+      ],
+      [
+        "Dv",
+        "Dovetail",
+        "标记访谈片段，整理用户反馈",
+        "Tag interview clips and group feedback",
+        "dovetail.com/",
+      ],
+    ],
+  },
+  {
+    zh: "无障碍设计",
+    en: "Accessibility",
+    tools: [
+      [
+        "Aa",
+        "WebAIM Contrast",
+        "输入前景与背景色，检查文字对比度",
+        "Check text contrast against a background",
+        "webaim.org/resources/contrastchecker/",
+      ],
+      [
+        "St",
+        "Stark",
+        "在设计稿中检查对比度与色觉差异",
+        "Review contrast and simulate color vision",
+        "www.getstark.co/",
+      ],
+      [
+        "Ar",
+        "ARIA APG",
+        "查阅弹窗与菜单的键盘交互规范",
+        "Look up keyboard patterns for dialogs and menus",
+        "www.w3.org/WAI/ARIA/apg/",
+      ],
+      [
+        "Cc",
+        "Colour Contrast Analyser",
+        "在桌面取色，核对界面配色",
+        "Sample screen colors to check contrast",
+        "www.tpgi.com/color-contrast-checker/",
+      ],
+      [
+        "Wv",
+        "WAVE",
+        "输入网址，定位页面无障碍问题",
+        "Inspect accessibility issues on a live page",
+        "wave.webaim.org/",
+      ],
+    ],
+  },
+  {
+    zh: "设计系统",
+    en: "Design systems",
+    tools: [
+      [
+        "Sb",
+        "Storybook",
+        "独立预览组件，核对边界状态",
+        "Preview components and edge cases in isolation",
+        "storybook.js.org/",
+      ],
+      [
+        "Ts",
+        "Tokens Studio",
+        "管理颜色、间距和多主题设计变量",
+        "Organize color and spacing tokens across themes",
+        "tokens.studio/",
+      ],
+      [
+        "Zh",
+        "zeroheight",
+        "编写组件用法与品牌指南",
+        "Document component usage and brand guidelines",
+        "zeroheight.com/",
+      ],
+      [
+        "Ch",
+        "Chromatic",
+        "对比组件截图，检查视觉回归",
+        "Compare component snapshots for visual regressions",
+        "www.chromatic.com/",
+      ],
+      [
+        "Su",
+        "Supernova",
+        "将设计变量和组件规范整理到文档中",
+        "Publish token and component documentation",
+        "www.supernova.io/",
       ],
     ],
   },

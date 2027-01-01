@@ -12,14 +12,6 @@
   line-height: 1.12;
   letter-spacing: -0.055em;
 }
-.directory #tools > p {
-  max-width: 40em;
-  line-height: 1.8;
-  font-size: clamp(16px, 1.2vw, 20px);
-  color: var(--dim);
-  margin: 18px 0 clamp(32px, 3.5vw, 62px);
-  text-wrap: pretty;
-}
 .directory h2 {
   font-size: clamp(28px, 2.65vw, 44px);
 }
@@ -64,12 +56,11 @@
   margin: 0;
   color: var(--dim);
 }
-.directory .shelf-filters,
-.directory .filters {
+.directory .shelf-filters {
   gap: 8px;
   margin: 22px 0 26px;
 }
-.directory :is(.shelf-filters, .filters) button {
+.directory .shelf-filters button {
   padding: 9px 14px;
   color: var(--dim);
   transition:
@@ -77,11 +68,11 @@
     color 0.28s,
     border-color 0.28s;
 }
-.directory :is(.shelf-filters, .filters) button:hover {
+.directory .shelf-filters button:hover {
   color: var(--ink);
   border-color: var(--dim);
 }
-.directory :is(.shelf-filters, .filters) button[aria-pressed="true"] {
+.directory .shelf-filters button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
   border-color: transparent;
@@ -146,19 +137,6 @@
   color: var(--ink);
   border-color: var(--shade);
   box-shadow: 0 12px 32px color-mix(in srgb, var(--shade) 13%, transparent);
-}
-.directory .kit {
-  margin-top: 0;
-}
-.directory #tools > p {
-  margin-bottom: 0;
-}
-.directory .kit-grid:not(.shelf-grid) a {
-  background: color-mix(in srgb, var(--bg) 54%, transparent);
-}
-.directory .kit-grid:not(.shelf-grid) svg:first-child {
-  color: var(--accent);
-  flex-shrink: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .draw-stack {
@@ -267,17 +245,109 @@
   .directory .shelf-grid a small {
     font-size: 12px;
   }
-  .directory :is(.shelf-filters, .filters) {
+  .directory .shelf-filters {
     gap: 6px;
     margin: 16px 0 20px;
   }
-  .directory :is(.shelf-filters, .filters) button {
+  .directory .shelf-filters button {
     padding: 9px 10px;
     font-size: 12px;
   }
 }
-@media (max-width: 400px) {
-  html:lang(en) .directory .kit > .kit-grid {
-    grid-template-columns: 1fr;
+
+.tool-hero h1 {
+  margin-bottom: 14px;
+}
+.shelf-intro {
+  color: var(--dim);
+  line-height: 1.65;
+  max-width: 90%;
+  margin: 0 0 22px;
+}
+.quick-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.quick-tasks button {
+  border-radius: 20px;
+  padding: 6px 13px;
+  color: var(--dim);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 13px;
+}
+.quick-tasks button:hover {
+  color: var(--accent);
+}
+.shelf-layout {
+  display: grid;
+  grid-template-columns: clamp(175px, 16vw, 235px) minmax(0, 1fr);
+  gap: 3vw;
+  align-items: start;
+  margin-top: 26px;
+}
+.directory .shelf-filters {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-right: 18px;
+  border-right: 1px solid var(--line);
+}
+.directory .shelf-filters button {
+  justify-content: flex-start;
+  border: 0;
+  border-radius: 12px;
+  min-height: 40px;
+}
+.directory .shelf-filters button:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.shelf-select {
+  display: none;
+}
+.directory .shelf-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.directory .shelf-grid a {
+  gap: 14px;
+}
+.shelf-grid em {
+  color: var(--dim);
+  font: 500 12px var(--font-geist-mono);
+  letter-spacing: 0.02em;
+}
+@media (max-width: 990px) {
+  .directory .shelf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .shelf-layout {
+    display: block;
+    margin-top: 18px;
+  }
+  .directory .shelf-filters {
+    display: none;
+  }
+  .shelf-select {
+    display: block;
+    background: var(--bg);
+    color: var(--ink);
+    width: 100%;
+    font: inherit;
+    border: 1px solid var(--line);
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+  }
+  .shelf-intro {
+    font-size: 14px;
+    max-width: 100%;
+    margin: 26px 0 14px;
+  }
+  .quick-tasks button {
+    padding: 6px 9px;
   }
 }
