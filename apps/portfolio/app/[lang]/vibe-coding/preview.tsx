@@ -2,7 +2,6 @@
 import { useState, useRef } from "react";
 import { Monitor, Smartphone, Share2, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
 export function PreviewSite({
   en,
@@ -104,10 +103,6 @@ export function PreviewSite({
           </div>
           <div className="vc-foot">
             <code>{["1440 × 900", "390 × 844", "OG / 1200 × 630"][mode]}</code>
-            <Link href={"/" + lang}>
-              {en ? "Visit homepage" : "访问首页"}
-              <ArrowUpRight size={16} />
-            </Link>
           </div>
         </div>
       </div>

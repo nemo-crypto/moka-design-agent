@@ -1,3 +1,4 @@
+import { Kinetic } from "./kinetic";
 import { readFile } from "node:fs/promises";
 import { Download, ArrowDown } from "lucide-react";
 import { meta, Schema } from "../../seo";
@@ -103,14 +104,64 @@ export default async function Vibe({ params }: Props) {
             )}
           </p>
           <a className="vc-action" href="#motion-demo">
-            {t("试玩动效 Demo", "Try the motion demo")}
+            {t("试玩 3D 动效", "Explore in 3D")}
             <ArrowDown size={18} />
           </a>
         </div>
       </PreviewSite>
       <section id="motion-demo">
+        <Kinetic en={en} />
+        <div className="motion-stack">
+          <h3>{t("动效工具箱", "Motion toolkit")}</h3>
+          <dl>
+            {[
+              [
+                "Three.js",
+                t(
+                  "上方的金属结由 Three.js 实时绘制。我用 GLSL 控制反光和色彩，拖动时能看到光线沿曲面移动。",
+                  "I render Flux Knot in Three.js. A custom GLSL shader moves the reflections across the surface as you rotate it.",
+                ),
+              ],
+              [
+                "GSAP",
+                t(
+                  "适合编排连续转场，让文字、图形和镜头跟随同一条时间轴。",
+                  "Coordinate type, shapes and camera moves on one timeline.",
+                ),
+              ],
+              [
+                "Motion",
+                t(
+                  "适合界面微交互，用弹簧和布局过渡表现拖拽、展开与回弹。",
+                  "Use springs and layout transitions for dragging, expanding and settling.",
+                ),
+              ],
+              [
+                "Rive",
+                t(
+                  "用状态机把角色或图标的动作与悬停、点击和任务进度关联起来。",
+                  "Connect character and icon states to hover, taps and progress.",
+                ),
+              ],
+              [
+                "Lottie",
+                t(
+                  "把 After Effects 里的矢量动画交给前端，在网页和应用中复用。",
+                  "Deliver vector animation from After Effects for reuse on the web and in apps.",
+                ),
+              ],
+            ].map(([name, desc]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{desc}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <section id="pass-demo">
         <div>
-          <code>02 / ORBIT PASS</code>
+          <code>03 / ORBIT PASS</code>
           <h2>{t("一张会回应的票", "A pass that reacts")}</h2>
           <p>
             {t(
@@ -141,7 +192,7 @@ export default async function Vibe({ params }: Props) {
       </section>
       <section className="vc-process">
         <div>
-          <code>03 / DESIGN TO DELIVERY</code>
+          <code>04 / DESIGN TO DELIVERY</code>
           <h2>{t("从想法到上线", "From idea to launch")}</h2>
           <p>
             {t(
