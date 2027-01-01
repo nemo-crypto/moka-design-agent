@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 
 const items = [
+  ["", "首页", "Home"],
   ["work", "作品集", "Portfolio", "portfolio-link"],
   ["design-tools", "设计工具", "Tools"],
   ["libraries", "资源库", "Libraries"],
@@ -13,7 +14,8 @@ const items = [
 ];
 
 export function Navigation({ en }: { en: boolean }) {
-  const current = usePathname().split("/")[2];
+  const home = en ? "/en" : "/zh";
+  const current = usePathname().split("/")[2] ?? "";
   const nav = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -87,7 +89,7 @@ export function Navigation({ en }: { en: boolean }) {
   return (
     <nav ref={nav} aria-label={en ? "Main" : "主导航"}>
       {items.map(([slug, zh, english, className]) => (
-        <Link key={slug} className={className} href={`/${en ? "en" : "zh"}/${slug}`}
+        <Link key={slug} className={className} href={slug ? `${home}/${slug}` : home}
           aria-current={current === slug ? "page" : undefined}>
           {en ? english : zh}
         </Link>
