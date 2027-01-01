@@ -1,15 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import {
-  Folder,
-  FolderOpen,
-  GitBranch,
-  Maximize2,
-  X,
-  ZoomIn,
-  ZoomOut,
-} from "lucide-react";
+import { useState } from "react";
+import { Folder, FolderOpen, GitBranch } from "lucide-react";
 import "./source-preview.css";
 
 // top 对应原图中的目录行，替换截图时一并核对。
@@ -58,8 +50,6 @@ const folders = [
 
 export function SourcePreview({ en }: { en: boolean }) {
   const [active, select] = useState(0);
-  const [zoom, resize] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
   const current = folders[active];
   const title = en ? "Workflow source" : "工作流源码";
   const screenshot = (
@@ -82,8 +72,8 @@ export function SourcePreview({ en }: { en: boolean }) {
         <h2 id="repo-title">{title}</h2>
         <p>
           {en
-            ? "I keep my design methods, guides and prototypes together in Moka Design Agent. Select a folder to locate it in the snapshot."
-            : "我把设计方法、交付规范和交互原型整理在 Moka Design Agent 里。选择目录，在截图中查看它的位置。"}
+            ? "I keep my design methods, guides and prototypes together in Moka Design Agent."
+            : "我把设计方法、交付规范和交互原型整理在 Moka Design Agent 里。"}
         </p>
         <div
           className="repo-folders"
@@ -112,62 +102,19 @@ export function SourcePreview({ en }: { en: boolean }) {
           </div>
         </div>
       </div>
-      <div className="repo-frame">
-        <button
-          className="repo-open"
-          aria-haspopup="dialog"
-          onClick={() => dialog.current?.showModal()}
-          aria-label={en ? "Enlarge repository screenshot" : "放大源码截图"}
-        >
-          <span className="repo-bar">
-            <GitBranch size={17} /> moka-design-agent <Maximize2 size={18} />
-          </span>
-          <span className="repo-shot">
-            {screenshot}
-            <span
-              className="repo-marker"
-              style={{ top: (current.top / 1140) * 100 + "%" }}
-            />
-          </span>
-        </button>
-      </div>
-      <dialog
-        className="repo-dialog"
-        ref={dialog}
-        aria-label={title}
-        onClose={() => resize(false)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) dialog.current?.close();
-        }}
-      >
-        <div className="repo-bar">
-          <GitBranch size={17} />
-          moka-design-agent
-          <button
-            aria-label={
-              zoom
-                ? en
-                  ? "Fit image"
-                  : "适应窗口"
-                : en
-                  ? "Actual size"
-                  : "原始尺寸"
-            }
-            onClick={() => resize(!zoom)}
-          >
-            {zoom ? <ZoomOut /> : <ZoomIn />}
-          </button>
-          <button
-            aria-label={en ? "Close" : "关闭"}
-            onClick={() => dialog.current?.close()}
-          >
-            <X />
-          </button>
-        </div>
-        <div className="repo-scroll" data-zoom={zoom} tabIndex={0}>
+      <figure className="repo-frame">
+        <figcaption className="repo-bar">
+          <GitBranch size={17} aria-hidden="true" /> moka-design-agent
+        </figcaption>
+        <div className="repo-shot">
           {screenshot}
+          <span
+            className="repo-marker"
+            aria-hidden="true"
+            style={{ top: (current.top / 1140) * 100 + "%" }}
+          />
         </div>
-      </dialog>
+      </figure>
     </section>
   );
 }
