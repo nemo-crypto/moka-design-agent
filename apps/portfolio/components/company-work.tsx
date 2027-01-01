@@ -66,18 +66,23 @@ export function CompanyWork({
   const i = en ? 1 : 0;
   if (preview) {
     const companies = [
-      ["Yoyo Market", "yoyo.png", "#e0fb00"],
-      ["Tapbit", "tapbit.png", "#ffbd29"],
-      ["Bitget", "bitget.png", "#00d9ed"],
-      [en ? "JD.com" : "京东", "jd.ico", "#ff3030"],
-      [en ? "Hualala" : "哗啦啦", "hualala.jpg", "#ff751e"],
+      [
+        "Yoyo Market",
+        "yoyo.png",
+        "#e0fb00",
+        en ? "2025.09 — Present" : "2025.09 — 至今",
+      ],
+      ["Tapbit", "tapbit.png", "#ffbd29", "2023.06 — 2025.08"],
+      ["Bitget Wallet", "bitget-wallet.png", "#00d9ed", "2022 — 2023.05"],
+      [en ? "JD.com" : "京东", "jd.ico", "#ff3030", "2019 — 2022"],
+      [en ? "Hualala" : "哗啦啦", "hualala.jpg", "#ff751e", "2015 — 2019"],
     ];
     return (
       <section className="employers" id="company-work">
         <div className="eyebrow">02 / EXPERIENCE</div>
         <h2>{en ? "Where I’ve worked" : "任职经历"}</h2>
         <ol>
-          {companies.map(([name, logo, color]) => (
+          {companies.map(([name, logo, color, period]) => (
             <li key={name} style={{ "--brand": color } as React.CSSProperties}>
               <div className="employer-icon" aria-hidden="true">
                 <span>
@@ -91,6 +96,7 @@ export function CompanyWork({
                 </span>
               </div>
               <strong>{name}</strong>
+              <span className="employment-period">{period}</span>
             </li>
           ))}
         </ol>

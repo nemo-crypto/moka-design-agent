@@ -31,6 +31,9 @@ with sync_playwright() as w:
             expect(card.locator('a')).to_have_attribute('href', 'mailto:zhoug285@gmail.com')
             if not route:
                 expect(page.locator(".employers img")).to_have_count(5)
+                expect(page.locator(".employment-period")).to_have_count(5)
+                expect(page.locator(".employers li").nth(2)).to_contain_text("Bitget Wallet")
+                expect(page.locator(".employment-period").first).to_contain_text("至今" if lang == "zh" else "Present")
                 card.locator('.contact-channel button').last.click()
                 notice = card.locator('.toast.success')
                 expect(notice).to_be_visible()
