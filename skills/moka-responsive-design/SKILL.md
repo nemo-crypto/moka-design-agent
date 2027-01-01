@@ -72,3 +72,5 @@ python3 "$tool" check login-default.csv --layers page form form/input form/submi
 补容器变窄但视口不变的嵌入场景，记录横滚属于根页面还是组件。
 
 列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/responsive-design`。
+
+按[跨端复核说明](../../workflows/quality-guide.md)比较同一变体的状态覆盖，单列平台输入方式和逻辑单位差异。

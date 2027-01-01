@@ -85,3 +85,5 @@ python3 scripts/states.py check login.csv --action sign-in --groups login toast 
 按[联合验收说明](../../workflows/joint-review.md)执行。选择加载、空态与中断恢复，按请求顺序记录重试和旧响应到达后的界面变化。
 
 用[中断演练](../../design-system/guide/index.html#simulate)核对报价失效、跨链延迟及还款同步。区分重新确认和查询原记录，演练结果与真实回执分开记录。
+
+用[弱网演练](../../design-system/guide/states.html#exercise)复核防重复提交、迟到回执和撤销失败。先判断业务操作是否可逆。

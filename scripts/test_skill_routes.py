@@ -64,6 +64,9 @@ for row in samples.strip().splitlines():
 assert set(expected.values()) == skills, set(expected.values()) ^ skills
 
 expected.update({
+    '组件状态矩阵': 'moka-component-design',
+    '弱网恢复和撤销操作': 'moka-interaction-design',
+    '跨端一致性': 'moka-responsive-design',
     '从零设计整套钱包，支持超大金额': 'moka-design',
     'Figma 转代码，适配德语长文案': 'moka-figma-to-code',
     '复验历史报告里的长译文溢出': 'moka-design-retest',
@@ -106,6 +109,8 @@ for (prompt, primary), result in zip(expected.items(), results):
     assert result['skill'] == primary, (prompt, primary, result['skill'])
     if prompt in ('文案扩展 50%', '极小余额精度', '德语长文案'):
         assert any(item['href'] == 'stress.html' for item in result['examples']), result
+    if prompt in ('组件状态矩阵', '弱网恢复和撤销操作', '跨端一致性'):
+        assert any(item['href'] == 'states.html' for item in result['examples'])
     extra = result['supporting']
     assert set(extra) <= skills and len(extra) == len(set(extra)) and primary not in extra
     if result['suppressMotion']:

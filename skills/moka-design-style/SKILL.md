@@ -40,3 +40,5 @@ description: 设计新界面、重做视觉风格或去除模板化装饰。
 用同一业务内容和屏幕宽度比较两种密度，记录可见信息量和取舍。
 
 列出实测与未测项，模拟单列。正式验收按[公共规则](../../workflows/trace.md)登记 `skill/design-style`。
+
+在[行业对照](../../design-system/guide/index.html#style)核对 AI 引用可信度、SaaS 权限范围、基金估值日期与多签执行状态。先记录用户必须读到的限制，再安排主操作。

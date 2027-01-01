@@ -30,7 +30,7 @@ with sync_playwright() as pw:
     expect(page.locator('#answer output')).to_contain_text('0 / 4')
     page.goto(page.url.split('#')[0] + '#style')
     cases = page.locator('#sectors button')
-    assert cases.count() >= 15
+    assert cases.count() >= 19
     for button in cases.all():
         button.click()
         pair = page.locator('#comparison>div>p').all_text_contents()
