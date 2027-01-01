@@ -87,3 +87,5 @@ python3 scripts/states.py check login.csv --action sign-in --groups login toast 
 用[中断演练](../../design-system/guide/index.html#simulate)核对报价失效、跨链延迟及还款同步。区分重新确认和查询原记录，演练结果与真实回执分开记录。
 
 用[弱网演练](../../design-system/guide/states.html#exercise)复核防重复提交、迟到回执和撤销失败。先判断业务操作是否可逆。
+
+通过[价格提醒示例](../../design-system/guide/alert.html)复核精度联动、草稿恢复、提交锁定和失败重试，切换资产时保留原始输入。

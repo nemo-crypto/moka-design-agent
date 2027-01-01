@@ -209,3 +209,9 @@ nav{gap:8px 20px}
 #pageAdvice{margin-block:24px}
 #pageAdvice article{gap:8px;margin-block:12px}
 #pageAdvice article p{margin:0}
+
+#panels[data-look="5"]{gap:var(--s2);font-variant-numeric:tabular-nums}
+#panels[data-look="5"] article{border-radius:var(--s1);gap:var(--s2);padding:var(--s4);border:1px solid var(--line)}
+#panels[data-look="5"] h2{padding-block:var(--s2);border-block:1px solid var(--line);font-size:1rem}
+#panels[data-look="5"] :is(.figure,span,svg){font-family:var(--mono)}
+#panels[data-look="5"] .figure{color:var(--accent);letter-spacing:-.04em}

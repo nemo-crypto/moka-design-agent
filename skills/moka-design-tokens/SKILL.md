@@ -48,3 +48,5 @@ description: 将视觉规范映射为 Figma Variables、语义 Token 和前端 C
 用 CSS 扫描定位变量缺失、同块循环和硬编码候选，按主题复核后记录例外。见[样式变量与播放流畅度复验](../../workflows/token-performance.md)。
 
 在[验收页](../../design-system/guide/review.html)先筛选引用与语法问题，再按属性复核字面量。保留局部例外理由。
+
+按[可选 Token 规范检查](../../workflows/token-performance.md)核对命名、语义变量、主题继承与废弃引用，分主题验证实际效果。

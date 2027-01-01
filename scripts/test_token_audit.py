@@ -46,4 +46,24 @@ with TemporaryDirectory() as folder:
     assert [r['rule'] for r in audit([path])] == ['syntax']
     path.write_text('.x { color:var(--ink); padding:0; border-color:currentColor }')
     assert subprocess.run(cmd, capture_output=True).returncode == 0
+    policy = dict(required=['--ink', '--surface'], themes=['.night'], deprecated={'--old': '--ink'})
+    path.write_text(':root{--ink:var(--surface);--surface:white;--BadName:red}'
+                    '.night{--surface:var(--ink)} .text{color:var(--old,blue)}')
+    assert not audit([path])
+    assert [r['rule'] for r in audit([path], policy=policy)] == ['naming','cycle','deprecated']
+    path.write_text(':root{--ink:black;--surface:white}.night{--ink:var(--light-only)}.day{--light-only:red}')
+    findings = audit([path], policy=policy)
+    assert len(findings) == 1 and findings[0]['rule'] == 'theme'
+    path.write_text(':root{--ink:black;--surface:white}.night{--ink:white}')
+    assert not audit([path], policy=policy)
+    path.write_text(':root{--ink:var(--surface)}:root{--surface:var(--ink)}.night{--ink:white}')
+    assert [r['rule'] for r in audit([path], policy=policy)] == ['cycle']
+    path.write_text(':root{--ink:var(--surface);--surface:white!important}.night{--surface:var(--ink)}')
+    assert not audit([path], policy=policy)
+    policy_path = path.with_name('rules.json')
+    policy_path.write_text(json.dumps(dict(policy, required=['--missing'])))
+    run = subprocess.run(cmd+['--policy',str(policy_path)], capture_output=True, text=True)
+    assert run.returncode == 1 and len(json.loads(run.stdout)) == 2
+    policy_path.write_text('{"required":[]}')
+    assert subprocess.run(cmd+['--policy',str(policy_path)], capture_output=True).returncode == 2
 print('PASS CSS tokens, runtime variables, cycles, literals, selectors, CLI and fallback values')

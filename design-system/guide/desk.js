@@ -8,7 +8,8 @@
     ['瑞士网格','以粗分隔线和标题建立阅读顺序。检查大字是否抢过关键价格。'],
     ['玻璃拟态','适用于低密度概览。切换明暗主题核对透明背景上的说明文字。'],
     ['科技金融','等宽数字和紧凑间距适合连续扫读。不要压缩操作热区。'],
-    ['精致典雅','衬线数字与金色细线适合资产概览。检查小数点和负号辨识度。']
+    ['精致典雅','衬线数字与金色细线适合资产概览。检查小数点和负号辨识度。'],
+    ['专业交易终端','用表格数字和分栏标题区分持仓、订单和市场数据。检查连续刷新时小数点与状态是否保持稳定。']
   ],([name,hint])=>{
     host.dataset.look=[...$('looks').children].findIndex(b=>b.getAttribute('aria-pressed')==='true')
     $('lookHint').textContent=hint
@@ -82,11 +83,13 @@
   reorder(panels)
   const candles=[[2500,2512,2496,2508],[2508,2510,2492,2498],[2498,2515,2497,2512],[2512,2525,2508,2519],[2519,2520,2501,2506],[2506,2519,2505,2515]]
   const depth=[[2512,8],[2513,5],[2514,2],[2516,3],[2517,7],[2518,11]]
+  const portfolio=[['ETH',5030],['BTC',2680],['USDC',1530],['SOL',820],['其他',240]]
   const series=[
     ['K 线','按分钟显示开、高、低、收。空心上涨，实心下跌，影线标示极值。',candles],
     ['深度图','横轴为价格，纵轴为累计 ETH。左买右卖，中间保留价差。',depth],
     ['资产曲线','每分钟按收盘价估算 2 ETH 的 USDC 市值，纵轴局部放大。',candles.map(c=>c[3]*2)],
-    ['盈亏','以 2,500 USDC 为成本，零线上方为盈利，下方为亏损，单位 USDC。',candles.map(c=>(c[3]-2500)*2)]
+    ['盈亏','持仓 2 ETH，每枚成本 2,500 USDC，零线上方为盈利，下方为亏损，单位 USDC。',candles.map(c=>(c[3]-2500)*2)],
+    ['资产分布','合成组合按 USDC 估值。条长表示占总资产的比例，百分比独立四舍五入。',portfolio]
   ]
   choices('plots',series,row=>{
     const [name,hint,data]=row,index=series.indexOf(row)
@@ -99,6 +102,26 @@
       for(const [key,val] of Object.entries(attrs))node.setAttribute(key,val)
       if(text!==undefined)node.textContent=text
       svg.append(node)
+    }
+    if(data===portfolio){
+      const total=data.reduce((sum,[,amount])=>sum+amount,0)
+      const text=(x,y,value,end=false)=>draw('text',{x,y,fill:'currentColor','font-size':14,
+        'text-anchor':end?'end':'start'},value)
+      const heading='总估值 '+total.toLocaleString('en-US')+' USDC'
+      text(8,18,heading)
+      $('chartData').replaceChildren(element('p',heading))
+      data.forEach(([asset,amount],i)=>{
+        const top=36+i*36,ratio=amount/total
+        const value=amount.toLocaleString('en-US')+' USDC · '+(ratio*100).toFixed(1)+'%'
+        text(8,top+5,asset)
+        text(352,top+5,value,true)
+        draw('rect',{x:8,y:top+12,width:344,height:6,rx:3,fill:'var(--line)'})
+        draw('rect',{x:8,y:top+12,width:344*ratio,height:6,rx:3,fill:'var(--accent)'})
+        $('chartData').append(element('p',asset+' · '+value))
+      })
+      $('graph').replaceChildren(svg)
+      $('chartHint').textContent=hint
+      return
     }
     const [low,high]=[[2490,2530],[0,12],[4990,5050],[-10,40]][index]
     const y=v=>175-150*(v-low)/(high-low)

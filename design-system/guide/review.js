@@ -1,7 +1,7 @@
 'use strict'
 const byId=id=>document.getElementById(id)
 const categories=new Map(Object.entries({
- missing:'变量缺失',cycle:'循环引用',syntax:'语法异常',color:'颜色',spacing:'间距与圆角',type:'排版',duration:'时长'
+ naming:'变量命名',theme:'主题继承',deprecated:'废弃变量',missing:'变量缺失',cycle:'循环引用',syntax:'语法异常',color:'颜色',spacing:'间距与圆角',type:'排版',duration:'时长'
 }))
 const priority=['missing','cycle','syntax']
 const runs=new Map()
@@ -105,7 +105,9 @@ function render(){
  if(issues){
   const urgent=issues.filter(i=>priority.includes(i.rule)).length
   metric('引用与语法',urgent)
-  metric('字面量候选',issues.length-urgent)
+  const policy=issues.filter(i=>['naming','theme','deprecated'].includes(i.rule)).length
+  if(policy)metric('Token 规范',policy)
+  metric('字面量候选',issues.length-urgent-policy)
  }
  if(runs.size){
   metric('有效测量',count+' / '+runs.size)

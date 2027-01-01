@@ -64,6 +64,10 @@ for row in samples.strip().splitlines():
 assert set(expected.values()) == skills, set(expected.values()) ^ skills
 
 expected.update({
+    '价格提醒联动': 'moka-interaction-design',
+    '表单草稿恢复': 'moka-interaction-design',
+    '资产分布图': 'moka-visual-design',
+    'Token 治理': 'moka-design-tokens',
     '组件状态矩阵': 'moka-component-design',
     '弱网恢复和撤销操作': 'moka-interaction-design',
     '跨端一致性': 'moka-responsive-design',

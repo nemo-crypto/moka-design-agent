@@ -14,7 +14,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.goto((guide/'index.html').as_uri()+'#desk')
     p.locator('#critique textarea').first.fill('首屏核对')
-    assert p.locator('#looks button').count()==5
+    assert p.locator('#looks button').count()==6
     for width in [1280,320]:
         p.set_viewport_size({'width':width,'height':960})
         for index,button in enumerate(p.locator('#looks button').all()):
@@ -25,6 +25,8 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
             button.click()
             expect(p.locator('#chartData p')).to_have_count(6)
             assert 'NaN' not in p.locator('#graph').inner_html()
+        expect(p.locator('#chartData')).to_contain_text('总估值 10,300 USDC')
+        expect(p.locator('#graph')).to_contain_text('5,030 USDC · 48.8%')
         p.click('#theme')
     p.locator('#looks button').first.click()
     expect(p.locator('#critique textarea').first).to_have_value('首屏核对')

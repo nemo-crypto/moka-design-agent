@@ -1,0 +1,5 @@
+{
+  "required": ["--surface", "--canvas", "--ink", "--muted", "--accent", "--on-accent", "--line", "--error", "--success", "--warning"],
+  "themes": [":root[data-style=\"violet\"]", ":root[data-style=\"ink\"]", ":root[data-style=\"wave\"]"],
+  "deprecated": {}
+}

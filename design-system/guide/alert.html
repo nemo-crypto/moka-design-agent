@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>价格提醒 · Moka</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="guide.css?v=2">
+<style>
+#workspace{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--s5)}
+#alertForm{display:grid;gap:var(--s4);min-width:0}
+#alertForm :is(select,input:not([type=checkbox]),button){display:block;width:100%;min-width:0}
+#alertForm .toggle{display:flex;align-items:center;gap:var(--s2);min-height:44px;cursor:pointer}
+#alertForm input[type=checkbox]{flex:none;width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:var(--accent)}
+#alertForm [aria-invalid=true]{border-color:var(--error)}
+#error{color:var(--error);display:block}
+#summaryLine{padding:var(--s4);background:var(--canvas);border-inline-start:3px solid var(--accent)}
+#workspace article{min-width:0}
+#checks li{margin-bottom:var(--s3)}
+</style>
+<script defer src="alert.js"></script>
+<header><div class="wrap bar"><a href="index.html#desk"><b>✳ Moka</b>　行情工作台</a><a href="states.html#exercise">弱网演练 ↗</a></div></header>
+<main class="wrap">
+<h1>价格提醒</h1>
+<p>仅使用合成行情，不发送通知或交易。编辑内容在当前标签页内自动保存，提交成功后清除草稿。</p>
+<div id="workspace">
+<article>
+<h2>模拟设置</h2>
+<form id="alertForm" novalidate autocomplete="off">
+<label>交易对<select id="asset"><option>ETH</option><option>BTC</option><option>SOL</option></select></label>
+<output id="price"></output>
+<label>触发条件<select id="direction"><option value="up">上涨至</option><option value="down">下跌至</option></select></label>
+<div><label for="amount">目标价 · USDC</label>
+<input id="amount" inputmode="decimal" maxlength="24" required aria-describedby="format error">
+<small id="format"></small><small id="error" aria-live="polite"></small></div>
+<div id="summaryLine"></div>
+<label class="toggle"><input id="fail" type="checkbox"> 模拟下一次请求失败</label>
+<button id="submit" class="primary" disabled>创建模拟提醒</button>
+<button type="reset" id="clear">清空草稿</button>
+</form>
+<p id="feedback" role="status"></p><small id="storage"></small>
+</article>
+<article>
+<h2>表单自检</h2>
+<p>按当前表单的可测项目等权计分。修改后自动复验。页面美感、真实通知和辅助技术表现需另行验证。</p>
+<strong id="score"></strong>
+<ol id="checks"></ol>
+<button id="again">重新检查</button>
+</article>
+</div>
+</main>
+</html>
