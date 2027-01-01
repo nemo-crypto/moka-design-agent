@@ -89,6 +89,9 @@ with sync_playwright() as w:
             clips.locator('.clip-next').click()
         expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
         expect(page.locator(".consumer-study")).to_have_count(8)
+        order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'bitget-wallet', 'jd', 'wuba-data']
+        assert page.locator('.consumer-work > nav > a').evaluate_all('links => links.map(a => a.hash.slice(1))') == order
+        assert page.locator('.consumer-study').evaluate_all('items => items.map(item => item.id)') == order
         expect(page.locator(".consumer-images img")).to_have_count(250)
         expect(page.locator("#bitget-wallet .case-shot")).to_have_count(96)
         expect(page.locator("#bitget-wallet .flow-group")).to_have_count(18)

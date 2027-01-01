@@ -20,6 +20,178 @@ export function ConsumerWork({ en }: { en: boolean }) {
     }[];
   }[] = [
     {
+      id: "pearl",
+      name: "Pearl",
+      site: "https://pearl.eco/",
+      type: "WEB + H5 / NETWORK DASHBOARD",
+      note: t(
+        "Yoyo Market · Pearl 网络数据看板。截图来自英文站，图中数据为当时的快照。",
+        "Yoyo Market · Pearl Network Dashboard. Figures reflect the English site at capture time.",
+      ),
+      groups: [
+        {
+          title: t("全网算力与币价", "Network trends"),
+          text: t(
+            "在首页对照币价与算力，再到算力页查看等效显卡数量和每日发行量。",
+            "Compare price and hashrate, then check the GPU equivalent and daily issuance.",
+          ),
+          images: ["pearl-home", "pearl-hashrate"],
+          labels: [
+            t("网络概览", "Overview"),
+            t("算力与发行量", "Hashrate and issuance"),
+          ],
+        },
+        {
+          title: t("矿池分布与用电成本", "Pools and power costs"),
+          text: t(
+            "按算力份额和出块数比较矿池。切到计算器，输入当地电价，查看各型号显卡的盈亏平衡点。",
+            "Compare pools by hashrate share and blocks found. Set the local electricity rate to see where each GPU breaks even.",
+          ),
+          images: ["pearl-pools", "pearl-mining"],
+          labels: [
+            t("矿池分布", "Pool distribution"),
+            t("显卡计算器", "GPU calculator"),
+          ],
+        },
+        {
+          title: t("单卡收支与压力测试", "GPU costs and stress test"),
+          text: t(
+            "先看每天的收入和电费，再选一张显卡，查看币价、算力或电价变化对估算结果的影响。",
+            "Compare daily revenue and power costs. Select one GPU to test changes in price, hashrate and electricity rates.",
+          ),
+          images: ["pearl-margin", "pearl-gpu"],
+          labels: [
+            t("每日收支", "Daily costs"),
+            t("单卡压力测试", "GPU stress test"),
+          ],
+        },
+        {
+          mobile: true,
+          title: t("H5 · 看板与显卡对比", "Mobile · Dashboard and GPUs"),
+          text: t(
+            "手机上，算力和发行量上下排列。调整电价后，按型号查看每天扣除电费后的余额。",
+            "On mobile, hashrate and issuance charts stack vertically. Set the electricity rate to compare daily margins by GPU.",
+          ),
+          images: [
+            "h5-pearl-home",
+            "h5-pearl-trend",
+            "h5-pearl-mining",
+            "h5-pearl-cost",
+          ],
+          labels: [
+            t("网络概览", "Network overview"),
+            t("算力走势", "Hashrate trend"),
+            t("设置电价", "Electricity rate"),
+            t("显卡收支对比", "GPU margins"),
+          ],
+        },
+      ],
+    },
+    {
+      id: "tennyo",
+      name: "Tennyo",
+      site: "https://tennyo-staking-web.vercel.app/#deposit",
+      type: "WEB + H5 / PRL STAKING",
+      note: t(
+        "Yoyo Market · PRL 质押。钱包连接画面来自测试网，存入和提取使用本地模拟账户，不涉及真实资产或签名。",
+        "Yoyo Market · PRL staking. Wallet selection is shown on the testnet site. Deposits and withdrawals use a local simulation with no real funds or signatures.",
+      ),
+      groups: [
+        {
+          title: t("连接钱包", "Connect a wallet"),
+          text: t(
+            "连接前列出两个网络各自的用途。浏览器没有检测到钱包时，弹窗提供 WalletConnect 入口，可改用手机钱包扫码。",
+            "The landing page explains the role of each network. If no extension is detected, WalletConnect offers a mobile pairing option.",
+          ),
+          images: ["tn-home", "tn-wallet"],
+          labels: [
+            t("测试网入口", "Testnet entry"),
+            t("选择连接方式", "Wallet options"),
+          ],
+        },
+        {
+          title: t("存入 PRL", "Deposit PRL"),
+          text: t(
+            "模拟钱包里有 20,000 PRL。输入 10,000 PRL 后，确认框再次列出金额、起算日和 365 天的参考日期。",
+            "Enter 10,000 PRL from a simulated balance of 20,000. The review shows the amount, start date and 365-day reference date.",
+          ),
+          images: ["tn-amount", "tn-review"],
+          labels: [
+            t("填写金额", "Enter amount"),
+            t("核对存入信息", "Review deposit"),
+          ],
+        },
+        {
+          title: t("本金与可提额度", "Principal and allowance"),
+          text: t(
+            "存入成功后，本金已记入账户，提取额度还没累积。选择提取 1,000 PRL，页面会显示还缺多少 sPRL。",
+            "The deposit is recorded before any allowance accrues. Entering 1,000 PRL for withdrawal reveals the sPRL shortfall.",
+          ),
+          images: ["tn-position", "tn-gap"],
+          labels: [
+            t("存入记录", "Deposit record"),
+            t("额度不足", "Insufficient allowance"),
+          ],
+        },
+        {
+          title: t("补足提取额度", "Cover the shortfall"),
+          text: t(
+            "用户可以等待额度累积，也可以查看报价。示例中用 20 USDC 换取 1,000 sPRL，原有本金保持不变。",
+            "Wait for allowance to accrue or request a quote. In this example, 20 USDC covers 1,000 sPRL without changing principal.",
+          ),
+          images: ["tn-quote", "tn-ready"],
+          labels: [
+            t("模拟报价", "Simulated quote"),
+            t("额度已补足", "Allowance available"),
+          ],
+        },
+        {
+          title: t("确认提取与等待结算", "Review and settlement"),
+          text: t(
+            "确认前列出将消耗的额度和剩余本金。提交后先锁定额度，结算完成前不能重复提取。",
+            "Review the allowance cost and remaining principal. The pending state locks the allowance and prevents a duplicate withdrawal.",
+          ),
+          images: ["tn-withdraw", "tn-pending"],
+          labels: [
+            t("核对提取明细", "Review withdrawal"),
+            t("等待结算", "Pending settlement"),
+          ],
+        },
+        {
+          title: t("核对余额与记录", "Reconcile the balance"),
+          text: t(
+            "结算完成后，质押本金降至 9,000 PRL，钱包余额增至 11,000 PRL。展开活动记录，可以逐笔核对存入、补足额度和提取。",
+            "After settlement, 9,000 PRL remains staked and the wallet holds 11,000 PRL. Activity shows the deposit, allowance purchase and withdrawal.",
+          ),
+          images: ["tn-complete", "tn-activity"],
+          labels: [
+            t("剩余本金", "Remaining principal"),
+            t("账户流水", "Account activity"),
+          ],
+        },
+        {
+          mobile: true,
+          title: t("H5 · 钱包与质押", "Mobile · Wallet and staking"),
+          text: t(
+            "手机上从底部面板选择钱包。首图来自测试网，其余三张用模拟账户展示金额填写、存入确认和提取待结算状态。",
+            "Choose a wallet from the bottom sheet on the testnet site. The next three screens show a simulated deposit, review and pending withdrawal.",
+          ),
+          images: [
+            "h5-tn-wallet",
+            "h5-tn-amount",
+            "h5-tn-review",
+            "h5-tn-pending",
+          ],
+          labels: [
+            t("选择钱包", "Choose a wallet"),
+            t("输入金额", "Enter amount"),
+            t("确认存入", "Review deposit"),
+            t("提取待结算", "Pending withdrawal"),
+          ],
+        },
+      ],
+    },
+    {
       id: "oripa",
       site: "https://oripa.xyz/",
       name: "Oripa",
@@ -455,178 +627,6 @@ export function ConsumerWork({ en }: { en: boolean }) {
           labels: en
             ? ["Avatar picker", "Language picker", "Default amount"]
             : ["选择头像", "切换语言", "默认金额"],
-        },
-      ],
-    },
-    {
-      id: "pearl",
-      name: "Pearl",
-      site: "https://pearl.eco/",
-      type: "WEB + H5 / NETWORK DASHBOARD",
-      note: t(
-        "Yoyo Market · Pearl 网络数据看板。截图来自英文站，图中数据为当时的快照。",
-        "Yoyo Market · Pearl Network Dashboard. Figures reflect the English site at capture time.",
-      ),
-      groups: [
-        {
-          title: t("全网算力与币价", "Network trends"),
-          text: t(
-            "在首页对照币价与算力，再到算力页查看等效显卡数量和每日发行量。",
-            "Compare price and hashrate, then check the GPU equivalent and daily issuance.",
-          ),
-          images: ["pearl-home", "pearl-hashrate"],
-          labels: [
-            t("网络概览", "Overview"),
-            t("算力与发行量", "Hashrate and issuance"),
-          ],
-        },
-        {
-          title: t("矿池分布与用电成本", "Pools and power costs"),
-          text: t(
-            "按算力份额和出块数比较矿池。切到计算器，输入当地电价，查看各型号显卡的盈亏平衡点。",
-            "Compare pools by hashrate share and blocks found. Set the local electricity rate to see where each GPU breaks even.",
-          ),
-          images: ["pearl-pools", "pearl-mining"],
-          labels: [
-            t("矿池分布", "Pool distribution"),
-            t("显卡计算器", "GPU calculator"),
-          ],
-        },
-        {
-          title: t("单卡收支与压力测试", "GPU costs and stress test"),
-          text: t(
-            "先看每天的收入和电费，再选一张显卡，查看币价、算力或电价变化对估算结果的影响。",
-            "Compare daily revenue and power costs. Select one GPU to test changes in price, hashrate and electricity rates.",
-          ),
-          images: ["pearl-margin", "pearl-gpu"],
-          labels: [
-            t("每日收支", "Daily costs"),
-            t("单卡压力测试", "GPU stress test"),
-          ],
-        },
-        {
-          mobile: true,
-          title: t("H5 · 看板与显卡对比", "Mobile · Dashboard and GPUs"),
-          text: t(
-            "手机上，算力和发行量上下排列。调整电价后，按型号查看每天扣除电费后的余额。",
-            "On mobile, hashrate and issuance charts stack vertically. Set the electricity rate to compare daily margins by GPU.",
-          ),
-          images: [
-            "h5-pearl-home",
-            "h5-pearl-trend",
-            "h5-pearl-mining",
-            "h5-pearl-cost",
-          ],
-          labels: [
-            t("网络概览", "Network overview"),
-            t("算力走势", "Hashrate trend"),
-            t("设置电价", "Electricity rate"),
-            t("显卡收支对比", "GPU margins"),
-          ],
-        },
-      ],
-    },
-    {
-      id: "tennyo",
-      name: "Tennyo",
-      site: "https://tennyo-staking-web.vercel.app/#deposit",
-      type: "WEB + H5 / PRL STAKING",
-      note: t(
-        "Yoyo Market · PRL 质押。钱包连接画面来自测试网，存入和提取使用本地模拟账户，不涉及真实资产或签名。",
-        "Yoyo Market · PRL staking. Wallet selection is shown on the testnet site. Deposits and withdrawals use a local simulation with no real funds or signatures.",
-      ),
-      groups: [
-        {
-          title: t("连接钱包", "Connect a wallet"),
-          text: t(
-            "连接前列出两个网络各自的用途。浏览器没有检测到钱包时，弹窗提供 WalletConnect 入口，可改用手机钱包扫码。",
-            "The landing page explains the role of each network. If no extension is detected, WalletConnect offers a mobile pairing option.",
-          ),
-          images: ["tn-home", "tn-wallet"],
-          labels: [
-            t("测试网入口", "Testnet entry"),
-            t("选择连接方式", "Wallet options"),
-          ],
-        },
-        {
-          title: t("存入 PRL", "Deposit PRL"),
-          text: t(
-            "模拟钱包里有 20,000 PRL。输入 10,000 PRL 后，确认框再次列出金额、起算日和 365 天的参考日期。",
-            "Enter 10,000 PRL from a simulated balance of 20,000. The review shows the amount, start date and 365-day reference date.",
-          ),
-          images: ["tn-amount", "tn-review"],
-          labels: [
-            t("填写金额", "Enter amount"),
-            t("核对存入信息", "Review deposit"),
-          ],
-        },
-        {
-          title: t("本金与可提额度", "Principal and allowance"),
-          text: t(
-            "存入成功后，本金已记入账户，提取额度还没累积。选择提取 1,000 PRL，页面会显示还缺多少 sPRL。",
-            "The deposit is recorded before any allowance accrues. Entering 1,000 PRL for withdrawal reveals the sPRL shortfall.",
-          ),
-          images: ["tn-position", "tn-gap"],
-          labels: [
-            t("存入记录", "Deposit record"),
-            t("额度不足", "Insufficient allowance"),
-          ],
-        },
-        {
-          title: t("补足提取额度", "Cover the shortfall"),
-          text: t(
-            "用户可以等待额度累积，也可以查看报价。示例中用 20 USDC 换取 1,000 sPRL，原有本金保持不变。",
-            "Wait for allowance to accrue or request a quote. In this example, 20 USDC covers 1,000 sPRL without changing principal.",
-          ),
-          images: ["tn-quote", "tn-ready"],
-          labels: [
-            t("模拟报价", "Simulated quote"),
-            t("额度已补足", "Allowance available"),
-          ],
-        },
-        {
-          title: t("确认提取与等待结算", "Review and settlement"),
-          text: t(
-            "确认前列出将消耗的额度和剩余本金。提交后先锁定额度，结算完成前不能重复提取。",
-            "Review the allowance cost and remaining principal. The pending state locks the allowance and prevents a duplicate withdrawal.",
-          ),
-          images: ["tn-withdraw", "tn-pending"],
-          labels: [
-            t("核对提取明细", "Review withdrawal"),
-            t("等待结算", "Pending settlement"),
-          ],
-        },
-        {
-          title: t("核对余额与记录", "Reconcile the balance"),
-          text: t(
-            "结算完成后，质押本金降至 9,000 PRL，钱包余额增至 11,000 PRL。展开活动记录，可以逐笔核对存入、补足额度和提取。",
-            "After settlement, 9,000 PRL remains staked and the wallet holds 11,000 PRL. Activity shows the deposit, allowance purchase and withdrawal.",
-          ),
-          images: ["tn-complete", "tn-activity"],
-          labels: [
-            t("剩余本金", "Remaining principal"),
-            t("账户流水", "Account activity"),
-          ],
-        },
-        {
-          mobile: true,
-          title: t("H5 · 钱包与质押", "Mobile · Wallet and staking"),
-          text: t(
-            "手机上从底部面板选择钱包。首图来自测试网，其余三张用模拟账户展示金额填写、存入确认和提取待结算状态。",
-            "Choose a wallet from the bottom sheet on the testnet site. The next three screens show a simulated deposit, review and pending withdrawal.",
-          ),
-          images: [
-            "h5-tn-wallet",
-            "h5-tn-amount",
-            "h5-tn-review",
-            "h5-tn-pending",
-          ],
-          labels: [
-            t("选择钱包", "Choose a wallet"),
-            t("输入金额", "Enter amount"),
-            t("确认存入", "Review deposit"),
-            t("提取待结算", "Pending withdrawal"),
-          ],
         },
       ],
     },
