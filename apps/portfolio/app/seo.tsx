@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { github, projects } from "./data";
 
-type Project = (typeof projects)[number] | "ai-workflow";
+type Project = (typeof projects)[number] | "ai-workflow" | "work";
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const url = new URL(
   process.env.SITE_URL ||
@@ -26,7 +26,7 @@ export const address = (lang: string, p?: Project) =>
   origin +
   "/" +
   lang +
-  (p === "ai-workflow" ? "/ai-workflow" : p ? "/work/" + p.slug : "");
+  (typeof p === "string" ? "/" + p : p ? "/work/" + p.slug : "");
 export function alternates(p?: Project) {
   return {
     "zh-CN": address("zh", p),
@@ -38,22 +38,31 @@ const shareImage = origin + "/share/moka-orbit.jpg";
 export function meta(lang: string, p?: Project): Metadata {
   const en = lang === "en",
     copy =
-      p === "ai-workflow"
+      p === "work"
         ? [
-            en ? "AI Design Workflow" : "AI 设计工作流",
+            en ? "Portfolio | Moka" : "作品集｜Moka",
             en
-              ? "Explore Moka’s Codex workflow for research, prototypes, visual systems, motion, Figma delivery and UI review."
-              : "从需求梳理、交互原型、视觉系统到动效、Figma 交付与 UI 验收，浏览 Moka 的 AI 设计工作流、技能目录与在线工具。",
+              ? "Explore Moka’s product design portfolio, from Web3 wallet interactions and motion studies to the Moka UI design system."
+              : "浏览 Moka 的产品设计作品与设计经历，查看 Web3 钱包、交互动效与设计系统案例，体验可操作的原型。",
           ]
-        : p?.[en ? "en" : "cn"];
+        : p === "ai-workflow"
+          ? [
+              en ? "AI Design Workflow" : "AI 设计工作流",
+              en
+                ? "Explore Moka’s Codex workflow for research, prototypes, visual systems, motion, Figma delivery and UI review."
+                : "从需求梳理、交互原型、视觉系统到动效、Figma 交付与 UI 验收，浏览 Moka 的 AI 设计工作流、技能目录与在线工具。",
+            ]
+          : p?.[en ? "en" : "cn"];
   const title =
-    p === "ai-workflow"
-      ? copy![0] + " | Moka Design Agent"
-      : p
-        ? p.title + " | " + copy![0] + " — Moka"
-        : en
-          ? "Moka — Product Designer | Web3, UI & Motion Design"
-          : "Moka 设计作品集｜互联网与 Web3 产品设计、交互动效";
+    p === "work"
+      ? copy![0]
+      : p === "ai-workflow"
+        ? copy![0] + " | Moka Design Agent"
+        : p
+          ? p.title + " | " + copy![0] + " — Moka"
+          : en
+            ? "Moka — Product Designer | Web3, UI & Motion Design"
+            : "Moka 设计作品集｜互联网与 Web3 产品设计、交互动效";
   const description = copy
     ? copy[1]
     : en
@@ -116,7 +125,7 @@ export function Schema({
       },
       { "@type": "WebSite", ...site, name: "Moka", url: origin, author },
       {
-        "@type": p ? "WebPage" : "CollectionPage",
+        "@type": p && p !== "work" ? "WebPage" : "CollectionPage",
         name: title,
         description,
         url: page,
@@ -138,7 +147,7 @@ export function Schema({
                 url: github + "/moka-design-agent",
                 description,
               }
-            : p
+            : p && p !== "work"
               ? {
                   "@type": "CreativeWork",
                   name: p.title,

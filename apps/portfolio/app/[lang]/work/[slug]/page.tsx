@@ -26,7 +26,7 @@ export default async function Case({ params }: Props) {
     <main className="case">
       <Schema lang={lang} project={p} />
       <div className="line eyebrow">
-        <Link href={"/" + lang + "#work"}>
+        <Link href={"/" + lang + "/work"}>
           ← {en ? "All work" : "全部作品"}
         </Link>
         <Link href={(en ? "/zh" : "/en") + "/work/" + slug}>

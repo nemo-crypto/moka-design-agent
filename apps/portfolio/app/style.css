@@ -543,3 +543,7 @@ body:has(.workflow) .workflow-link {
     gap: 4px;
   }
 }
+
+body:has(.portfolio-index, .case) .portfolio-link {
+  color: var(--accent);
+}

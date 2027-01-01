@@ -94,9 +94,9 @@ export default async function Home({ params }: Props) {
         <div className="line">
           <h2>
             {en ? "Selected work" : "精选作品"}
-            <sup>03</sup>
+            <sup>{String(projects.length).padStart(2,"0")}</sup>
           </h2>
-          <span className="eyebrow">01 / WORK</span>
+          <Link className="eyebrow" href={`/${lang}/work`}>{en?"Full portfolio":"全部作品"} <ArrowUpRight size={16}/></Link>
         </div>
         <div className="gallery">
           {projects.map((p) => (

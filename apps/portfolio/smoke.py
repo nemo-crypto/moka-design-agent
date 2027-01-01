@@ -59,6 +59,20 @@ with sync_playwright() as w:
             for width in (320,390,768,1024,1440):
                 page.set_viewport_size(dict(width=width,height=900))
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,route,width)
+        expect(page.locator('nav a[href$="#about"]')).to_have_count(0)
+        page.locator('.portfolio-link').click()
+        expect(page).to_have_url(f'{origin}/{lang}/work')
+        expect(page.locator('.portfolio-item')).to_have_count(3)
+        expect(page.locator('#experience')).to_be_visible()
+        for layout in ('list', 'grid'):
+            page.locator(f'.view-switch input[value="{layout}"]').check()
+            expect(page.locator('.portfolio-cards')).to_have_css('display', 'block' if layout == 'list' else 'grid')
+            for width in (320,390,768,1024,1440):
+                page.set_viewport_size(dict(width=width,height=900))
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,layout,width)
+        page.locator('.portfolio-item').first.click()
+        page.locator('main.case .eyebrow a').first.click()
+        expect(page).to_have_url(f'{origin}/{lang}/work')
         page.locator('.workflow-link').click()
         expect(page).to_have_url(f'{origin}/{lang}/ai-workflow')
         expect(page.locator('.flow-list a')).to_have_count(47)
@@ -159,4 +173,4 @@ with sync_playwright() as w:
     page.get_by_text('EN',exact=True).click()
     expect(page).to_have_url(origin+'/en/work/wallet')
     assert not errors, errors
-    print('PASS 10 routes × 5 widths, language, theme, rotation and navigation')
+    print('PASS 12 routes × 5 widths, language, theme, rotation and navigation')
