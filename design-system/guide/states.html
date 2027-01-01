@@ -6,8 +6,9 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="guide.css">
 <script defer src="inspection.js?v=3"></script>
-<script defer src="states.js"></script>
+<script defer src="states.js?v=2"></script>
 <style>
+#controls{border:0;margin:0;padding:0;min-width:0}
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1rem;margin:1rem 0}
 .tile{padding:1rem;border:1px solid var(--line);border-radius:var(--control);background:var(--surface);min-width:0}
 .tile input{display:block;margin-block:.5rem}
@@ -29,6 +30,8 @@
 <details><summary>文件格式与判定范围</summary>
 <p>使用巡检工具的 board.json。每个可见控件需标记 component、variant、role 和 state。支持 button 和 input，状态为 default、hover、focus、disabled、loading、error。仅统计已标记实例，数量不代表通过。</p>
 <p>画板宽高使用对应平台逻辑单位。触控参考按本项目设置，实际命中区可能大于可见控件。触屏悬浮按指针能力另验。导出的报告包含标识和问题，请先脱敏。</p></details>
+<p role="status" id="loading">正在加载检查工具，请稍候…</p>
+<fieldset id="controls" aria-label="跨端复核和弱网演练" disabled>
 <div class="grid4" id="files"></div>
 <div class="bar"><button id="demo">载入合成样例</button><button id="reset">清空</button><button id="save" class="primary" disabled>下载复核 JSON</button></div>
 <p id="message" role="status"></p>
@@ -49,5 +52,6 @@
 <div class="bar"><button id="success">收到成功回执</button><button id="fail">收到失败回执</button><button id="late">旧回执迟到</button><button id="restart">重置演练</button></div>
 <p id="log"></p>
 </section>
+</fieldset>
 </main>
 </html>

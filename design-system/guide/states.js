@@ -220,3 +220,8 @@ $('restart').onclick=()=>{
   draw('从加入自选开始。')
 }
 $('restart').click()
+
+if(typeof inspect==='function'&&typeof sameStyle==='function'&&typeof styleKeys!=='undefined'){
+  $('loading').hidden=true
+  $('controls').disabled=false
+}else $('loading').textContent='画板检查器未加载，请刷新后重试。'

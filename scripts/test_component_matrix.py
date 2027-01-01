@@ -37,7 +37,14 @@ with sync_playwright() as pw:
     expect(popup.value.locator('#demo')).to_be_visible()
     popup.value.close()
     page.click('nav a[href="#platform"]')
-    page.locator('#platform a[href="states.html"]').click()
+    pending = []
+    page.route('**/states.js*', lambda route: pending.append(route))
+    with page.expect_request('**/states.js*'):
+        page.locator('#platform a[href="states.html"]').click()
+    expect(page.locator('#demo')).to_be_disabled()
+    expect(page.locator('#submit')).to_be_disabled()
+    pending[0].continue_()
+    expect(page.locator('#demo')).to_be_enabled()
     page.click('#demo')
     demo = download()
     assert demo['synthetic'] and [i[0] for i in demo['issues']] == [1, 1, 3]
