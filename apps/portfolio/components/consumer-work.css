@@ -51,11 +51,6 @@
 [data-theme="dark"] .consumer-work #tennyo {
   --tone: #b5afff;
 }
-@media (min-width: 721px) {
-  :is(#tennyo, #pearl, #jd) .case-index {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 .consumer-work #tennyo h2,
 .consumer-work #pearl h2,
 .consumer-work #prediction h2 {
@@ -152,40 +147,8 @@
     flex: auto;
   }
 }
-.case-index {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
-  gap: 1px 20px;
-  margin-top: 24px;
-}
-.case-index a {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-}
-.case-index small {
-  font: 600 12px monospace;
-  color: var(--tone);
-}
-.case-index a:is(:hover, :focus-visible) {
-  color: var(--tone);
-}
 .flow-group:target h3 {
   color: var(--tone);
-}
-@media (max-width: 720px) {
-  .case-index {
-    display: flex;
-    overflow: auto;
-    scroll-snap-type: x proximity;
-  }
-  .case-index a {
-    flex: none;
-    scroll-snap-align: start;
-  }
 }
 
 /* 预览聚焦操作区，弹窗始终显示完整截图。 */

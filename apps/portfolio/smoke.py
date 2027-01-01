@@ -163,7 +163,8 @@ with sync_playwright() as w:
         expect(viewer).to_have_count(0)
         expect(page.locator(".consumer-images :is(a, span), .case-sheets a")).to_have_count(0)
         expect(page.locator('#company-work details')).to_have_count(0)
-        expect(page.locator('#jd .case-index a')).to_have_count(3)
+        expect(page.locator('.case-index')).to_have_count(0)
+        expect(page.locator('#jd .flow-head h3')).to_have_count(3)
         expect(page.locator('.jd-board:visible')).to_have_count(14)
         board = page.locator('.jd-board').first
         board.locator('.jd-heading button').nth(1).click()

@@ -1112,14 +1112,6 @@ export function ConsumerWork({ en }: { en: boolean }) {
           </div>
           <h2>{p.name}</h2>
           <p className="consumer-note">{p.note}</p>
-          <div className="case-index">
-            {p.groups.map((g, i) => (
-              <a key={g.title} href={"#" + (g.id ?? "case-" + g.images[0])}>
-                <small>{String(i + 1).padStart(2, "0")}</small>
-                {g.title}
-              </a>
-            ))}
-          </div>
           {p.groups.map((g, i) => (
             <div
               className="flow-group"

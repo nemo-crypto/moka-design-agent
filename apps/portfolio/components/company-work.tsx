@@ -115,14 +115,6 @@ export function CompanyWork({
             ? "Buyers compare products and prices, operations teams investigate order issues, and businesses choose membership benefits."
             : "采购员要选品比价，运营人员要排查异常订单，企业客户则要比较会员权益。"}
         </p>
-        <div className="case-index">
-          {galleries.map(({ id, title }, index) => (
-            <a key={id} href={"#" + id}>
-              <small>0{index + 1}</small>
-              {title[i]}
-            </a>
-          ))}
-        </div>
         {galleries.map(({ id, title, summary, pages }, index) => (
           <div className="flow-group" key={id} id={id}>
             <div className="flow-head">
