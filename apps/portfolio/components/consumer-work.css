@@ -357,3 +357,26 @@ body:has(.shot-viewer[open]) {
 .shot-stage[data-zoom="true"] img[width="390"] {
   width: max(675px, 60vw);
 }
+
+.consumer-work #bitget-wallet {
+  --tone: #006d73;
+}
+[data-theme="dark"] .consumer-work #bitget-wallet {
+  --tone: #5be8ed;
+}
+#bitget-wallet h2 {
+  color: var(--tone);
+}
+#bitget-wallet .consumer-images {
+  gap: clamp(8px, 1vw, 18px);
+}
+@media (min-width: 801px) {
+  #bitget-wallet .case-shot {
+    border-radius: 6.15% / 2.84%;
+  }
+}
+@media (max-width: 800px) {
+  #bitget-wallet .case-shot {
+    flex: 0 0 clamp(156px, 55vw, 228px);
+  }
+}

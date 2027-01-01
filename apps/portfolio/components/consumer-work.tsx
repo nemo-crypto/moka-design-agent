@@ -629,6 +629,109 @@ export function ConsumerWork({ en }: { en: boolean }) {
         },
       ],
     },
+    {
+      id: "bitget-wallet",
+      name: "Bitget Wallet",
+      type: t(
+        "多链钱包 / 移动端概念改版",
+        "MULTICHAIN WALLET / MOBILE CONCEPT",
+      ),
+      note: t(
+        "跨链兑换时，源链已确认，钱包余额却还没变。围绕这段等待，我把一笔交易拆成三个能查到的状态。以下为参考官方公开流程重绘的概念稿，账户与交易均为模拟数据。",
+        "A source-chain confirmation can arrive before the wallet balance changes. I broke that wait into three visible stages. This independent concept uses simulated accounts and transactions, based on public product flows.",
+      ),
+      groups: [
+        {
+          title: t("从余额查到行情", "From balances to prices"),
+          text: t(
+            "代币名称下方保留网络名，右侧对齐市值和数量。切换网络、管理代币后，可以从行情榜进入 ETH 详情。",
+            "Each balance pairs a token with its network. Switch networks, manage the token list and open the ETH chart from markets.",
+          ),
+          images: [
+            "bgw-home",
+            "bgw-networks",
+            "bgw-tokens",
+            "bgw-watch",
+            "bgw-market",
+          ],
+          labels: en
+            ? [
+                "Wallet",
+                "Network selection",
+                "Manage tokens",
+                "Markets",
+                "ETH price",
+              ]
+            : ["钱包首页", "选择网络", "管理代币", "行情榜单", "ETH 详情"],
+        },
+        {
+          title: t("跨链兑换，钱到哪了？", "Tracking a cross-chain swap"),
+          text: t(
+            "用 Ethereum 上的 240 USDC 兑换 Arbitrum 上的 ETH。确认前核对最低到账量和费用，提交后分别显示源链确认、跨链处理和目标链到账。",
+            "Swap 240 USDC on Ethereum for ETH on Arbitrum. Review the minimum received and fees, then track source confirmation, bridging and final delivery.",
+          ),
+          images: [
+            "bgw-swap",
+            "bgw-slippage",
+            "bgw-quote",
+            "bgw-pending",
+            "bgw-received",
+          ],
+          labels: en
+            ? ["Swap", "Slippage", "Quote review", "Bridging", "Received"]
+            : ["跨链兑换", "滑点设置", "确认报价", "跨链处理中", "目标链到账"],
+        },
+        {
+          title: t(
+            "限价单从提交到撤销",
+            "Placing and cancelling a limit order",
+          ),
+          text: t(
+            "市价 2,400 USDC，买入限价设为 2,320。订单未成交时可直接撤销，随后在历史挂单里按状态筛选，用同一个委托编号核对结果。",
+            "A buy limit of 2,320 USDC sits below the 2,400 market price. Cancel the open order, filter history by status and match the order ID.",
+          ),
+          images: [
+            "bgw-limit",
+            "bgw-open",
+            "bgw-cancel",
+            "bgw-history",
+            "bgw-filter",
+          ],
+          labels: en
+            ? [
+                "Buy limit",
+                "Open order",
+                "Cancelled",
+                "Order history",
+                "Status filter",
+              ]
+            : ["限价买入", "当前挂单", "撤销结果", "交易历史", "状态筛选"],
+        },
+        {
+          title: t("转账前发现网络选错了", "Catching a network mismatch"),
+          text: t(
+            "地址格式与所选网络不符时，在输入框下方提示原因并禁用下一步。更正后再核对收款地址、网络费和对方收到的金额。",
+            "An incompatible address blocks the next step. Once corrected, the review shows the recipient, network fee and amount delivered.",
+          ),
+          images: [
+            "bgw-choose",
+            "bgw-invalid",
+            "bgw-send",
+            "bgw-review",
+            "bgw-sent",
+          ],
+          labels: en
+            ? [
+                "Choose asset",
+                "Network mismatch",
+                "Address corrected",
+                "Transfer review",
+                "Receipt",
+              ]
+            : ["选择资产", "网络不匹配", "修正地址", "确认转账", "转账回执"],
+        },
+      ],
+    },
   ];
   return (
     <div className="consumer-work">

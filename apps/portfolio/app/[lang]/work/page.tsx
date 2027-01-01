@@ -22,6 +22,9 @@ export default async function Portfolio({ params }: Props) {
       <Schema lang={lang} project="work" />
       <h1 className="sr-only">{en ? "Portfolio" : "作品集"}</h1>
       <Effects en={en} />
+      <a className="flow-entry" href="#bitget-wallet">
+        Bitget Wallet · {en ? "Wallet flows" : "多链钱包"} ↓
+      </a>
       <a className="flow-entry" href="#oripa">
         {en ? "International consumer products" : "海外 C 端 · Oripa、Unravel 与预测市场"} ↓
       </a>

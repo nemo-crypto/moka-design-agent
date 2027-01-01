@@ -102,7 +102,7 @@ export function CompanyWork({
     <div id="company-work">
       <section className="consumer-study" id="jd">
         <div className="consumer-meta">
-          MOKA　/　06　·　ENTERPRISE PROCUREMENT
+          MOKA　/　07　·　ENTERPRISE PROCUREMENT
         </div>
         <h2>{en ? "JD · Enterprise procurement" : "京东 · 政企采购"}</h2>
         <p className="consumer-note">
