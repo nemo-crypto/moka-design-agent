@@ -34,9 +34,11 @@
   $('targetSize').onchange=()=>resetEvidence()
   $('context').oninput=()=>resetEvidence()
   $('special').oninput=invalidate
+  $('previousShot').onchange=invalidate
   $('previousBoard').onchange=invalidate
   $('clearInputs').onclick=()=>{
     if(!joint.clear())return
+    $('previousShot').value=''
     $('previousBoard').value=''
     for(const input of $('inputs').querySelectorAll('input'))input.value=''
     $('context').value=''
@@ -75,8 +77,9 @@
   async function read(side){
     const out={}
     const prior=side==='上版'
-    for(const key of prior?['board']:Object.keys(types)){
-      const file=$(prior?'previousBoard':side+key).files[0]
+    for(const key of prior?['board','shot']:Object.keys(types)){
+      const id=prior?({board:'previousBoard',shot:'previousShot'})[key]:side+key
+      const file=$(id).files[0]
       if(!file)continue
       try{
         if(key==='shot')out.shot=await decode(file)
@@ -92,37 +95,62 @@
     }
     return out
   }
-  function diff(a,b){
+  function percentage(count,total){
+    if(count===0)return '0%'
+    if(count===total)return '100%'
+    const value=(100*count/total).toFixed(3)
+    return value==='100.000'?'>99.999%':value==='0.000'?'<0.001%':value+'%'
+  }
+  function diff(a,b,prior){
     const {width:w,height:h}=a
     const c=canvas(w,h),ctx=c.getContext('2d')
     let count=0,left=w,top=h,right=0,bottom=0
     const tile=64,columns=Math.ceil(w/tile)
-    const counts=new Uint32Array(columns*Math.ceil(h/tile))
-    // 分片比较，避免同时保留三份完整像素数组。
+    const tileCount=columns*Math.ceil(h/tile)
+    const categories=[
+      {name:'新增差异',color:[224,30,80,255],label:'红色',hint:'优先复核本次改动和动态内容'},
+      {name:'仍有差异',color:[219,139,0,255],label:'橙色',hint:'对照设计稿核对字体、颜色与布局'},
+      {name:'已恢复',color:[0,145,123,255],label:'绿色',hint:'确认当前内容与基准属于同一场景'}
+    ].map(item=>({...item,total:0,tiles:new Uint32Array(tileCount)}))
+    // 三图共用分片和差异画布，按坐标判定是否偏离同一基准。
     for(let y=0;y<h;y+=128){
       const rows=Math.min(h-y,128)
       const first=a.getContext('2d').getImageData(0,y,w,rows)
       const second=b.getContext('2d').getImageData(0,y,w,rows)
       const src=new Uint32Array(first.data.buffer),dst=new Uint32Array(second.data.buffer)
+      const old=prior&&new Uint32Array(prior.getContext('2d').getImageData(0,y,w,rows).data.buffer)
       for(let i=0;i<src.length;i++){
-        if(src[i]===dst[i]){second.data[i*4+3]>>=2;continue}
+        const changed=src[i]!==dst[i],wasChanged=old&&src[i]!==old[i]
+        if(!changed&&!wasChanged){second.data[i*4+3]>>=2;continue}
         const x=i%w,line=y+Math.floor(i/w)
+        const index=Math.floor(line/tile)*columns+Math.floor(x/tile)
+        const category=categories[!changed?2:wasChanged?1:0]
+        category.total++
+        category.tiles[index]++
+        second.data.set(category.color,i*4)
+        if(!changed)continue
         left=Math.min(x,left);top=Math.min(line,top)
         right=Math.max(x,right);bottom=Math.max(line,bottom)
-        counts[Math.floor(line/tile)*columns+Math.floor(x/tile)]++
         count++
-        second.data.set([224,30,80,255],i*4)
       }
       ctx.putImageData(second,0,y)
     }
-    const hotspots=[]
-    counts.forEach((pixels,i)=>{
-      if(!pixels)return
-      const x=i%columns*tile,y=Math.floor(i/columns)*tile
-      hotspots.push({x,y,pixels,width:Math.min(tile,w-x),height:Math.min(tile,h-y)})
-    })
-    hotspots.sort((a,b)=>b.pixels-a.pixels)
-    return {c,count,hotspots:hotspots.slice(0,3),bounds:count?[left,top,right,bottom].join(', '):'无'}
+    function hotspots(tiles){
+      const areas=[]
+      tiles.forEach((pixels,i)=>{
+        if(!pixels)return
+        const x=i%columns*tile,y=Math.floor(i/columns)*tile
+        areas.push({x,y,pixels,width:Math.min(tile,w-x),height:Math.min(tile,h-y)})
+      })
+      return areas.sort((a,b)=>b.pixels-a.pixels).slice(0,3)
+    }
+    const summary=categories.map(({tiles,...item})=>({...item,areas:hotspots(tiles)}))
+    return {c,count,categories:summary,bounds:count?[left,top,right,bottom].join(', '):'无'}
+  }
+  function showAreas(box,areas){
+    for(const {x,y,pixels,width,height} of areas){
+      box.append(element('p','左上角 ('+x+', '+y+') · '+width+' × '+height+' · '+pixels+' 个变化像素'))
+    }
   }
   function picture(c,title){
     const group=element('div','')
@@ -138,7 +166,7 @@
     result.append(box)
     return box
   }
-  function render(a,b,context,demo,previous){
+  function render(a,b,context,demo,previous,previousShot){
     if(!Object.keys(b).length)throw Error('请至少提供一项修改后 B 的材料。')
     result.append(element('h2',demo?'合成演示 · 非真实验收':'设计验收记录'),element('p',context+' · '+new Date().toLocaleString('zh-CN')))
     const scores=section('评审结果')
@@ -215,15 +243,31 @@
     images.append(pair)
     if(a.shot)pair.append(picture(a.shot,'A'))
     if(b.shot)pair.append(picture(b.shot,'B'))
+    if(previousShot&&(!a.shot||!b.shot))images.append(element('p','上版截图复验需要 A 基准和 B 实现截图。'))
     if(!a.shot||!b.shot)images.append(element('p','缺少配对截图，未比较像素。'))
     else if(a.shot.width!==b.shot.width||a.shot.height!==b.shot.height)images.append(element('p','截图尺寸不同，未拉伸比较。请核对视口和像素倍率。'))
     else{
-      const {c,count,bounds,hotspots}=diff(a.shot,b.shot)
-      images.append(element('p','变化 '+count+' 像素 · '+(100*count/c.width/c.height).toFixed(3)+'% · 左上至右下坐标 '+bounds))
-      if(count){
-        images.append(picture(c,'变化区域（红色）'),element('h3','差异最多的网格 · 按变化像素数排序'))
-        for(const {x,y,pixels,width,height} of hotspots){
-          images.append(element('p','左上角 ('+x+', '+y+') · '+width+' × '+height+' · '+pixels+' 个变化像素'))
+      const comparable=previousShot&&previousShot.width===a.shot.width&&previousShot.height===a.shot.height
+      if(previousShot&&!comparable)images.append(element('p','上版截图尺寸不同，仅比较 A 与 B。'))
+      const {c,count,bounds,categories}=diff(a.shot,b.shot,comparable?previousShot:null)
+      const total=c.width*c.height
+      images.append(element('p','变化 '+count+' 像素 · '+percentage(count,total)+' · 左上至右下坐标 '+bounds))
+      if(comparable){
+        const priorCount=categories[1].total+categories[2].total
+        images.append(element('h3','相对 A 的像素一致率 · 上版 '+percentage(total-priorCount,total)+' → 本次 '+percentage(total-count,total)))
+        if(count||priorCount)images.append(picture(c,'新增差异（红色） · 仍有差异（橙色） · 已恢复（绿色）'))
+        for(const item of categories){
+          images.append(element('h3',item.name+' · '+item.total+' 像素'))
+          if(item.total){
+            images.append(element('p',item.label+' · '+item.hint+'。下方最多列出三个差异集中的网格。'))
+            showAreas(images,item.areas)
+          }
+        }
+      }else{
+        images.append(element('p','A 与 B 像素一致率 '+percentage(total-count,total)))
+        if(count){
+          images.append(picture(c,'变化区域（红色）'),element('h3','差异最多的网格 · 按变化像素数排序'))
+          showAreas(images,categories[0].areas)
         }
       }
     }
@@ -252,7 +296,7 @@
       const [a,b,prior]=demo?[synthetic(true),synthetic(false)]:await Promise.all([read('A'),read('B'),read('上版')])
       if(token!==generation)return
       if(prior?.raw&&(!a.raw||!b.raw))throw Error('提供上版实现时，请同时导入 A 基准和 B 实现画板。')
-      render(a,b,context,demo,prior?.raw)
+      render(a,b,context,demo,prior?.raw,prior?.shot)
       status.textContent=demo?'当前展示合成数据，未使用导入文件。':'报告已生成，请复核差异和未测项。'
       save.disabled=false
       if(!demo)prepareSnapshot(context,b)

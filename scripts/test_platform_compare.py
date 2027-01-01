@@ -1,4 +1,5 @@
 """离线合成数据，仅验证工具行为。"""
+import base64
 import csv
 import io
 import json
@@ -99,6 +100,48 @@ with TemporaryDirectory() as folder, sync_playwright() as pw:
     assert report.index('左上角 (64, 64)') < report.index('左上角 (0, 0)')
     upload('#Bshot',Image.new('RGB',(21,20)))
     check('截图尺寸不同')
+    base = Image.new('RGB', (100, 200))
+    old, current = base.copy(), base.copy()
+    old.putpixel((0, 0), (255, 255, 255))
+    old.putpixel((25, 127), (100, 100, 100))
+    current.putpixel((25, 127), (200, 200, 200))
+    current.putpixel((99, 199), (255, 255, 255))
+    upload('#Ashot', base)
+    upload('#Bshot', current)
+    upload('#previousShot', old)
+    check('上版 99.990% → 本次 99.990%')
+    for title in ('新增差异', '仍有差异', '已恢复'):
+        expect(p.locator('#result')).to_contain_text(title+' · 1 像素')
+    expect(p.locator('#result')).to_contain_text('左上角 (64, 192) · 36 × 8')
+    expect(p.locator('#result')).to_contain_text('坐标 25, 127, 99, 199')
+    with p.expect_download() as download:
+        p.click('#saveReport')
+    path = Path(folder)/'three.html'
+    download.value.save_as(path)
+    report_page = browser.new_page(offline=True)
+    report_page.goto(path.as_uri())
+    assert report_page.locator('img').count() == 3
+    src = report_page.locator('img').last.get_attribute('src')
+    pixels = Image.open(io.BytesIO(base64.b64decode(src.split(',')[1]))).convert('RGB')
+    assert pixels.getpixel((0, 0)) == (0, 145, 123)
+    assert pixels.getpixel((25, 127)) == (219, 139, 0)
+    assert pixels.getpixel((99, 199)) == (224, 30, 80)
+    report_page.close()
+    upload('#Bshot', base)
+    check('已恢复 · 2 像素')
+    expect(p.locator('#result')).to_contain_text('上版 99.990% → 本次 100%')
+    upload('#previousShot', Image.new('RGB', (10,10)))
+    expect(p.locator('#saveReport')).to_be_disabled()
+    check('上版截图尺寸不同，仅比较 A 与 B')
+    p.click('#clearInputs')
+    expect(p.locator('#previousShot')).to_have_value('')
+    p.fill('#context','单像素差异')
+    large = Image.new('RGB',(500,500))
+    upload('#Ashot',large)
+    large.putpixel((499,499),(1,1,1))
+    upload('#Bshot',large)
+    check('变化 1 像素 · <0.001%')
+    expect(p.locator('#result')).to_contain_text('像素一致率 >99.999%')
     p.click('#clearInputs')
     p.fill('#context','测试')
     upload('#Bboard',dict(width=100,height=100,nodes=[dict(id='submit',role='button',x=0,y=0,width=46,height=46)]))
