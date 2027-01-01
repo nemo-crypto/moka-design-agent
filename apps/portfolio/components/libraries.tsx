@@ -1,5 +1,6 @@
 import {
   ArrowUpRight,
+  Type,
   Box,
   Orbit,
   Aperture,
@@ -16,7 +17,7 @@ import {
 } from "lucide-react";
 import "./libraries.css";
 
-import { LibraryPlayback, MotionPreview } from "./motion-preview";
+import { MotionPreview } from "./motion-preview";
 
 function IconArt() {
   const icons = [
@@ -128,7 +129,7 @@ const resources = [
     cn: "字体库",
     path: "design-system/font-library.html",
     Art: TypeArt,
-    zh: "用同一句话试排不同字体，比较字形与字重。",
+    zh: "用同一句话比较不同字体的字形和字重。",
     en: "Set the same phrase in different typefaces and compare weights.",
   },
   {
@@ -136,7 +137,7 @@ const resources = [
     cn: "组件库",
     path: "design-system/catalog/",
     Art: ComponentArt,
-    zh: "切换明暗主题，亲手试用组件的不同交互状态。",
+    zh: "切换明暗主题，体验组件的不同交互状态。",
     en: "Try component states in both light and dark themes.",
   },
 ];
@@ -145,15 +146,19 @@ export function Libraries({ en }: { en: boolean }) {
   return (
     <section id="lab" aria-labelledby="library-title">
       <div className="eyebrow">MOKA　/　LIBRARIES</div>
-      <div className="line">
-        <h1 id="library-title">{en ? "Moka Libraries" : "Moka 设计资源库"}</h1>
-        <LibraryPlayback en={en} />
+      <div className="library-head">
+        <h1 id="library-title">
+          <span>Moka</span>
+          {en ? " Libraries" : " 设计资源库"}
+        </h1>
+        <div className="library-fan" aria-hidden="true">
+          {[Orbit, Sparkle, Type, Layers].map((Icon, i) => (
+            <i key={i}>
+              <Icon strokeWidth={1.8} />
+            </i>
+          ))}
+        </div>
       </div>
-      <p className="library-intro">
-        {en
-          ? "I built these four libraries for my everyday design work. Try out a typeface, find an icon or fine-tune how a button responds to a tap."
-          : "从一枚图标到一段动效，我把日常设计中反复打磨的细节，整理成了这四个可以直接试用的资源库。"}
-      </p>
       <div className="library-grid">
         {resources.map(({ name, cn, path, Art, zh, en: description }, i) => (
           <div className="library-card" key={name}>
@@ -176,7 +181,7 @@ export function Libraries({ en }: { en: boolean }) {
               rel="noopener noreferrer"
             >
               <div className="library-caption">
-                <h3>{en ? name : cn}</h3>
+                <h2>{en ? name : cn}</h2>
                 <ArrowUpRight aria-hidden="true" />
               </div>
               <p>{en ? description : zh}</p>

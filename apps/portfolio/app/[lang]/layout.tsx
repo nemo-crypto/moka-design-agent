@@ -7,6 +7,7 @@ import { Language, Theme } from "../../components/controls";
 import { Contact } from "../../components/contact";
 import "../style.css";
 import "../motion.css";
+import "../atmosphere.css";
 export function generateStaticParams() {
   return [{ lang: "zh" }, { lang: "en" }];
 }
@@ -46,7 +47,9 @@ export default async function Layout({
             <Link href={home + "/design-tools"}>
               {en ? "Tools" : "设计工具"}
             </Link>
-            <Link href={home + "/libraries"}>{en ? "Libraries" : "资源库"}</Link>
+            <Link href={home + "/libraries"}>
+              {en ? "Libraries" : "资源库"}
+            </Link>
             <Link className="workflow-link" href={home + "/ai-workflow"}>
               {en ? "AI Workflow" : "AI 工作流"}
             </Link>

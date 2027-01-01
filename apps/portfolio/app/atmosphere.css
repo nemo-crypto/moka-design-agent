@@ -1,0 +1,103 @@
+/* 光晕置于页面内容下方，切换路由时沿用同一对图层。 */
+html {
+  background: var(--bg);
+}
+body {
+  background: transparent;
+  --north: #8754ff;
+  --south: #4146ec;
+  --a: 53vw 16vh;
+  --b: 0vw 81vh;
+  --strength: 0.21;
+}
+[data-theme="light"] body {
+  --strength: 0.125;
+}
+body:has(.portfolio-index) {
+  --north: #fc7257;
+  --south: #ac54fa;
+  --a: 91vw 0vh;
+  --b: 8vw 67vh;
+}
+body:has(.case .wallet) {
+  --north: #008bff;
+  --south: #5a48ed;
+  --a: 73vw 9vh;
+  --b: 23vw 96vh;
+}
+body:has(.case .motion) {
+  --north: #d938b3;
+  --south: #773dff;
+  --a: 92vw 23vh;
+  --b: 14vw 84vh;
+}
+body:has(.case .system) {
+  --north: #13b597;
+  --south: #4975ff;
+  --a: 9vw 6vh;
+  --b: 88vw 78vh;
+}
+body:has(#design-tools) {
+  --north: #07b79f;
+  --south: #ef943d;
+  --a: 87vw 4vh;
+  --b: 0vw 95vh;
+}
+body:has(#lab) {
+  --north: #9754ff;
+  --south: #00baba;
+  --a: 22vw 4vh;
+  --b: 98vw 47vh;
+}
+body:has(.workflow) {
+  --north: #6346ff;
+  --south: #aa43de;
+  --a: 82vw 12vh;
+  --b: 6vw 86vh;
+}
+body:has(.vibe) {
+  --north: #295fff;
+  --south: #ac54fd;
+  --a: 12vw 0vh;
+  --b: 79vw 71vh;
+}
+body::before,
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  z-index: -1;
+  width: clamp(570px, 92vw, 1650px);
+  height: clamp(530px, 86vh, 1080px);
+  left: 0;
+  top: 0;
+  translate: var(--a);
+  transform: translate(-50%, -50%);
+  color: var(--north);
+  opacity: var(--strength);
+  background: radial-gradient(ellipse closest-side, currentColor, transparent);
+}
+body::after {
+  translate: var(--b);
+  color: var(--south);
+  opacity: calc(var(--strength) * 0.74);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::before,
+  body::after {
+    transition:
+      translate 1s cubic-bezier(0.2, 0.7, 0.25, 1),
+      color 0.86s,
+      opacity 0.5s;
+    animation: moka-halo 16s ease-in-out infinite alternate;
+  }
+  body::after {
+    animation-duration: 21s;
+    animation-direction: alternate-reverse;
+  }
+  @keyframes moka-halo {
+    to {
+      transform: translate(-44%, -43%) scale(1.12);
+    }
+  }
+}

@@ -41,7 +41,7 @@ with sync_playwright() as w:
                 expect(page).to_have_url(f'{origin}/{lang}/libraries')
                 expect(page.locator('#library-title')).to_have_text('Moka Libraries' if lang == 'en' else 'Moka 设计资源库')
                 expect(page.locator('#lab .library-art')).to_have_count(4)
-                expect(page.locator('.library-play')).to_be_hidden()
+                expect(page.locator('.library-play, .library-intro')).to_have_count(0)
                 scenes = page.locator('.scene-controls button')
                 expect(scenes).to_have_count(4)
                 canvas = page.locator('#lab canvas').element_handle()

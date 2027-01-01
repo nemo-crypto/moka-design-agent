@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 
 const scenes = ["Knot", "Galaxy", "Pearls", "Signal"];
 const tau = Math.PI * 2;
@@ -105,38 +104,6 @@ function draw(c: CanvasRenderingContext2D, scene: number, t: number) {
   c.restore();
 }
 
-export function LibraryPlayback({ en }: { en: boolean }) {
-  const ref = useRef<HTMLButtonElement>(null);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const root = ref.current!.closest("section")!;
-    const cards = root.querySelectorAll(".library-art");
-    const observer = new IntersectionObserver((entries) => {
-      for (const e of entries)
-        e.target.toggleAttribute("data-visible", e.isIntersecting);
-    });
-    cards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <button
-      className="library-play"
-      ref={ref}
-      onClick={() => setPaused(!paused)}
-      aria-pressed={paused}
-    >
-      {paused ? <Play size={16} /> : <Pause size={16} />}
-      {paused
-        ? en
-          ? "Resume previews"
-          : "继续预览"
-        : en
-          ? "Pause previews"
-          : "暂停预览"}
-    </button>
-  );
-}
-
 export function MotionPreview({ en }: { en: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [scene, select] = useState(0);
@@ -146,7 +113,7 @@ export function MotionPreview({ en }: { en: boolean }) {
     const output = el.getContext("2d");
     if (!output) return;
     const host = el.closest(".library-art")!;
-    const pause = host.closest("section")!.querySelector(".library-play")!;
+
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const layer = document.createElement("canvas");
     layer.width = el.width;
@@ -167,10 +134,7 @@ export function MotionPreview({ en }: { en: boolean }) {
         }
       | undefined;
     const playing = () =>
-      !document.hidden &&
-      host.hasAttribute("data-visible") &&
-      !reduce.matches &&
-      pause.getAttribute("aria-pressed") !== "true";
+      !document.hidden && host.hasAttribute("data-visible") && !reduce.matches;
 
     // 整幕绘完再混合，保留扭结的遮挡和星尘的叠加亮度。
     const paint = (index: number, time: number) => {
@@ -238,9 +202,15 @@ export function MotionPreview({ en }: { en: boolean }) {
     buffer.setTransform(2, 0, 0, 2, 0, 0);
     render();
     sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(host, { attributeFilter: ["data-visible"] });
-    observer.observe(pause, { attributeFilter: ["aria-pressed"] });
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries)
+        entry.target.toggleAttribute("data-visible", entry.isIntersecting);
+      sync();
+    });
+    host
+      .closest("#lab")!
+      .querySelectorAll(".library-art")
+      .forEach((card) => observer.observe(card));
     document.addEventListener("visibilitychange", sync);
     reduce.addEventListener("change", sync);
     return () => {

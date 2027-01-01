@@ -17,12 +17,8 @@ body:has(#design-tools) header nav a[href$="/design-tools"] {
   line-height: 1.12;
   letter-spacing: -0.055em;
 }
-.directory #lab .line {
-  align-items: center;
-}
 .directory-intro p,
-.directory #tools > p,
-.directory .library-intro {
+.directory #tools > p {
   max-width: 40em;
   line-height: 1.8;
   font-size: clamp(16px, 1.2vw, 20px);
@@ -48,24 +44,7 @@ body:has(#design-tools) header nav a[href$="/design-tools"] {
 .directory .kit {
   margin-top: 0;
 }
-.directory .library-grid {
-  row-gap: clamp(40px, 4.5vw, 74px);
-}
-.directory .library-caption {
-  margin-top: 20px;
-}
-.directory .library-caption svg {
-  width: 34px;
-  height: 34px;
-  padding: 6px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
-}
 @media (max-width: 700px) {
-  .directory #lab .line {
-    align-items: start;
-    flex-direction: column;
-  }
   .directory .shelf-grid {
     gap: 10px;
   }
