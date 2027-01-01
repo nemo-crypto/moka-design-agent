@@ -89,3 +89,5 @@ python3 scripts/states.py check login.csv --action sign-in --groups login toast 
 用[弱网演练](../../design-system/guide/states.html#exercise)复核防重复提交、迟到回执和撤销失败。先判断业务操作是否可逆。
 
 通过[价格提醒示例](../../design-system/guide/alert.html)复核精度联动、草稿恢复、提交锁定和失败重试，切换资产时保留原始输入。
+
+用[DEX 兑换演练](../../design-system/guide/swap.html)分别复核签名失效、旧请求返回、广播超时与余额同步。未知结果仅查原记录，模拟日志单独归档。

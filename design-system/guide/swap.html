@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEX 兑换中断演练 · Moka</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="guide.css">
+<style>
+#swap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--s5)}
+#swap article{min-width:0}
+#swap strong{display:block;font-size:1.5rem;margin-block:.5rem;font-variant-numeric:tabular-nums}
+#swap .bar{margin-block:1rem}
+#swap button:disabled{background:var(--canvas);color:var(--muted);cursor:not-allowed}
+#swap button:disabled:hover{border-color:var(--line)}
+#swap .bar button{flex:1 1 7rem}
+#stage{text-align:start}
+#note{padding:var(--s4);background:var(--canvas);border-inline-start:3px solid var(--accent);color:var(--ink)}
+#history{padding-inline-start:2rem;max-height:23rem;overflow:auto}
+#history li{padding-block:.6rem;border-bottom:1px solid var(--line)}
+#history li:last-child{color:var(--accent);font-weight:600}
+</style>
+<script defer src="swap.js"></script>
+<header><div class="wrap bar"><a href="index.html#simulate"><b>✳ Moka</b>　流程与无障碍</a><a href="states.html#exercise">弱网演练 ↗</a></div></header>
+<main class="wrap">
+<h1>DEX 兑换中断演练</h1>
+<p>全程使用合成数据，不连接钱包或发送交易。刷新后清空记录。</p>
+<div id="swap">
+<article>
+<h2 id="stage">核对报价</h2>
+<small id="context"></small>
+<strong id="quote"></strong>
+<p id="terms"></p>
+<p id="note" role="status"></p>
+<div class="bar">
+<button id="sign" disabled>请求签名</button>
+<button id="send" disabled>模拟广播</button>
+<button id="query" disabled>查询原记录</button>
+<button id="fresh" disabled>重新报价</button>
+</div>
+<h3>模拟钱包与报价变化</h3>
+<div class="bar" id="wallet"></div>
+<h3>模拟回执</h3>
+<div class="bar" id="receipt"></div>
+</article>
+<article>
+<h2>演练记录</h2>
+<p id="counts"></p>
+<ol id="history" tabindex="0" aria-label="按时间排列的模拟事件"></ol>
+<div class="bar"><button id="save" disabled>下载记录 JSON</button><button id="reset">清空演练</button></div>
+<p>签名后可模拟报价过期。广播后先模拟超时，再查询原记录。链上确认后还需核对资产到账。</p>
+</article>
+</div>
+</main>
+</html>
