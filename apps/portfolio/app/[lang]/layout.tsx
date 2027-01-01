@@ -50,6 +50,9 @@ export default async function Layout({
             <Link className="workflow-link" href={home + "/ai-workflow"}>
               {en ? "AI Workflow" : "AI 工作流"}
             </Link>
+            <Link className="vibe-link" href={home + "/vibe-coding"}>
+              Vibe Coding
+            </Link>
           </nav>
           <div className="tools">
             <Language en={en} />

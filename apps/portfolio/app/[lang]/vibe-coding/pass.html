@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Orbit Pass · Moka</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 35%, #443264, transparent 70%), #14111e;
+      color: white;
+      font:
+        500 14px system-ui,
+        sans-serif;
+    }
+    main {
+      width: min(90vw, 450px);
+      text-align: center;
+      --time: 600ms;
+    }
+    .ticket {
+      container-type: inline-size;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(120deg, #99f7dc, #e1ffbd 52%, #f5cbff);
+      aspect-ratio: 2;
+      color: #181431;
+      box-shadow: 0 20px 50px #0004;
+      transform: rotate(-5deg);
+      transition: transform var(--time) cubic-bezier(0.18, 0.9, 0.25, 1.22);
+      mask:
+        radial-gradient(circle at 78% 0, transparent 2.4%, black 2.6%) intersect,
+        radial-gradient(circle at 78% 100%, transparent 2.4%, black 2.6%);
+    }
+    .ticket strong,
+    .ticket code,
+    .ticket b {
+      position: absolute;
+      z-index: 1;
+      left: 6%;
+    }
+    .ticket strong {
+      top: 27%;
+      font-size: 10cqw;
+      letter-spacing: -0.08em;
+      line-height: 0.92;
+      text-align: left;
+    }
+    .ticket code {
+      top: 10%;
+      font: 700 2.75cqw monospace;
+      letter-spacing: 0.13em;
+    }
+    .ticket b {
+      bottom: 9%;
+      font: 600 3cqw monospace;
+    }
+    .ticket aside {
+      position: absolute;
+      inset: 0 0 0 78%;
+      border-left: 1px dashed #14112770;
+    }
+    .ticket aside:before {
+      content: "";
+      position: absolute;
+      inset: 12% 27%;
+      background: repeating-linear-gradient(
+        #17132c 0 2px,
+        transparent 2px 4px,
+        #17132c 4px 5px,
+        transparent 5px 6px,
+        #17132c 6px 10px,
+        transparent 10px 13px
+      );
+    }
+    svg {
+      position: absolute;
+      width: 44%;
+      left: 33%;
+      top: 6%;
+      transition: transform var(--time) ease;
+    }
+    [data-state="busy"] .ticket {
+      transform: rotate(0) scale(0.94);
+    }
+    [data-state="busy"] svg {
+      transform: rotate(160deg) scale(0.76);
+    }
+    [data-state="ok"] .ticket {
+      transform: rotate(2deg);
+    }
+    [data-state="ok"] svg {
+      transform: rotate(300deg);
+    }
+    [data-state="error"] .ticket {
+      transform: rotate(-2deg);
+      background: linear-gradient(125deg, #ffd6be, #ffadc9);
+    }
+    p {
+      margin: 36px 0 14px;
+      color: #ded7f4;
+      min-height: 22px;
+    }
+    button {
+      border: 0;
+      border-radius: 44px;
+      min-height: 46px;
+      font: inherit;
+      font-weight: 650;
+      padding: 0 26px;
+      background: #d7c3ff;
+      color: #1f1239;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+    .controls {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #ffffff28;
+      padding-top: 18px;
+      font-size: 13px;
+      gap: 10px;
+    }
+    label {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      white-space: nowrap;
+    }
+    input {
+      accent-color: #bf9bff;
+      margin: 0;
+    }
+    input[type="range"] {
+      width: min(18vw, 120px);
+    }
+    output {
+      width: 54px;
+      text-align: right;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticket,
+      svg {
+        transition: none;
+      }
+    }
+  </style>
+  <main>
+    <div class="ticket">
+      <code>MOKA / 01</code><strong>Orbit<br />Pass</strong><b>№ 0042</b>
+      <svg
+        viewBox="-100 -100 200 200"
+        fill="none"
+        stroke="#4922a6"
+        stroke-width="1.2"
+        aria-hidden="true"
+      ></svg>
+      <aside></aside>
+    </div>
+    <p role="status"></p>
+    <button></button>
+    <div class="controls">
+      <label><input type="checkbox" /><span></span></label>
+      <label
+        ><input
+          type="range"
+          min="200"
+          max="1000"
+          step="100"
+          value="600"
+        /><output>600 ms</output></label
+      >
+    </div>
+  </main>
+  <script>
+    const main = document.querySelector("main"),
+      button = document.querySelector("button"),
+      delay = document.querySelector("[type=range]"),
+      fail = document.querySelector("[type=checkbox]");
+    const en = document.documentElement.lang === "en";
+    const states = en
+      ? {
+          idle: ["Demo · Digital pass", "Claim pass"],
+          busy: ["Creating your pass…", "Working…"],
+          error: ["Timed out · Your pass is reserved", "Retry"],
+          ok: ["Pass saved · № 0042", "Replay"],
+        }
+      : {
+          idle: ["模拟领取 · 数字通行证", "领取通行证"],
+          busy: ["正在生成通行证…", "领取中…"],
+          error: ["请求超时 · 已为你保留名额", "重新领取"],
+          ok: ["领取成功 · № 0042", "再试一次"],
+        };
+    document.querySelector("span").textContent = en ? "Timeout" : "模拟超时";
+    delay.setAttribute("aria-label", en ? "Duration" : "过渡时长");
+    const svg = document.querySelector("svg");
+    for (let i = 0; i < 42; i++) {
+      const ring = document.createElementNS(svg.namespaceURI, "ellipse");
+      ring.setAttribute("rx", "92");
+      ring.setAttribute("ry", "39");
+      ring.setAttribute("transform", "rotate(" + (i * 180) / 42 + ")");
+      svg.append(ring);
+    }
+    delay.oninput = () => {
+      main.style.setProperty("--time", delay.value + "ms");
+      document.querySelector("output").textContent = delay.value + " ms";
+    };
+    function show(state) {
+      main.dataset.state = state;
+      const [status, label] = states[state];
+      document.querySelector("p").textContent = status;
+      button.textContent = label;
+      button.disabled = delay.disabled = fail.disabled = state === "busy";
+    }
+    button.onclick = () => {
+      const timeout = fail.checked;
+      show("busy");
+      setTimeout(
+        () => {
+          fail.checked = false;
+          show(timeout ? "error" : "ok");
+        },
+        Number(delay.value) + 450,
+      );
+    };
+    show("idle");
+  </script>
+</html>

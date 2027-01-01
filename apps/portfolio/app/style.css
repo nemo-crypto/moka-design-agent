@@ -558,3 +558,17 @@ header .language {
   header .logo { width: 68px; }
   header .theme { width: 36px; }
 }
+
+body:has(.vibe) .vibe-link { color: var(--accent); }
+@media (min-width: 1025px) and (max-width: 1180px) {
+  header { grid-template-columns: auto 1fr auto; gap: 16px; }
+  header nav { justify-content:center; gap: 2vw; }
+}
+@media (max-width: 900px) {
+  header { grid-template-columns: 1fr auto; height:auto; padding:14px 0 10px; row-gap:10px; }
+  header nav { grid-area: 2/1/3/3; justify-content: space-between; }
+}
+@media (max-width: 374px) {
+  header nav { flex-wrap:wrap; justify-content:center; gap: 0 18px; }
+  header nav a { min-height: 32px; }
+}

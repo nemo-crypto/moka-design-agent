@@ -154,6 +154,28 @@ with sync_playwright() as w:
         for width in (320,390,768,1024,1440):
             page.set_viewport_size(dict(width=width,height=900))
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width)
+        page.locator('.vibe-link').click()
+        expect(page).to_have_url(f'{origin}/{lang}/vibe-coding')
+        expect(page.locator('.language')).to_have_attribute('href', '/'+('zh' if lang=='en' else 'en')+'/vibe-coding')
+        for i, width in enumerate((320,390,768,1024,1440)):
+            page.set_viewport_size(dict(width=width,height=900))
+            page.locator('.vc-controls button').nth(i%3).click()
+            expect(page.locator('.vc-stage img')).to_have_js_property('naturalWidth', [1440,390,1200][i%3])
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width)
+        page.locator('.vc-lang').click()
+        expect(page.locator('.vc-foot a')).to_have_attribute('href', '/zh' if lang=='en' else '/en')
+        demo=page.frame_locator('#motion-demo iframe')
+        demo.locator('input[type=range]').press('Home')
+        expect(demo.locator('output')).to_have_text('200 ms')
+        demo.locator('input[type=checkbox]').check()
+        demo.locator('button').click()
+        expect(demo.locator('button')).to_be_disabled()
+        expect(demo.locator('main')).to_have_attribute('data-state','error')
+        demo.locator('button').click()
+        expect(demo.locator('main')).to_have_attribute('data-state','ok')
+        with page.expect_download() as source:
+            page.locator('a[download]').click()
+        assert source.value.suggested_filename=='orbit-pass.html'
     page.goto(origin)
     expect(page).to_have_url(origin+'/zh')
     expect(page.locator('vercel-live-feedback, iframe[src*="vercel.live"]')).to_have_count(0)
@@ -236,4 +258,4 @@ with sync_playwright() as w:
     page.get_by_text('EN',exact=True).click()
     expect(page).to_have_url(origin+'/en/work/wallet')
     assert not errors, errors
-    print('PASS 12 routes × 5 widths, language, theme, rotation and navigation')
+    print('PASS 14 routes × 5 widths, language, theme, rotation and navigation')

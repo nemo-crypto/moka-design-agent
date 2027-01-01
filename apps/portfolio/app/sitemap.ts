@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "work" as const,
     ...projects,
     "ai-workflow" as const,
+    "vibe-coding" as const,
   ].flatMap((p) =>
     languages.map((lang) => ({
       url: address(lang, p),
