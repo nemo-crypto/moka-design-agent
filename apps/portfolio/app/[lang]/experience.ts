@@ -11,30 +11,33 @@ export const experience: Experience[] = [];
 
 export const practice = [
   {
-    slug: "wallet",
+    anchor: "case-bgw-swap",
+    label: { zh: "Bitget Wallet · 跨链兑换", en: "Bitget Wallet · Cross-chain swaps" },
     zh: "Web3 产品体验",
     en: "Web3 product design",
     detail: {
-      zh: "转账前可以核对地址和手续费，提交后能随时查看进度。",
-      en: "Check the address and fee before sending, then follow the transfer as it’s confirmed.",
+      zh: "跨链兑换时，把支付币种、目标网络和预计到账金额放在一起，方便用户确认前逐项核对。",
+      en: "I group the token being spent, destination network and estimated amount received so people can check all three before confirming a swap.",
     },
   },
   {
-    slug: "motion",
+    anchor: "case-reveal",
+    label: { zh: "Oripa · 开包与记录", en: "Oripa · Reveal and review" },
     zh: "交互动效",
     en: "Motion design",
     detail: {
-      zh: "做到账提示时，我会在时间轴上调试对勾和文字出现的时机。",
-      en: "The timeline lets me fine-tune the pause between the checkmark and the confirmation text.",
+      zh: "单包揭晓时，让卡面占据画面中心。十连结束后，用网格展示全部结果，方便玩家逐张回看。",
+      en: "A single reveal puts one card center stage. After ten packs, a grid lets players review the whole set at a glance.",
     },
   },
   {
-    slug: "system",
+    anchor: "tapbit-system",
+    label: { zh: "Tapbit · 组件库与主题", en: "Tapbit · Components and themes" },
     zh: "设计系统",
     en: "Design systems",
     detail: {
-      zh: "我把输入框的几种状态排在一起，方便对照边框、颜色和提示语。",
-      en: "I put input states side by side to compare borders, colors and messages.",
+      zh: "从交易表单出发，为按钮、输入框和弹窗定义交互状态，让明暗主题下的操作反馈保持一致。",
+      en: "I defined button, input and dialog states for trading forms so the same actions give consistent feedback in light and dark themes.",
     },
   },
 ];

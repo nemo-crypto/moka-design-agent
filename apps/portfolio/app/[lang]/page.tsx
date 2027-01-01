@@ -21,14 +21,14 @@ export default async function Home({ params }: Props) {
         title: item.company[language],
         role: item.role[language],
         detail: item.summary[language],
-        slug: item.projectSlug,
+        project: projects.find((p) => p.slug === item.projectSlug),
       }))
     : practice.map((item, index) => ({
         period: "0" + (index + 1),
         title: item[language],
         role: "",
         detail: item.detail[language],
-        slug: item.slug,
+        project: { title: item.label[language], anchor: item.anchor },
       }));
   return (
     <main>
@@ -116,8 +116,7 @@ export default async function Home({ params }: Props) {
               : (en ? "What I work on" : "设计方向")}
           </h3>
           <ol>
-            {rows.map(({ period, title, role, detail, slug }) => {
-              const project = projects.find((p) => p.slug === slug);
+            {rows.map(({ period, title, role, detail, project }) => {
               return (
                 <li key={period + title}>
                   <small>{period}</small>
@@ -126,7 +125,13 @@ export default async function Home({ params }: Props) {
                     {role && <strong>{role}</strong>}
                     <p>{detail}</p>
                     {project && (
-                      <Link href={`/${lang}/work/${project.slug}`}>
+                      <Link
+                        href={
+                          "anchor" in project
+                            ? `/${lang}/work#${project.anchor}`
+                            : `/${lang}/work/${project.slug}`
+                        }
+                      >
                         {project.title}
                         <ArrowUpRight size={16} aria-hidden="true" />
                       </Link>
