@@ -1,3 +1,4 @@
+import { Navigation } from "../../components/navigation";
 import { resources } from "../resources";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -46,23 +47,7 @@ export default async function Layout({
         <Atmosphere />
         <header>
           <Link className="logo" aria-label="Moka" href={home} />
-          <nav>
-            <Link className="portfolio-link" href={home + "/work"}>
-              {en ? "Portfolio" : "作品集"}
-            </Link>
-            <Link href={home + "/design-tools"}>
-              {en ? "Tools" : "设计工具"}
-            </Link>
-            <Link href={home + "/libraries"}>
-              {en ? "Libraries" : "资源库"}
-            </Link>
-            <Link className="workflow-link" href={home + "/ai-workflow"}>
-              {en ? "AI Workflow" : "AI 工作流"}
-            </Link>
-            <Link className="vibe-link" href={home + "/vibe-coding"}>
-              Vibe Coding
-            </Link>
-          </nav>
+          <Navigation en={en} />
           <div className="tools">
             <Language en={en} />
             <Theme en={en} />

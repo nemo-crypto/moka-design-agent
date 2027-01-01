@@ -18,6 +18,10 @@ with sync_playwright() as w:
         for route in ('', '/work/motion', '/work/system', '/work/wallet'):
             assert page.goto(f'{origin}/{lang}{route}').status == 200
             expect(page.locator('h1')).to_have_count(1)
+            expect(page.locator('header nav [aria-current]')).to_have_count(1 if route else 0)
+            if route:
+                expect(page.locator('header nav [aria-current]')).to_have_attribute('href', f'/{lang}/work')
+                expect(page.locator('.nav-star')).to_be_visible()
             expect(page.locator('footer a[href*="github.com"], .talk, #contact')).to_have_count(0)
             trigger = page.locator('header .contact')
             trigger.click()

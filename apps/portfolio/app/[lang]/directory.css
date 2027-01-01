@@ -1,7 +1,3 @@
-body:has(#lab) header nav a[href$="/libraries"],
-body:has(#design-tools) header nav a[href$="/design-tools"] {
-  color: var(--accent);
-}
 .directory #lab {
   padding-top: clamp(40px, 5vw, 88px);
   border: 0;

@@ -593,9 +593,6 @@ footer .line {
   white-space: nowrap;
 }
 
-body:has(.workflow) .workflow-link {
-  color: var(--accent);
-}
 @media (min-width: 761px) and (max-width: 1024px) {
   header {
     grid-template-columns: auto 1fr auto;
@@ -617,9 +614,6 @@ body:has(.workflow) .workflow-link {
   }
 }
 
-body:has(.portfolio-index, .case) .portfolio-link {
-  color: var(--accent);
-}
 
 header .language {
   min-width: 36px;
@@ -632,7 +626,6 @@ header .language {
   header .theme { width: 36px; }
 }
 
-body:has(.vibe) .vibe-link { color: var(--accent); }
 @media (min-width: 1025px) and (max-width: 1180px) {
   header { grid-template-columns: auto 1fr auto; gap: 16px; }
   header nav { justify-content:center; gap: 2vw; }
