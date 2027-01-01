@@ -1,5 +1,6 @@
 import {
   Check,
+  ReceiptText,
   ArrowUpRight,
   ScanLine,
   Wallet,
@@ -59,7 +60,7 @@ const notes = [
   [
     ["防止重复提交", "Duplicate submission blocked"],
     ["#MK-042 · 等待网络回执", "#MK-042 · Awaiting receipt"],
-    ["#MK-042 · 已到账 128 USDC", "#MK-042 · 128 USDC received"],
+    ["已到账 · 可在交易记录中查看", "Received · Saved to activity"],
   ],
   [
     ["01 / 03 · 窄屏换行", "01 / 03 · Text wrapping"],
@@ -264,8 +265,25 @@ export function Storyboard({
         </div>
         <div className="flow-wallet">
           <i className="wire-guides" />
-          <strong>
-            <ArrowUpRight /> {en ? "Send" : "转账确认"}
+          <strong key={confirmed ? "receipt" : pending ? "pending" : "send"}>
+            {confirmed ? (
+              <ReceiptText />
+            ) : pending ? (
+              <Clock3 />
+            ) : (
+              <ArrowUpRight />
+            )}
+            {confirmed
+              ? en
+                ? "Transfer receipt"
+                : "转账回执"
+              : pending
+                ? en
+                  ? "In transit"
+                  : "转账处理中"
+                : en
+                  ? "Send"
+                  : "转账确认"}
           </strong>
           <b>
             128.00 <em>USDC</em>
@@ -301,7 +319,7 @@ export function Storyboard({
               ) : confirmed ? (
                 <>
                   <Check />
-                  {en ? "Received" : "已到账"}
+                  {en ? "Received" : "已到账"} <small>#MK-042</small>
                 </>
               ) : submitting ? (
                 en ? (
@@ -317,13 +335,6 @@ export function Storyboard({
             </em>
           </span>
           {submitting && <MousePointer2 className="tap-pointer" fill="white" />}
-          {confirmed && (
-            <div className="burst">
-              {Array.from({ length: 12 }, (_, i) => (
-                <i key={i} style={{ rotate: i * 30 + "deg" }} />
-              ))}
-            </div>
-          )}
         </div>
         <Review en={en} beat={beat} />
       </div>

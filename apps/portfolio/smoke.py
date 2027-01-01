@@ -102,6 +102,16 @@ with sync_playwright() as w:
                             return cards.every(card => box.bottom <= card.top + 1 || box.top >= card.bottom - 1)
                         })
                     }""")
+                receipt = page.locator('.flow-wallet .received small')
+                if i == 3 and beat == 2:
+                    expect(receipt).to_have_text('#MK-042')
+                    assert page.locator('.flow-wallet').evaluate("""card => {
+                        const button = card.querySelector('.received')
+                        return button.getBoundingClientRect().bottom <= card.getBoundingClientRect().bottom
+                            && button.scrollWidth <= button.clientWidth + 1
+                    }""")
+                else:
+                    expect(receipt).to_have_count(0)
                 if i == 4:
                     assert page.locator('.scene').evaluate("""scene => {
                         const rect = selector => scene.querySelector(selector).getBoundingClientRect()
