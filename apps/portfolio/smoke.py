@@ -151,6 +151,9 @@ with sync_playwright() as w:
         expect(page.locator('#skills input,#skills .filters')).to_have_count(0)
         bubbles = page.locator('.skill-orb')
         expect(bubbles).to_have_count(47)
+        assert bubbles.evaluate_all("""els => els.every(e => e.textContent.startsWith('$moka-')) &&
+            new Set(els.map(e => getComputedStyle(e).getPropertyValue('--h'))).size === els.length""")
+        expect(page.locator('#skills')).not_to_contain_text('Figma edits require' if lang == 'en' else '写入 Figma 需要')
         detail = page.locator('.orb-detail')
         bubbles.first.hover()
         expect(detail.locator('code')).to_have_text('$moka-design')

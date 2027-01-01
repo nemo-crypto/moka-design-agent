@@ -279,7 +279,22 @@ export function Walkthrough({ en }: { en: boolean }) {
 }
 
 const skills = groups.flatMap((group) => group.items);
-const hues = [259, 188, 325, 216, 38, 158, 282, 12];
+// 中心保留总入口。三圈数量随目录长度分配，错开每一圈的起点。
+const orbits = skills.map((_, i) => {
+  const ring = i === 0 ? 0 : i <= 8 ? 1 : i <= 23 ? 2 : 3;
+  const count = [1, 8, 15, skills.length - 24][ring];
+  const angle =
+    ((i - [0, 1, 9, 24][ring]) / count) * 2 * Math.PI -
+    Math.PI / 2 +
+    ring * 0.19;
+  const radius = [0, 15.7, 28.7, 42.2][ring];
+  return {
+    x: 50 + radius * Math.cos(angle),
+    y: 50 + radius * Math.sin(angle),
+    size: [15.25, 10.9, 10.65, 10.35][ring],
+    hue: (263 + i * 137.508) % 360,
+  };
+});
 
 export function Explorer({ en }: { en: boolean }) {
   const [paused, setPaused] = useState(false);
@@ -312,10 +327,11 @@ export function Explorer({ en }: { en: boolean }) {
       const x = button.offsetLeft + button.offsetWidth / 2;
       const y = button.offsetTop;
       const rect = button.getBoundingClientRect();
+      const gap = Math.ceil(button.offsetHeight * 0.13) + 10;
       const below =
-        rect.top < card.offsetHeight + 18 ||
-        (y < card.offsetHeight + 18 &&
-          innerHeight - rect.bottom > card.offsetHeight + 18);
+        rect.top < card.offsetHeight + gap ||
+        (y < card.offsetHeight + gap &&
+          innerHeight - rect.bottom > card.offsetHeight + gap);
       card.style.left =
         Math.max(
           8,
@@ -325,15 +341,24 @@ export function Explorer({ en }: { en: boolean }) {
           ),
         ) + "px";
       card.style.top =
-        (below ? y + button.offsetHeight + 12 : y - card.offsetHeight - 12) +
+        (below ? y + button.offsetHeight + gap : y - card.offsetHeight - gap) +
         "px";
+      card.style.setProperty(
+        "--origin",
+        x - card.offsetLeft + "px " + (below ? "top" : "bottom"),
+      );
+      card.style.setProperty("--rise", below ? "-14px" : "14px");
       card.style.visibility = "visible";
     };
     const observer = new ResizeObserver(position);
     observer.observe(field);
     observer.observe(card);
     position();
-    return () => observer.disconnect();
+    window.addEventListener("scroll", position, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", position);
+    };
   }, [active]);
   return (
     <>
@@ -361,8 +386,12 @@ export function Explorer({ en }: { en: boolean }) {
         }}
       >
         {skills.map((skill, i) => {
-          const title = en ? skill.en : skill.zh;
-          const large = i === 0 || title.length > (en ? 13 : 5);
+          const title = "$moka-" + skill.key;
+          const orbit = orbits[i],
+            focus = active === null ? orbit : orbits[active];
+          const dx = orbit.x - focus.x,
+            dy = orbit.y - focus.y;
+          const push = Math.hypot(dx, dy) < 17 ? 0.085 : 0;
           return (
             <button
               className="skill-orb"
@@ -395,17 +424,25 @@ export function Explorer({ en }: { en: boolean }) {
               }}
               style={
                 {
-                  "--h": hues[i % hues.length],
-                  "--size": (large ? 95 : 68 + ((i * 17) % 26)) + "%",
+                  "--h": orbit.hue,
+                  "--x": orbit.x + "%",
+                  "--y": orbit.y + "%",
+                  "--diameter": orbit.size + "%",
+                  "--dx": dx * push + "cqw",
+                  "--dy": dy * push + "cqw",
+
                   "--period": 6 + (i % 5) + "s",
                   "--delay": -i * 2.73 + "s",
                   "--shift": i % 2 ? 1 : -1,
-                  "--sway": large ? "4%" : 6 + (i % 6) + "%",
+                  "--sway": i === 0 ? "0%" : 2 + (i % 3) + "%",
                 } as React.CSSProperties
               }
             >
               <span>
-                <strong>{title}</strong>
+                <strong>
+                  <small>$moka-</small>
+                  {skill.key}
+                </strong>
               </span>
             </button>
           );
@@ -415,6 +452,7 @@ export function Explorer({ en }: { en: boolean }) {
             className="orb-detail"
             key={item.key}
             id="skill-info"
+            style={{ "--h": orbits[active!].hue } as React.CSSProperties}
             role="tooltip"
             ref={detail}
           >
