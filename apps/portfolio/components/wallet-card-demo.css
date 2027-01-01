@@ -393,18 +393,18 @@
   justify-content: space-between;
   min-height: 9cqw;
 }
-.wc-pay .wc-row span,
+.wc-pay .wc-row :is(span, .wc-service),
 .wc-bank,
 .wc-shop {
   background: #f8f9fa;
   border-radius: 5cqw;
 }
-.wc-pay .wc-row span {
+.wc-pay .wc-row :is(span, .wc-service) {
   font-size: 3.5cqw;
   padding: 2.5cqw 2cqw;
   white-space: nowrap;
 }
-.wc-pay .wc-row span svg {
+.wc-pay .wc-row :is(span, .wc-service) svg {
   margin-right: 1cqw;
 }
 .wc-pay .wc-row:first-child {
@@ -609,4 +609,12 @@
 }
 .wc-phone .wc-shade {
   z-index: 4;
+}
+
+.wc-pay .wc-service {
+  color: #05242e;
+  text-decoration: none;
+}
+.wc-pay .wc-service:is(:hover, :focus-visible) {
+  background: #cefbff;
 }

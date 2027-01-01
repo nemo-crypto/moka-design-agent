@@ -318,18 +318,18 @@ export function WalletCardDemo({
         </span>
       </div>
       <div className="wc-row">
-        <span>
+        <a className="wc-service" href="#case-bgw-virtual1">
           <Landmark />
           {t("虚拟账户", "Account")}
-        </span>
-        <span>
+        </a>
+        <a className="wc-service" href="#case-bgw-mobile1">
           <Smartphone />
           {t("手机充值", "Mobile")}
-        </span>
-        <span>
+        </a>
+        <a className="wc-service" href="#case-bgw-scan1">
           <ScanLine />
           {t("扫码支付", "Scan")}
-        </span>
+        </a>
       </div>
       <div className="wc-bank">
         <button onClick={home}>

@@ -951,6 +951,134 @@ export function ConsumerWork({ en }: { en: boolean }) {
                 "领取记录",
               ],
         },
+        {
+          title: t("虚拟账户与银行入金", "Virtual account and bank deposits"),
+          text: t(
+            "申请美元账户后，审核进度和收款资料分开展示。银行转入 250 美元后，在同一笔记录里核对入账时间与收到的 USDC。",
+            "Track application status, check account details and match a $250 bank deposit to the USDC credited to the wallet.",
+          ),
+          images: [
+            "bgw-virtual1",
+            "bgw-virtual2",
+            "bgw-virtual3",
+            "bgw-virtual4",
+            "bgw-virtual5",
+            "bgw-virtual6",
+          ],
+          labels: en
+            ? [
+                "Account type",
+                "Verification",
+                "Review",
+                "Bank details",
+                "Incoming transfer",
+                "Credit",
+              ]
+            : [
+                "开户类型",
+                "资料确认",
+                "审核进度",
+                "收款账户",
+                "入金记录",
+                "入账详情",
+              ],
+        },
+        {
+          title: t("用钱包充话费", "Mobile top-up"),
+          text: t(
+            "先选地区，再输入手机号。套餐页把英镑面额和需要支付的 USDT 放在一起。钱包扣款后，订单会继续显示运营商的处理进度。",
+            "Choose the region and number, compare GBP bundles in USDT, then follow the carrier confirmation after payment.",
+          ),
+          images: [
+            "bgw-mobile1",
+            "bgw-mobile2",
+            "bgw-mobile3",
+            "bgw-mobile4",
+            "bgw-mobile5",
+            "bgw-mobile6",
+          ],
+          labels: en
+            ? [
+                "Region",
+                "Phone number",
+                "Bundle",
+                "Payment",
+                "Carrier processing",
+                "Receipt",
+              ]
+            : [
+                "选择地区",
+                "输入号码",
+                "充值面额",
+                "确认支付",
+                "运营商处理",
+                "充值成功",
+              ],
+        },
+        {
+          title: t("扫码支付与商户收款", "Scan to pay"),
+          text: t(
+            "以越南咖啡店为例，扫码后输入越南盾金额。确认时同时显示商户收款金额、钱包扣款币种和报价有效期。",
+            "At a café in Vietnam, enter the price in VND, choose a token and check the merchant amount and quote expiry before paying.",
+          ),
+          images: [
+            "bgw-scan1",
+            "bgw-scan2",
+            "bgw-scan3",
+            "bgw-scan4",
+            "bgw-scan5",
+            "bgw-scan6",
+          ],
+          labels: en
+            ? [
+                "Scanner",
+                "Regions",
+                "Amount",
+                "Payment method",
+                "Review",
+                "Receipt",
+              ]
+            : [
+                "扫码入口",
+                "支持地区",
+                "输入金额",
+                "支付方式",
+                "报价确认",
+                "付款凭证",
+              ],
+        },
+        {
+          title: t("转账时网络费不足", "Covering a network fee with GetGas"),
+          text: t(
+            "发送 USDC 时，钱包里的 ETH 不够支付网络费。给 GetGas 充值后，回到原来的转账页面，收款地址和金额都保留。",
+            "When ETH is low, fund GetGas and return to the transfer with the recipient and USDC amount preserved.",
+          ),
+          images: [
+            "bgw-gas1",
+            "bgw-gas2",
+            "bgw-gas3",
+            "bgw-gas4",
+            "bgw-gas5",
+            "bgw-gas6",
+          ],
+          labels: en
+            ? [
+                "Low balance",
+                "Estimate",
+                "Top-up",
+                "Review",
+                "Resume transfer",
+                "Fee history",
+              ]
+            : [
+                "余额不足",
+                "网络费估算",
+                "充值金额",
+                "确认充值",
+                "返回转账",
+                "费用明细",
+              ],
+        },
       ],
     },
   ];

@@ -88,9 +88,9 @@ with sync_playwright() as w:
             clips.locator('.clip-next').click()
         expect(clips.locator('.clip-wallet')).to_have_attribute('data-offset','0')
         expect(page.locator(".consumer-study")).to_have_count(7)
-        expect(page.locator(".consumer-images img")).to_have_count(208)
-        expect(page.locator("#bitget-wallet .case-shot")).to_have_count(72)
-        expect(page.locator("#bitget-wallet .flow-group")).to_have_count(14)
+        expect(page.locator(".consumer-images img")).to_have_count(232)
+        expect(page.locator("#bitget-wallet .case-shot")).to_have_count(96)
+        expect(page.locator("#bitget-wallet .flow-group")).to_have_count(18)
         demo = page.locator("#bitget-wallet .wallet-demo")
         def step(selector, state, index=0):
             demo.locator(selector).nth(index).click(timeout=4000)
