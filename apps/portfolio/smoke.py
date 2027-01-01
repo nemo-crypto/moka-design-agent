@@ -91,7 +91,7 @@ with sync_playwright() as w:
         expect(page.locator("#prediction .consumer-images :is(a, span)")).to_have_count(0)
         expect(page.locator('#company-work details')).to_have_count(3)
         expect(page.locator('.case-sheets a')).to_have_count(18)
-        expect(page.locator('.restaurant-cases > div')).to_have_count(3)
+        expect(page.locator('#hualala')).to_have_count(0)
         expect(page.locator('.portfolio-item')).to_have_count(3)
         expect(page.locator('#experience')).to_have_count(0)
         for layout in ('list', 'grid'):

@@ -34,12 +34,6 @@ const galleries = [
   },
 ];
 
-const restaurant = [
-  ["点菜宝", "Handheld ordering", "服务员一手拿设备，一手还要忙着上菜。我把开台、点餐、加菜、催菜和结账按使用顺序排列，调整高频按钮的点击范围，区分已下单的菜品和刚加的菜。", "Servers often use the terminal with one hand. I adjusted tap targets for common actions and differentiated new items from orders already sent to the kitchen."],
-  ["老板通", "Store management", "店长打开手机，先看今天的营业额、客单价和异常提醒。需要查原因时，再按门店和日期筛选，对照不同周期的经营数据。", "Managers see revenue, average order value and alerts at a glance. Store and date filters support comparisons across locations and reporting periods."],
-  ["餐厅小程序", "Restaurant mini app", "顾客从菜单选菜，在购物车核对规格和数量，结账时查看可用优惠券。我统一了菜单、购物车和订单页里的菜品信息与金额展示。", "Guests review options and quantities in the cart and apply coupons at checkout. Item details and pricing stay consistent across menus, carts and orders."],
-];
-
 export function CompanyWork({ en, preview = false }: { en: boolean; preview?: boolean }) {
   const i = en ? 1 : 0;
   const work = en ? "/en/work" : "/zh/work";
@@ -52,20 +46,14 @@ export function CompanyWork({ en, preview = false }: { en: boolean; preview?: bo
         <Link className="consumer-feature" href={work + "#oripa"}>
           <strong>{en ? "Consumer products · Oripa, Unravel & Yoyo Market" : "海外 C 端 · Oripa、Unravel 与 Yoyo Market"} <ArrowUpRight /></strong>
         </Link>
-        <Link className="consumer-feature" href={work + "#pearl"}>
-          <strong>{en ? "Pearl · Network dashboard and GPU calculator" : "Pearl · 网络数据看板与显卡收益计算器"} <ArrowUpRight /></strong>
-        </Link>
         <div className="company-covers">
           <Link href={work + "#jd"}>
             <Image src="/client-work/jd-15.jpg" width={1920} height={1080} alt="" />
             <strong>{en ? "JD · Enterprise procurement" : "京东 · 政企采购"} <ArrowUpRight /></strong>
           </Link>
-          <Link href={work + "#hualala"}>
-            <div className="restaurant-type" aria-hidden="true">
-              <span>HUALALA / SaaS</span><b>{en ? "Table 08" : "08 号桌"}</b>
-              <span>{en ? "Order　/　Serve　/　Pay" : "开台　/　点餐　/　结账"}</span>
-            </div>
-            <strong>{en ? "Hualala · Restaurant tools" : "哗啦啦 · 餐饮 SaaS"} <ArrowUpRight /></strong>
+          <Link href={work + "#pearl"}>
+            <Image src="/consumer/pearl-home.png" width={1440} height={920} alt="" />
+            <strong>{en ? "Pearl · Network dashboard" : "Pearl · 网络数据看板"} <ArrowUpRight /></strong>
           </Link>
         </div>
         </>
@@ -100,10 +88,6 @@ export function CompanyWork({ en, preview = false }: { en: boolean; preview?: bo
               </div>
             </details>
           ))}
-          <h3 id="hualala">{en ? "Hualala · Restaurant tools" : "哗啦啦 · 餐饮 SaaS"}</h3>
-          <div className="restaurant-cases">
-            {restaurant.map(item => <div key={item[0]}><strong>{item[i]}</strong><p>{item[i + 2]}</p></div>)}
-          </div>
         </>
       )}
     </section>
