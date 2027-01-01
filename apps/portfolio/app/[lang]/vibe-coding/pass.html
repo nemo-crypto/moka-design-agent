@@ -9,104 +9,285 @@
     }
     body {
       margin: 0;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background:
-        radial-gradient(ellipse at 50% 35%, #443264, transparent 70%), #14111e;
-      color: white;
+      --a: #b899ff;
+      --b: #77fbea;
+      --c: #7955fb;
+      background: #100e1e;
+      color: #faf9ff;
       font:
         500 14px system-ui,
         sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100svh;
+    }
+    body:has(#solar:checked) {
+      --a: #ffb87e;
+      --b: #ffec9a;
+      --c: #fc4b85;
+    }
+    body:has(#ocean:checked) {
+      --a: #7fdaff;
+      --b: #c2ff97;
+      --c: #2175ff;
     }
     main {
-      width: min(90vw, 450px);
-      text-align: center;
+      width: min(90%, 580px);
       --time: 600ms;
+      isolation: isolate;
+      padding: 18px 0;
+    }
+    main::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(#fff2 0.8px, transparent 1px) 0 0/17px 17px,
+        radial-gradient(
+          ellipse at 54% 32%,
+          color-mix(in srgb, var(--c) 64%, transparent),
+          transparent 68%
+        );
+      mask-image: linear-gradient(#000, #000 40%, transparent 86%);
+    }
+    .top,
+    .bar,
+    .controls,
+    label,
+    .pick {
+      display: flex;
+      align-items: center;
+    }
+    .top,
+    .bar,
+    .controls {
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .top {
+      font: 600 11px monospace;
+      letter-spacing: 0.12em;
+      color: #e2dafa;
+    }
+    .pick {
+      gap: 14px;
+    }
+    input {
+      appearance: none;
+      margin: 0;
+      cursor: pointer;
+      flex: none;
+    }
+    input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(125deg, #89ffe8, #9863ff);
+    }
+    #solar {
+      background: linear-gradient(125deg, #ffec85, #ff477b);
+    }
+    #ocean {
+      background: linear-gradient(125deg, #bbff87, #1ba4ff);
+    }
+    input[type="radio"]:checked {
+      outline: 1px solid white;
+      outline-offset: 4px;
+    }
+    :focus-visible {
+      outline: 2px solid white;
+      outline-offset: 4px;
+    }
+    input[type="radio"]:focus-visible {
+      box-shadow: 0 0 0 7px #ffffff42;
+    }
+    .stage {
+      perspective: 950px;
+      margin: clamp(32px, 6vw, 44px) auto;
+      width: min(94%, 490px);
+      container-type: inline-size;
+    }
+    .tilt {
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.32s ease-out;
+      filter: drop-shadow(0 14px 18px #06041485);
     }
     .ticket {
-      container-type: inline-size;
       position: relative;
       overflow: hidden;
-      border-radius: 20px;
-      background: linear-gradient(120deg, #99f7dc, #e1ffbd 52%, #f5cbff);
-      aspect-ratio: 2;
-      color: #181431;
-      box-shadow: 0 20px 50px #0004;
+      aspect-ratio: 2.08;
       transform: rotate(-5deg);
-      transition: transform var(--time) cubic-bezier(0.18, 0.9, 0.25, 1.22);
+      border-radius: 4cqw;
+      transition: transform var(--time) cubic-bezier(0.2, 0.86, 0.25, 1.14);
+      background:
+        radial-gradient(
+          ellipse at 54% 98%,
+          color-mix(in srgb, var(--c) 64%, transparent),
+          transparent 60%
+        ),
+        linear-gradient(120deg, #302647, #100e21 48%, #1a142c);
+      box-shadow:
+        inset 0 0 0 1px #ffffff65,
+        inset 0 0 4cqw #fff2;
       mask:
-        radial-gradient(circle at 78% 0, transparent 2.4%, black 2.6%) intersect,
-        radial-gradient(circle at 78% 100%, transparent 2.4%, black 2.6%);
+        radial-gradient(circle at 81% 0, transparent 2.4%, black 2.6%) intersect,
+        radial-gradient(circle at 81% 100%, transparent 2.4%, black 2.6%);
+    }
+    .ticket::after,
+    .ticket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ticket::after {
+      background: radial-gradient(
+        circle at var(--x, 18%) var(--y, 0%),
+        #fff3,
+        transparent 55%
+      );
+      mix-blend-mode: screen;
+    }
+    .ticket::before {
+      background: repeating-linear-gradient(
+        115deg,
+        transparent 0 3px,
+        #fff1 4px,
+        transparent 5px
+      );
+      opacity: 0.4;
     }
     .ticket strong,
     .ticket code,
     .ticket b {
       position: absolute;
-      z-index: 1;
-      left: 6%;
+      left: 5.5%;
     }
     .ticket strong {
-      top: 27%;
+      top: 26%;
       font-size: 10cqw;
-      letter-spacing: -0.08em;
-      line-height: 0.92;
-      text-align: left;
+      letter-spacing: -0.065em;
+      line-height: 0.91;
     }
     .ticket code {
       top: 10%;
-      font: 700 2.75cqw monospace;
-      letter-spacing: 0.13em;
+      font: 700 2.5cqw monospace;
+      letter-spacing: 0.15em;
+      color: var(--b);
     }
     .ticket b {
-      bottom: 9%;
-      font: 600 3cqw monospace;
+      bottom: 10%;
+      font: 500 2.8cqw monospace;
+      letter-spacing: 0.12em;
     }
     .ticket aside {
       position: absolute;
-      inset: 0 0 0 78%;
-      border-left: 1px dashed #14112770;
+      inset: 0 0 0 81%;
+      border-left: 1px dashed #ffffff80;
+      background: #ffffff0b;
     }
     .ticket aside:before {
       content: "";
       position: absolute;
-      inset: 12% 27%;
+      inset: 13% 26%;
       background: repeating-linear-gradient(
-        #17132c 0 2px,
+        #fff 0 2px,
         transparent 2px 4px,
-        #17132c 4px 5px,
+        #fff 4px 5px,
         transparent 5px 6px,
-        #17132c 6px 10px,
+        #fff 6px 10px,
         transparent 10px 13px
       );
     }
-    svg {
+    .orbit {
       position: absolute;
-      width: 44%;
-      left: 33%;
-      top: 6%;
+      width: 48%;
+      left: 32%;
+      top: 0;
+      filter: drop-shadow(0 0 1.6cqw var(--c));
       transition: transform var(--time) ease;
     }
-    [data-state="busy"] .ticket {
-      transform: rotate(0) scale(0.94);
+    .orbit g {
+      animation: spin 26s linear infinite;
     }
-    [data-state="busy"] svg {
-      transform: rotate(160deg) scale(0.76);
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .scan {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 18%;
+      background: linear-gradient(90deg, transparent, var(--b));
+      border-right: 2px solid white;
+      mix-blend-mode: screen;
+      transform: translateX(-110%);
+      opacity: 0.7;
+    }
+    [data-state="busy"] .scan {
+      animation: scan calc(var(--time) + 450ms) ease-in-out;
+    }
+    @keyframes scan {
+      to {
+        transform: translateX(560%);
+      }
+    }
+    [data-state="busy"] .ticket {
+      transform: scale(0.95);
+    }
+    [data-state="busy"] .orbit {
+      transform: rotate(145deg) scale(0.8);
     }
     [data-state="ok"] .ticket {
       transform: rotate(2deg);
     }
-    [data-state="ok"] svg {
-      transform: rotate(300deg);
+    [data-state="ok"] .orbit {
+      transform: rotate(280deg);
+    }
+    [data-state="ok"] .ticket aside:before {
+      background: none;
+    }
+    [data-state="ok"] aside {
+      background: var(--b);
+    }
+    aside svg {
+      position: absolute;
+      top: 35%;
+      left: 15%;
+      width: 70%;
+      opacity: 0;
+    }
+    [data-state="ok"] aside svg {
+      opacity: 1;
+      stroke-dasharray: 36;
+      animation: stamp var(--time) ease-out;
+    }
+    @keyframes stamp {
+      from {
+        stroke-dashoffset: 36;
+        transform: scale(0.6);
+      }
     }
     [data-state="error"] .ticket {
       transform: rotate(-2deg);
-      background: linear-gradient(125deg, #ffd6be, #ffadc9);
+      box-shadow: inset 0 0 0 2px #ffa68f;
+    }
+    [data-state="error"] p {
+      color: #ffb698;
+    }
+    .bar {
+      padding: 4px 0 20px;
     }
     p {
-      margin: 36px 0 14px;
-      color: #ded7f4;
-      min-height: 22px;
+      margin: 0;
+      line-height: 1.5;
+      font-size: clamp(12px, 2.7vw, 15px);
+      color: #ded9f8;
+    }
+    [data-state="ok"] p {
+      color: var(--b);
     }
     button {
       border: 0;
@@ -114,66 +295,158 @@
       min-height: 46px;
       font: inherit;
       font-weight: 650;
-      padding: 0 26px;
-      background: #d7c3ff;
-      color: #1f1239;
+      padding: 0 22px;
+      background: linear-gradient(110deg, var(--a), var(--b));
+      color: #181329;
       cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.25s;
+    }
+    button:hover {
+      transform: translateY(-2px);
     }
     button:disabled {
-      opacity: 0.7;
+      opacity: 0.75;
       cursor: wait;
     }
     .controls {
-      margin-top: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid #ffffff28;
-      padding-top: 18px;
+      border-top: 1px solid #ffffff29;
+      padding-top: 20px;
       font-size: 13px;
-      gap: 10px;
+      color: #e2ddf3;
     }
     label {
-      display: flex;
-      gap: 5px;
-      align-items: center;
+      gap: 9px;
       white-space: nowrap;
+      cursor: pointer;
     }
-    input {
-      accent-color: #bf9bff;
-      margin: 0;
+    input[type="checkbox"] {
+      border-radius: 22px;
+      width: 36px;
+      height: 21px;
+      background: #484359;
+      padding: 3px;
+      transition: background 0.3s;
+    }
+    input[type="checkbox"]:before {
+      content: "";
+      display: block;
+      border-radius: 100%;
+      background: white;
+      width: 15px;
+      height: 15px;
+      transition: transform 0.28s;
+    }
+    input[type="checkbox"]:checked {
+      background: #9655f5;
+    }
+    input[type="checkbox"]:checked:before {
+      transform: translateX(15px);
     }
     input[type="range"] {
-      width: min(18vw, 120px);
+      width: min(25vw, 150px);
+      height: 24px;
+      background: linear-gradient(
+          to right,
+          var(--a) var(--fill, 50%),
+          #484359 var(--fill, 50%)
+        )
+        center/100% 4px no-repeat;
+    }
+    input::-webkit-slider-thumb {
+      appearance: none;
+      background: white;
+      border-radius: 50%;
+      height: 15px;
+      width: 15px;
+      box-shadow: 0 0 12px var(--a);
     }
     output {
-      width: 54px;
+      width: 56px;
       text-align: right;
+      font: 600 12px monospace;
+    }
+    @media (max-width: 365px) {
+      .controls,
+      label {
+        gap: 5px;
+      }
+      button {
+        padding: 0 14px;
+        font-size: 13px;
+      }
+      .stage {
+        width: 98%;
+      }
+      input[type="range"] {
+        width: 21vw;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
-      .ticket,
-      svg {
-        transition: none;
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+      .tilt {
+        transform: none;
       }
     }
   </style>
   <main>
-    <div class="ticket">
-      <code>MOKA / 01</code><strong>Orbit<br />Pass</strong><b>№ 0042</b>
-      <svg
-        viewBox="-100 -100 200 200"
-        fill="none"
-        stroke="#4922a6"
-        stroke-width="1.2"
-        aria-hidden="true"
-      ></svg>
-      <aside></aside>
+    <div class="top">
+      ✦ ORBIT / 01
+      <div class="pick">
+        <input type="radio" name="tone" checked /><input
+          type="radio"
+          name="tone"
+          id="solar"
+        /><input type="radio" name="tone" id="ocean" />
+      </div>
     </div>
-    <p role="status"></p>
-    <button></button>
+    <div class="stage">
+      <div class="tilt">
+        <div class="ticket">
+          <code>MOKA STUDIO</code><strong>Orbit<br />Pass</strong><b>№ 0042</b>
+          <svg
+            class="orbit"
+            viewBox="-110 -110 220 220"
+            fill="none"
+            stroke="url(#foil)"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="foil" x2=".8" y2="1">
+                <stop stop-color="var(--a)" />
+                <stop offset=".35" stop-color="var(--b)" />
+                <stop offset=".65" stop-color="#fff" />
+                <stop offset="1" stop-color="var(--a)" />
+              </linearGradient>
+            </defs>
+            <g />
+          </svg>
+          <aside>
+            <svg
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="#17142c"
+              stroke-width="3"
+              stroke-linecap="round"
+            >
+              <path d="M4 17l8 8L28 7" />
+            </svg>
+          </aside>
+          <i class="scan"></i>
+        </div>
+      </div>
+    </div>
+    <div class="bar">
+      <p role="status"></p>
+      <button></button>
+    </div>
     <div class="controls">
-      <label><input type="checkbox" /><span></span></label>
-      <label
+      <label><input type="checkbox" /><span></span></label
+      ><label
         ><input
           type="range"
           min="200"
@@ -194,8 +467,8 @@
       ? {
           idle: ["Demo · Digital pass", "Claim pass"],
           busy: ["Creating your pass…", "Working…"],
-          error: ["Timed out · Your pass is reserved", "Retry"],
-          ok: ["Pass saved · № 0042", "Replay"],
+          error: ["Timed out · Pass reserved", "Retry"],
+          ok: ["Demo complete · № 0042", "Replay"],
         }
       : {
           idle: ["模拟领取 · 数字通行证", "领取通行证"],
@@ -205,16 +478,39 @@
         };
     document.querySelector("span").textContent = en ? "Timeout" : "模拟超时";
     delay.setAttribute("aria-label", en ? "Duration" : "过渡时长");
-    const svg = document.querySelector("svg");
-    for (let i = 0; i < 42; i++) {
-      const ring = document.createElementNS(svg.namespaceURI, "ellipse");
-      ring.setAttribute("rx", "92");
-      ring.setAttribute("ry", "39");
-      ring.setAttribute("transform", "rotate(" + (i * 180) / 42 + ")");
-      svg.append(ring);
+    const rings = document.querySelector(".orbit g");
+    for (let i = 0; i < 72; i++) {
+      const a = (i * Math.PI) / 36;
+      const ring = document.createElementNS(rings.namespaceURI, "ellipse");
+      ring.setAttribute("rx", String(31 + 11 * Math.sin(3 * a)));
+      ring.setAttribute("ry", "38");
+      ring.setAttribute(
+        "transform",
+        "rotate(" + i * 5 + ") translate(61 0) rotate(" + i * 7.5 + ")",
+      );
+      rings.append(ring);
     }
+    const stage = document.querySelector(".stage");
+    stage.onpointermove = (e) => {
+      const r = stage.getBoundingClientRect(),
+        x = (e.clientX - r.left) / r.width,
+        y = (e.clientY - r.top) / r.height;
+      stage.style.setProperty("--ry", (x - 0.5) * 20 + "deg");
+      stage.style.setProperty("--rx", (0.5 - y) * 22 + "deg");
+      stage.style.setProperty("--x", x * 100 + "%");
+      stage.style.setProperty("--y", y * 100 + "%");
+    };
+    stage.onpointerleave = () => stage.removeAttribute("style");
+    const tones = document.querySelectorAll("[name=tone]");
+    tones.forEach((radio, i) =>
+      radio.setAttribute(
+        "aria-label",
+        (en ? ["Aurora", "Sunset", "Ocean"] : ["极光", "日落", "深海"])[i],
+      ),
+    );
     delay.oninput = () => {
       main.style.setProperty("--time", delay.value + "ms");
+      delay.style.setProperty("--fill", (delay.value - 200) / 8 + "%");
       document.querySelector("output").textContent = delay.value + " ms";
     };
     function show(state) {
@@ -223,6 +519,7 @@
       document.querySelector("p").textContent = status;
       button.textContent = label;
       button.disabled = delay.disabled = fail.disabled = state === "busy";
+      tones.forEach((radio) => (radio.disabled = state === "busy"));
     }
     button.onclick = () => {
       const timeout = fail.checked;

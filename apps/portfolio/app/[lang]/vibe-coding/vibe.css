@@ -83,10 +83,6 @@
   display: grid;
   place-items: center;
   border-radius: 24px;
-  background:
-    radial-gradient(#fff3 0.8px, transparent 1px) 0 0/16px 16px,
-    radial-gradient(ellipse at 75% 80%, #b792ff, transparent 62%),
-    linear-gradient(135deg, #26174c, #7248d4 65%, #5331ac);
   aspect-ratio: 1.38;
   margin: 15px 0;
   overflow: hidden;
@@ -192,7 +188,7 @@
 }
 .vibe iframe {
   width: 100%;
-  height: 480px;
+  height: clamp(390px, 240px + 25vw, 520px);
   border: 0;
   border-radius: 24px;
 }
@@ -205,13 +201,8 @@
 }
 .vc-process article {
   display: grid;
-  grid-template-columns: 42px 1fr;
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-}
-.vc-process article:first-child {
-  padding-top: 0;
-  border: none;
+  grid-template-columns: 60px 1fr;
+  padding: 0 0 44px;
 }
 .vc-process code {
   line-height: 2;
@@ -260,9 +251,6 @@
   .vc-controls button {
     padding: 9px 7px;
   }
-  .vibe iframe {
-    height: 420px;
-  }
 }
 @media (max-width: 380px) {
   .vc-controls svg {
@@ -272,5 +260,180 @@
 @media (prefers-reduced-motion: reduce) {
   .vc-stage > div {
     animation: none;
+  }
+}
+
+.vibe h1 span {
+  background: linear-gradient(
+    105deg,
+    #c3a3ff 4%,
+    #9682ff 25%,
+    #83efe2 45%,
+    #e2c6ff 65%,
+    #c3a3ff 85%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+  padding-bottom: 0.1em;
+  animation: vc-foil 7s ease-in-out infinite alternate;
+}
+[data-theme="light"] .vibe h1 span {
+  background-image: linear-gradient(105deg, #7440d8, #4925ba, #007c88, #7440d8);
+}
+@keyframes vc-foil {
+  to {
+    background-position: 90% 50%;
+  }
+}
+.vc-stage {
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(#ffffff24 0.8px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(135deg, #161026, #3f257a 70%, #261047);
+  box-shadow: inset 0 0 0 1px #ffffff22;
+}
+.vc-stage:before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 70% 66%, #9673ff, transparent 49%),
+    radial-gradient(ellipse at 15% 49%, #47bebd99, transparent 44%);
+  transition:
+    transform 1s,
+    filter 1s;
+}
+.vc-stage[data-mode="1"]:before {
+  transform: rotate(130deg);
+  filter: hue-rotate(-40deg);
+}
+.vc-stage[data-mode="2"]:before {
+  transform: rotate(215deg);
+  filter: hue-rotate(40deg);
+}
+.vc-orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #e7deff65;
+  stroke-width: 0.65;
+  z-index: -1;
+  animation: vc-wave 12s ease-in-out infinite alternate;
+  overflow: visible;
+}
+@keyframes vc-wave {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(18deg) scale(1.08);
+  }
+}
+.vc-desktop {
+  transform: perspective(125cqw) rotateY(-8deg) rotateX(4deg) rotateZ(2deg);
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vc-stage:hover .vc-desktop {
+  transform: none;
+}
+.vc-features article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding-bottom: 12px;
+}
+.vc-features article p {
+  flex: 1;
+}
+.vc-features button {
+  margin-top: 14px;
+  min-height: 42px;
+  font-size: 14px;
+  color: var(--accent);
+}
+.vc-features button svg,
+.vc-action svg {
+  transition: transform 0.3s;
+}
+.vc-features button:hover svg {
+  transform: translate(3px, -3px);
+}
+.vc-action:hover svg {
+  transform: translateY(3px);
+}
+.vibe iframe {
+  box-shadow: inset 0 0 0 1px #fff2;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+.vc-process article {
+  position: relative;
+}
+.vc-process article:before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 19px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(var(--accent), var(--line));
+}
+.vc-process article:last-child:before {
+  display: none;
+}
+.vc-process article > code {
+  border: 1px solid var(--line);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.35s,
+    color 0.35s,
+    box-shadow 0.35s;
+}
+.vc-process article:hover > code {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.vc-process article h3 {
+  padding-top: 4px;
+}
+@media (min-width: 851px) {
+  .vc-process > div:first-child {
+    position: sticky;
+    top: 64px;
+  }
+}
+@media (max-width: 850px) {
+  .vibe iframe {
+    height: clamp(390px, 240px + 45vw, 520px);
+  }
+  .vc-features h3 {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .vc-desktop {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibe h1 span,
+  .vc-orbits {
+    animation: none;
+  }
+  .vc-desktop {
+    transform: none;
+  }
+  .vc-stage:before {
+    transition: none;
   }
 }

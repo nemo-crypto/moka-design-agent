@@ -165,14 +165,24 @@ with sync_playwright() as w:
         page.locator('.vc-lang').click()
         expect(page.locator('.vc-foot a')).to_have_attribute('href', '/zh' if lang=='en' else '/en')
         demo=page.frame_locator('#motion-demo iframe')
+        for index,mode in enumerate((2,0,1)):
+            page.locator('.vc-features button').nth(index).click()
+            expect(page.locator('.vc-stage')).to_have_attribute('data-mode',str(mode))
+        for width in (320,390,480,768,851,1100,1440):
+            page.set_viewport_size(dict(width=width,height=900))
+            assert demo.locator('body').evaluate('el=>el.scrollHeight<=innerHeight+1 && el.scrollWidth<=innerWidth+1'),(lang,width)
+        demo.locator('#solar').check()
         demo.locator('input[type=range]').press('Home')
         expect(demo.locator('output')).to_have_text('200 ms')
+        page.locator('#motion-demo iframe').evaluate('el=>el.scrollIntoView({block:"center",behavior:"instant"})')
         demo.locator('input[type=checkbox]').check()
         demo.locator('button').click()
         expect(demo.locator('button')).to_be_disabled()
         expect(demo.locator('main')).to_have_attribute('data-state','error')
         demo.locator('button').click()
         expect(demo.locator('main')).to_have_attribute('data-state','ok')
+        expect(demo.locator('#solar')).to_be_checked()
+        expect(demo.locator('aside svg')).to_have_css('opacity','1')
         with page.expect_download() as source:
             page.locator('a[download]').click()
         assert source.value.suggested_filename=='orbit-pass.html'

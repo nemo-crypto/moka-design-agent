@@ -84,7 +84,7 @@ export default async function Vibe({ params }: Props) {
   return (
     <main className="vibe">
       <Schema lang={lang} project="vibe-coding" />
-      <div className="vc-hero">
+      <PreviewSite en={en} pages={pages} features={features}>
         <div>
           <code>01 / MOKA　×　NEXT.JS</code>
           <h1>
@@ -107,25 +107,15 @@ export default async function Vibe({ params }: Props) {
             <ArrowDown size={18} />
           </a>
         </div>
-        <PreviewSite en={en} pages={pages} />
-      </div>
-      <div className="vc-features">
-        {features.map(([tag, title, body]) => (
-          <article key={tag}>
-            <code>{tag}</code>
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </article>
-        ))}
-      </div>
+      </PreviewSite>
       <section id="motion-demo">
         <div>
           <code>02 / ORBIT PASS</code>
-          <h2>{t("把手感交给前端", "Hand off the feel")}</h2>
+          <h2>{t("一张会回应的票", "A pass that reacts")}</h2>
           <p>
             {t(
-              "把过渡从 600 毫秒调到 200 毫秒，试试哪种节奏更顺手。勾选「模拟超时」再领取，你能看到按钮如何防止重复点击，以及失败后如何重试。",
-              "How fast should a pass feel? Change the transition time and simulate a timeout. The button locks during the request and lets you retry on failure.",
+              "选一款配色，滑过票面看光线流动。领取时，扫光掠过条码，票根变成核验标记。调快过渡，或打开「模拟超时」试试失败后怎么重试。",
+              "Choose a palette and glide across the pass to catch the light. Claim it to scan the barcode and reveal the checkmark. Adjust the timing or simulate a timeout to try the retry flow.",
             )}
           </p>
           <a
@@ -138,8 +128,8 @@ export default async function Vibe({ params }: Props) {
           </a>
           <p className="vc-hint">
             {t(
-              "独立 HTML · 含 CSS 和 JavaScript · 离线可用",
-              "Standalone HTML · CSS and JavaScript included · Works offline",
+              "含三套配色、动效和交互逻辑 · HTML 离线可运行",
+              "All three palettes, motion and interactions · Offline HTML",
             )}
           </p>
         </div>
