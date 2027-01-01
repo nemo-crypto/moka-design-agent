@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./highlights.css";
 
 const clips = [
+  ["case-bgw-active", "银行卡", "Wallet Card", "active", "settings", "#62e8f3"],
   [
     "tapbit-futures",
     "合约交易",
@@ -12,7 +13,7 @@ const clips = [
     "",
     "#f9cf7d",
   ],
-  ["case-bgw-active", "银行卡", "Wallet Card", "active", "settings", "#62e8f3"],
+  ["case-bgw-swap", "跨链兑换", "Cross-chain swap", "quote", "swap", "#a59aff"],
   [
     "tapbit-spot",
     "现货交易",
@@ -21,7 +22,7 @@ const clips = [
     "",
     "#86e3af",
   ],
-  ["case-bgw-swap", "跨链兑换", "Cross-chain swap", "quote", "swap", "#a59aff"],
+  ["case-bgw-home", "资产与行情", "Markets", "market", "home", "#78baff"],
   [
     "tapbit-copy",
     "跟单交易",
@@ -30,7 +31,7 @@ const clips = [
     "",
     "#72e5ba",
   ],
-  ["case-bgw-home", "资产与行情", "Markets", "market", "home", "#78baff"],
+  ["case-bgw-earn", "稳定币理财", "Earn", "product", "earn", "#8ce9c0"],
   [
     "tapbit-futures",
     "合约行情",
@@ -39,7 +40,7 @@ const clips = [
     "/tapbit/futures/ticket",
     "#f9909e",
   ],
-  ["case-bgw-earn", "稳定币理财", "Earn", "product", "earn", "#8ce9c0"],
+  ["case-bgw-limit", "限价委托", "Limit orders", "open", "limit", "#bca8ff"],
   [
     "tapbit-spot",
     "移动端交易",
@@ -48,7 +49,7 @@ const clips = [
     "/tapbit/spot/limit-sell",
     "#ffab72",
   ],
-  ["case-bgw-limit", "限价委托", "Limit orders", "open", "limit", "#bca8ff"],
+  ["case-bgw-fund", "钱包充值", "Deposits", "fundcoin", "fund", "#74e8e2"],
   [
     "tapbit-futures",
     "浅色交易页",
@@ -57,7 +58,7 @@ const clips = [
     "",
     "#9fcaff",
   ],
-  ["case-bgw-fund", "钱包充值", "Deposits", "fundcoin", "fund", "#74e8e2"],
+  ["case-bgw-auth", "支付管理", "Payments", "paid", "auth", "#88cbff"],
   [
     "tapbit-copy",
     "交易偏好",
@@ -66,7 +67,6 @@ const clips = [
     "",
     "#fbb776",
   ],
-  ["case-bgw-auth", "支付管理", "Payments", "paid", "auth", "#88cbff"],
 ] as const;
 const src = (key: string) =>
   (key.startsWith("/") ? key : "/consumer/bgw-" + key) + ".png";

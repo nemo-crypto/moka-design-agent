@@ -33,7 +33,8 @@ with sync_playwright() as w:
                 expect(page.locator(".employers li").last).to_contain_text("58同城" if lang == "zh" else "58.com")
                 expect(page.locator(".employers img")).to_have_count(5)
                 expect(page.locator(".employers ol")).not_to_contain_text(re.compile(r"20\d{2}|至今|Present"))
-                expect(page.locator(".employers li").nth(2)).to_contain_text("Bitget Wallet")
+                expect(page.locator(".employers li").nth(1)).to_contain_text("Bitget Wallet")
+                expect(page.locator(".employers li").nth(2)).to_contain_text("Tapbit")
                 card.locator('.contact-channel button').last.click()
                 notice = card.locator('.toast.success')
                 expect(notice).to_be_visible()
@@ -89,14 +90,14 @@ with sync_playwright() as w:
             link=clips.locator('.clip-link').get_attribute('href')
             expect(page.locator(link)).to_have_count(1)
             clips.locator('.clip-next').click()
-        expect(clips.locator('.clip-link')).to_have_attribute('href','#tapbit-futures')
+        expect(clips.locator('.clip-link')).to_have_attribute('href','#case-bgw-active')
         expect(page.locator(".consumer-study")).to_have_count(9)
-        order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'tapbit', 'bitget-wallet', 'jd', 'wuba-data']
+        order = ['pearl', 'tennyo', 'oripa', 'unravel', 'prediction', 'bitget-wallet', 'tapbit', 'jd', 'wuba-data']
         assert page.locator('#work-tree .index-item > div > a').evaluate_all('links => links.map(a => a.hash.slice(1))') == order
         assert page.locator('.consumer-study').evaluate_all('items => items.map(item => item.id)') == order
         expect(page.locator(".consumer-images img")).to_have_count(250)
-        expect(page.locator('#tapbit .consumer-meta')).to_contain_text('06')
-        expect(page.locator('#bitget-wallet .consumer-meta')).to_contain_text('07')
+        expect(page.locator('#tapbit .consumer-meta')).to_contain_text('07')
+        expect(page.locator('#bitget-wallet .consumer-meta')).to_contain_text('06')
         library = page.locator('#tapbit')
         expect(library.locator('.tb-gallery button')).to_have_count(41)
         spot = library.locator('#tapbit-spot')
@@ -233,7 +234,9 @@ with sync_playwright() as w:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,width)
             page.keyboard.press('Escape')
         page.locator('.index-toggle').click()
-        page.locator('[aria-controls="sub-tapbit"]').click()
+        tapbit_toggle = page.locator('[aria-controls="sub-tapbit"]')
+        if tapbit_toggle.get_attribute('aria-expanded') == 'false':
+            tapbit_toggle.click()
         page.locator('#work-tree a[href="#tapbit-futures"]').click()
         expect(page.locator('#work-tree')).to_be_hidden()
         expect(page).to_have_url(f'{origin}/{lang}/work#tapbit-futures')

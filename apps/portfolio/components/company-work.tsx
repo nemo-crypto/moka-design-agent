@@ -61,8 +61,8 @@ export function CompanyWork({
   if (preview) {
     const companies = [
       ["Yoyo Market", "yoyo.png", "#e0fb00"],
-      ["Tapbit", "tapbit.png", "#ffbd29"],
       ["Bitget Wallet", "bitget-wallet.png", "#00d9ed"],
+      ["Tapbit", "tapbit.png", "#ffbd29"],
       [en ? "JD.com" : "京东", "jd.ico", "#ff3030"],
       [en ? "58.com" : "58同城", "58.jpg", "#ff8014"],
     ];

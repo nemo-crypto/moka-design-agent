@@ -632,7 +632,6 @@ export function ConsumerWork({ en }: { en: boolean }) {
         },
       ],
     },
-    { id: "tapbit", name: "Tapbit" },
     {
       id: "bitget-wallet",
       name: "Bitget Wallet",
@@ -1084,6 +1083,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
         },
       ],
     },
+    { id: "tapbit", name: "Tapbit" },
   ];
   return (
     <div className="consumer-work">
