@@ -406,23 +406,27 @@ export function ConsumerWork({ en }: { en: boolean }) {
                 <p>{g.text}</p>
               </div>
               <div className="consumer-images">
-                {g.images.map((img, n) => (
-                  <a
-                    key={img}
-                    href={"/consumer/" + img + ".png"}
-                    target="_blank"
-                    rel="noopener"
-                  >
+                {g.images.map((img, n) => {
+                  const src = "/consumer/" + img + ".png";
+                  const screenshot = (
                     <Image
-                      src={"/consumer/" + img + ".png"}
+                      src={src}
                       alt={g.labels[n]}
                       width={index ? 390 : 1440}
                       height={index ? 844 : 920}
                       unoptimized
                     />
-                    <span>{g.labels[n]} ↗</span>
-                  </a>
-                ))}
+                  );
+                  if (p.id === "prediction") {
+                    return <div key={img}>{screenshot}</div>;
+                  }
+                  return (
+                    <a key={img} href={src} target="_blank" rel="noopener">
+                      {screenshot}
+                      <span>{g.labels[n]} ↗</span>
+                    </a>
+                  );
+                })}
               </div>
             </div>
           ))}

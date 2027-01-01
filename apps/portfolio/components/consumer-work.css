@@ -82,7 +82,7 @@
 .consumer-images {
   margin-top: 24px;
 }
-.consumer-images a {
+.consumer-images > * {
   flex: 1;
   min-width: 0;
   display: block;
@@ -91,8 +91,10 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
-  border: 1px solid var(--line);
+  border-radius: 6.15% / 2.84%;
+}
+#oripa .consumer-images img {
+  border-radius: 12px;
 }
 .consumer-images span {
   display: block;
@@ -128,14 +130,14 @@
     gap: 14px;
     padding-bottom: 10px;
   }
-  .consumer-images a {
+  .consumer-images > * {
     flex: 0 0 min(80%, 270px);
     scroll-snap-align: start;
   }
   #oripa .consumer-images {
     flex-direction: column;
   }
-  #oripa .consumer-images a {
+  #oripa .consumer-images > * {
     flex: auto;
   }
   .consumer-images span {
