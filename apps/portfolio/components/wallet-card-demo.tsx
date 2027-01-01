@@ -1,140 +1,736 @@
 "use client";
 import { useState } from "react";
-import { CreditCard, Snowflake } from "lucide-react";
+import {
+  Settings,
+  BadgeDollarSign,
+  Headphones,
+  Home,
+  TrendingUp,
+  ArrowLeftRight,
+  CircleDollarSign,
+  Landmark,
+  Smartphone,
+  ScanLine,
+  Hotel,
+  ShoppingCart,
+  Contact as CardSim,
+  ChevronLeft,
+  ChevronRight,
+  Gift,
+  Wallet,
+  CreditCard,
+  LayoutGrid,
+  Eye,
+  EyeOff,
+  Nfc,
+  Delete,
+  Check,
+  Snowflake,
+  Lock,
+  ShieldCheck,
+  Wifi,
+  BatteryFull,
+  Signal,
+  CircleHelp,
+  ChevronDown,
+  X,
+  Clock,
+  ArrowDownLeft,
+  ShoppingBag,
+} from "lucide-react";
+import "./wallet-card-demo.css";
 
-export function WalletCardDemo({ en }: { en: boolean }) {
-  const t = (zh: string, eng: string) => (en ? eng : zh);
-  const [step, setStep] = useState<
-    | "apply"
-    | "review"
-    | "fund"
-    | "active"
-    | "verify"
-    | "paid"
-    | "freeze"
-    | "frozen"
-  >("apply");
-  const [paid, setPaid] = useState(false);
-  const balance = paid ? 75 : 99;
-  const funded = !["apply", "review", "fund"].includes(step);
-  const back = paid ? "paid" : "active";
-  const stages = {
-    apply: [
-      t("开通虚拟 U 卡", "Open a virtual card"),
-      t("模拟申请，无需提交个人信息。", "No personal details are needed."),
-      t("申请开卡", "Apply"),
-      "review",
-    ],
-    review: [
-      t("身份审核中", "Review in progress"),
-      t(
-        "资料已提交，审核通过后即可充值。",
-        "Once approved, you can fund the card.",
-      ),
-      t("模拟审核通过", "Simulate approval"),
-      "fund",
-    ],
-    fund: [
-      t("首次充值", "First top-up"),
-      t(
-        "从钱包支付 100 USDC，扣除 1 美元服务费后，卡余额增加 99 美元。",
-        "Pay 100 USDC from the wallet. The card receives $99 after a $1 fee.",
-      ),
-      t("确认充值", "Confirm top-up"),
-      "active",
-    ],
-    active: [
-      t("卡片已激活", "Card active"),
-      t(
-        "在 Studio Supply 消费 24 美元，体验支付验证。",
-        "Try a $24 purchase at Studio Supply.",
-      ),
-      t("模拟消费", "Try a purchase"),
-      "verify",
-    ],
-    verify: [
-      t("验证这笔支付", "Verify purchase"),
-      "Studio Supply　·　$24.00",
-      t("确认支付", "Approve"),
-      "paid",
-    ],
-    paid: [
-      t("支付成功", "Payment approved"),
-      t(
-        "Studio Supply 扣款 24 美元，余额已更新。",
-        "Studio Supply charged $24. Your balance has updated.",
-      ),
-      t("冻结卡片", "Freeze card"),
-      "freeze",
-    ],
-    freeze: [
-      t("确认冻结卡片？", "Freeze this card?"),
-      t(
-        "冻结后将暂停新消费，卡内余额保留。",
-        "New payments will stop. The balance stays on the card.",
-      ),
-      t("确认冻结", "Confirm freeze"),
-      "frozen",
-    ],
-    frozen: [
-      t("卡片已冻结", "Card frozen"),
-      t(
-        "已暂停新消费，解冻后可恢复使用。",
-        "Payments are paused until the card is unfrozen.",
-      ),
-      t("解冻卡片", "Unfreeze"),
-      back,
-    ],
-  } as const;
-  const [title, desc, label, next] = stages[step];
+type Step =
+  | "settings"
+  | "declined"
+  | "pay"
+  | "apply"
+  | "kyc"
+  | "topup"
+  | "topreview"
+  | "active"
+  | "auth"
+  | "paid"
+  | "bill"
+  | "freeze"
+  | "frozen"
+  | "manage"
+  | "reward"
+  | "assets"
+  | "gold"
+  | "claimed"
+  | "invite"
+  | "physical"
+  | "limits"
+  | "details"
+  | "added";
+export function WalletCardDemo({
+  en,
+  initial = "pay",
+}: {
+  en: boolean;
+  initial?: Step;
+}) {
+  const t = (a: string, b: string) => (en ? b : a);
+  const [step, go] = useState<Step>(initial);
+  const [balance, setBalance] = useState(
+    ["apply", "kyc", "topup", "topreview"].includes(initial) ? 0 : 100,
+  );
+  const [spent, setSpent] = useState(
+    ["paid", "bill", "manage", "freeze", "frozen", "limits"].includes(initial),
+  );
+  const [frozen, setFrozen] = useState(initial === "frozen");
+  const [amount, setAmount] = useState(
+    ["topup", "topreview", "added"].includes(initial) ? "100" : "",
+  );
+  const available = Number((500 - balance).toFixed(2));
+  const [visible, show] = useState(false);
+  const [gold, setGold] = useState(initial === "gold" || initial === "claimed");
+  const [claimed, claim] = useState(initial === "claimed");
+  const [reward, setReward] = useState(initial === "claimed" ? 0 : 1.2);
+  const funds = balance - (spent ? 24 : 0);
+  const money = (n: number) => "$" + n.toFixed(2);
+  const home = () => go(frozen ? "frozen" : "active");
+  const move = (to: Step) => () => go(to);
+  const main = (label: string, fn: () => void, off = false) => (
+    <button className="wc-primary" disabled={off} onClick={fn}>
+      {label}
+    </button>
+  );
+  const arrow = <ChevronRight size={16} />;
+  const row = (key: string, value: string) => (
+    <div className="wc-row">
+      <span>{key}</span>
+      <b>{value}</b>
+    </div>
+  );
+  const sheet = (label: string, body: React.ReactNode, close = home) => (
+    <div className="wc-shade">
+      <div className="wc-sheet">
+        <strong>{label}</strong>
+        <button aria-label={t("关闭", "Close")} onClick={close}>
+          <X />
+        </button>
+        {body}
+      </div>
+    </div>
+  );
+  const receipt = (
+    <>
+      <div className="wc-row">
+        <ShoppingBag />
+        Studio Supply<b>−$24.00</b>
+      </div>
+      {row(t("卡号", "Card"), "•••• 0428")}
+      {row(t("状态", "Status"), t("已完成", "Completed"))}
+    </>
+  );
+  const title: Partial<Record<Step, string>> = {
+    topup: t("充值", "Top up"),
+    topreview: t("确认充值", "Review"),
+    bill: t("交易记录", "Transactions"),
+    auth: "3D Secure",
+    paid: t("付款详情", "Payment"),
+    reward: t("银行卡返现", "Cashback"),
+    assets: t("切换返现资产", "Reward asset"),
+    gold: t("银行卡返现", "Cashback"),
+    claimed: t("银行卡返现", "Cashback"),
+    apply: "Bitget Wallet Card",
+    kyc: t("申请进度", "Application"),
+  };
+  const face = (
+    <div className={"wc-face" + (frozen ? " ice" : "")}>
+      <svg viewBox="0 0 340 190" aria-hidden="true">
+        {Array.from({ length: 23 }, (_, i) => (
+          <path
+            key={i}
+            d="M142 60 Q124 38 150 38 H187 Q202 38 215 52 L251 89 Q257 95 251 101 L215 138 Q202 152 187 152 H150 Q124 152 142 130 L172 95Z"
+            transform={
+              "translate(197 95) scale(" +
+              (0.45 + i * 0.115) +
+              ") translate(-197 -95)"
+            }
+            stroke="#909095"
+            fill="none"
+            strokeWidth=".48"
+          />
+        ))}
+      </svg>
+      <div className="wc-row">
+        <Nfc />
+        <i className="wc-mc" />
+        {frozen && <Snowflake />}
+      </div>
+      <span>
+        {frozen ? t("已冻结", "Frozen") : t("可用余额", "Available balance")}
+      </span>
+      <strong>
+        {money(funds)} {arrow}
+      </strong>
+      <div className="wc-row">
+        <b>****　0428</b>
+        <button onClick={move("details")}>
+          <Eye />
+          {t("查看", "View")}
+        </button>
+      </div>
+    </div>
+  );
+  const shortcuts = [
+    ["invite", Gift, t("邀请码", "Invite")],
+    ["settings", Settings, t("卡片设置", "Settings")],
+    ["limits", BadgeDollarSign, t("卡片交易额度", "Card limits")],
+    ["manage", LayoutGrid, t("更多", "More")],
+  ] as const;
+  const asset = gold ? t("黄金", "Gold") : "USDC";
+  const remaining = spent ? 176 : 200;
+  const dashboard = (
+    <>
+      <div className="wc-panel">
+        {face}
+        <div className="wc-short">
+          {shortcuts.map(([id, I, label]) => (
+            <button key={id} onClick={move(id)}>
+              <I />
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <button className="wc-panel wc-promo" onClick={move("reward")}>
+        <strong>
+          2% {asset} {t("返现", "cashback")} ◎ {arrow}
+        </strong>
+        <span>
+          <i
+            style={{
+              background:
+                "linear-gradient(90deg,#62edf9 " +
+                (spent ? 12 : 1) +
+                "%,#edf1f2 0)",
+            }}
+          />
+          <b>3%</b>
+        </span>
+        <small>
+          {t(
+            "再消费 $" + remaining + " 即可在本月及次月享受 3% 返现",
+            "Spend $" + remaining + " more for 3% this month and next",
+          )}
+        </small>
+      </button>
+      <button className="wc-panel wc-list" onClick={move("bill")}>
+        <strong>
+          {t("交易记录", "Transactions")}　🇺🇸 USD ﹀ {arrow}
+        </strong>
+        {row(
+          spent ? "Studio Supply" : t("退款", "Refund"),
+          spent ? "−24.00 USD" : "+12.00 USD",
+        )}
+        <small>2023/04/18　14:32</small>
+        {row(
+          spent ? t("充值", "Top-up") : "Studio Supply",
+          spent ? "+" + money(balance) : "−12.00 USD",
+        )}
+      </button>
+      {frozen
+        ? main(t("解冻卡片", "Unfreeze"), () => {
+            setFrozen(false);
+            go("active");
+          })
+        : main(
+            t("立即充值", "Top up"),
+            () => {
+              setAmount("");
+              go("topup");
+            },
+            !available,
+          )}
+    </>
+  );
+  const rewardPage = (
+    <>
+      <div className="wc-panel">
+        {row(t("待领取返现", "Claimable"), money(reward))}
+        {main(
+          t("领取", "Claim"),
+          () => {
+            claim(true);
+            setReward(0);
+            go("claimed");
+          },
+          claimed,
+        )}
+      </div>
+      <div className="wc-panel">
+        {row(t("累计返现", "Lifetime"), "$4.80")}
+        {row(t("本月消费", "This month"), money(spent ? 24 : 0))}
+      </div>
+      <button className="wc-panel" onClick={move("assets")}>
+        {asset}　{t("切换", "Change")}
+        {arrow}
+      </button>
+      <div className="wc-panel">
+        {row(
+          t("返现记录", "Reward history"),
+          claimed ? t("已领取", "Claimed") : t("待领取", "Available"),
+        )}
+        {row("04 / 18", "+$1.20")}
+      </div>
+    </>
+  );
+  const input = (s: string) => {
+    let n = s === "⌫" ? amount.slice(0, -1) : amount + s;
+    if (/^\d{0,4}(\.\d{0,2})?$/.test(n) && Number(n) <= available)
+      setAmount(n === "." ? "0." : n.replace(/^0+(?=\d)/, ""));
+  };
+  const charge = Number(amount);
+  const start = (to: Step) => {
+    if (to === "auth" && (spent || frozen || funds < 24)) return;
+    go(to);
+  };
+  const navigation = (
+    <div className="wc-nav">
+      {[Home, TrendingUp, ArrowLeftRight, CircleDollarSign, Wallet].map(
+        (Icon, i) => (
+          <span key={i}>
+            <Icon />
+            {
+              [
+                t("首页", "Home"),
+                t("行情", "Markets"),
+                t("交易", "Trade"),
+                "Pay",
+                t("钱包", "Wallet"),
+              ][i]
+            }
+          </span>
+        ),
+      )}
+    </div>
+  );
+  const pay = (
+    <div className="wc-pay">
+      <div className="wc-row">
+        <span className="wc-avatar">❯</span>
+        <span>
+          🇨🇳 <ChevronDown />
+        </span>
+      </div>
+      <div className="wc-row">
+        <span>
+          <Landmark />
+          {t("虚拟账户", "Account")}
+        </span>
+        <span>
+          <Smartphone />
+          {t("手机充值", "Mobile")}
+        </span>
+        <span>
+          <ScanLine />
+          {t("扫码支付", "Scan")}
+        </span>
+      </div>
+      <div className="wc-bank">
+        <button onClick={home}>
+          <CreditCard />　{t("银行卡", "Card")}
+          <b>{money(funds)}</b>
+          <small>****　0428</small>
+        </button>
+        <button
+          disabled={frozen || !available}
+          onClick={() => {
+            setAmount("");
+            go("topup");
+          }}
+        >
+          {frozen ? t("已冻结", "Frozen") : t("充值", "Top up")}
+        </button>
+      </div>
+      <div className="wc-shop">
+        <b>{t("购物狂欢，低至 2 折", "Shopping deals")}</b>
+        <small>
+          {t(
+            "礼品卡、游戏充值、eSIM、机票和酒店",
+            "Gift cards, games, eSIM and travel",
+          )}
+        </small>
+        <strong>
+          80%
+          <br />
+          OFF
+        </strong>
+      </div>
+      <div className="wc-row">
+        {t("购物", "Shop")}
+        {arrow}
+      </div>
+      <div className="wc-row">
+        {[Hotel, CardSim, ShoppingCart].map((Icon, i) => (
+          <span key={i}>
+            <Icon />
+            {
+              [
+                t("全球甄选酒店", "Hotels"),
+                "eSIMs",
+                t("电商礼品卡", "Gift cards"),
+              ][i]
+            }
+          </span>
+        ))}
+      </div>
+      <button onClick={move("bill")} className="wc-row">
+        {t("最近交易", "Recent transactions")}
+        {arrow}
+      </button>
+      <button onClick={move("bill")} className="wc-row">
+        <CreditCard />
+        {spent ? "Studio Supply" : t("充值", "Top-up")}
+        <b>{spent ? "−24.00" : "+" + balance.toFixed(2)} USD</b>
+      </button>
+      {navigation}
+    </div>
+  );
   return (
     <div className="wallet-demo" data-step={step}>
-      <div className="wallet-plastic">
-        <strong>Bitget Wallet　/　Card</strong>
-        {step === "frozen" ? <Snowflake /> : <CreditCard />}
-        <b>{funded ? "$" + balance + ".00" : "$0.00"}</b>
-        <span>••••　••••　••••　0428</span>
-      </div>
-      <div>
-        <small>
-          {t("U 卡交互演示 · 模拟数据", "CARD DEMO · SIMULATED DATA")}
-        </small>
-        <div aria-live="polite">
-          <h3>{title}</h3>
-          <p>{desc}</p>
+      <div className="wc-device">
+        <div className="wc-phone">
+          <div className="wc-status">
+            9:41 <b>❯ Bitget Wallet</b>
+            <Signal />
+            <Wifi />
+            <BatteryFull />
+          </div>
+          {step === "pay" ? (
+            pay
+          ) : (
+            <>
+              <div className="wc-bar">
+                <button
+                  aria-label={t("返回", "Back")}
+                  onClick={
+                    step === "active" || step === "frozen" ? move("pay") : home
+                  }
+                >
+                  <ChevronLeft />
+                </button>
+                {title[step] || t("银行卡", "Card")}
+                <Headphones />
+              </div>
+              <div className="wc-content" key={step}>
+                {step === "apply" ? (
+                  <>
+                    <div className="wc-mini">
+                      <i />
+                    </div>
+                    <div className="wc-heading">
+                      {t(
+                        "每一次消费，都在累积资产",
+                        "Earn rewards as you spend",
+                      )}
+                    </div>
+                    <div className="wc-panel">
+                      {t("用卡权益", "Benefits")}
+                      {row(t("卡片类型", "Type"), t("虚拟卡", "Virtual card"))}
+                      {row(t("结算币种", "Currency"), "USD")}
+                    </div>
+                    {main(t("立即申请", "Apply"), move("kyc"))}
+                  </>
+                ) : step === "kyc" ? (
+                  <>
+                    <Clock size={62} />
+                    <div className="wc-heading">
+                      {t("身份审核中", "Under review")}
+                    </div>
+                    <div className="wc-panel">
+                      {row(t("账户验证", "Account"), "✓")}
+                      {row(t("资料提交", "Documents"), "✓")}
+                      {row(t("身份审核", "Identity"), t("审核中", "Pending"))}
+                    </div>
+                    {main(
+                      t("模拟审核通过", "Simulate approval"),
+                      move("topup"),
+                    )}
+                  </>
+                ) : step === "topup" || step === "topreview" ? (
+                  <>
+                    <div className="wc-token">
+                      Ⓢ　USDC : {available.toFixed(2)} <ChevronDown />
+                    </div>
+                    <div className="wc-value">
+                      {amount || 0} USDC<small>≈ {money(charge)}</small>
+                    </div>
+                    <div className="wc-ratios">
+                      {[25, 50, 75, 100].map((n) => (
+                        <button
+                          onClick={() =>
+                            setAmount(
+                              String(
+                                Math.floor(
+                                  (Math.round(available * 100) * n) / 100,
+                                ) / 100,
+                              ),
+                            )
+                          }
+                          key={n}
+                        >
+                          {n}%
+                        </button>
+                      ))}
+                    </div>
+                    <div className="wc-keys">
+                      {"123456789.0⌫".split("").map((s) => (
+                        <button key={s} aria-label={s} onClick={() => input(s)}>
+                          {s === "⌫" ? <Delete /> : s}
+                        </button>
+                      ))}
+                    </div>
+                    {main(t("下一步", "Continue"), move("topreview"), !charge)}
+                    {step === "topreview" &&
+                      sheet(
+                        t("确认充值", "Review top-up"),
+                        <>
+                          {row(t("支付金额", "Pay"), charge + " USDC")}
+                          {row(t("卡片尾号", "Card"), "0428")}
+                          {row(t("预计入账", "Card credit"), money(charge))}
+                          {main(t("确认充值", "Confirm top-up"), () => {
+                            setBalance((v) => Number((v + charge).toFixed(2)));
+                            go("added");
+                          })}
+                        </>,
+                        move("topup"),
+                      )}
+                  </>
+                ) : step === "auth" || step === "paid" ? (
+                  <>
+                    {step === "paid" ? (
+                      <Check size={58} />
+                    ) : (
+                      <ShieldCheck size={58} />
+                    )}
+                    <div className="wc-heading">$24.00</div>
+                    <div className="wc-panel">
+                      {row(t("商户", "Merchant"), "Studio Supply")}
+                      {row(t("银行卡", "Card"), "•••• 0428")}
+                      {row(
+                        t("状态", "Status"),
+                        step === "paid"
+                          ? t("支付成功", "Paid")
+                          : t("待验证", "Pending"),
+                      )}
+                    </div>
+                    {step === "auth" ? (
+                      <>
+                        {main(t("确认支付", "Approve"), () => {
+                          setSpent(true);
+                          go("paid");
+                        })}
+                        <button onClick={move("declined")}>
+                          {t("拒绝支付", "Decline")}
+                        </button>
+                      </>
+                    ) : (
+                      main(t("查看账单", "View history"), move("bill"))
+                    )}
+                  </>
+                ) : step === "declined" ? (
+                  <>
+                    <Lock />
+                    <div className="wc-heading">
+                      {t("已拒绝支付", "Payment declined")}
+                    </div>
+                    <div className="wc-panel">
+                      {row(t("商户", "Merchant"), "Studio Supply")}
+                      {row(t("实际扣款", "Charged"), "$0.00")}
+                    </div>
+                    {main(t("返回银行卡", "Back to card"), home)}
+                  </>
+                ) : step === "bill" ? (
+                  <>
+                    <div className="wc-panel">
+                      {row(t("可用余额", "Available"), money(funds))}
+                    </div>
+                    {spent && <div className="wc-panel">{receipt}</div>}
+                    <div className="wc-panel">
+                      <div className="wc-row">
+                        <ArrowDownLeft />
+                        {t("充值", "Top-up")}
+                        <b>+{money(balance)}</b>
+                      </div>
+                    </div>
+                    {main(t("返回银行卡", "Back to card"), home)}
+                  </>
+                ) : ["reward", "gold", "claimed"].includes(step) ? (
+                  rewardPage
+                ) : step === "assets" ? (
+                  <>
+                    <div className="wc-medal">Au</div>
+                    <div className="wc-heading">Gold</div>
+                    <div className="wc-panel">
+                      {t("选择返现资产", "Cashback asset")}
+                      {(["USDC", "Gold"] as const).map((s) => (
+                        <button
+                          key={s}
+                          className="wc-row"
+                          onClick={() => {
+                            setGold(s === "Gold");
+                            go(s === "Gold" ? "gold" : "reward");
+                          }}
+                        >
+                          {s}
+                          {(s === "Gold") === gold ? <Check /> : arrow}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  dashboard
+                )}
+              </div>
+              {step === "settings" &&
+                sheet(
+                  t("卡片设置", "Card settings"),
+                  <>
+                    <button className="wc-row" onClick={move("details")}>
+                      {t("查看卡号", "View card")}
+                      {arrow}
+                    </button>
+                    <button className="wc-row" onClick={move("freeze")}>
+                      {frozen
+                        ? t("解冻卡片", "Unfreeze")
+                        : t("冻结卡片", "Freeze")}
+                      {arrow}
+                    </button>
+                  </>,
+                )}
+              {step === "manage" &&
+                sheet(
+                  t("卡片管理", "Manage card"),
+                  <>
+                    <button className="wc-row" onClick={move("physical")}>
+                      {t("实体卡", "Physical card")}
+                      {arrow}
+                    </button>
+                    <button className="wc-row" onClick={move("freeze")}>
+                      {frozen
+                        ? t("解冻卡片", "Unfreeze")
+                        : t("冻结卡片", "Freeze card")}
+                      {arrow}
+                    </button>
+                  </>,
+                )}
+              {step === "freeze" &&
+                sheet(
+                  frozen
+                    ? t("解冻卡片？", "Unfreeze?")
+                    : t("冻结卡片？", "Freeze card?"),
+                  <>
+                    {row("•••• 0428", money(funds))}
+                    {main(t("确认", "Confirm"), () => {
+                      setFrozen(!frozen);
+                      go(frozen ? "active" : "frozen");
+                    })}
+                    <button onClick={home}>{t("取消", "Cancel")}</button>
+                  </>,
+                )}
+              {step === "added" &&
+                sheet(
+                  t("充值成功", "Top-up complete"),
+                  <>
+                    {row(t("已入账", "Credited"), money(charge))}
+                    {main(t("完成", "Done"), home)}
+                  </>,
+                )}
+              {step === "limits" &&
+                sheet(
+                  t("限额", "Limits"),
+                  <>
+                    {row(t("单笔上限", "Per transaction"), "$500.00")}
+                    {row(
+                      t("今日剩余额度", "Remaining today"),
+                      money(spent ? 476 : 500),
+                    )}
+                  </>,
+                )}
+              {step === "invite" &&
+                sheet(
+                  t("邀请好友", "Invite friends"),
+                  <span>{t("我的邀请码", "Invite code")}　DEMO2023</span>,
+                )}
+              {step === "physical" &&
+                sheet(
+                  t("实体卡", "Physical card"),
+                  <span>
+                    {t(
+                      "此演示账户仅有虚拟卡",
+                      "Virtual card only in this demo",
+                    )}
+                  </span>,
+                )}
+              {step === "details" &&
+                sheet(
+                  t("虚拟卡", "Virtual card"),
+                  <button onClick={() => show(!visible)}>
+                    {visible
+                      ? "DEMO　0000　0000　0428"
+                      : "••••　••••　••••　0428"}{" "}
+                    {visible ? <EyeOff /> : <Eye />}
+                  </button>,
+                )}
+            </>
+          )}{" "}
         </div>
+      </div>
+      <div className="wc-guide">
+        <small>
+          {t("U 卡交互演示 · 模拟账户", "CARD DEMO · SIMULATED ACCOUNT")}
+        </small>
+        <h3>{t("试用银行卡", "Try the card")}</h3>
+        <p>
+          {t(
+            "在 Pay 点「充值」，或点银行卡查看返现和账单。打开「更多」冻结卡片后，模拟支付会暂停。",
+            "Top up in Pay, check cashback progress or freeze the card under More before trying a payment.",
+          )}
+        </p>
         <div className="wallet-controls">
+          <button onClick={home}>{t("银行卡首页", "Card home")}</button>
           <button
             onClick={() => {
-              if (step === "verify") setPaid(true);
-              setStep(next);
+              setBalance(0);
+              setSpent(false);
+              setFrozen(false);
+              setAmount("");
+              show(false);
+              go("apply");
             }}
           >
-            {label}
+            {t("开卡流程", "Application")}
           </button>
-          {step === "active" && (
-            <button onClick={() => setStep("freeze")}>
-              {t("冻结卡片", "Freeze card")}
-            </button>
-          )}
-          {step === "freeze" && (
-            <button onClick={() => setStep(back)}>{t("取消", "Cancel")}</button>
-          )}
-          {step === "verify" && (
-            <button onClick={() => setStep("active")}>
-              {t("拒绝支付", "Decline")}
-            </button>
-          )}
-          {step !== "apply" && (
-            <button
-              onClick={() => {
-                setPaid(false);
-                setStep("apply");
-              }}
-            >
-              {t("重新体验", "Restart")}
-            </button>
-          )}
+          <button
+            disabled={spent || frozen || funds < 24}
+            onClick={() => start("auth")}
+          >
+            {frozen
+              ? t("已冻结", "Frozen")
+              : spent
+                ? t("已支付", "Paid")
+                : t("模拟支付 $24", "Pay $24")}
+          </button>
+          <button
+            onClick={() => {
+              setSpent(false);
+              setBalance(100);
+              setAmount("");
+              show(false);
+              claim(false);
+              setReward(1.2);
+              setGold(false);
+              setFrozen(false);
+              go("pay");
+            }}
+          >
+            {t("重置", "Reset")}
+          </button>
         </div>
       </div>
     </div>

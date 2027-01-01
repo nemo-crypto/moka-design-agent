@@ -638,10 +638,37 @@ export function ConsumerWork({ en }: { en: boolean }) {
         "MULTICHAIN WALLET / MOBILE CONCEPT",
       ),
       note: t(
-        "钱包余额、理财持仓和 U 卡余额分别记录。每笔交易都能看到钱从哪里扣、扣了多少、什么时候到账。以下为参考官方公开流程重绘的概念稿，账户、费用和收益均为模拟数据，功能因地区而异。",
-        "Wallet funds, Earn holdings and card balances are tracked separately. Each flow shows the debit, fees and settlement. Independent concepts based on public flows, with simulated accounts, fees and yields. Availability varies by region.",
+        "钱包余额、理财持仓和 U 卡余额分别记录。每笔交易都能看到钱从哪里扣、扣了多少、什么时候到账。按新版实机界面及公开流程重绘。2023 年 4 月为演示日期，非当时版本截图。账户、报价及收益均为模拟数据，功能因地区而异。",
+        "Wallet funds, Earn holdings and card balances are tracked separately. Each flow shows the debit, fees and settlement. Reconstructed from newer screens and public guides. April 2023 dates and financial data are illustrative, not historical captures. Availability varies by region.",
       ),
       groups: [
+        {
+          title: t("钱包、账户与行情", "Wallet and markets"),
+          text: t(
+            "钱包页把现金和加密货币分开列出。点头像打开侧栏，可以管理钱包、查看邀请记录。底部导航切换到行情。",
+            "Cash and crypto have separate balances. Open the profile drawer for accounts and referrals, or use the tab bar for markets.",
+          ),
+          images: [
+            "bgw-assetsheet",
+            "bgw-drawer",
+            "bgw-referrals",
+            "bgw-overview",
+          ],
+          labels: en
+            ? ["Wallet", "Account drawer", "Invitations", "Markets"]
+            : ["钱包总览", "账户侧栏", "邀请中心", "行情首页"],
+        },
+        {
+          title: t("查看价格与交易记录", "Trading screens"),
+          text: t(
+            "在 BNB 详情页查看走势。交易页可以切换闪兑和限价，历史记录按代币、类型和状态筛选。",
+            "Inspect BNB prices, switch between swaps and limit orders, then filter trade history by token, type or status.",
+          ),
+          images: ["bgw-bnb", "bgw-blank", "bgw-entry", "bgw-ledger"],
+          labels: en
+            ? ["BNB price", "Swap", "Limit order", "History"]
+            : ["BNB价格", "闪兑", "限价", "交易历史"],
+        },
         {
           title: t("从余额查到行情", "From balances to prices"),
           text: t(
@@ -818,53 +845,111 @@ export function ConsumerWork({ en }: { en: boolean }) {
             : ["持仓概览", "收益明细", "全部赎回", "确认赎回", "赎回到账"],
         },
         {
-          title: t("U 卡申请与首次充值", "Card application and funding"),
+          title: t("U 卡开通与充值", "Card setup and top-up"),
           text: t(
-            "身份审核通过后，用钱包里的 USDC 充值。确认页分开列出支付金额、服务费和实际增加的美元卡余额。",
-            "After identity review, fund the card with USDC. The review separates the wallet debit, fee and USD credit.",
+            "从 Pay 进入银行卡。首次使用先申请并完成身份审核。已有卡片可以直接充值，确认前核对卡号尾数和入账金额。",
+            "Apply and verify identity for a new card, or top up an existing one from Pay. Check the last four digits and the amount before confirming.",
           ),
           images: [
             "bgw-apply",
             "bgw-kyc",
+            "bgw-pay",
             "bgw-topup",
             "bgw-topreview",
+            "bgw-added",
+          ],
+          labels: en
+            ? ["Apply", "Review", "Pay", "Amount", "Confirm", "Credited"]
+            : [
+                "申请开卡",
+                "身份审核",
+                "Pay首页",
+                "输入金额",
+                "核对充值",
+                "充值成功",
+              ],
+        },
+        {
+          title: t("银行卡首页与常用设置", "Card and controls"),
+          text: t(
+            "卡面显示余额和尾号。邀请码、设置、交易额度和更多操作都放在卡片下方，往下是返现进度和最近交易。",
+            "Balance and last four digits sit above four shortcuts. Cashback progress and recent transactions follow.",
+          ),
+          images: [
             "bgw-active",
+            "bgw-invite",
+            "bgw-settings",
+            "bgw-details",
+            "bgw-limits",
+            "bgw-manage",
           ],
           labels: en
             ? [
-                "Apply",
-                "Identity review",
-                "Top up",
-                "Review fees",
-                "Active card",
+                "Card",
+                "Invite code",
+                "Settings",
+                "Card details",
+                "Limits",
+                "More",
               ]
-            : ["申请开卡", "身份审核", "首次充值", "充值确认", "卡片激活"],
+            : ["银行卡", "邀请码", "卡片设置", "卡号查看", "交易额度", "更多"],
         },
         {
-          title: t(
-            "支付验证、账单与冻结",
-            "Payment verification and card controls",
-          ),
+          title: t("支付、拒付与冻结", "Approve, decline or freeze"),
           text: t(
-            "支付前先核对商户和金额，支付后在账单里看扣款。遇到陌生交易，可以从设置冻结卡片，保留余额。",
-            "Check the merchant and amount before approving. Review the charge on the statement or freeze the card without losing the balance.",
+            "同一笔 24 美元的请求，拒绝时不扣款，确认后余额从 100 美元变为 76 美元。遇到陌生交易可以冻结卡片。",
+            "Declining leaves the balance unchanged. Approval takes it from $100 to $76. Freeze the card to block another payment.",
           ),
           images: [
             "bgw-auth",
+            "bgw-declined",
             "bgw-paid",
             "bgw-bill",
             "bgw-freeze",
             "bgw-frozen",
           ],
           labels: en
+            ? ["Verify", "Declined", "Paid", "Statement", "Freeze", "Frozen"]
+            : [
+                "支付验证",
+                "已拒绝",
+                "支付成功",
+                "卡片账单",
+                "冻结确认",
+                "已冻结",
+              ],
+        },
+        {
+          title: t("用卡服务与返现", "Card services and rewards"),
+          text: t(
+            "从最近交易核对消费与退款，或查看实体卡状态。返现页分别显示可领取金额、累计返现和领取记录。",
+            "Review purchases and refunds, check physical card availability, or see available rewards and claim history.",
+          ),
+          images: [
+            "bgw-paylog",
+            "bgw-physical",
+            "bgw-reward",
+            "bgw-assets",
+            "bgw-gold",
+            "bgw-claimed",
+          ],
+          labels: en
             ? [
-                "Verify",
-                "Payment result",
-                "Statement",
-                "Confirm freeze",
-                "Frozen card",
+                "Recent activity",
+                "Physical card",
+                "Cashback",
+                "Assets",
+                "Selection",
+                "Claimed",
               ]
-            : ["支付验证", "支付成功", "卡片账单", "冻结确认", "已冻结"],
+            : [
+                "最近交易",
+                "实体卡",
+                "返现明细",
+                "返现资产",
+                "切换结果",
+                "领取记录",
+              ],
         },
       ],
     },
