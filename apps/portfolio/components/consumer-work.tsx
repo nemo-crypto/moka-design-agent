@@ -47,6 +47,17 @@ export function ConsumerWork({ en }: { en: boolean }) {
             : ["单包试开", "十连试开", "开包记录"],
         },
         {
+          title: t("售罄后还能查什么？", "After sellout"),
+          text: t(
+            "卡池售罄后停止开包。等结果公布，原详情页仍然可用，用户可以对照公布的数据自行核验。",
+            "Opening stops at sellout. The pool page stays available after the reveal so visitors can verify the published data.",
+          ),
+          images: ["o-sold", "o-proof", "o-verify"],
+          labels: en
+            ? ["Sold out", "Revealed", "Verification"]
+            : ["卡池售罄", "结果公布", "核验信息"],
+        },
+        {
           title: t("分享卡池", "Share a pool"),
           text: t(
             "原型里可以直接复制卡池链接。英文站还提供分享海报，生成较慢时提示用户先复制链接。",
@@ -79,6 +90,28 @@ export function ConsumerWork({ en }: { en: boolean }) {
           labels: en
             ? ["Vault", "Select cards", "Address"]
             : ["个人卡库", "选择寄送卡片", "收件信息"],
+        },
+        {
+          title: t("地址有误时，先保留选好的卡", "Keep the selection"),
+          text: t(
+            "不支持配送的地区会显示限制。地址格式调整后，先让用户核对改动，再进入配送方式选择。",
+            "Unsupported destinations show a warning. A corrected street address is shown for review before delivery options.",
+          ),
+          images: ["o-restrict", "o-check", "o-method"],
+          labels: en
+            ? ["Unavailable region", "Address check", "Delivery options"]
+            : ["配送范围", "地址校对", "配送选项"],
+        },
+        {
+          title: t("确认运费，再提交寄送", "Check the delivery fee"),
+          text: t(
+            "切换到加急配送后，确认页列出收件信息、运费和扣款后的余额。提交后可用寄送编号查询进度。",
+            "Switching to priority delivery changes the fee. Review the address and remaining balance, then keep the shipment reference.",
+          ),
+          images: ["o-fast", "o-review", "o-receipt"],
+          labels: en
+            ? ["Priority delivery", "Review fee", "Shipment receipt"]
+            : ["加急配送", "核对运费", "申请回执"],
         },
         {
           title: t("寄出之后", "After dispatch"),
@@ -125,15 +158,37 @@ export function ConsumerWork({ en }: { en: boolean }) {
             : ["限时保留", "选择储值金额", "点数到账", "卡片解锁"],
         },
         {
-          title: t("日常抽卡与战绩分享", "Daily play and sharing"),
+          title: t("同一张卡，解锁前后", "Before and after unlocking"),
           text: t(
-            "每日抽取页面显示资格与次数。十连结果页则把十张卡列全，分享时只突出其中一张，支持存图和复制链接。",
-            "The daily draw shows eligibility. A ten-draw summary lists every card, while the share sheet highlights one for saving or linking.",
+            "保留期内先提示解锁条件。解锁后可以熔炼或寄出，申请寄送后，卡库里仍然能看到这张卡的状态。",
+            "Held cards show the unlock requirement. Once unlocked, a card can be recycled or shipped. The vault keeps the request visible.",
           ),
-          images: ["u-daily", "result", "share", "landscape"],
+          images: ["u-held", "u-detail", "u-request", "u-both"],
           labels: en
-            ? ["Daily draw", "Ten draws", "Save image", "Link preview"]
-            : ["每日抽取", "十连结果", "保存竖图", "链接预览"],
+            ? ["On hold", "Card actions", "Shipment requested", "Vault status"]
+            : ["待解锁", "单卡操作", "出货申请", "卡库状态"],
+        },
+        {
+          title: t("今天抽过了，明天几点再来？", "When is the next draw?"),
+          text: t(
+            "本次抽取消耗 200 点，余额从 3,000 变成 2,800。当天次数用完后，按钮显示下次开放时间，次日中午恢复。",
+            "One draw uses 200 points, leaving 2,800. The button shows the next opening time until eligibility resets at noon.",
+          ),
+          images: ["u-daily", "u-win", "u-limit", "u-next"],
+          labels: en
+            ? ["Daily draw", "Result", "Daily limit", "Next-day reminder"]
+            : ["每日入口", "抽取结果", "今日已抽", "次日提醒"],
+        },
+        {
+          title: t("分享十连战绩", "Share a highlight"),
+          text: t(
+            "结果页列出十张卡。分享时可以保存竖图，也可以预览横版卡片，复制后会显示确认提示。",
+            "The summary accounts for all ten cards. Save a portrait image or preview the wide card before copying the link.",
+          ),
+          images: ["result", "share", "landscape", "u-copied"],
+          labels: en
+            ? ["Ten draws", "Save image", "Link preview", "Copy feedback"]
+            : ["十连结果", "保存竖图", "链接预览", "复制反馈"],
         },
         {
           id: "unravel-return",
@@ -159,8 +214,8 @@ export function ConsumerWork({ en }: { en: boolean }) {
       name: "Yoyo Market",
       type: t("预测市场 / 概念设计", "PREDICTION / DESIGN STUDY"),
       note: t(
-        "英文移动端概念稿。账号、发射事件和体验积分均为虚构示例，不涉及真实支付。",
-        "Mobile concept screens with a fictional account, launch event and practice credits. No real payment.",
+        "英文移动端概念稿。账号、事件和体验积分均为虚构示例，不涉及真实支付。",
+        "Mobile concept screens with a fictional account, events and practice credits. No real payment.",
       ),
       groups: [
         {
@@ -208,6 +263,28 @@ export function ConsumerWork({ en }: { en: boolean }) {
             ? ["Recorded", "Pending", "Resolved"]
             : ["提交成功", "等待公布", "结果核对"],
         },
+        {
+          title: t("确认时刚好截止，积分扣了吗？", "Closed during review"),
+          text: t(
+            "另一场赛事在确认时截止。页面明确告知选择未提交、积分未扣除。回到详情，余额仍为 90。",
+            "A second event closes during review. The screen confirms that no entry was recorded and the balance remains at 90.",
+          ),
+          images: ["prediction-13", "prediction-14", "prediction-15"],
+          labels: en
+            ? ["Countdown", "Submission closed", "Balance check"]
+            : ["临近截止", "提交已关闭", "核对余额"],
+        },
+        {
+          title: t("从积分流水查到判定依据", "Trace a pick"),
+          text: t(
+            "流水里只有充值 100 和 Lyra 提交的 10 点支出。用 LY-1048 打开记录，按时间对照参与截止、实际升空和判定时限。",
+            "The wallet lists only the 100-credit top-up and the 10-credit Lyra pick. Follow LY-1048 to compare entry close, liftoff and cutoff.",
+          ),
+          images: ["prediction-16", "prediction-17", "prediction-18"],
+          labels: en
+            ? ["Wallet activity", "My picks", "Event timeline"]
+            : ["积分流水", "我的预测", "事件时间线"],
+        },
       ],
     },
   ];
@@ -242,7 +319,7 @@ export function ConsumerWork({ en }: { en: boolean }) {
             <div className="flow-group" key={g.title} id={g.id}>
               <div className="flow-head">
                 <h3>
-                  <small>0{i + 1}</small>
+                  <small>{String(i + 1).padStart(2, "0")}</small>
                   {g.title}
                 </h3>
                 <p>{g.text}</p>
