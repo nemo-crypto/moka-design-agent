@@ -22,7 +22,7 @@ export const practice = [
   },
   {
     anchor: "case-reveal",
-    label: { zh: "Oripa · 开包与记录", en: "Oripa · Reveal and review" },
+    label: { zh: "链上抽卡", en: "Oripa · Reveal and review" },
     zh: "交互动效",
     en: "Motion design",
     detail: {
