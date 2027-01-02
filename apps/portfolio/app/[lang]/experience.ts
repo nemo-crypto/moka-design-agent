@@ -12,7 +12,7 @@ export const experience: Experience[] = [];
 export const practice = [
   {
     anchor: "case-bgw-swap",
-    label: { zh: "Bitget Wallet · 跨链兑换", en: "Bitget Wallet · Cross-chain swaps" },
+    label: { zh: "数字钱包", en: "Bitget Wallet · Cross-chain swaps" },
     zh: "Web3 产品体验",
     en: "Web3 product design",
     detail: {
@@ -32,7 +32,7 @@ export const practice = [
   },
   {
     anchor: "tapbit-system",
-    label: { zh: "Tapbit · 组件库与主题", en: "Tapbit · Components and themes" },
+    label: { zh: "组件库与主题", en: "Tapbit · Components and themes" },
     zh: "设计系统",
     en: "Design systems",
     detail: {
