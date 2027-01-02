@@ -261,7 +261,7 @@
 }
 .shelf-layout {
   display: grid;
-  grid-template-columns: clamp(175px, 16vw, 235px) minmax(0, 1fr);
+  grid-template-columns: clamp(220px, 16vw, 235px) minmax(0, 1fr);
   gap: 3vw;
   align-items: start;
   margin-top: 26px;
@@ -274,21 +274,43 @@
   border-right: 1px solid var(--line);
 }
 .directory .shelf-filters button {
+  position: relative;
+  display: flex;
+  align-items: center;
   justify-content: flex-start;
+  gap: 10px;
   border: 0;
-  border-radius: 12px;
-  min-height: 40px;
-  padding: 9px 14px;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 9px 13px 9px 17px;
   color: var(--dim);
-  transition: none;
+  background: transparent;
+}
+.directory .shelf-filters button small {
+  margin-left: auto;
+  font: 500 12px var(--font-geist-mono);
+  color: inherit;
+}
+.directory .shelf-filters button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 11px auto 11px 0;
+  width: 3px;
+  border-radius: 4px;
+  background: currentColor;
+  box-shadow: 0 0 10px color-mix(in srgb, currentColor 35%, transparent);
 }
 .directory .shelf-filters button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--bg);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    color-mix(in srgb, var(--accent) 4%, transparent)
+  );
+  color: var(--accent);
 }
 .directory .shelf-filters button[aria-pressed="false"]:hover {
   color: var(--ink);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 .directory .shelf-filters button:focus-visible {
   outline: 2px solid var(--accent);
@@ -340,5 +362,134 @@
   }
   .quick-tasks button {
     padding: 6px 9px;
+  }
+}
+.tool-hero > div:first-child,
+.tool-results {
+  min-width: 0;
+}
+.search-feedback:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--dim);
+  margin-top: 12px;
+}
+.search-feedback :is(a, button) {
+  color: var(--accent);
+  font-weight: 600;
+}
+.no-tools {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 320px;
+  padding: 32px 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    color-mix(in srgb, var(--accent) 8%, transparent),
+    transparent 70%
+  );
+}
+.no-tools svg {
+  color: var(--accent);
+}
+.no-tools h3 {
+  margin: 16px 0 8px;
+  font-size: 21px;
+}
+.no-tools p {
+  overflow-wrap: anywhere;
+  max-width: min(100%, 36em);
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.no-tools div {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 22px;
+}
+.no-tools button {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.no-tools button:first-child {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: transparent;
+}
+.no-tools button:hover {
+  border-color: var(--accent);
+}
+.tool-skeleton > div {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+  min-height: 205px;
+  align-content: center;
+}
+.tool-skeleton i,
+.tool-placeholder,
+.directory .tool-placeholder-nav {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 8px;
+}
+.tool-skeleton i {
+  height: 14px;
+}
+.tool-skeleton i:first-child {
+  height: 46px;
+  width: 46px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.tool-skeleton i:nth-child(2) {
+  width: 58%;
+  height: 20px;
+}
+.tool-placeholder {
+  height: clamp(210px, 26vw, 380px);
+  margin: 32px 0;
+  border-radius: 20px;
+}
+.directory .tool-placeholder-nav {
+  height: 395px;
+  border: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .directory .shelf-filters button {
+    transition:
+      color 0.18s,
+      background-color 0.18s;
+  }
+  .tool-spinner {
+    animation: tool-spin 0.8s linear infinite;
+  }
+  .tool-skeleton,
+  .tool-placeholder {
+    animation: tool-pulse 1.3s ease-in-out infinite alternate;
+  }
+  @keyframes tool-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes tool-pulse {
+    to {
+      opacity: 0.48;
+    }
   }
 }
