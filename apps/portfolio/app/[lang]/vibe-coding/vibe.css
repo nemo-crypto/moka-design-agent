@@ -67,11 +67,14 @@
   color: var(--dim);
   border-radius: 30px;
 }
+.vc-controls button[aria-pressed] {
+  transition: none;
+}
 .vc-controls button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
 }
-.vc-controls button:hover,
+.vc-controls button[aria-pressed="false"]:hover,
 .vc-lang {
   color: var(--accent);
 }
